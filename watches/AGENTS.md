@@ -14,24 +14,23 @@ Before you…
   `docs/watch.md`, "A new layer".
 - change the globe, a story map or its marks (`globe/`, `watch/art.ts`,
   `art/earth-data.ts`, `art/fetch-earth.sh`, `components/StoryMaps.vue`,
-  `components/MapLabel.vue`, the globe's frontmatter, `globeLeg`,
-  `globeMarks`):
-  `docs/globe.md`, and
-  `../docs/webgl.md`.
+  `components/MapLabel.vue`, the globe's frontmatter, `globeLeg`, `globeMarks`):
+  `docs/globe.md`, and `../docs/webgl.md`.
 - write or change a slide's narration, its `articleTitle`, a page's
-  `articleSubtitle`, `articleDocumentTitle` or `articleDescription`, or a photo's credit, add a part, hide a slide from the article (`articleHidden`,
-  `articleLinked`), or change the article
-  (`addons/narration/`, `components/FigureLayer.vue`, `watch/article.ts`),
-  build it, export its text or count its words: `docs/article.md`, and `../docs/export.md`.
+  `articleSubtitle`, `articleDocumentTitle` or `articleDescription`, or a
+  photo's credit, add a part, hide a slide from the article (`articleHidden`,
+  `articleLinked`), or change the article (`addons/narration/`,
+  `components/FigureLayer.vue`, `watch/article.ts`), build it, export its text
+  or count its words: `docs/article.md`, and `../docs/export.md`.
 - change a drawing, or claim that one is legible: `docs/measurements.md`,
   `../docs/legibility.md`.
 - choose what the next slide says: `docs/rough-slides.md`.
-- simplify, refactor or speed up the talk's code, or review it for any of
-  these: `docs/cleanups.md`.
+- simplify, refactor or speed up the talk's code, or review it for any of these:
+  `docs/cleanups.md`.
 - update packages or remove a dependency override: `docs/packages.md`, and
   `../docs/talks.md`.
 - sort a correction, or tag the talk: `docs/watchlist.md`, with the
   `learn-from-corrections` skill.
 - give the talk: `../docs/talks.md`, "Give a talk"; then
-  `docs/slide-patterns.md`, "Words that run on their own" (the song lines),
-  and `docs/measurements.md`, "The timekeepers" (the room's lights).
+  `docs/slide-patterns.md`, "Words that run on their own" (the song lines), and
+  `docs/measurements.md`, "The timekeepers" (the room's lights).

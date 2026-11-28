@@ -1,8 +1,8 @@
 # STEM talks
 
-Slide decks for a monthly STEM meetup around Cambridge and Somerville, MA:
-15–20 minute talks for curious non-specialists, in the back room of a bar. Each
-deck is a [Slidev](https://sli.dev) project.
+Slide decks for a monthly STEM meetup around Cambridge and Somerville, MA: 15–20
+minute talks for curious non-specialists, in the back room of a bar. Each deck
+is a [Slidev](https://sli.dev) project.
 
 - What Everyone Should Know About Watches: [`watches/`](watches/)
 
@@ -25,20 +25,20 @@ directory, `pnpm export` makes a PDF of the deck.
 
 ## Private files
 
-You do not need them. A few things show only in the room, such as lines from songs
-in copyright. They are in a separate private repo, beside the checkout. Without it, a
-deck builds with no error and shows a public alternative:
+You do not need them. A few things show only in the room, such as lines from
+songs in copyright. They are in a separate private repo, beside the checkout.
+Without it, a deck builds with no error and shows a public alternative:
 [`docs/talks.md`, "Private files"](docs/talks.md#private-files).
 
 ## The house style
 
 Each talk uses the house theme and one of its palettes (now Ledger: a light
-field, a deep blue accent, a burnt orange second), and its illustrations
-follow one grammar, "Line, weighted": four stroke weights, the palette's art
-colours, and files that state the size a slide shows them at. Art that turns
-in 3D or moves by rules is drawn live in WebGL, in the same grammar. Every
-threshold comes from one question, _can the back row of a bar read this_, and
-`tools/` answers it with arithmetic.
+field, a deep blue accent, a burnt orange second), and its illustrations follow
+one grammar, "Line, weighted": four stroke weights, the palette's art colours,
+and files that state the size a slide shows them at. Art that turns in 3D or
+moves by rules is drawn live in WebGL, in the same grammar. Every threshold
+comes from one question, _can the back row of a bar read this_, and `tools/`
+answers it with arithmetic.
 
 ## What is here
 
@@ -59,8 +59,8 @@ How the talks, their versions and their checks work:
 
 ## License
 
-- **Code** is under the [MIT License](LICENSE). Code is each script,
-  component, style sheet and configuration file.
+- **Code** is under the [MIT License](LICENSE). Code is each script, component,
+  style sheet and configuration file.
 - **All other files** are under [CC BY 4.0](LICENSE-content): the slides, their
   narration and notes, the art and the docs. To credit them, write "Martin C.
   Martin" and link to this repository.
@@ -68,11 +68,12 @@ How the talks, their versions and their checks work:
   licence lets anyone download it from a public repository. Write its source and
   its licence in the README of its directory. A paid stock-photo licence usually
   does not let you do this.
-- **Lines from songs in copyright** are not in this repository. A talk shows them from a
-  private file (`watches/docs/slide-patterns.md`, "Words that run on their own").
+- **Lines from songs in copyright** are not in this repository. A talk shows
+  them from a private file (`watches/docs/slide-patterns.md`, "Words that run on
+  their own").
 - **The published talks** serve third-party code and fonts. Each lists the
-  packages and their licences in its `licenses.txt` (`docs/talks.md`,
-  "Publish a talk").
+  packages and their licences in its `licenses.txt` (`docs/talks.md`, "Publish a
+  talk").
 - **The built decks in `tasks/`** contain third-party code and fonts under their
   own licences: for example Vue and Slidev (MIT), and the house fonts Fraunces
   and IBM Plex (SIL Open Font License).

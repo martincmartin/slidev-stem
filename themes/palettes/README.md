@@ -18,5 +18,6 @@ addons:
 - `package.json`: the addon's package
 
 The palettes, their gates, how to add one, and why Ledger is the reference
-palette: [`docs/theme.md`](../../docs/theme.md), "Palettes". `uv run
-tools/palette.py` (in `stem/`) measures every palette against every gate.
+palette: [`docs/theme.md`](../../docs/theme.md), "Palettes".
+`uv run tools/palette.py` (in `stem/`) measures every palette against every
+gate.

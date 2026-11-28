@@ -1,82 +1,84 @@
 # Slide patterns
 
-**Covers:** how a slide in this deck is built: the theme on a slide, the
-history line, the timekeeper card, clicks, punchlines, a dark slide, slides of words, a
+**Covers:** how a slide in this deck is built: the theme on a slide, the history
+line, the timekeeper card, clicks, punchlines, a dark slide, slides of words, a
 quotation in handwriting, labels on a map, speaker notes, what fits, borrowed
-assets.
-**Read before** you add or change a slide. For a slide that shows the watch or
-the diving board, read [watch.md](watch.md) as well. For where a picture and
-its text go, read [slide-layout.md](../../docs/slide-layout.md).
+assets. **Read before** you add or change a slide. For a slide that shows the
+watch or the diving board, read [watch.md](watch.md) as well. For where a
+picture and its text go, read [slide-layout.md](../../docs/slide-layout.md).
 **Tasks:**
 [`2026-09-23-followups`](../tasks/2026-09-23-followups/instructions.md) (where
 the docs live; the click pattern).
 
-`slides.md` is the working example: the "Before clocks" slide uses every
-pattern here. It is hidden (`hide: true`), because it is not in the talk; it
-stays as this example, as a 2D SVG animation, and to compare palettes. To see
-it, remove `hide` for a moment.
+`slides.md` is the working example: the "Before clocks" slide uses every pattern
+here. It is hidden (`hide: true`), because it is not in the talk; it stays as
+this example, as a 2D SVG animation, and to compare palettes. To see it, remove
+`hide` for a moment.
 
 ## The theme and the palette
 
 The deck uses the house theme (`theme: house`) and a palette, an addon named in
 the headmatter (now Ledger: `palette-ledger`; any house palette works there:
-[theme.md](../../docs/theme.md), "Palettes"). The palette sets the `--palette-*` variables,
-and the theme the slide background, the text colour and the fonts, on every slide. A slide needs no class to get them. So
-a slide's own `<style>` holds only its layout. The "Before clocks" slide in
-`slides.md` is the example: `layout: full`, `class: tk-timekeepers`, and a
-`<style>` block that lays out that class.
+[theme.md](../../docs/theme.md), "Palettes"). The palette sets the `--palette-*`
+variables, and the theme the slide background, the text colour and the fonts, on
+every slide. A slide needs no class to get them. So a slide's own `<style>`
+holds only its layout. The "Before clocks" slide in `slides.md` is the example:
+`layout: full`, `class: tk-timekeepers`, and a `<style>` block that lays out
+that class.
 
 Five rules for a slide:
 
-- **A slide names what it shows at each click, never how to get there.** Put
-  it in the frontmatter (`watch…`, `board…`) or in `v-click`s. Going back then
+- **A slide names what it shows at each click, never how to get there.** Put it
+  in the frontmatter (`watch…`, `board…`) or in `v-click`s. Going back then
   needs no code: the layers move from what is on the screen
-  ([`navigation.md`](../../docs/navigation.md)). Do not write a script that
-  asks which way the viewer went, and do not put a copy of a shared picture
-  on each slide. `uv run ../tools/validate.py` performs a fast forward smoke walk.
-  Use exhaustive navigation only to investigate an actual or suspected problem.
+  ([`navigation.md`](../../docs/navigation.md)). Do not write a script that asks
+  which way the viewer went, and do not put a copy of a shared picture on each
+  slide. `uv run ../tools/validate.py` performs a fast forward smoke walk. Use
+  exhaustive navigation only to investigate an actual or suspected problem.
 - **Every slide's title and subtitle are centred**, by `style.css` (a Slidev
-  project file). The cover and section titles sit left of the
-  art: their slides set `side: left`, which the house theme's `cover` and
-  `section` layouts read for their alignment and width.
+  project file). The cover and section titles sit left of the art: their slides
+  set `side: left`, which the house theme's `cover` and `section` layouts read
+  for their alignment and width.
 - **Use a markdown `#` heading for the title.** The theme styles `h1` as the
   slide title. Inside a flex layout, set `margin: 0` on it. A paragraph right
   after the title is its subtitle: the theme styles `h1 + p`, as Slidev's
   default theme does. The cover's subtitle is the speaker's name.
-- **Never set a colour or a font on the slide.** Use `var(--palette-accent)` and the
-  other variables for colour. In a component, use `@apply font-serif` or
+- **Never set a colour or a font on the slide.** Use `var(--palette-accent)` and
+  the other variables for colour. In a component, use `@apply font-serif` or
   `@apply font-mono` for type. If a slide needs a colour that the palette does
-  not have, see [theme.md](../../docs/theme.md#adding-a-colour).
-  To change a role for one slide, give the slide a `class:` and set the role in
-  a `.slidev-layout.<class>` rule (see
-  [theme.md](../../docs/theme.md#one-slide-can-change-a-role)). `tools/palette.py` fails if a
-  talk declares a `--palette-*` variable in a different rule, or if that
-  slide's palette fails a gate.
+  not have, see [theme.md](../../docs/theme.md#adding-a-colour). To change a
+  role for one slide, give the slide a `class:` and set the role in a
+  `.slidev-layout.<class>` rule (see
+  [theme.md](../../docs/theme.md#one-slide-can-change-a-role)).
+  `tools/palette.py` fails if a talk declares a `--palette-*` variable in a
+  different rule, or if that slide's palette fails a gate.
 - **To see a slide in another palette, give it a palette class**
-  (`class: palette-campfire`; [theme.md](../../docs/theme.md#palette-classes-a-slide-in-another-palette)).
+  (`class: palette-campfire`;
+  [theme.md](../../docs/theme.md#palette-classes-a-slide-in-another-palette)).
   The watch and the diving board follow it. To compare palettes, import the
   slide once for each palette.
-- **For content slides, use `layout: full` plus a class.** It keeps each slide's layout
-  next to its content, which has been worth more than the duplication costs — the
-  slide you are reading is the slide you are editing.
+- **For content slides, use `layout: full` plus a class.** It keeps each slide's
+  layout next to its content, which has been worth more than the duplication
+  costs — the slide you are reading is the slide you are editing.
 
 **The fonts are self-hosted.** The theme imports them from the `@fontsource/*`
 packages in `themes/house/styles/fonts.css`, and `pnpm build` copies the font
 files into `dist/`. The deck makes no outside requests, so it needs no network
-at the venue. `fonts.css` imports only the weights and styles the talks use. **If you use a
-new weight or style, add its import to the theme in the same change:** a
-missing one gives no error (the `slidev-practices` skill, "Fonts").
+at the venue. `fonts.css` imports only the weights and styles the talks use.
+**If you use a new weight or style, add its import to the theme in the same
+change:** a missing one gives no error (the `slidev-practices` skill, "Fonts").
 
 ## Section slides
 
-Use `layout: section`, an `eyebrow` frontmatter label, and a Markdown title.
-The theme sets the type and placement in `themes/house/styles/house.css` at the repo root.
-For a section with the cover's picture, use `art: all` and `artView: cover`.
-Mechanical Marvels uses this state, so the watch stays in place when the cover text changes.
-Changed The World uses it too: the Recap slide's tour ends there. So does Look
-Good on Your Wrist (Part 3): the Radium Girls slide before it shows no watch, so
-the watch fades in at the cover's view.
-Each section slide starts a page of the article ([article.md](article.md), "The pages").
+Use `layout: section`, an `eyebrow` frontmatter label, and a Markdown title. The
+theme sets the type and placement in `themes/house/styles/house.css` at the repo
+root. For a section with the cover's picture, use `art: all` and
+`artView: cover`. Mechanical Marvels uses this state, so the watch stays in
+place when the cover text changes. Changed The World uses it too: the Recap
+slide's tour ends there. So does Look Good on Your Wrist (Part 3): the Radium
+Girls slide before it shows no watch, so the watch fades in at the cover's view.
+Each section slide starts a page of the article ([article.md](article.md), "The
+pages").
 
 ## The history line
 
@@ -88,27 +90,27 @@ and to retell.
 history: "Minute hand: c. 1656"
 ```
 
-- **Give the year it became practical, not the first known example.** A
-  second hand on a clock that drifts by minutes a day is a show piece, not
-  a second hand. So the minute hand's year is 1656: Huygens's pendulum
-  clock kept time to the minute.
+- **Give the year it became practical, not the first known example.** A second
+  hand on a clock that drifts by minutes a day is a show piece, not a second
+  hand. So the minute hand's year is 1656: Huygens's pendulum clock kept time to
+  the minute.
 - **Write a year, not a century:** "c. 1430", not "15th century". Put "c."
-  before every year, also an exact one: a bare "1675" could be a part
-  number, a measurement or a time of day. Give no names: a name on some
-  lines and not others reads as if the others had no maker. Where the slide
-  is about how a part works rather than what it is, start with the part:
-  "Minute hand: c. 1656" on the Gear Train slide, and "Hour hand: c. 1350"
-  on the Hour Hand slide, which is about its gears.
+  before every year, also an exact one: a bare "1675" could be a part number, a
+  measurement or a time of day. Give no names: a name on some lines and not
+  others reads as if the others had no maker. Where the slide is about how a
+  part works rather than what it is, start with the part: "Minute hand: c. 1656"
+  on the Gear Train slide, and "Hour hand: c. 1350" on the Hour Hand slide,
+  which is about its gears.
 - **Quote the value.** YAML reads a bare `1675` as a number, and a value with
-  `: ` as a map. `historyOf` (`addons/narration/history.ts`) throws on a
-  value that is not text, and `watch/article.test.ts` checks every slide,
-  and that each year has its "c.".
-- **On the slide**, `slide-top.vue` shows it in the lower left corner, in
-  ink at the subtitle's 22 px ([legibility.md](../../docs/legibility.md)),
-  with the paper's outline, as the time scale's number in the lower right.
-  The speaker does not say it, so it must be easy to see: muted at 17 px was
-  too easy to miss. The outline keeps it legible where the watch or the
-  diving board runs under it.
+  `: ` as a map. `historyOf` (`addons/narration/history.ts`) throws on a value
+  that is not text, and `watch/article.test.ts` checks every slide, and that
+  each year has its "c.".
+- **On the slide**, `slide-top.vue` shows it in the lower left corner, in ink at
+  the subtitle's 22 px ([legibility.md](../../docs/legibility.md)), with the
+  paper's outline, as the time scale's number in the lower right. The speaker
+  does not say it, so it must be easy to see: muted at 17 px was too easy to
+  miss. The outline keeps it legible where the watch or the diving board runs
+  under it.
 - **In the article**, it is under the slide's heading, as a dateline, and a
   figure does not show it (`style.css`).
 
@@ -131,12 +133,12 @@ is the example. Each prop has one job:
 The sizes are in the component's CSS, and the reasons for them are in
 [legibility.md](../../docs/legibility.md#text-sizes).
 
-It is purely presentational: the **slide** decides when a card appears and when it
-dims (see [Clicks](#clicks)). The card only knows how to look.
+It is purely presentational: the **slide** decides when a card appears and when
+it dims (see [Clicks](#clicks)). The card only knows how to look.
 
 **`unknown` is worth using honestly.** Two of the four cards say `?` because no
-reliable accuracy figure was found for a candle clock or an hourglass. Drawing that
-in muted rather than accent says "we looked and there isn't one" instead of
+reliable accuracy figure was found for a candle clock or an hourglass. Drawing
+that in muted rather than accent says "we looked and there isn't one" instead of
 implying a measurement.
 
 ## Clicks
@@ -169,35 +171,33 @@ reason next to it.
   the headmatter of `slides.md`). The old slide's text fades out in
   `--text-fade`. The new slide's text waits for that, and for the camera
   (`--watch-text-delay`), and then fades in. Both are in `style.css`.
-- **Text that names a part that fades in at the same click** waits for it:
-  give the `v-click` element the class `after-watch-fade` (`style.css`). It
-  fades in after the watch's fade (`--watch-fade`), so its leader never
-  points at a part that is not there yet. Going back, it fades out at once.
-- **Text that reads what the watch shows at its click** waits for all of
-  it: give the `v-click` element the class `after-watch` (`style.css`). It
-  fades in when the watch's change ends, with its flash
-  (`--watch-end-delay`), so the text comes after all the motion on the left
-  (the Gear Train slide). Going back, it fades out at once.
-- **A slide's text at click 0 that reads what the watch shows** has no
-  `v-click` to wait with. Give the slide the class `after-watch`: as the
-  slide comes in, its text waits for the change and its flash, not only for
-  the camera (the Recap slide's first caption).
+- **Text that names a part that fades in at the same click** waits for it: give
+  the `v-click` element the class `after-watch-fade` (`style.css`). It fades in
+  after the watch's fade (`--watch-fade`), so its leader never points at a part
+  that is not there yet. Going back, it fades out at once.
+- **Text that reads what the watch shows at its click** waits for all of it:
+  give the `v-click` element the class `after-watch` (`style.css`). It fades in
+  when the watch's change ends, with its flash (`--watch-end-delay`), so the
+  text comes after all the motion on the left (the Gear Train slide). Going
+  back, it fades out at once.
+- **A slide's text at click 0 that reads what the watch shows** has no `v-click`
+  to wait with. Give the slide the class `after-watch`: as the slide comes in,
+  its text waits for the change and its flash, not only for the camera (the
+  Recap slide's first caption).
 - **Text that points at the balance at rest, at the click that settles it**,
-  waits for the rest: give the `v-click` element the class
-  `after-balance-rest` (`style.css`). It fades in when the balance is at rest
-  (`--watch-rest-delay`), so its leader never points at a part that has not
-  stopped there yet. If the callout hides its leader at a later click
-  (`showLeader`), the leader comes back only at rest too. Going back, it
-  fades out at once.
+  waits for the rest: give the `v-click` element the class `after-balance-rest`
+  (`style.css`). It fades in when the balance is at rest (`--watch-rest-delay`),
+  so its leader never points at a part that has not stopped there yet. If the
+  callout hides its leader at a later click (`showLeader`), the leader comes
+  back only at rest too. Going back, it fades out at once.
 - **Text in the watch's layer** (the board's sentence) is not on a slide, so a
-  slide transition does not fade it. It fades in `--text-fade`, and it fades
-  in only after `--text-fade`
-  ([watch.md](watch.md#the-diving-board)).
-- **Not an oversight: the Escapement slide's "tick" and "tock" cut in**, because they
-  are a sound. They fade out ([watch.md](watch.md#tick-and-tock)).
-- **Not an oversight:** the Mechanical Marvels section's move to the Hairspring slide has its own transition,
-  `watch-zoom`, because its title fades while the watch flashes
-  ([watch.md](watch.md)).
+  slide transition does not fade it. It fades in `--text-fade`, and it fades in
+  only after `--text-fade` ([watch.md](watch.md#the-diving-board)).
+- **Not an oversight: the Escapement slide's "tick" and "tock" cut in**, because
+  they are a sound. They fade out ([watch.md](watch.md#tick-and-tock)).
+- **Not an oversight:** the Mechanical Marvels section's move to the Hairspring
+  slide has its own transition, `watch-zoom`, because its title fades while the
+  watch flashes ([watch.md](watch.md)).
 
 For other ways that text can appear, move and stay on a screen, see
 [text-display-deep-research-report.md](../../docs/text-display-deep-research-report.md).
@@ -205,28 +205,27 @@ It is background, not rules.
 
 ## Text dims
 
-**Text that is no longer the focus dims: its colours mix halfway to the
-paper.** The newest text is the one to read. The text before it
-stays, so the audience can look back. The mechanism is in `style.css`
-("TEXT DIMS"):
+**Text that is no longer the focus dims: its colours mix halfway to the paper.**
+The newest text is the one to read. The text before it stays, so the audience
+can look back. The mechanism is in `style.css` ("TEXT DIMS"):
 
-- **Give the element that dims the class `text-dims`.** Its ink is a mix
-  with the paper by `--text-dim`, and `--text-dim` fades in `--text-fade`,
-  with the element's opacity.
-- **To dim it, set `--text-dim: var(--text-dimmed)`** in the slide's dim
-  rule. `--text-dimmed` (`style.css`) is the one value for every slide.
-- **A colour of its own inside the element** (an accent, a callout's word
-  or leader) is a `color-mix()` with `--text-dim` too, so that it dims with
-  its text. `WatchCallout.vue` does this for its colours.
-- **Not an opacity.** An opacity fades the text's paper outline too, and
-  the picture under the text shows through. A mix keeps the outline solid,
-  as the watch's own dim does ([watch.md](watch.md#dimmed-pieces)).
-  Over the paper, the two look the same.
-- **`--text-dim` is registered (`@property`), so it can fade.** It is
-  inherited: set it and fade it on one element only.
+- **Give the element that dims the class `text-dims`.** Its ink is a mix with
+  the paper by `--text-dim`, and `--text-dim` fades in `--text-fade`, with the
+  element's opacity.
+- **To dim it, set `--text-dim: var(--text-dimmed)`** in the slide's dim rule.
+  `--text-dimmed` (`style.css`) is the one value for every slide.
+- **A colour of its own inside the element** (an accent, a callout's word or
+  leader) is a `color-mix()` with `--text-dim` too, so that it dims with its
+  text. `WatchCallout.vue` does this for its colours.
+- **Not an opacity.** An opacity fades the text's paper outline too, and the
+  picture under the text shows through. A mix keeps the outline solid, as the
+  watch's own dim does ([watch.md](watch.md#dimmed-pieces)). Over the paper, the
+  two look the same.
+- **`--text-dim` is registered (`@property`), so it can fade.** It is inherited:
+  set it and fade it on one element only.
 
-Not for the "Before clocks" cards: a card is a panel with art, not text over
-a picture, so it dims with an opacity ([Clicks](#clicks)). Not for the How Good a
+Not for the "Before clocks" cards: a card is a panel with art, not text over a
+picture, so it dims with an opacity ([Clicks](#clicks)). Not for the How Good a
 Watch slide either: its lines are one sum, read together
 ([A slide of words](#a-slide-of-words)).
 
@@ -234,198 +233,215 @@ Watch slide either: its lines are one sum, read together
 
 **From the Ticks and Turns slide to the Hour Hand slide, how long a hand takes
 to make a full turn is the slide's one accent**
-([theme.md](../../docs/theme.md#the-roles), "One accent per slide"): "once
-a minute", "once an hour", "twice a day". The Ticks and Turns slide's table
-gives all three. Each later slide colours the one that it builds, so the
-eye links it back to the table.
+([theme.md](../../docs/theme.md#the-roles), "One accent per slide"): "once a
+minute", "once an hour", "twice a day". The Ticks and Turns slide's table gives
+all three. Each later slide colours the one that it builds, so the eye links it
+back to the table.
 
-- **Give the words the class `turn-time`** (`style.css`). Its colour is a
-  mix with `--text-dim`, so it dims with its text
-  ([Text dims](#text-dims)).
-- **Only the time is in the accent**, not the rest of its sentence: "Turns
-  _once a minute_."
+- **Give the words the class `turn-time`** (`style.css`). Its colour is a mix
+  with `--text-dim`, so it dims with its text ([Text dims](#text-dims)).
+- **Only the time is in the accent**, not the rest of its sentence: "Turns _once
+  a minute_."
 
 ## The live watch and the diving board
 
 A slide that shows the watch names its pieces in the frontmatter, and needs no
 code: the view fits them, and the watch moves from the last slide's picture by
-one rule ([watch.md](watch.md#how-a-slide-shows-the-watch)).
-The Hairspring slide uses the diving board to explain the spring, and the Balance Wheel slide fades its rest shape out as the balance wheel fades in.
-The Balance Wheel title and any subtitle use the Gear Train outline style to stay legible over the watch.
-On the Balance Wheel slide, each click adds text, and no text leaves: at the last click, all of the slide's text is on the slide. Click 1 adds "and steadily" after "slowly", in a space that is kept for it, so no word moves. Click 2 adds the accuracy of a calibrated watch (99.99%) below the explanation. Click 3 adds what that is in seconds a day, so the audience takes in the percentage first. When a paragraph shows, the paragraphs before it dim ([Text dims](#text-dims)), as the Escapement slide's earlier callouts do. All the text is in the sentence's type, single-spaced; only the stat is larger, in the accent.
-The Escapement slide zooms out, and then the rest of the escapement fades in. Its
-callouts point to parts of the watch, one at each click. At its first click
-the wheel's callout appears and the escape wheel spins alone, and at the
-second the pallet comes back and stops it.
-The Ticks and Turns slide follows it: the seconds hand alone, on its arbor,
-ticks once a second. Two lines work through why it turns once a minute,
-and then a table states how often each hand turns
-([watch.md](watch.md#the-ticks-and-turns-slide)).
-The Gears slide follows it: the hand fades out, the
-camera jumps, and the fourth wheel and the escape wheel's pinion fade in
-(`artMoveWith: none`), turning freely (`watchSpin`). At click 1,
-four teeth on each gear flash, and then stay in the flash's colours (the
-span). Clicks 2 to 4 add the text one line at a
-time: a callout to the small gear, a callout to the big gear, and the rule
-([watch.md](watch.md#the-gears-slide)). At click 5,
-the rest of the Escapement slide's mechanism fades in around them, the span
-and the callouts go, the rule stays, and the gears tick with it (`artClicks`). The drive arrow
-moves from the escape wheel to the fourth wheel: the push still comes from
-something the audience cannot see. At click 6, the
-seconds hand fades in, and then its text, under the rule. Each click
-that adds text dims the text before it ([Text dims](#text-dims)).
-The Gear Train slide follows it: the camera zooms out from the same picture,
-to frame the train from the escape wheel to the centre wheel. Click 1 zooms
-out to the case and shows one wheel that is 60 times slower, larger than the
-art: the wheel fades in, then the case, and then the wheel and its
-pinion flash. Clicks
-2 and 3 add the third wheel and then the centre wheel, each with the pinion
-that it drives: each fades in, and then flashes. The drive arrow leaves the
-fourth wheel after click 1's zoom, and comes back on each new wheel. Click 4 adds the minute
-hand, the dial and the case. Click 5 fades out the right-side text and dims the watch.
-Only the centre wheel, its arbor, pivot and drive arrow stay undimmed.
-"Wheel driven by hidden mechanism" then fades in, with a leader to the centre wheel.
-The Mainspring slide follows it: the Gear Train text and dimmed watch parts fade out.
-The centre wheel, arbor, pivot and muted arrow remain for one second.
-Then the mechanism fades out. The arrow remains alone for one second, then fades out (`artLinger`).
-The camera then jumps, and the bare mainspring and its arbor fade in, with
-"Not back-and-forth / One slow unwind": the title names it, and the text
-says that it is not the hairspring. At click 1 a stud holds its outer end,
-the dashed rest shape fades in, and it flashes; a key winds it, and
-"Winding causes tension" fades in. At click 2 the stud flashes and is gone,
-and the spring uncoils to its rest shape. At click 3 the camera zooms out
-to the whole movement, as tall as the slide, behind the title; the barrel
-and the rest of the watch fade in, still, and the key winds the spring,
-which starts the watch; "Unwinding drives barrel" fades in. At click 4, a
-time-lapse, "6 hours in 6 seconds", lets
-the spring down, and the watch stops. Each click that adds text dims the
-text before it ([Text dims](#text-dims)). Going back cuts to the earlier click's state: no key
-unwinds the spring.
-The Recap slide comes after the Hour Hand slide. Its only text is the time
-scale in the lower right corner and a caption at the bottom, so the watch fills the slide, and the rule that the focus is on the left does not
-apply. Each click moves, zooms, tilts and turns the camera at the same time
-to the next touch of the train, at that touch's time-lapse speed. The next
-slide, the Changed The World section, goes back to the cover's picture.
-They are described in [watch.md](watch.md).
+one rule ([watch.md](watch.md#how-a-slide-shows-the-watch)). The Hairspring
+slide uses the diving board to explain the spring, and the Balance Wheel slide
+fades its rest shape out as the balance wheel fades in. The Balance Wheel title
+and any subtitle use the Gear Train outline style to stay legible over the
+watch. On the Balance Wheel slide, each click adds text, and no text leaves: at
+the last click, all of the slide's text is on the slide. Click 1 adds "and
+steadily" after "slowly", in a space that is kept for it, so no word moves.
+Click 2 adds the accuracy of a calibrated watch (99.99%) below the explanation.
+Click 3 adds what that is in seconds a day, so the audience takes in the
+percentage first. When a paragraph shows, the paragraphs before it dim
+([Text dims](#text-dims)), as the Escapement slide's earlier callouts do. All
+the text is in the sentence's type, single-spaced; only the stat is larger, in
+the accent. The Escapement slide zooms out, and then the rest of the escapement
+fades in. Its callouts point to parts of the watch, one at each click. At its
+first click the wheel's callout appears and the escape wheel spins alone, and at
+the second the pallet comes back and stops it. The Ticks and Turns slide follows
+it: the seconds hand alone, on its arbor, ticks once a second. Two lines work
+through why it turns once a minute, and then a table states how often each hand
+turns ([watch.md](watch.md#the-ticks-and-turns-slide)). The Gears slide follows
+it: the hand fades out, the camera jumps, and the fourth wheel and the escape
+wheel's pinion fade in (`artMoveWith: none`), turning freely (`watchSpin`). At
+click 1, four teeth on each gear flash, and then stay in the flash's colours
+(the span). Clicks 2 to 4 add the text one line at a time: a callout to the
+small gear, a callout to the big gear, and the rule
+([watch.md](watch.md#the-gears-slide)). At click 5, the rest of the Escapement
+slide's mechanism fades in around them, the span and the callouts go, the rule
+stays, and the gears tick with it (`artClicks`). The drive arrow moves from the
+escape wheel to the fourth wheel: the push still comes from something the
+audience cannot see. At click 6, the seconds hand fades in, and then its text,
+under the rule. Each click that adds text dims the text before it
+([Text dims](#text-dims)). The Gear Train slide follows it: the camera zooms out
+from the same picture, to frame the train from the escape wheel to the centre
+wheel. Click 1 zooms out to the case and shows one wheel that is 60 times
+slower, larger than the art: the wheel fades in, then the case, and then the
+wheel and its pinion flash. Clicks 2 and 3 add the third wheel and then the
+centre wheel, each with the pinion that it drives: each fades in, and then
+flashes. The drive arrow leaves the fourth wheel after click 1's zoom, and comes
+back on each new wheel. Click 4 adds the minute hand, the dial and the case.
+Click 5 fades out the right-side text and dims the watch. Only the centre wheel,
+its arbor, pivot and drive arrow stay undimmed. "Wheel driven by hidden
+mechanism" then fades in, with a leader to the centre wheel. The Mainspring
+slide follows it: the Gear Train text and dimmed watch parts fade out. The
+centre wheel, arbor, pivot and muted arrow remain for one second. Then the
+mechanism fades out. The arrow remains alone for one second, then fades out
+(`artLinger`). The camera then jumps, and the bare mainspring and its arbor fade
+in, with "Not back-and-forth / One slow unwind": the title names it, and the
+text says that it is not the hairspring. At click 1 a stud holds its outer end,
+the dashed rest shape fades in, and it flashes; a key winds it, and "Winding
+causes tension" fades in. At click 2 the stud flashes and is gone, and the
+spring uncoils to its rest shape. At click 3 the camera zooms out to the whole
+movement, as tall as the slide, behind the title; the barrel and the rest of the
+watch fade in, still, and the key winds the spring, which starts the watch;
+"Unwinding drives barrel" fades in. At click 4, a time-lapse, "6 hours in 6
+seconds", lets the spring down, and the watch stops. Each click that adds text
+dims the text before it ([Text dims](#text-dims)). Going back cuts to the
+earlier click's state: no key unwinds the spring. The Recap slide comes after
+the Hour Hand slide. Its only text is the time scale in the lower right corner
+and a caption at the bottom, so the watch fills the slide, and the rule that the
+focus is on the left does not apply. Each click moves, zooms, tilts and turns
+the camera at the same time to the next touch of the train, at that touch's
+time-lapse speed. The next slide, the Changed The World section, goes back to
+the cover's picture. They are described in [watch.md](watch.md).
 
 ## Punchlines
 
 **A slide told by a map ends on its punchline, a click of its own**:
 `<BigWords v-click="5">Not knowing longitude<br><em>cost 70–80 lives</em></BigWords>`.
-It is a screen of paper over the whole slide, with a few words in a
-screen's big type (Fraunces 600, 76 px), its number in the accent
-(`<em>`), the slide's one accent. The article says the punchline in its
-narration: the screen is not `in-figure`, so a figure shows the map and
-its labels ([article.md](article.md)). Part 2's three slides are the
-examples.
+It is a screen of paper over the whole slide, with a few words in a screen's big
+type (Fraunces 600, 76 px), its number in the accent (`<em>`), the slide's one
+accent. The article says the punchline in its narration: the screen is not
+`in-figure`, so a figure shows the map and its labels
+([article.md](article.md)). Part 2's three slides are the examples.
 
-**A photo can take a punchline's place.** On the A Minute Was Life
-or Death, 1853 slide (the railroad crash), the daguerreotype of the wreck covers the map
+**A photo can take a punchline's place.** On the A Minute Was Life or Death,
+1853 slide (the railroad crash), the daguerreotype of the wreck covers the map
 at click 3, under the title and the slide's words. The words stay: each click
-adds a paragraph in the right 40%, in the paper's outline, and the ones
-before it dim. The toll comes last, and the slide ends on it. Its number is
-the accent, in a punchline's type (Fraunces 600, 76 px), not the 48 px of a
-number to take home ([slide-layout.md](../../docs/slide-layout.md)): the toll
-beside the wreck is the punchline. It stays in the column, under the cause
-("Conductor's watch 2 min slow"), so the two read down as cause and cost, and
-it covers no more of the photo. Not an oversight: the toll larger, on the left,
-over the photo, would hide the wreck that it stands beside.
+adds a paragraph in the right 40%, in the paper's outline, and the ones before
+it dim. The toll comes last, and the slide ends on it. Its number is the accent,
+in a punchline's type (Fraunces 600, 76 px), not the 48 px of a number to take
+home ([slide-layout.md](../../docs/slide-layout.md)): the toll beside the wreck
+is the punchline. It stays in the column, under the cause ("Conductor's watch 2
+min slow"), so the two read down as cause and cost, and it covers no more of the
+photo. Not an oversight: the toll larger, on the left, over the photo, would
+hide the wreck that it stands beside.
 
 ## A dark slide
 
-**The Reading a Watch in the Dark, World War I slide is the talk's one dark slide**, at its
-turn to the Radium Girls ([theme.md](../../docs/theme.md),
-"Dark palettes"). Its class is a dark palette's, and the watch follows it
-([watch.md](watch.md#the-reading-a-watch-in-the-dark-world-war-i-slide)). It has no
-punchline screen: a screen of paper would hide the glow that it is about.
+**The Reading a Watch in the Dark, World War I slide is the talk's one dark
+slide**, at its turn to the Radium Girls ([theme.md](../../docs/theme.md), "Dark
+palettes"). Its class is a dark palette's, and the watch follows it
+([watch.md](watch.md#the-reading-a-watch-in-the-dark-world-war-i-slide)). It has
+no punchline screen: a screen of paper would hide the glow that it is about.
 
 ## A slide of words
 
-**A slide can be words alone, when a picture would show only what the
-audience knows.** The Longitude Prize slide has two cards (`BigWords`, `class="card"`),
+**A slide can be words alone, when a picture would show only what the audience
+knows.** The Longitude Prize slide has two cards (`BigWords`, `class="card"`),
 one a click, in a punchline's big type: its rows compare across, and its one
-accent is the larger prize. The dollar value is as large as the pounds: £20,000 means little to a modern audience. Both cards stay, so a listener who looks away can
-catch up. Not an oversight: a map of how far the prizes reach from the venue
+accent is the larger prize. The dollar value is as large as the pounds: £20,000
+means little to a modern audience. Both cards stay, so a listener who looks away
+can catch up. Not an oversight: a map of how far the prizes reach from the venue
 drew what the speaker can say in a sentence
 ([the visual language task](../tasks/2026-10-30-part-2-visual-language/README.md)).
 
-**A chain of small steps can lead to a big number, on one slide.** On the How Good a
-Watch slide, one centred column reads down as a sum: the clock's limit, the voyage,
-and the number that they give, ±3, in a punchline's type and the slide's one accent.
-Nothing dims: the number's size and accent show what is new, and the lines above it
-say what it measures. Nothing leaves, and its title names the prize, so a listener who
-looks up at any click can see what the number measures. Not an oversight: Lessig
-screens, one `BigWords` at each click, left a listener who looked away with "6 or 3
-seconds a day" and nothing to say what it was
+**A chain of small steps can lead to a big number, on one slide.** On the How
+Good a Watch slide, one centred column reads down as a sum: the clock's limit,
+the voyage, and the number that they give, ±3, in a punchline's type and the
+slide's one accent. Nothing dims: the number's size and accent show what is new,
+and the lines above it say what it measures. Nothing leaves, and its title names
+the prize, so a listener who looks up at any click can see what the number
+measures. Not an oversight: Lessig screens, one `BigWords` at each click, left a
+listener who looked away with "6 or 3 seconds a day" and nothing to say what it
+was
 ([the visual language task](../tasks/2026-10-30-part-2-visual-language/PLAN.md),
 section 21).
 
-**A timeline can be a slide's picture.** On the Thirty Years, Four Tries slide, each clock is a
-`ClockBar`: a photo, and a bar on one scale of years that the slide sets. The bars are
-HTML, not SVG, because only their lengths are data. The clocks are an array in the slide's `<script setup>`, and a clock's row is its place in it. The newest clocks' bars have the slide's one accent, and a clock gets a grey bar and dimmed words at the click where the next clocks show large: the accent follows the audience's focus. Clocks that dock at the same click, as H2 and H3 do, keep the accent together and dim together. The length of H3's bar makes its point with no colour. Each clock's words give what happened, not how long it took, and not its name: the photo names it. Not an oversight: the bar shows the years, so the words do not repeat them.
+**A timeline can be a slide's picture.** On the Thirty Years, Four Tries slide,
+each clock is a `ClockBar`: a photo, and a bar on one scale of years that the
+slide sets. The bars are HTML, not SVG, because only their lengths are data. The
+clocks are an array in the slide's `<script setup>`, and a clock's row is its
+place in it. The newest clocks' bars have the slide's one accent, and a clock
+gets a grey bar and dimmed words at the click where the next clocks show large:
+the accent follows the audience's focus. Clocks that dock at the same click, as
+H2 and H3 do, keep the accent together and dim together. The length of H3's bar
+makes its point with no colour. Each clock's words give what happened, not how
+long it took, and not its name: the photo names it. Not an oversight: the bar
+shows the years, so the words do not repeat them.
 
-**A photo shows large, then docks at the start of its bar.** At one click a clock's photo
-fades in large, whole and on top of the timeline (`bigFrom`, and its frame `big`). At the
-next it moves and shrinks to a square at the start of its bar (`dockAt`), and then its bar
-and words fade in. H1 starts large, H2 and H3 come in together, side by side, and H4 comes
-last. Going back, the words fade out first, and then the photo moves ([navigation.md](../../docs/navigation.md),
-"Text timing"). The move is CSS transitions on the photo's place and size, so the settled screen
-depends only on the click.
+**A photo shows large, then docks at the start of its bar.** At one click a
+clock's photo fades in large, whole and on top of the timeline (`bigFrom`, and
+its frame `big`). At the next it moves and shrinks to a square at the start of
+its bar (`dockAt`), and then its bar and words fade in. H1 starts large, H2 and
+H3 come in together, side by side, and H4 comes last. Going back, the words fade
+out first, and then the photo moves ([navigation.md](../../docs/navigation.md),
+"Text timing"). The move is CSS transitions on the photo's place and size, so
+the settled screen depends only on the click.
 
 ## Words that run on their own
 
-**On the Questions slide, lines from songs change with no click.** `SongLines.vue` shows two
-lines at a time, for as long as they take in the song, with the house's fade within that
-time, and starts from the first screen each time the slide starts. This is the one thing on
-a slide that does not wait for a click, so it is on the last slide, where nothing follows
-it. A printed page shows the first screen. The slide does not name the songs. Not an
-oversight: they are an Easter egg, for the room to recognize. The article lists them, and
+**On the Questions slide, lines from songs change with no click.**
+`SongLines.vue` shows two lines at a time, for as long as they take in the song,
+with the house's fade within that time, and starts from the first screen each
+time the slide starts. This is the one thing on a slide that does not wait for a
+click, so it is on the last slide, where nothing follows it. A printed page
+shows the first screen. The slide does not name the songs. Not an oversight:
+they are an Easter egg, for the room to recognize. The article lists them, and
 the speaker notes name them.
 
-**Choose a song the room will recognize, whose lines are about knowing or telling the time, or
-about a clock or a watch.** Lines about time in general do not qualify: a song about wishing for
-more time, or about what time is like, is not about a clock. A song that qualifies can also show
-lines about the Earth turning or the Sun moving, which tie to the Longitude From Time slide. Alone,
+**Choose a song the room will recognize, whose lines are about knowing or
+telling the time, or about a clock or a watch.** Lines about time in general do
+not qualify: a song about wishing for more time, or about what time is like, is
+not about a clock. A song that qualifies can also show lines about the Earth
+turning or the Sun moving, which tie to the Longitude From Time slide. Alone,
 such lines do not qualify a song.
 
-**Song lines must not be in this repo, the article or a published build.** They are in
-`watches/songs.json` of the private repo `stem-private`, beside the checkout (`docs/talks.md`,
-"Private files"). That repo's `README.md` gives the format.
-A local build or export holds the lines, so do not publish it or copy it into a task.
+**Song lines must not be in this repo, the article or a published build.** They
+are in `watches/songs.json` of the private repo `stem-private`, beside the
+checkout (`docs/talks.md`, "Private files"). That repo's `README.md` gives the
+format. A local build or export holds the lines, so do not publish it or copy it
+into a task.
 
-**With no such file, as on the publish run, the slide shows song titles,** one at a time
-(`songTitles` and `secondsATitle` in its frontmatter), with no writers and no error. Not an
-oversight: lines from the one song out of copyright, "My Grandfather's Clock", would make a
-melancholy song the focus, when it should be one of many. Before you give the talk, check
-that the slide shows lines, not titles.
+**With no such file, as on the publish run, the slide shows song titles,** one
+at a time (`songTitles` and `secondsATitle` in its frontmatter), with no writers
+and no error. Not an oversight: lines from the one song out of copyright, "My
+Grandfather's Clock", would make a melancholy song the focus, when it should be
+one of many. Before you give the talk, check that the slide shows lines, not
+titles.
 
 ## A quotation in handwriting
 
 **When a person's words are the picture, they can be in a script.** On the Isaac
 Newton slide, each click adds a line of his words, in Italianno, a font of this
 talk only (`style.css`, SIL Open Font License). Beside each reason, a note of a
-few words in the house's text says what it does to a watch ("jolts the balance").
-The words are in a column of their own, right-aligned, so that each ends next to
-its note, and the earlier rows dim. The slide leaves out his line on gravity, which
-matters for a pendulum, not a balance, and an ellipsis marks the cut. The article
-quotes him in full. A script has a low x-height and thin
-hairlines, so check both at the size that fits ([legibility.md](../../docs/legibility.md)).
-The script's class (`script-1714` in `style.css`) adds `-webkit-text-stroke` to
-bring its hairlines over the stroke floor. Put the class on an element inside
-the slide's `side-text`, which holds the lines: on the `side-text` itself, the
-house's rule for it wins. In the article, the words are a pull quote in the
-same class ([article.md](article.md), "A pull quote"), not a figure.
-Say in the narration that the script is a font, not the person's hand. The choice
-of font is in
+few words in the house's text says what it does to a watch ("jolts the
+balance"). The words are in a column of their own, right-aligned, so that each
+ends next to its note, and the earlier rows dim. The slide leaves out his line
+on gravity, which matters for a pendulum, not a balance, and an ellipsis marks
+the cut. The article quotes him in full. A script has a low x-height and thin
+hairlines, so check both at the size that fits
+([legibility.md](../../docs/legibility.md)). The script's class (`script-1714`
+in `style.css`) adds `-webkit-text-stroke` to bring its hairlines over the
+stroke floor. Put the class on an element inside the slide's `side-text`, which
+holds the lines: on the `side-text` itself, the house's rule for it wins. In the
+article, the words are a pull quote in the same class ([article.md](article.md),
+"A pull quote"), not a figure. Say in the narration that the script is a font,
+not the person's hand. The choice of font is in
 [the visual language task](../tasks/2026-10-30-part-2-visual-language/PLAN.md),
 section 20.
 
 ## Labels on a map
 
-**A fact with a place is a label at that place**, 24 px semibold, eight
-words or fewer, with a time only where the time carries the story ("2 days
-east"). It says nothing that the picture shows. The component, and how it
-chooses ink or paper, is in [globe.md](globe.md#the-words).
+**A fact with a place is a label at that place**, 24 px semibold, eight words or
+fewer, with a time only where the time carries the story ("2 days east"). It
+says nothing that the picture shows. The component, and how it chooses ink or
+paper, is in [globe.md](globe.md#the-words).
 
 ## Where things go on a slide
 
@@ -444,8 +460,8 @@ this talk:
 
 ## Speaker notes
 
-The last HTML comment on a slide becomes the presenter note. The convention in this
-deck:
+The last HTML comment on a slide becomes the presenter note. The convention in
+this deck:
 
 ```md
 <!--
@@ -461,50 +477,55 @@ sundial was war loot from Sicily; Pliny says Romans followed its wrong hours for
 -->
 ```
 
-- **`[click]` markers line up with the reveal**, so the notes and the slide advance
-  together.
-- **`IF ASKED:` at the end** holds the material that is too good to delete and too
-  long to say. A 15–20 minute talk in a bar has no room for it, and the questions
-  afterwards do.
+- **`[click]` markers line up with the reveal**, so the notes and the slide
+  advance together.
+- **`IF ASKED:` at the end** holds the material that is too good to delete and
+  too long to say. A 15–20 minute talk in a bar has no room for it, and the
+  questions afterwards do.
 - **The narration for readers is a comment of its own**, `<!-- narration -->`,
-  before the notes: the notes stay the last comment, so the presenter view
-  shows only them. The article (`/article`) shows the narration with live
-  figures ([article.md](article.md)). The notes can then shrink to cues.
+  before the notes: the notes stay the last comment, so the presenter view shows
+  only them. The article (`/article`) shows the narration with live figures
+  ([article.md](article.md)). The notes can then shrink to cues.
 
 ## Slide sizes and what fits
 
 The canvas is 980 × 552 CSS px. Type sizes are in
-[legibility.md](../../docs/legibility.md#text-sizes); the short version is that **17 px is the
-floor for anything anyone has to read** and four cards in a 2 × 2 grid is what fits
-with a title and a takeaway line.
+[legibility.md](../../docs/legibility.md#text-sizes); the short version is that
+**17 px is the floor for anything anyone has to read** and four cards in a 2 × 2
+grid is what fits with a title and a takeaway line.
 
-If a slide is overflowing, the answer is a second slide. This deck is 15–20 minutes
-of a monthly meetup, not a document.
+If a slide is overflowing, the answer is a second slide. This deck is 15–20
+minutes of a monthly meetup, not a document.
 
 ## Borrowed assets
 
-**Anything not drawn for this deck needs a credit on a slide**: the title, the author and the
-licence, in plain text at the size for credits ([legibility.md](../../docs/legibility.md)).
-Nobody clicks a projected screen, so the links are in the narration, for the article. The
-README beside the file says what was changed. A talk is a public performance, and the licences
-we borrow under ask for credit on every copy performed, not just every copy distributed. Not
-an oversight: CC BY 2.0 also asks for the licence's address with each copy, so the slide shows
-that address as text.
+**Anything not drawn for this deck needs a credit on a slide**: the title, the
+author and the licence, in plain text at the size for credits
+([legibility.md](../../docs/legibility.md)). Nobody clicks a projected screen,
+so the links are in the narration, for the article. The README beside the file
+says what was changed. A talk is a public performance, and the licences we
+borrow under ask for credit on every copy performed, not just every copy
+distributed. Not an oversight: CC BY 2.0 also asks for the licence's address
+with each copy, so the slide shows that address as text.
 
-The Questions slide is the deck's last slide, and its Credits section credits the photos and the painting in
-`public/harrison/`, `public/waltham/`, `public/railroad/` and `public/radium/`, whose `README.md` files hold each source and licence. If you add a
-borrowed image, add it to both. `tasks/2026-09-20-animation-style/source-video/README.md`
-has the format and the history.
+The Questions slide is the deck's last slide, and its Credits section credits
+the photos and the painting in `public/harrison/`, `public/waltham/`,
+`public/railroad/` and `public/radium/`, whose `README.md` files hold each
+source and licence. If you add a borrowed image, add it to both.
+`tasks/2026-09-20-animation-style/source-video/README.md` has the format and the
+history.
 
 ## Before you ship
 
-In `watches/`, run `pnpm format` after edits. Use `uv run ../tools/validate.py --quick` for routine feedback.
-Follow the [validation policy](../../AGENTS.md#validate-before-you-commit) to decide when to run full mode.
-Before a commit, require a successful full run. If the talk and its relevant inputs are unchanged since that run, reuse it.
-The [validation workflow](../../docs/talks.md#check-your-work) explains both modes.
+In `watches/`, run `pnpm format` after edits. Use
+`uv run ../tools/validate.py --quick` for routine feedback. Follow the
+[validation policy](../../AGENTS.md#validate-before-you-commit) to decide when
+to run full mode. Before a commit, require a successful full run. If the talk
+and its relevant inputs are unchanged since that run, reuse it. The
+[validation workflow](../../docs/talks.md#check-your-work) explains both modes.
 
-**A deck file must match a `.prettierrc` override** (`slides.md`,
-`slides-*.md`, `pages/*.md`). If you add a deck file with another name, add it
-to the `files` array in `stem/.prettierrc` in the same change: the Markdown
-parser breaks a slide's frontmatter. `stem/AGENTS.md` has the details, and
-`validate.py` fails if a file is missing from the override.
+**A deck file must match a `.prettierrc` override** (`slides.md`, `slides-*.md`,
+`pages/*.md`). If you add a deck file with another name, add it to the `files`
+array in `stem/.prettierrc` in the same change: the Markdown parser breaks a
+slide's frontmatter. `stem/AGENTS.md` has the details, and `validate.py` fails
+if a file is missing from the override.

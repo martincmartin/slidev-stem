@@ -1,27 +1,41 @@
 # The live watch and the diving board
 
 **Covers:** this talk's live art: the skeleton watch in WebGL (its files, its
-design, what each new layer needs, how a slide shows it: pieces, views and moves, the frontmatter keys, the lume on the Reading a Watch in the Dark, World War I slide, the explorer, line widths when zooming, its
-measured budgets) and the diving board on the Hairspring slide.
-**Read before** you change `watch/`, `art/`, the watch's frontmatter,
-`global-bottom.vue`, `slide-bottom.vue`, the diving board, or the slides that show
-them. The rules for WebGL art in any talk are in
-[`stem/docs/webgl.md`](../../docs/webgl.md); read it first for `webgl/`.
-**Tasks:**
-[`2026-11-05-radium-girls`](../tasks/2026-11-05-radium-girls/PLAN.md) (the lume, and the dark slide that shows it),
-[`2026-10-13-hand-periods`](../tasks/2026-10-13-hand-periods/PLAN.md) (the Ticks and Turns slide: how often each hand turns),
-[`2026-10-13-recap-hands`](../tasks/2026-10-13-recap-hands/PLAN.md) (the hands hidden from the Recap slide's slow stops),
-[`2026-10-13-arbor-seams`](../tasks/2026-10-13-arbor-seams/PLAN.md) (a line where an arbor comes up through a face),
-[`2026-10-09-motion-works`](../tasks/2026-10-09-motion-works/PLAN.md) (the motion works, and the Hour Hand slide),
-[`2026-10-10-gears-callouts`](../tasks/2026-10-10-gears-callouts/README.md) (the Gears slide's callouts, in place of its text cues),
-[`2026-10-09-gears-text-flash`](../tasks/2026-10-09-gears-text-flash/PLAN.md) (inverse cues after the Gears text),
-[`2026-10-07-watch-primitives`](../tasks/2026-10-07-watch-primitives/PLAN.md) (named pieces, fitted views, one rule for every move),
-[`2026-10-07-gears-slide`](../tasks/2026-10-07-gears-slide/PLAN.md) (the Gears slide; the free spin for any slide; a narrow picture centred in the left 60%),
-[`2026-10-07-tick-tock-words`](../tasks/2026-10-07-tick-tock-words/PLAN.md) (the words at each strike),
-[`2026-10-06-validation-speed`](../../tasks/2026-10-06-validation-speed/PLAN.md) (print readiness and validation scheduling),
-[`2026-10-04-balance-rim-marks`](../tasks/2026-10-04-balance-rim-marks/README.md) (radial screws that show the rim's swing),
-[`2026-10-04-rest-shape-final-review`](../tasks/2026-10-04-rest-shape-final-review/README.md) (final selection, cleanup, and review),
-[`selection-and-layering`](../tasks/2026-10-04-leader-path-comparison/selection-and-layering/README.md) (the selected leader and reference paint order),
+design, what each new layer needs, how a slide shows it: pieces, views and
+moves, the frontmatter keys, the lume on the Reading a Watch in the Dark, World
+War I slide, the explorer, line widths when zooming, its measured budgets) and
+the diving board on the Hairspring slide. **Read before** you change `watch/`,
+`art/`, the watch's frontmatter, `global-bottom.vue`, `slide-bottom.vue`, the
+diving board, or the slides that show them. The rules for WebGL art in any talk
+are in [`stem/docs/webgl.md`](../../docs/webgl.md); read it first for `webgl/`.
+**Tasks:** [`2026-11-05-radium-girls`](../tasks/2026-11-05-radium-girls/PLAN.md)
+(the lume, and the dark slide that shows it),
+[`2026-10-13-hand-periods`](../tasks/2026-10-13-hand-periods/PLAN.md) (the Ticks
+and Turns slide: how often each hand turns),
+[`2026-10-13-recap-hands`](../tasks/2026-10-13-recap-hands/PLAN.md) (the hands
+hidden from the Recap slide's slow stops),
+[`2026-10-13-arbor-seams`](../tasks/2026-10-13-arbor-seams/PLAN.md) (a line
+where an arbor comes up through a face),
+[`2026-10-09-motion-works`](../tasks/2026-10-09-motion-works/PLAN.md) (the
+motion works, and the Hour Hand slide),
+[`2026-10-10-gears-callouts`](../tasks/2026-10-10-gears-callouts/README.md) (the
+Gears slide's callouts, in place of its text cues),
+[`2026-10-09-gears-text-flash`](../tasks/2026-10-09-gears-text-flash/PLAN.md)
+(inverse cues after the Gears text),
+[`2026-10-07-watch-primitives`](../tasks/2026-10-07-watch-primitives/PLAN.md)
+(named pieces, fitted views, one rule for every move),
+[`2026-10-07-gears-slide`](../tasks/2026-10-07-gears-slide/PLAN.md) (the Gears
+slide; the free spin for any slide; a narrow picture centred in the left 60%),
+[`2026-10-07-tick-tock-words`](../tasks/2026-10-07-tick-tock-words/PLAN.md) (the
+words at each strike),
+[`2026-10-06-validation-speed`](../../tasks/2026-10-06-validation-speed/PLAN.md)
+(print readiness and validation scheduling),
+[`2026-10-04-balance-rim-marks`](../tasks/2026-10-04-balance-rim-marks/README.md)
+(radial screws that show the rim's swing),
+[`2026-10-04-rest-shape-final-review`](../tasks/2026-10-04-rest-shape-final-review/README.md)
+(final selection, cleanup, and review),
+[`selection-and-layering`](../tasks/2026-10-04-leader-path-comparison/selection-and-layering/README.md)
+(the selected leader and reference paint order),
 [`2026-09-24-cover-watch`](../tasks/2026-09-24-cover-watch/PLAN.md) (a skeleton
 watch on the cover),
 [`2026-09-25-eta-6497-orientation`](../tasks/2026-09-25-eta-6497-orientation/PLAN.md)
@@ -40,10 +54,14 @@ ruler that the diving board replaced),
 [`2026-09-30-flash`](../tasks/2026-09-30-flash/PLAN.md) (the balance flash),
 [`2026-10-01-raised-escapement`](../tasks/2026-10-01-raised-escapement/README.md)
 (the lower oscillator and upper roller),
-[`2026-10-03-pool-edge`](../tasks/2026-10-03-pool-edge/PLAN.md) (the pool-edge comparison), and
-[`2026-10-03-rest-shape`](../tasks/2026-10-03-rest-shape/PLAN.md) (the rest outline and its callout), and
-[`leader-correction`](../tasks/2026-10-03-rest-shape/leader-correction/PLAN.md) (the leader's contrast), and
-[`2026-10-04-leader-path-comparison`](../tasks/2026-10-04-leader-path-comparison/PLAN.md) (whole-path routing, the single curl edge, and the original-path comparison).
+[`2026-10-03-pool-edge`](../tasks/2026-10-03-pool-edge/PLAN.md) (the pool-edge
+comparison), and
+[`2026-10-03-rest-shape`](../tasks/2026-10-03-rest-shape/PLAN.md) (the rest
+outline and its callout), and
+[`leader-correction`](../tasks/2026-10-03-rest-shape/leader-correction/PLAN.md)
+(the leader's contrast), and
+[`2026-10-04-leader-path-comparison`](../tasks/2026-10-04-leader-path-comparison/PLAN.md)
+(whole-path routing, the single curl edge, and the original-path comparison).
 
 ## The files
 
@@ -81,29 +99,29 @@ ruler that the diving board replaced),
 
 ## A new layer
 
-A layer is a part of the picture that the live layer (`global-bottom.vue`)
-draws with the watch, with a state at each click: the diving board, "tick"
-and "tock", the time scale, the story maps. Each part of the deck below
-reads every layer. When you add a layer, or a new kind of state to one, go
-through each of them in the same change:
+A layer is a part of the picture that the live layer (`global-bottom.vue`) draws
+with the watch, with a state at each click: the diving board, "tick" and "tock",
+the time scale, the story maps. Each part of the deck below reads every layer.
+When you add a layer, or a new kind of state to one, go through each of them in
+the same change:
 
-- **The press** (`global-bottom.vue`): `showEndDelay` and `pressJumps` wait
-  for the layer's change, and only for a change. A step that changes
-  nothing, and a jump, end at once.
-- **A step back** plays the step forward reversed, and a jump shows the
-  target at once ([`stem/docs/navigation.md`](../../docs/navigation.md)).
+- **The press** (`global-bottom.vue`): `showEndDelay` and `pressJumps` wait for
+  the layer's change, and only for a change. A step that changes nothing, and a
+  jump, end at once.
+- **A step back** plays the step forward reversed, and a jump shows the target
+  at once ([`stem/docs/navigation.md`](../../docs/navigation.md)).
 - **`slideState`** (`watch/slide-state.ts`): the layer's `settled` and
   `continuous` fields, so that `navcheck` sees it
   ([`stem/docs/navigation.md`](../../docs/navigation.md)).
 - **An article's figure** (`components/FigureLayer.vue`,
-  [article.md](article.md)): the layer on the figure's time (`figure.now`)
-  and in `busyUntil`; in `still`, so that a figure where nothing moves has
-  no pause button; a pause that stops what loops; and the figure's crop
-  (`pictureBox` in `watch/article.ts`).
-- **A still** (`slide-bottom.vue`): the layer at its click, settled, for
-  print and the overview.
-- **The deck's names**: a test that resolves each name that a slide gives
-  the layer, at every click (`watch/deck.test.ts`).
+  [article.md](article.md)): the layer on the figure's time (`figure.now`) and
+  in `busyUntil`; in `still`, so that a figure where nothing moves has no pause
+  button; a pause that stops what loops; and the figure's crop (`pictureBox` in
+  `watch/article.ts`).
+- **A still** (`slide-bottom.vue`): the layer at its click, settled, for print
+  and the overview.
+- **The deck's names**: a test that resolves each name that a slide gives the
+  layer, at every click (`watch/deck.test.ts`).
 - **The explorer** (`watch/explorer/`) offers only the poses that its scene
   draws.
 
@@ -111,233 +129,233 @@ through each of them in the same change:
 
 Edit `art/watch_design.py`, then run `uv run art/validate_watch_design.py`. It
 checks the Python and the layout (meshing, clearances), and writes
-`watch/design.json`. To move the wheels, run `art/search_watch_layout.py`
-first. `uv run ../tools/validate.py` does not run it: run it yourself after
-each change to the design.
+`watch/design.json`. To move the wheels, run `art/search_watch_layout.py` first.
+`uv run ../tools/validate.py` does not run it: run it yourself after each change
+to the design.
 
 ## The layout of the movement
 
 **The main focus of a slide is on its left.** The audience looks left first, so
 a slide's picture goes on the left and its callouts and text go on the right.
-The Hairspring slide follows it: the hairspring is at slide x 275 (`HAIRSPRING_TARGET` in
-`watch/generate.ts`), and the diving board is shifted left with it.
+The Hairspring slide follows it: the hairspring is at slide x 275
+(`HAIRSPRING_TARGET` in `watch/generate.ts`), and the diving board is shifted
+left with it.
 
 Therefore the train runs from the hairspring to the fourth wheel from left to
-right, so that the image stays on the left of each slide and the callouts on
-the right. The centre wheel is at the watch's centre. The third wheel, fourth
-wheel, escape wheel, fork and balance are the mirror image of an ETA 6497's
-layout about the vertical line through the centre, then turned about the centre
-until the balance is at 11 o'clock. The barrel is at `BARREL_ANGLE`, as near
-5 o'clock as the third wheel allows: the third-barrel gap must stay 12 +/- 1 px.
-The hands still turn clockwise: the layout moves the arbors, not the turning
-directions. `art/watch_design.py` holds the numbers, and `LAYOUT` the angles.
+right, so that the image stays on the left of each slide and the callouts on the
+right. The centre wheel is at the watch's centre. The third wheel, fourth wheel,
+escape wheel, fork and balance are the mirror image of an ETA 6497's layout
+about the vertical line through the centre, then turned about the centre until
+the balance is at 11 o'clock. The barrel is at `BARREL_ANGLE`, as near 5 o'clock
+as the third wheel allows: the third-barrel gap must stay 12 +/- 1 px. The hands
+still turn clockwise: the layout moves the arbors, not the turning directions.
+`art/watch_design.py` holds the numbers, and `LAYOUT` the angles.
 
-The seconds-hand cap and the centre cap use the subject wash for their faces
-and the subject colour for their outlines (`dialSolids` in `watch/generate.ts`).
+The seconds-hand cap and the centre cap use the subject wash for their faces and
+the subject colour for their outlines (`dialSolids` in `watch/generate.ts`).
 
-The minute wheel is at `minute_angle` in `LAYOUT`, about 10:40. It is above
-the train, so only the chapter ring limits it, and the search does not move
-it. At 10:40 it covers nothing of the train that the hour wheel does not
+The minute wheel is at `minute_angle` in `LAYOUT`, about 10:40. It is above the
+train, so only the chapter ring limits it, and the search does not move it. At
+10:40 it covers nothing of the train that the hour wheel does not
 ([The motion works](#the-motion-works)).
 
 The cover has the watch case on the right and the title on the left, as it did
 before: the layout changed only what is inside the case.
 
-Use the ETA reference for the gross layout.
-Choose individual part details for clear motion and fit with the drawing style.
+Use the ETA reference for the gross layout. Choose individual part details for
+clear motion and fit with the drawing style.
 
 ## Paper discs
 
 A wheel over another wheel looks solid, as in the 2D art: through its spoke
 openings the paper shows, not the wheel under it. A paper disc does this: a
-holdout ([webgl.md](../../docs/webgl.md), "Holdouts") at the wheel's bottom,
-in the wheel's piece, so it shows and fades with the wheel (`paperDiscs` and
+holdout ([webgl.md](../../docs/webgl.md), "Holdouts") at the wheel's bottom, in
+the wheel's piece, so it shows and fades with the wheel (`paperDiscs` and
 `paperDiscMesh` in `watch/generate.ts`).
 
 - **Which wheels have one:** each wheel that covers a wheel under it. In the
-  train's stack, a wheel covers each wheel below it that reaches inside its
-  root circle; the one-step wheel covers the fourth wheel; the motion works
-  and the one-step hour wheel cover the train. A disc hides all that is
-  under it: the hour wheel's also hides the cannon pinion and the minute
-  wheel. The train's discs go out to the root circle, and the motion works'
-  to half way across the rim.
+  train's stack, a wheel covers each wheel below it that reaches inside its root
+  circle; the one-step wheel covers the fourth wheel; the motion works and the
+  one-step hour wheel cover the train. A disc hides all that is under it: the
+  hour wheel's also hides the cannon pinion and the minute wheel. The train's
+  discs go out to the root circle, and the motion works' to half way across the
+  rim.
 - **Each covering wheel stands `STACK_GAP` above the wheel under it**, in the
   train and in the motion works: twice `HOLDOUT_TOLERANCE`, so the line test
-  hides the lower wheel's lines too. A pinion reaches across the gap to the
-  top of the wheel that drives it. The six levels raise the hands by
-  0.375 px. A real watch has this clearance.
-- **A disc ends at the case's inside** (the bezel's radius, less
-  `FLATNESS`: the case's wall is flattened, so its sides are up to that
-  inside the circle): the one-step wheel reaches past the case, and its disc
-  must not hide the crown's outline. So the discs are in the watch's group, which does not move, not
-  in their wheels' groups: a disc that the case cuts is not round.
+  hides the lower wheel's lines too. A pinion reaches across the gap to the top
+  of the wheel that drives it. The six levels raise the hands by 0.375 px. A
+  real watch has this clearance.
+- **A disc ends at the case's inside** (the bezel's radius, less `FLATNESS`: the
+  case's wall is flattened, so its sides are up to that inside the circle): the
+  one-step wheel reaches past the case, and its disc must not hide the crown's
+  outline. So the discs are in the watch's group, which does not move, not in
+  their wheels' groups: a disc that the case cuts is not round.
 - **Nothing that a click shows rises through a paper disc that it shows**
-  (`deck.test.ts`): it would show in the wheel's openings. For this, the
-  barrel arbor ends level with the barrel's top
-  ([The Hour Hand slide](#the-hour-hand-slide)). `generate.test.ts` checks
-  that each disc is flat, at its wheel's bottom and inside the case, and that
-  the parts under it stand more than `HOLDOUT_TOLERANCE` below it. Both
-  tests clip each face to the disc's outline (`Outline` in
-  `watch/at-rest.ts`), so a face that crosses the disc with no corner inside
-  it counts. They check the watch at rest: a part that turns and is not
-  round about its axis is checked only where it is at rest.
-- **Not an oversight: no clip discs.** Before the paper discs, a lower wheel
-  was hidden inside a vertical cylinder about the wheel above. At a tilt, the
-  cylinder slid against the openings: up to 3 px at 20°, and 8 px at 45°, at
-  the motion works
+  (`deck.test.ts`): it would show in the wheel's openings. For this, the barrel
+  arbor ends level with the barrel's top
+  ([The Hour Hand slide](#the-hour-hand-slide)). `generate.test.ts` checks that
+  each disc is flat, at its wheel's bottom and inside the case, and that the
+  parts under it stand more than `HOLDOUT_TOLERANCE` below it. Both tests clip
+  each face to the disc's outline (`Outline` in `watch/at-rest.ts`), so a face
+  that crosses the disc with no corner inside it counts. They check the watch at
+  rest: a part that turns and is not round about its axis is checked only where
+  it is at rest.
+- **Not an oversight: no clip discs.** Before the paper discs, a lower wheel was
+  hidden inside a vertical cylinder about the wheel above. At a tilt, the
+  cylinder slid against the openings: up to 3 px at 20°, and 8 px at 45°, at the
+  motion works
   ([`2026-10-11-paper-discs`](../tasks/2026-10-11-paper-discs/PLAN.md)).
 
 ## The teeth
 
-Every wheel that drives a pinion has watchmaker's cycloidal teeth.
-The face is an epicycloid drawn by a circle with half the pinion's pitch radius.
-The flank is radial. A tooth is half the pitch wide.
-`watch/teeth.ts` makes the outlines.
+Every wheel that drives a pinion has watchmaker's cycloidal teeth. The face is
+an epicycloid drawn by a circle with half the pinion's pitch radius. The flank
+is radial. A tooth is half the pitch wide. `watch/teeth.ts` makes the outlines.
 
-The tip and root circles are `outer` and `inner` in `watch/design.ts`.
-The layout's clearance checks use these circles, so the teeth must not extend beyond them.
-A pinion leaf has radial flanks and a round end.
-Its width on the pitch circle is `TOOTH_FORM.leafWidth` modules.
-The gaps between the leaves go deeper than the wheel's tips reach.
-For example, the 4-leaf pinions have about 0.3 modules of clearance.
-When the view is zoomed in, white then shows between a tip and the root, as on a real pinion.
-With no clearance, the two lines would touch, and the tooth would seem to hit the bottom.
+The tip and root circles are `outer` and `inner` in `watch/design.ts`. The
+layout's clearance checks use these circles, so the teeth must not extend beyond
+them. A pinion leaf has radial flanks and a round end. Its width on the pitch
+circle is `TOOTH_FORM.leafWidth` modules. The gaps between the leaves go deeper
+than the wheel's tips reach. For example, the 4-leaf pinions have about 0.3
+modules of clearance. When the view is zoomed in, white then shows between a tip
+and the root, as on a real pinion. With no clearance, the two lines would touch,
+and the tooth would seem to hit the bottom.
 
-`ToothForm.faceSegments` must be a positive integer.
-`leafWidth` must be finite and positive; `contactSlack` must be finite and nonnegative.
-The tooth functions reject invalid settings before they make an outline.
+`ToothForm.faceSegments` must be a positive integer. `leafWidth` must be finite
+and positive; `contactSlack` must be finite and nonnegative. The tooth functions
+reject invalid settings before they make an outline.
 
-Each pinion turns back against its motion by half the backlash, less `TOOTH_FORM.contactSlack`.
-This puts its leaves against the driving flanks.
-The wheel always drives, so only that side must keep contact.
-`watch/teeth.test.ts` turns each pair through one tooth.
-It fails on overlap or a driving-side gap wider than the ink can cover.
-It also checks that each pinion leaf has four corners.
-Each round end uses one semicircular arc to prevent a false corner at its tip.
+Each pinion turns back against its motion by half the backlash, less
+`TOOTH_FORM.contactSlack`. This puts its leaves against the driving flanks. The
+wheel always drives, so only that side must keep contact. `watch/teeth.test.ts`
+turns each pair through one tooth. It fails on overlap or a driving-side gap
+wider than the ink can cover. It also checks that each pinion leaf has four
+corners. Each round end uses one semicircular arc to prevent a false corner at
+its tip.
 
-`wheelToothShapes` and `pinionLeafShapes` draw some of the teeth or leaves,
-each a closed outline of its own, closed along the root circle.
-`meshedSpan` finds teeth next to each other in the middle of the mesh at the
-train's start, and the leaves that they drive. The ratio is whole, so a tooth
-drives the same leaf at every turn. `watch/teeth.test.ts` turns the pair
-through the mesh, and fails if a tooth of the span touches a leaf that is not
-its own.
+`wheelToothShapes` and `pinionLeafShapes` draw some of the teeth or leaves, each
+a closed outline of its own, closed along the root circle. `meshedSpan` finds
+teeth next to each other in the middle of the mesh at the train's start, and the
+leaves that they drive. The ratio is whole, so a tooth drives the same leaf at
+every turn. `watch/teeth.test.ts` turns the pair through the mesh, and fails if
+a tooth of the span touches a leaf that is not its own.
 
 **In the motion works, each pinion drives a wheel.** The shapes are the same:
-the pinion's radial flank and the wheel's epicycloid face come from one
-rolling circle, half the pinion's size, so they work in both directions. Only
-the backlash moves: the driven wheel turns back by half of it, not the pinion
-(`drivenWheelTeeth`, `drivingPinionLeaves`). The leaf's round end is not
-shaped to drive, so the contact opens a little as each tooth leaves: the
-test allows 0.4 px there, not 0.3 px (`MAX_DRIVEN_GAP` in `teeth.test.ts`
-says why).
+the pinion's radial flank and the wheel's epicycloid face come from one rolling
+circle, half the pinion's size, so they work in both directions. Only the
+backlash moves: the driven wheel turns back by half of it, not the pinion
+(`drivenWheelTeeth`, `drivingPinionLeaves`). The leaf's round end is not shaped
+to drive, so the contact opens a little as each tooth leaves: the test allows
+0.4 px there, not 0.3 px (`MAX_DRIVEN_GAP` in `teeth.test.ts` says why).
 
-**The arbors that carry a pinion have one radius, `ARBOR_RADIUS`.** Two
-limits set it:
+**The arbors that carry a pinion have one radius, `ARBOR_RADIUS`.** Two limits
+set it:
 
-- **The wheel tips.** In a 4-leaf pinion, the wheel tips reach to
-  $r \approx 2.5$ (the pinion's pitch radius less the wheel's `depth`). A
-  thicker arbor cuts into the tips. `watch/generate.test.ts` fails if a tip
-  reaches more than 0.05 px into the arbor: on the screen, that much is
-  inside the arbor's outline.
-- **Legibility.** The outline stays 2 px wide at every zoom, so a thinner
-  arbor fills with ink at the smallest scales. For example, the Gear Train
-  slide's click 1 is at scale 0.8.
+- **The wheel tips.** In a 4-leaf pinion, the wheel tips reach to $r \approx
+  2.5$ (the pinion's pitch radius less the wheel's `depth`). A thicker arbor
+  cuts into the tips. `watch/generate.test.ts` fails if a tip reaches more than
+  0.05 px into the arbor: on the screen, that much is inside the arbor's
+  outline.
+- **Legibility.** The outline stays 2 px wide at every zoom, so a thinner arbor
+  fills with ink at the smallest scales. For example, the Gear Train slide's
+  click 1 is at scale 0.8.
 
-**Not an oversight:** a 4-leaf pinion's root circle ($r \approx 1.7$–$2.1$)
-is inside its arbor. So each leaf's flanks run into the arbor's wall, and
-[seam lines](#where-an-arbor-comes-up-through-a-face) show where they meet.
-The wheel tips must reach into the gaps, so the root cannot move out past
-the arbor.
+**Not an oversight:** a 4-leaf pinion's root circle ($r \approx 1.7$–$2.1$) is
+inside its arbor. So each leaf's flanks run into the arbor's wall, and
+[seam lines](#where-an-arbor-comes-up-through-a-face) show where they meet. The
+wheel tips must reach into the gaps, so the root cannot move out past the arbor.
 
 The escape wheel's club teeth are separate: they act on the pallet stones.
 `escapeOutline` in `watch/shapes.ts` makes them.
 
-**Not an oversight:** the pinion has no cycloidal face, and wheel tips stop at the tip circle.
-Engineering cycloids on both gears looked less like a watch; full pointed tips changed the layout's circles.
+**Not an oversight:** the pinion has no cycloidal face, and wheel tips stop at
+the tip circle. Engineering cycloids on both gears looked less like a watch;
+full pointed tips changed the layout's circles.
 
 ## Where an arbor comes up through a face
 
-The renderer draws each solid's own edges, and no line where two solids
-cross ([`webgl.md`](../../docs/webgl.md), "Which edges have a line"). So
-where an arbor comes up through a face, the model adds the line:
+The renderer draws each solid's own edges, and no line where two solids cross
+([`webgl.md`](../../docs/webgl.md), "Which edges have a line"). So where an
+arbor comes up through a face, the model adds the line:
 
-- **A seam.** Each function that makes such a face adds a `Seam` to the
-  `Kit`: the face, and the line on its top. When the heights are known,
-  `seamMesh` makes a decal of it on the face's top. The faces are the
-  pinions of the train, the cannon pinion (the centre arbor), the minute
-  pinion, the hour wheel (its pipe), the one-step hour wheel (its arbor,
-  in `oneStepHourMeshes`) and the collet (the balance staff).
+- **A seam.** Each function that makes such a face adds a `Seam` to the `Kit`:
+  the face, and the line on its top. When the heights are known, `seamMesh`
+  makes a decal of it on the face's top. The faces are the pinions of the train,
+  the cannon pinion (the centre arbor), the minute pinion, the hour wheel (its
+  pipe), the one-step hour wheel (its arbor, in `oneStepHourMeshes`) and the
+  collet (the balance staff).
 - **On a pinion, only on the leaves.** If the pinion's root circle is outside
   the arbor, the line is the arbor's circle (`pinionSeam` and
-  `drivingPinionSeam` in `watch/teeth.ts`). If it is inside, as on a
-  4-leaf pinion, the arbor goes on down to the wheel in each gap. Then the
-  line is an arc across each leaf, between its flanks. Each arc also has a
-  vertical line at each end, from the pinion's bottom to its top: the crease
-  where the flank meets the arbor (`endLines`). This is the line that a
-  larger pinion draws at the corner of its root and its flank.
-- **In the face's piece.** A seam shows, dims and flashes with the face,
-  not with the arbor. The Hour Hand slide shows the minute arbor one click
-  before the minute pinion, and the Escapement slide shows the escape arbor
-  with no pinion. An arbor that stands on a part (the fork, the barrel and
-  the one-step wheel) has its own bottom edge there, and needs no seam.
+  `drivingPinionSeam` in `watch/teeth.ts`). If it is inside, as on a 4-leaf
+  pinion, the arbor goes on down to the wheel in each gap. Then the line is an
+  arc across each leaf, between its flanks. Each arc also has a vertical line at
+  each end, from the pinion's bottom to its top: the crease where the flank
+  meets the arbor (`endLines`). This is the line that a larger pinion draws at
+  the corner of its root and its flank.
+- **In the face's piece.** A seam shows, dims and flashes with the face, not
+  with the arbor. The Hour Hand slide shows the minute arbor one click before
+  the minute pinion, and the Escapement slide shows the escape arbor with no
+  pinion. An arbor that stands on a part (the fork, the barrel and the one-step
+  wheel) has its own bottom edge there, and needs no seam.
 
 `watch/generate.test.ts` checks each seam: its piece, its height and its
-creases. `watch/teeth.test.ts` checks that a seam lies on its pinion's
-leaves and ends on their flanks.
+creases. `watch/teeth.test.ts` checks that a seam lies on its pinion's leaves
+and ends on their flanks.
 
 ## Oscillator geometry and framing
 
 The balance wheel sits below the hairspring. The roller sits above the spring.
-The pallet stones and escape teeth have the same bottom and top heights.
-The jewel rises from the roller to meet the pallet fork at escape-wheel height.
-The jewel is a D, as in a Swiss lever: a circle with a flat that faces the fork.
-It is as wide as its circle, so it fits the fork's notch as a round jewel would.
-`JEWEL_RADIUS` and `JEWEL_FLAT_OFFSET` in `watch/generate.ts` hold its size.
-The staff connects the balance hub, collet, and roller. The spring's outer end attaches to the fixed stud.
-The case extends below the balance. The train and fork keep their meshing heights.
-`watch/generate.ts` computes these heights from the fork and the parts' thicknesses.
+The pallet stones and escape teeth have the same bottom and top heights. The
+jewel rises from the roller to meet the pallet fork at escape-wheel height. The
+jewel is a D, as in a Swiss lever: a circle with a flat that faces the fork. It
+is as wide as its circle, so it fits the fork's notch as a round jewel would.
+`JEWEL_RADIUS` and `JEWEL_FLAT_OFFSET` in `watch/generate.ts` hold its size. The
+staff connects the balance hub, collet, and roller. The spring's outer end
+attaches to the fixed stud. The case extends below the balance. The train and
+fork keep their meshing heights. `watch/generate.ts` computes these heights from
+the fork and the parts' thicknesses.
 
-The hairspring view keeps its on-slide target and zoom when the oscillator height changes.
-Its camera pivot uses the spring's midpoint in height. Thus the spring stays at its target as the view tilts.
-`watch/generate.ts` holds the target and zoom.
+The hairspring view keeps its on-slide target and zoom when the oscillator
+height changes. Its camera pivot uses the spring's midpoint in height. Thus the
+spring stays at its target as the view tilts. `watch/generate.ts` holds the
+target and zoom.
 
 On the Hairspring slide, the roller flashes with the oscillator before the zoom.
 Then it fades with the balance, jewel, staff, fork, and other mechanism parts.
-Only the hairspring, collet, and stud remain visible, so the roller does not cover the coils.
-The slide's `art` and `artFlash` lists control this.
+Only the hairspring, collet, and stud remain visible, so the roller does not
+cover the coils. The slide's `art` and `artFlash` lists control this.
 
 ## The Balance Wheel slide
 
-The Balance Wheel slide has the same view, tilt and swinging hairspring as the end of the Hairspring slide.
-It adds the balance wheel and its staff to the Hairspring slide's pieces. Entering it, they
-fade in (not the roller or the jewel) while the rest
-shape of the Hairspring slide (the dashed line, the callout and its leader) fades out.
-The Balance Wheel slide has no code for this. It has no `board` key, so the live board's
-target there is "off", and the board's layer fades its rest shape out in
-`FADE_SECONDS`, as long as the watch's fade (`--watch-fade`, set by
-`global-bottom.vue`). The article has no watch layer, so there the board
-uses its own fallback, the same 0.8 s. This is not an oversight: set on
-every page, `--watch-fade` would make the article's `after-watch-fade` text
-wait 0.8 s ([the task](../tasks/2026-11-21-simplify-served-code/PLAN.md)).
-Going back from 3 to 2 fades it in again while the wheel
-fades out, and from 4 to 3 nothing changes
-([`navigation.md`](../../docs/navigation.md)). A printed page of the Balance Wheel slide has
-no board.
+The Balance Wheel slide has the same view, tilt and swinging hairspring as the
+end of the Hairspring slide. It adds the balance wheel and its staff to the
+Hairspring slide's pieces. Entering it, they fade in (not the roller or the
+jewel) while the rest shape of the Hairspring slide (the dashed line, the
+callout and its leader) fades out. The Balance Wheel slide has no code for this.
+It has no `board` key, so the live board's target there is "off", and the
+board's layer fades its rest shape out in `FADE_SECONDS`, as long as the watch's
+fade (`--watch-fade`, set by `global-bottom.vue`). The article has no watch
+layer, so there the board uses its own fallback, the same 0.8 s. This is not an
+oversight: set on every page, `--watch-fade` would make the article's
+`after-watch-fade` text wait 0.8 s
+([the task](../tasks/2026-11-21-simplify-served-code/PLAN.md)). Going back from
+3 to 2 fades it in again while the wheel fades out, and from 4 to 3 nothing
+changes ([`navigation.md`](../../docs/navigation.md)). A printed page of the
+Balance Wheel slide has no board.
 
 ## The Escapement slide
 
-The Escapement slide shows the whole path from the escape wheel to the
-balance, except the escape wheel's pinion, at `artTilt: 20`, in a fitted
-view ([Fitted views](#fitted-views)). Entering it, the camera zooms out with
-only the Balance Wheel slide's picture on the screen: the pieces that both
-slides show. Then the roller, the impulse jewel, the pallet fork and the
-escape wheel fade in. Going back, they fade out, and then the camera zooms in.
+The Escapement slide shows the whole path from the escape wheel to the balance,
+except the escape wheel's pinion, at `artTilt: 20`, in a fitted view
+([Fitted views](#fitted-views)). Entering it, the camera zooms out with only the
+Balance Wheel slide's picture on the screen: the pieces that both slides show.
+Then the roller, the impulse jewel, the pallet fork and the escape wheel fade
+in. Going back, they fade out, and then the camera zooms in.
 
 - **The view fits the pieces.** The balance nearly fills the height under the
-  subtitle, against the left edge. The callouts use the room on the right
-  and in the gaps. If the pieces change, the view follows them, and so do
-  the leaders; the labels do not: check them.
+  subtitle, against the left edge. The callouts use the room on the right and in
+  the gaps. If the pieces change, the view follows them, and so do the leaders;
+  the labels do not: check them.
 - **The escape wheel's arbor stands on the wheel.** Each wheel's arbor runs up
   from the top of its wheel, through its pinion, to `ARBOR_CAP` above the
   pinion. With the pinion left out, the arbor still touches the wheel.
@@ -347,135 +365,132 @@ escape wheel fade in. Going back, they fade out, and then the camera zooms in.
 
 Three callouts appear, one at each click: "Wheel driven by hidden mechanism",
 "Pallet blocks wheel" and "Jewel strikes pallet". Each is a
-`components/WatchCallout.vue` in `slides.md`: a label in ink, 28 px, weight
-600, and a leader. Both callouts and map labels use
-`onLaidOut` in `components/laid-out.ts` to measure after layout and font loading.
-The drive arrow on the escape wheel is part of the
-watch's drawing ([The drive arrow](#the-drive-arrow)).
+`components/WatchCallout.vue` in `slides.md`: a label in ink, 28 px, weight 600,
+and a leader. Both callouts and map labels use `onLaidOut` in
+`components/laid-out.ts` to measure after layout and font loading. The drive
+arrow on the escape wheel is part of the watch's drawing
+([The drive arrow](#the-drive-arrow)).
 
 - **These are keyword callouts** (`keyword`): each leader points at what one
-  word names ("Pallet"), not at the whole label ("Pallet blocks wheel"). So
-  the word and its leader are in the second, 4 px, and the rest of the label
-  is ink ([`illustrations.md`](../../docs/illustrations.md), "Leaders"). The
-  leaders pass the back-row gate
-  ([measurements.md](measurements.md#escapement-leaders-alone)). The Hairspring slide's
-  leader is a reference mark's: muted, as the dashed rest shape is.
+  word names ("Pallet"), not at the whole label ("Pallet blocks wheel"). So the
+  word and its leader are in the second, 4 px, and the rest of the label is ink
+  ([`illustrations.md`](../../docs/illustrations.md), "Leaders"). The leaders
+  pass the back-row gate
+  ([measurements.md](measurements.md#escapement-leaders-alone)). The Hairspring
+  slide's leader is a reference mark's: muted, as the dashed rest shape is.
 - **The newest callout is the focus; the ones before it dim**
   ([slide-patterns.md](slide-patterns.md#text-dims): less than the "Before
-  clocks" cards, so that a dimmed callout stays easy to read). From click 2 the wheel's callout, with its
-  leader, dims; at click 3 the pallet's dims too. At
-  click 4 the balance swings again, the jewel's leader fades out, and the
-  other two come back in `--text-fade`. Each dim waits for the callout that
-  takes the focus (`--watch-fade` at click 2, `--watch-rest-delay` at click
-  3), so the focus never moves to empty space. A class on a wrapper names
-  the focus at each click (`esc-focus-pallet`, `esc-focus-jewel`); the CSS
-  is in the slide. The dim is on the callout's parts, not its root, which
-  carries the `v-click` classes.
+  clocks" cards, so that a dimmed callout stays easy to read). From click 2 the
+  wheel's callout, with its leader, dims; at click 3 the pallet's dims too. At
+  click 4 the balance swings again, the jewel's leader fades out, and the other
+  two come back in `--text-fade`. Each dim waits for the callout that takes the
+  focus (`--watch-fade` at click 2, `--watch-rest-delay` at click 3), so the
+  focus never moves to empty space. A class on a wrapper names the focus at each
+  click (`esc-focus-pallet`, `esc-focus-jewel`); the CSS is in the slide. The
+  dim is on the callout's parts, not its root, which carries the `v-click`
+  classes.
 - **The slide places each label; the watch places each leader's end.**
-  `escapementMarks` in `watch/callouts.ts` computes the ends from the design
-  and the slide's view and tilt, with the renderer's own camera
-  (`viewProjection`). If the design or the view changes, the leaders follow.
-  The labels do not: check them after such a change.
+  `escapementMarks` in `watch/callouts.ts` computes the ends from the design and
+  the slide's view and tilt, with the renderer's own camera (`viewProjection`).
+  If the design or the view changes, the leaders follow. The labels do not:
+  check them after such a change.
 - **A leader starts at its word.** The slide marks the word with
-  `<span class="callout-word">`. The component measures where the browser
-  puts it, and the leader leaves the word's box on the side that faces its
-  end.
-- **The first leader bends** (`bent`): "Wheel" has the label's second line
-  under it, which a straight leader to the wheel crossed. A bent leader leaves
-  the word level, on the side that faces its end, and turns after
-  `ELBOW_RUN`, as the Hairspring slide's leader does.
-- **Not an oversight: the leaders do not follow the moving parts.** They end
-  at fixed poses. The jewel's leader ends inside the jewel with the balance
-  at rest, in the fork's mouth, where the jewel strikes. It ends at the D's
-  deepest point: the centre of the largest circle inside it. A leader that
-  followed the jewel would sweep across the balance.
-- **The balance rests for the jewel's callout** (`watchAtRest: true` at
-  click 3, `false` at click 4). A swinging jewel is at its leader's end for only about
-  0.2 s of each swing. The callout appears only when the balance is at rest
-  (the class `after-balance-rest`), so its leader never points at an empty
-  notch. The settle waits for the end of a swing, so this is 0.8 to 1.8 s
-  after the click. At click 4 the balance swings again, and the viewer knows
-  which part to follow. The leader fades out (`showLeader`), because the
-  jewel leaves its end; the label stays. Going back to click 3, the leader
-  comes back when the balance is at rest again.
+  `<span class="callout-word">`. The component measures where the browser puts
+  it, and the leader leaves the word's box on the side that faces its end.
+- **The first leader bends** (`bent`): "Wheel" has the label's second line under
+  it, which a straight leader to the wheel crossed. A bent leader leaves the
+  word level, on the side that faces its end, and turns after `ELBOW_RUN`, as
+  the Hairspring slide's leader does.
+- **Not an oversight: the leaders do not follow the moving parts.** They end at
+  fixed poses. The jewel's leader ends inside the jewel with the balance at
+  rest, in the fork's mouth, where the jewel strikes. It ends at the D's deepest
+  point: the centre of the largest circle inside it. A leader that followed the
+  jewel would sweep across the balance.
+- **The balance rests for the jewel's callout** (`watchAtRest: true` at click 3,
+  `false` at click 4). A swinging jewel is at its leader's end for only about
+  0.2 s of each swing. The callout appears only when the balance is at rest (the
+  class `after-balance-rest`), so its leader never points at an empty notch. The
+  settle waits for the end of a swing, so this is 0.8 to 1.8 s after the click.
+  At click 4 the balance swings again, and the viewer knows which part to
+  follow. The leader fades out (`showLeader`), because the jewel leaves its end;
+  the label stays. Going back to click 3, the leader comes back when the balance
+  is at rest again.
 - **Each leader ends where only one part can be meant**
-  ([`illustrations.md`](../../docs/illustrations.md), "Leaders"). The
-  wheel's and the pallet's leaders end on the paper, `LEADER_GAP` px outside
-  their parts (`watch/callouts.ts`; the callout's `stop` and `clear`). Each
-  aims at a point of its part and stops short of the first outline that it
-  meets: the escape wheel's tip circle, or the fork at either bank. The
-  jewel's leader ends inside the jewel: outside it are only the fork and the
-  roller.
-- **The pallet's leader aims between corners A and B of the fork's lower
-  arm** (`palletAim`). B is the corner before the fork's lowest one, where
-  the back of the arm turns up. A is the first sharp inward corner after
-  it, where the lower stone meets the arm. The aim is halfway between A at
-  its leftmost and B at its rightmost over the fork's swing, so the leader
-  comes up to the bottom of the arm, not to a stone or the pivot.
+  ([`illustrations.md`](../../docs/illustrations.md), "Leaders"). The wheel's
+  and the pallet's leaders end on the paper, `LEADER_GAP` px outside their parts
+  (`watch/callouts.ts`; the callout's `stop` and `clear`). Each aims at a point
+  of its part and stops short of the first outline that it meets: the escape
+  wheel's tip circle, or the fork at either bank. The jewel's leader ends inside
+  the jewel: outside it are only the fork and the roller.
+- **The pallet's leader aims between corners A and B of the fork's lower arm**
+  (`palletAim`). B is the corner before the fork's lowest one, where the back of
+  the arm turns up. A is the first sharp inward corner after it, where the lower
+  stone meets the arm. The aim is halfway between A at its leftmost and B at its
+  rightmost over the fork's swing, so the leader comes up to the bottom of the
+  arm, not to a stone or the pivot.
 
 ### Tick and tock
 
 From click 4 (`watchTickTock: true`), each time a tooth of the escape wheel
 lands on a pallet stone, a word appears beside the stone: "tick" at the upper
 stone, "tock" at the lower one. This drop makes the sound of a real watch, not
-the jewel's strike on the fork. It appears at once, and fades out as it
-drifts away from the escape wheel: the sound goes out from the tooth.
-`components/TickTock.vue` holds the type, the times and the distances. In
-an article's figure that a reader turns, a word comes out where the turned
-watch shows its stone (`stoneStrikes` with the figure's orbit).
+the jewel's strike on the fork. It appears at once, and fades out as it drifts
+away from the escape wheel: the sound goes out from the tooth.
+`components/TickTock.vue` holds the type, the times and the distances. In an
+article's figure that a reader turns, a word comes out where the turned watch
+shows its stone (`stoneStrikes` with the figure's orbit).
 
 - **Not an oversight: the words cut in.** All other text fades in
   ([slide-patterns.md](slide-patterns.md#text-fades)). These are a sound.
 - **A strike is the end of a tick window**, when the escape wheel stops
-  (`strikesBetween` in `watch/model.ts`). There is one a second, so each word
-  is gone before the next appears.
-- **A strike is where the tooth tip touches the stone** that the window swung
-  in (`toothDrops` in `watch/callouts.ts`), on the wheel's top
-  (`stoneStrikes`). If the design or the view changes, the strikes follow.
-  `watch/callouts.test.ts` checks that the tooth touches the stone.
-- **The words follow the model's clock, not a timer.** At each animation
-  frame, the component asks the model for the strikes since the last frame
-  (`WatchModel.strikes`), with the moment of each. A timer would drift
-  from the wheel.
-- **They drift straight out from the escape wheel's arbor**, through the
-  strike: NW and SW on the Escapement slide. So the lower word moves away from
-  the pallet's leader, which ends just right of where it appears. Each word
-  starts far enough from its strike to clear that leader, and ends below the
-  jewel's label. Check both if the view, the labels or the distances change.
-- **They live in the watch's layer**, because they need the model's clock.
-  A word that has started ends its fade after a click back or a change of
-  slide: the sound has been made. No new word starts then.
+  (`strikesBetween` in `watch/model.ts`). There is one a second, so each word is
+  gone before the next appears.
+- **A strike is where the tooth tip touches the stone** that the window swung in
+  (`toothDrops` in `watch/callouts.ts`), on the wheel's top (`stoneStrikes`). If
+  the design or the view changes, the strikes follow. `watch/callouts.test.ts`
+  checks that the tooth touches the stone.
+- **The words follow the model's clock, not a timer.** At each animation frame,
+  the component asks the model for the strikes since the last frame
+  (`WatchModel.strikes`), with the moment of each. A timer would drift from the
+  wheel.
+- **They drift straight out from the escape wheel's arbor**, through the strike:
+  NW and SW on the Escapement slide. So the lower word moves away from the
+  pallet's leader, which ends just right of where it appears. Each word starts
+  far enough from its strike to clear that leader, and ends below the jewel's
+  label. Check both if the view, the labels or the distances change.
+- **They live in the watch's layer**, because they need the model's clock. A
+  word that has started ends its fade after a click back or a change of slide:
+  the sound has been made. No new word starts then.
 - **They are lowercase, bold, with no quotes**: a sound, not a label or a
-  quotation. Ink, with an outline in the paper's colour, so they read over
-  the drawing.
-- **`slideState`** reports whether the words show (`tick-tock`, settled:
-  `true` or `false`). A word's opacity is the phase of the mechanism, so it
-  is not continuous.
+  quotation. Ink, with an outline in the paper's colour, so they read over the
+  drawing.
+- **`slideState`** reports whether the words show (`tick-tock`, settled: `true`
+  or `false`). A word's opacity is the phase of the mechanism, so it is not
+  continuous.
 - **A printed page shows no words**: a still has no strikes.
 
 ### The escape wheel spins alone
 
-At click 1 the force's callout appears, and the pallet fork and the balance
-fade out. Then the drive arrow fades in, and the escape wheel spins on its
-own: the force turns it, and nothing holds it back. At click 2 they fade back in, and the
-pallet stops the wheel. At click 1 the slide shows only the escape wheel and its arbor
-(`artClicks`): a spinning wheel would pass through the pallet. The camera
-frames all the slide's pieces at every click (`artView`), so it does not
-move ([What the camera frames](#what-the-camera-frames-and-what-shows)). How
-the spin starts and stops is in [The free spin](#the-free-spin).
+At click 1 the force's callout appears, and the pallet fork and the balance fade
+out. Then the drive arrow fades in, and the escape wheel spins on its own: the
+force turns it, and nothing holds it back. At click 2 they fade back in, and the
+pallet stops the wheel. At click 1 the slide shows only the escape wheel and its
+arbor (`artClicks`): a spinning wheel would pass through the pallet. The camera
+frames all the slide's pieces at every click (`artView`), so it does not move
+([What the camera frames](#what-the-camera-frames-and-what-shows)). How the spin
+starts and stops is in [The free spin](#the-free-spin).
 
-- **One thing at a time.** At click 2 the mechanism fades in first; the
-  pallet's callout fades in only when it is all there, so that its leader
-  never points at empty space. The callout has the class `after-watch-fade`
-  (`style.css`, and [slide-patterns.md](slide-patterns.md#text-fades)).
+- **One thing at a time.** At click 2 the mechanism fades in first; the pallet's
+  callout fades in only when it is all there, so that its leader never points at
+  empty space. The callout has the class `after-watch-fade` (`style.css`, and
+  [slide-patterns.md](slide-patterns.md#text-fades)).
 
 ## The Ticks and Turns slide
 
 The Ticks and Turns slide follows the Escapement slide. It says how often each
-hand makes a full turn. That confused people who saw the talk: "the
-**second** hand turns once a **minute**" puts two units in one phrase. So the
-slide works through one case, the second hand, and then states the other two
-in a table.
+hand makes a full turn. That confused people who saw the talk: "the **second**
+hand turns once a **minute**" puts two units in one phrase. So the slide works
+through one case, the second hand, and then states the other two in a table.
 
 | Click | What shows                                                                        |
 | ----- | --------------------------------------------------------------------------------- |
@@ -484,43 +499,37 @@ in a table.
 | 2     | "60 ticks a turn: once a minute"; the line before it dims                         |
 | 3     | the table: each hand, and how often it makes a full turn; the lines before it dim |
 
-- **The hand is alone**, so the eye has only its ticks to count. The watch
-  beats once a second, so the hand steps 6° once a second, and 60 steps
-  make a turn. The case, the dial and the other hands would take the eye from
-  it.
+- **The hand is alone**, so the eye has only its ticks to count. The watch beats
+  once a second, so the hand steps 6° once a second, and 60 steps make a turn.
+  The case, the dial and the other hands would take the eye from it.
 - **Its arbor shows as a post under its cap, at tilt 20**, as on the Gears
-  slide: the hand is pinned there, and it reads less as an arrow. At tilt 0
-  the arbor is hidden exactly under the cap, so the arbor shows only at a
-  tilt.
-- **The view fits the hand's whole turn** (`artView: [seconds hand]`; a
-  turning piece's extent is its whole circle, [Fitted
-  views](#fitted-views)), so every pose of the hand is on the slide. At this
-  zoom a step moves its tip about 22 px; in a view of the whole watch it
-  would be about 5 px.
-- **The hand's circle is against the left edge** (`artRight`), so that the
-  text gets the room on the right. A fitted view fills the picture band's
-  height, so the circle cannot be smaller. The widest line ("60 ticks a
-  turn: once a minute") and the table are each about 483 px wide, and they
-  end where the Gears slide's text ends. So the text's left is 44 px from
-  the circle's edge, which only the tip reaches, at 3 o'clock. The slide's
-  comment and its style give the numbers; if you move the circle or the
-  text, check both.
-- **The table comes whole, at click 3.** Its first row is what the audience
-  has just worked out, and its other rows state the same rule for the other
-  two hands. The title row is in the subtitle's type, muted, so that it reads
-  as labels. The rows say "Second Hand", not "Second", for people who skim
-  it.
-- **The one accent is the answer: how long a full turn takes**: the
-  table's second column, and "once a minute" in the line above it, which
-  dims with its line ([A full turn's
-  time](slide-patterns.md#a-full-turns-time)). Not an oversight: the column
-  titles stay muted. In the accent, they draw the eye to "Hand" and "A full
-  turn", which carry no news.
-- **The hour hand turns "Twice a day"**, as the Hour Hand slide's subtitle
-  says. Not an oversight: "Once in 12 hours" (273 px) does not fit in the
-  column at the sentence's size.
-- **Both steps jump the camera.** The Escapement slide does not show the hand
-  or the fourth arbor, and the Gears slide jumps (`artMoveWith: none`;
+  slide: the hand is pinned there, and it reads less as an arrow. At tilt 0 the
+  arbor is hidden exactly under the cap, so the arbor shows only at a tilt.
+- **The view fits the hand's whole turn** (`artView: [seconds hand]`; a turning
+  piece's extent is its whole circle, [Fitted views](#fitted-views)), so every
+  pose of the hand is on the slide. At this zoom a step moves its tip about 22
+  px; in a view of the whole watch it would be about 5 px.
+- **The hand's circle is against the left edge** (`artRight`), so that the text
+  gets the room on the right. A fitted view fills the picture band's height, so
+  the circle cannot be smaller. The widest line ("60 ticks a turn: once a
+  minute") and the table are each about 483 px wide, and they end where the
+  Gears slide's text ends. So the text's left is 44 px from the circle's edge,
+  which only the tip reaches, at 3 o'clock. The slide's comment and its style
+  give the numbers; if you move the circle or the text, check both.
+- **The table comes whole, at click 3.** Its first row is what the audience has
+  just worked out, and its other rows state the same rule for the other two
+  hands. The title row is in the subtitle's type, muted, so that it reads as
+  labels. The rows say "Second Hand", not "Second", for people who skim it.
+- **The one accent is the answer: how long a full turn takes**: the table's
+  second column, and "once a minute" in the line above it, which dims with its
+  line ([A full turn's time](slide-patterns.md#a-full-turns-time)). Not an
+  oversight: the column titles stay muted. In the accent, they draw the eye to
+  "Hand" and "A full turn", which carry no news.
+- **The hour hand turns "Twice a day"**, as the Hour Hand slide's subtitle says.
+  Not an oversight: "Once in 12 hours" (273 px) does not fit in the column at
+  the sentence's size.
+- **Both steps jump the camera.** The Escapement slide does not show the hand or
+  the fourth arbor, and the Gears slide jumps (`artMoveWith: none`;
   [The Gears slide](#the-gears-slide)). At its click 6, the same hand comes
   back, on its wheel.
 
@@ -528,12 +537,11 @@ in a table.
 
 The pair meshes without overlap throughout its motion ([The teeth](#the-teeth)).
 
-The Gears slide shows the fourth wheel (its wheel, hub and arbor) and the
-escape wheel's pinion with its arbor: 16 teeth drive 8 leaves. It leaves out
-the fourth wheel's own pinion (which the third wheel drives), and the seconds
-hand (on the fourth wheel's arbor) until its last click. It has no code: its
-frontmatter names the pieces, the tilt (20), `artMoveWith: none` and the
-spin.
+The Gears slide shows the fourth wheel (its wheel, hub and arbor) and the escape
+wheel's pinion with its arbor: 16 teeth drive 8 leaves. It leaves out the fourth
+wheel's own pinion (which the third wheel drives), and the seconds hand (on the
+fourth wheel's arbor) until its last click. It has no code: its frontmatter
+names the pieces, the tilt (20), `artMoveWith: none` and the spin.
 
 | Click | What shows                                                                                                     | The gears    |
 | ----- | -------------------------------------------------------------------------------------------------------------- | ------------ |
@@ -545,115 +553,112 @@ spin.
 
 - **The step from the Ticks and Turns slide, and back, jumps the camera.** The
   audience has not seen these gears, so their place in the watch does not
-  matter. With `artMoveWith: none`, nothing is on the screen while the
-  camera moves, so it jumps: the Ticks and Turns slide's hand fades out, and
-  the gears fade in ([The one rule](#the-one-rule)). The fourth arbor is on
-  both slides, so without the key it would stay on the screen alone while
-  the camera moves. The new slide's text
-  waits for the old picture to go.
+  matter. With `artMoveWith: none`, nothing is on the screen while the camera
+  moves, so it jumps: the Ticks and Turns slide's hand fades out, and the gears
+  fade in ([The one rule](#the-one-rule)). The fourth arbor is on both slides,
+  so without the key it would stay on the screen alone while the camera moves.
+  The new slide's text waits for the old picture to go.
 - **The view fits the pair.** The pinion is above the fourth wheel in the
-  movement's layout, and a view does not turn, so the pair is tall: its
-  height sets the zoom. It is narrower than 60% of the slide, and its
-  right edge is set (`artRight`, [Fitted views](#fitted-views)): the
-  fourth wheel's teeth reach to 70 px left of the text. The value is the
-  text's left (`.gears-sentence`, in `slides.md`), less the gap and half
-  the teeth's 2.5 px outline. If you move one, move the other.
-- **The gears turn freely, from the start** (`watchSpin` on the slide; [The
-  free spin](#the-free-spin)). Nothing holds them back, so they turn
-  smoothly, not a tick at a time. Its value is the speed, in degrees a second
-  of the escape wheel: the slide's comment says how many seconds a turn of the
-  pinion and of the fourth wheel take. The pinion turns twice for each turn
-  of the fourth wheel. From the Ticks and Turns slide, the spin starts when the old
+  movement's layout, and a view does not turn, so the pair is tall: its height
+  sets the zoom. It is narrower than 60% of the slide, and its right edge is set
+  (`artRight`, [Fitted views](#fitted-views)): the fourth wheel's teeth reach to
+  70 px left of the text. The value is the text's left (`.gears-sentence`, in
+  `slides.md`), less the gap and half the teeth's 2.5 px outline. If you move
+  one, move the other.
+- **The gears turn freely, from the start** (`watchSpin` on the slide;
+  [The free spin](#the-free-spin)). Nothing holds them back, so they turn
+  smoothly, not a tick at a time. Its value is the speed, in degrees a second of
+  the escape wheel: the slide's comment says how many seconds a turn of the
+  pinion and of the fourth wheel take. The pinion turns twice for each turn of
+  the fourth wheel. From the Ticks and Turns slide, the spin starts when the old
   picture has faded out, so the gears start to turn as they fade in.
 - The tilt shows the arbors as posts.
-- **At clicks 1 to 4, the span shows: the same four teeth on each gear, in
-  the flash's colours.** The gears turn on, at the same speed. The teeth have the same pitch, so the four teeth are the
-  same length of rim on each gear: half the pinion, but a quarter of the
-  wheel. The span's teeth drive its leaves (`meshedSpan`), so once in each
-  turn of the wheel, colour meshes with colour for a quarter of that turn.
-  Between, the pinion's coloured half meets plain teeth. Where the spans are
-  in the mesh when the click comes depends on the train's position, so the
-  first pass can take up to one turn of the wheel.
-  - **At click 1, the span comes in with a flash, not a fade.** The slide
-    shows the span from the start in the gear's own inks (`… span plain`),
-    so it cannot be seen. At click 1 it flashes (`artFlash`): it is on
-    the screen, so the flash plays first. When the flash ends, the plain
-    span goes and the span shows, both at once (`artCut`). Not an
-    oversight: a flash of the span would not change its colours.
+- **At clicks 1 to 4, the span shows: the same four teeth on each gear, in the
+  flash's colours.** The gears turn on, at the same speed. The teeth have the
+  same pitch, so the four teeth are the same length of rim on each gear: half
+  the pinion, but a quarter of the wheel. The span's teeth drive its leaves
+  (`meshedSpan`), so once in each turn of the wheel, colour meshes with colour
+  for a quarter of that turn. Between, the pinion's coloured half meets plain
+  teeth. Where the spans are in the mesh when the click comes depends on the
+  train's position, so the first pass can take up to one turn of the wheel.
+  - **At click 1, the span comes in with a flash, not a fade.** The slide shows
+    the span from the start in the gear's own inks (`… span plain`), so it
+    cannot be seen. At click 1 it flashes (`artFlash`): it is on the screen, so
+    the flash plays first. When the flash ends, the plain span goes and the span
+    shows, both at once (`artCut`). Not an oversight: a flash of the span would
+    not change its colours.
   - **The span is in the flash's colours** (`fourth wheel span`,
-    `escape pinion span`): faces in the second's wash, outline in the
-    second. Measured, the wash is close to the gear's faces in every
-    palette (at most 19 ΔE), so the span shows mostly through its outline.
-    Not an oversight: a span solid in the second stood out more, and the
-    user chose the light one (the
+    `escape pinion span`): faces in the second's wash, outline in the second.
+    Measured, the wash is close to the gear's faces in every palette (at most 19
+    ΔE), so the span shows mostly through its outline. Not an oversight: a span
+    solid in the second stood out more, and the user chose the light one (the
     [`gears-slide`](../tasks/2026-10-07-gears-slide/README.md) task).
-  - **A span is the whole tooth**: top, bottom and sides, as high as its
-    gear and at the same place as its faces, in its group, hidden where the
-    gear is. It is an overlay (`Mesh.overlay`), so its faces show over the
-    gear's.
-  - **One colour, the second**: its art job is "look here". The span needs
-    only to differ from the plain teeth, so it does not need a second
-    colour. Not an oversight: two marks on each gear in two colours
-    were measured, and were weaker in one dark palette. See the task.
+  - **A span is the whole tooth**: top, bottom and sides, as high as its gear
+    and at the same place as its faces, in its group, hidden where the gear is.
+    It is an overlay (`Mesh.overlay`), so its faces show over the gear's.
+  - **One colour, the second**: its art job is "look here". The span needs only
+    to differ from the plain teeth, so it does not need a second colour. Not an
+    oversight: two marks on each gear in two colours were measured, and were
+    weaker in one dark palette. See the task.
   - **No keyword callout on the gears while the span shows**: its word and
     leader are in the second too, and would merge with the span.
-- **The text reads the span** (in `slides.md`, on the right of the gears),
-  one line a click (clicks 2 to 4): "Half of the small gear", "A quarter
-  of the big gear", "Twice the circumference, half the speed. Exactly." The same
-  length of rim is half of one gear and a quarter of the other, so the big
-  gear has twice the circumference; the rule follows. "Twice … half" says the direction of
-  the ratio (the speeds go as the sizes, upside down), and "exactly" holds
-  because teeth cannot slip. The words say "small gear" and "big gear", not
-  "pinion" and "wheel": the audience does not know those words. The text is
-  in the ink, not the second: the second marks the span.
-- **The first two lines are callouts** (`WatchCallout.vue`), in the
-  callout type, next to their gears, with an ink leader each: to the small
-  gear, then to the big one. They are not in the text's column, so they read
-  as labels on the picture, as on the Escapement slide. They go with the
-  span at click 5: they name its teeth. Not keyword callouts: each leader points at the
-  gear that the whole label names, so the whole label is the callout word,
-  and a leader in the second would merge with the span. The leaders aim at
-  the arbors and end `LEADER_GAP` px outside the tip circles, which do not
-  move as the gears turn (`gearsMarks` in `watch/callouts.ts`). Each
-  leader starts just left of its label (`fromEnd`): followed back, it runs
-  into the "H" or the "A". The big gear is well below its label, so its leader is
-  steep; from the label's centre, it would leave from under the words.
-- **Not an oversight: no flash at clicks 2 and 3.** A flash after each line
-  had faded in (the
+- **The text reads the span** (in `slides.md`, on the right of the gears), one
+  line a click (clicks 2 to 4): "Half of the small gear", "A quarter of the big
+  gear", "Twice the circumference, half the speed. Exactly." The same length of
+  rim is half of one gear and a quarter of the other, so the big gear has twice
+  the circumference; the rule follows. "Twice … half" says the direction of the
+  ratio (the speeds go as the sizes, upside down), and "exactly" holds because
+  teeth cannot slip. The words say "small gear" and "big gear", not "pinion" and
+  "wheel": the audience does not know those words. The text is in the ink, not
+  the second: the second marks the span.
+- **The first two lines are callouts** (`WatchCallout.vue`), in the callout
+  type, next to their gears, with an ink leader each: to the small gear, then to
+  the big one. They are not in the text's column, so they read as labels on the
+  picture, as on the Escapement slide. They go with the span at click 5: they
+  name its teeth. Not keyword callouts: each leader points at the gear that the
+  whole label names, so the whole label is the callout word, and a leader in the
+  second would merge with the span. The leaders aim at the arbors and end
+  `LEADER_GAP` px outside the tip circles, which do not move as the gears turn
+  (`gearsMarks` in `watch/callouts.ts`). Each leader starts just left of its
+  label (`fromEnd`): followed back, it runs into the "H" or the "A". The big
+  gear is well below its label, so its leader is steep; from the label's centre,
+  it would leave from under the words.
+- **Not an oversight: no flash at clicks 2 and 3.** A flash after each line had
+  faded in (the
   [`gears-text-flash`](../tasks/2026-10-09-gears-text-flash/PLAN.md) task)
   competed with the reading: the eye is on the new words just as the teeth
-  flash. The leader joins the words to the gear as they are read, and the
-  span, already in the second, shows the teeth.
+  flash. The leader joins the words to the gear as they are read, and the span,
+  already in the second, shows the teeth.
 - **At click 5, the rest of the Escapement slide's mechanism fades in**
   (`artClicks`): everything that the talk has explained so far, with the
-  [drive arrow](#the-drive-arrow) on the fourth wheel. The camera
-  frames the gears at every click (`artView`), so it does not move: the
-  escape wheel and the fork's right end show, and the rest is off the slide
-  on the left. The span and the callouts go, and the rule stays. The pallet is back, so the spin ends at the same click
-  (`watchSpin: false`): the gears stop at the next tooth, and then tick with
-  the escape wheel.
+  [drive arrow](#the-drive-arrow) on the fourth wheel. The camera frames the
+  gears at every click (`artView`), so it does not move: the escape wheel and
+  the fork's right end show, and the rest is off the slide on the left. The span
+  and the callouts go, and the rule stays. The pallet is back, so the spin ends
+  at the same click (`watchSpin: false`): the gears stop at the next tooth, and
+  then tick with the escape wheel.
 - **At click 6, the seconds hand fades in**, on the fourth wheel's arbor. The
   fourth wheel turns once a minute as the mechanism ticks, so the hand keeps
-  real time. Then its text fades in, under the rule: "Turns once a
-  minute.", "The second hand!", with the turn's time in the accent
+  real time. Then its text fades in, under the rule: "Turns once a minute.",
+  "The second hand!", with the turn's time in the accent
   ([A full turn's time](slide-patterns.md#a-full-turns-time)). So all the
-  slide's text shows at the end. Each line
-  is one line, to fit above the slide's bottom edge. It waits for the hand
-  (`after-watch-fade`).
-  The words say "second hand", the everyday word, not the watchmaker's
-  "seconds hand". The text does not say that the hand is the first part of
-  the watch that we read: the hand shows it.
-- **The rule and the second hand's text have an outline in the paper's
-  colour**, as on the Gear Train slide: at click 6 the seconds hand turns
-  under them.
-- **Not an oversight: the camera does not zoom out for the hand at click 6.** In the gears' view the hand's tip goes off the slide's bottom for
-  about a quarter of each minute, and under the text for about a sixth. A
-  view that also fits the hand (3.51 times, not 4.31) keeps it all on the
-  slide, but the user kept the gears' zoom (the
+  slide's text shows at the end. Each line is one line, to fit above the slide's
+  bottom edge. It waits for the hand (`after-watch-fade`). The words say "second
+  hand", the everyday word, not the watchmaker's "seconds hand". The text does
+  not say that the hand is the first part of the watch that we read: the hand
+  shows it.
+- **The rule and the second hand's text have an outline in the paper's colour**,
+  as on the Gear Train slide: at click 6 the seconds hand turns under them.
+- **Not an oversight: the camera does not zoom out for the hand at click 6.** In
+  the gears' view the hand's tip goes off the slide's bottom for about a quarter
+  of each minute, and under the text for about a sixth. A view that also fits
+  the hand (3.51 times, not 4.31) keeps it all on the slide, but the user kept
+  the gears' zoom (the
   [`hand-periods`](../tasks/2026-10-13-hand-periods/PLAN.md) task).
 - **When a click adds text (clicks 2, 3, 4 and 6), the text before it dims**
-  ([slide-patterns.md](slide-patterns.md#text-dims)), as on the Escapement slide: the newest line is the one to read.
-  At click 6 the dim waits for the hand, as the new text does.
+  ([slide-patterns.md](slide-patterns.md#text-dims)), as on the Escapement
+  slide: the newest line is the one to read. At click 6 the dim waits for the
+  hand, as the new text does.
 
 ## The Gear Train slide
 
@@ -661,9 +666,9 @@ The Gear Train slide follows the Gears slide. It shows how the train slows the
 turn from once a minute (the fourth wheel, with the seconds hand) to once an
 hour (the centre wheel, with the minute hand). First it shows the obvious
 answer: one wheel that is 60 times slower in one step, and larger than the
-watch. Then the two steps: the third wheel's 30 teeth drive the fourth
-wheel's 4 leaves, and the centre wheel's 32 teeth drive the third wheel's 4
-leaves: $7.5 \times 8 = 60$.
+watch. Then the two steps: the third wheel's 30 teeth drive the fourth wheel's 4
+leaves, and the centre wheel's 32 teeth drive the third wheel's 4 leaves: $7.5
+\times 8 = 60$.
 
 | Click | What shows                                                                                                                                                                                              |
 | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -675,89 +680,88 @@ leaves: $7.5 \times 8 = 60$.
 | 5     | the same pieces; only the centre wheel, its arbor, pivot and drive arrow stay undimmed. The text changes to "Wheel driven by hidden mechanism"                                                          |
 
 - **The one-step wheel** (`oneStepWheel` in `watch/generate.ts`) drives the
-  fourth pinion as the third wheel does, at the third wheel's height, with
-  teeth of the same size. So it has $4 \times 60 = 240$ teeth, and it is 704
-  units across: 1.4 times as wide as the case. `watch/teeth.test.ts` checks
-  that it meshes. It turns with the train, once an hour. `all` leaves it
-  out.
-- **Where its arbor goes: the rule.** The arbor can be anywhere on the
-  circle where the wheel meshes with the fourth pinion. Choose a place where:
+  fourth pinion as the third wheel does, at the third wheel's height, with teeth
+  of the same size. So it has $4 \times 60 = 240$ teeth, and it is 704 units
+  across: 1.4 times as wide as the case. `watch/teeth.test.ts` checks that it
+  meshes. It turns with the train, once an hour. `all` leaves it out.
+- **Where its arbor goes: the rule.** The arbor can be anywhere on the circle
+  where the wheel meshes with the fourth pinion. Choose a place where:
   - the arbor shows on the slide, even if only just;
   - the spokes show, so the audience can judge the wheel's size from them;
-  - of those places, the wheel keeps as far as it can to the left, the
-    picture's side of the slide: the text goes on the right.
+  - of those places, the wheel keeps as far as it can to the left, the picture's
+    side of the slide: the text goes on the right.
 
-  Now the arbor is on the line from the escape arbor through the fourth
-  arbor: it is just above the slide's bottom edge, and the spokes cross the
-  lower right of the case. Not an oversight: a place to the right shows
-  more of the wheel, but the wheel then fills the text's side.
+  Now the arbor is on the line from the escape arbor through the fourth arbor:
+  it is just above the slide's bottom edge, and the spokes cross the lower right
+  of the case. Not an oversight: a place to the right shows more of the wheel,
+  but the wheel then fills the text's side.
 
 - **At click 1 the view untilts and fits the case band**
   (`artView: [case band]`, `artTilt: 0`), so the case fills the picture band
-  ([Fitted views](#fitted-views)), and the case shows how large the wheel
-  is. The fit leaves out the lugs. `artRight` stays, so the case's right
-  edge is where the train's was.
-- **The wheel fades in before the case** (`artLater`: the case's pieces),
-  so the audience sees the gear first, and then how large it is. Then the
-  wheel and the pinion flash.
-- **The case is drawn over the wheel.** The case band, the lugs and the
-  chapter ring reach above the train, and so does the crown. The strap is at
-  the case's mid-height, below the train, so click 1 shows the raised strap:
-  the same strap, just under the chapter ring's top (`raised strap`, which
-  `all` leaves out). At tilt 0 the two straps look the same.
-- **The one-step wheel is above the fourth wheel**, as the third wheel is:
-  its paper disc hides the fourth wheel under its openings
+  ([Fitted views](#fitted-views)), and the case shows how large the wheel is.
+  The fit leaves out the lugs. `artRight` stays, so the case's right edge is
+  where the train's was.
+- **The wheel fades in before the case** (`artLater`: the case's pieces), so the
+  audience sees the gear first, and then how large it is. Then the wheel and the
+  pinion flash.
+- **The case is drawn over the wheel.** The case band, the lugs and the chapter
+  ring reach above the train, and so does the crown. The strap is at the case's
+  mid-height, below the train, so click 1 shows the raised strap: the same
+  strap, just under the chapter ring's top (`raised strap`, which `all` leaves
+  out). At tilt 0 the two straps look the same.
+- **The one-step wheel is above the fourth wheel**, as the third wheel is: its
+  paper disc hides the fourth wheel under its openings
   ([Paper discs](#paper-discs)). The disc ends at the case's inside.
 - **The view frames the train from the escape wheel to the centre wheel**
-  (`artView`) at clicks 0 and 2 to 5, with the same criteria as the Gears
-  slide: the train is tall, so its height sets the zoom, and its right edge
-  is set (`artRight`). At click 0 the third and centre wheels do not show
-  yet: the view makes room for them. The step from the Gears slide keeps
-  every piece on the screen while the camera zooms out
-  ([The one rule](#the-one-rule)). Part of the balance is off the slide on
-  the left.
-- **Each of the two steps flashes what it adds** (`artFlash` in a click
-  block): the wheel, its arbor, and the pinion that it drives. The flash
-  plays when they have faded in.
-- **Click 4 does not show the hour hand, the barrel or the mainspring.** At
-  this zoom the chapter ring, its marks and the case band are arcs across the
-  top and the right of the slide, through the title, and the crown is at the
-  right edge. The strap and the lugs are off the slide. The hands show 3:44
+  (`artView`) at clicks 0 and 2 to 5, with the same criteria as the Gears slide:
+  the train is tall, so its height sets the zoom, and its right edge is set
+  (`artRight`). At click 0 the third and centre wheels do not show yet: the view
+  makes room for them. The step from the Gears slide keeps every piece on the
+  screen while the camera zooms out ([The one rule](#the-one-rule)). Part of the
+  balance is off the slide on the left.
+- **Each of the two steps flashes what it adds** (`artFlash` in a click block):
+  the wheel, its arbor, and the pinion that it drives. The flash plays when they
+  have faded in.
+- **Click 4 does not show the hour hand, the barrel or the mainspring.** At this
+  zoom the chapter ring, its marks and the case band are arcs across the top and
+  the right of the slide, through the title, and the crown is at the right edge.
+  The strap and the lugs are off the slide. The hands show 3:44
   (`design.hands`), so most of the minute hand is off the slide on the left.
-- **Click 1's text comes first**: "minute:hour = 60:1", on the right, where
-  the Gears slide's text is. It fades in at the click, as the camera starts
-  to untilt and zoom out, so the audience knows why the camera moves.
-- **The later texts read each click's picture**, below click 1's text:
-  "Two stages:" and "7½:1" at click 2; "× 8:1 = 60:1" after "7½:1", on
-  the same line, at click 3. The ratios are those of the wheels that the
-  click adds, and "60:1" is click 1's. The space for click 3's text is kept,
-  so "7½:1" does not move. At click 4, "Makes a full turn once an hour. The
-  minute hand!" comes below the stages, as the
-  Gears slide says it of the second hand. Each of these texts comes after all
-  the motion of its click, flash included (`after-watch`,
+- **Click 1's text comes first**: "minute:hour = 60:1", on the right, where the
+  Gears slide's text is. It fades in at the click, as the camera starts to
+  untilt and zoom out, so the audience knows why the camera moves.
+- **The later texts read each click's picture**, below click 1's text: "Two
+  stages:" and "7½:1" at click 2; "× 8:1 = 60:1" after "7½:1", on the same line,
+  at click 3. The ratios are those of the wheels that the click adds, and "60:1"
+  is click 1's. The space for click 3's text is kept, so "7½:1" does not move.
+  At click 4, "Makes a full turn once an hour. The minute hand!" comes below the
+  stages, as the Gears slide says it of the second hand. Each of these texts
+  comes after all the motion of its click, flash included (`after-watch`,
   [slide-patterns.md](slide-patterns.md#text-fades)).
-- **Old text stays, dimmed**
-  ([slide-patterns.md](slide-patterns.md#text-dims)), as the Escapement slide's
-  earlier callouts are: click 1's text from click 2, and the stages at
-  click 4. It is a recap for anyone who looked away, while the new text
-  stays the focus. It dims when the new text fades in. The six lines end
-  just inside the picture band's bottom, so there is no room for another
-  line. Dimmed halfway to the
-  paper, the text is about 3:1 against its outline, at the contrast floor
-  ([legibility.md](../../docs/legibility.md)).
-- **At click 5 the right-side text fades out.** The rest of the watch dims with `artDim`. Only the centre wheel, its arbor, pivot and drive arrow stay undimmed.
-  "Wheel driven by hidden mechanism" then fades in. Its keyword leader points to the centre wheel and stops outside its tip circle (`gearTrainMarks` in `watch/callouts.ts`).
-  The label sits near the centre wheel, below the fourth wheel. Its leader crosses only the third wheel.
-  The callout waits for both the text fade and the watch dim to end. The camera stays in the train view.
+- **Old text stays, dimmed** ([slide-patterns.md](slide-patterns.md#text-dims)),
+  as the Escapement slide's earlier callouts are: click 1's text from click 2,
+  and the stages at click 4. It is a recap for anyone who looked away, while the
+  new text stays the focus. It dims when the new text fades in. The six lines
+  end just inside the picture band's bottom, so there is no room for another
+  line. Dimmed halfway to the paper, the text is about 3:1 against its outline,
+  at the contrast floor ([legibility.md](../../docs/legibility.md)).
+- **At click 5 the right-side text fades out.** The rest of the watch dims with
+  `artDim`. Only the centre wheel, its arbor, pivot and drive arrow stay
+  undimmed. "Wheel driven by hidden mechanism" then fades in. Its keyword leader
+  points to the centre wheel and stops outside its tip circle (`gearTrainMarks`
+  in `watch/callouts.ts`). The label sits near the centre wheel, below the
+  fourth wheel. Its leader crosses only the third wheel. The callout waits for
+  both the text fade and the watch dim to end. The camera stays in the train
+  view.
 - **The title, the subtitle and the text have an outline in the paper's
-  colour**, as the Escapement slide's "tick" and "tock" have, so they read
-  over the ring and the one-step wheel.
+  colour**, as the Escapement slide's "tick" and "tock" have, so they read over
+  the ring and the one-step wheel.
 
 ## The drive arrow
 
-A muted arrow on a wheel of the train says that something the audience
-cannot see yet pushes the wheel. It moves up the train as the slides show
-more of the train:
+A muted arrow on a wheel of the train says that something the audience cannot
+see yet pushes the wheel. It moves up the train as the slides show more of the
+train:
 
 | Slide, click       | The arrow is on  |
 | ------------------ | ---------------- |
@@ -768,56 +772,57 @@ more of the train:
 | Gear Train, 2      | the third wheel  |
 | Gear Train, 3 to 5 | the centre wheel |
 
-The Mainspring slide shows what pushes the centre wheel, so it has no arrow:
-at its click 4 the barrel and the centre pinion flash, where the last arrow
+The Mainspring slide shows what pushes the centre wheel, so it has no arrow: at
+its click 4 the barrel and the centre pinion flash, where the last arrow
 pointed.
 
 - **Each wheel has its own arrow piece**, `escape wheel drive` and so on
-  (`driveArrowShape` and `driveArrowMeshes` in `watch/generate.ts`). A
-  slide names the one that it shows, and `all` leaves them out. The arrow is
-  part of the watch's drawing, so it fades and moves by
-  [the one rule](#the-one-rule), and it stays on its wheel while the camera
-  moves. It does not turn with the wheel.
-- **Where it is:** an arc on the wheel's face, centred on the line to the
-  wheel that drives it, that points the way the wheel turns. Its radius is a
-  fraction of the wheel's root radius (`DRIVE_ARROW`).
-- **Not an oversight: the arrow is not at the pinion's radius**, where the
-  push enters. On the train's wheels the pinion is a quarter of the radius
-  or less, and an arrow that close to the arbor looks as if the push had no
-  leverage. On the escape wheel, the pinion and the arrow are at the same
-  radius.
+  (`driveArrowShape` and `driveArrowMeshes` in `watch/generate.ts`). A slide
+  names the one that it shows, and `all` leaves them out. The arrow is part of
+  the watch's drawing, so it fades and moves by [the one rule](#the-one-rule),
+  and it stays on its wheel while the camera moves. It does not turn with the
+  wheel.
+- **Where it is:** an arc on the wheel's face, centred on the line to the wheel
+  that drives it, that points the way the wheel turns. Its radius is a fraction
+  of the wheel's root radius (`DRIVE_ARROW`).
+- **Not an oversight: the arrow is not at the pinion's radius**, where the push
+  enters. On the train's wheels the pinion is a quarter of the radius or less,
+  and an arrow that close to the arbor looks as if the push had no leverage. On
+  the escape wheel, the pinion and the arrow are at the same radius.
 - **How it looks:** muted, the art's colour for what acts on the subject. Its
-  line is 4 px at every zoom, as every line is. The head is filled, and its
-  size is a fraction of the arc's radius, so the arrow is the same shape on
-  every wheel. The line ends at the middle of the head, so its round end
-  does not show past the tip.
+  line is 4 px at every zoom, as every line is. The head is filled, and its size
+  is a fraction of the arc's radius, so the arrow is the same shape on every
+  wheel. The line ends at the middle of the head, so its round end does not show
+  past the tip.
 - **How high it is:** twice the renderer's hidden-line tolerance above the
-  wheel's face (`DRIVE_ARROW.rise`). Lower than the tolerance, the wheel's
-  spoke and rim lines show through the head.
-- **Not on the one-step wheel.** At the Gear Train slide's click 1, the
-  fourth wheel's arrow stays while the camera untilts and zooms out
-  (`artGoLater`). Then it goes, before the one-step wheel fades in.
-- **When it moves to a new wheel**, the old arrow fades out first. The new
-  arrow fades in with its wheel, and then the wheel flashes.
+  wheel's face (`DRIVE_ARROW.rise`). Lower than the tolerance, the wheel's spoke
+  and rim lines show through the head.
+- **Not on the one-step wheel.** At the Gear Train slide's click 1, the fourth
+  wheel's arrow stays while the camera untilts and zooms out (`artGoLater`).
+  Then it goes, before the one-step wheel fades in.
+- **When it moves to a new wheel**, the old arrow fades out first. The new arrow
+  fades in with its wheel, and then the wheel flashes.
 - **On the Escapement slide**, the arrow fades in after the pallet and the
-  balance fade out, as the wheel starts to spin. It is part of the drawing,
-  so it does not dim with the wheel's callout.
+  balance fade out, as the wheel starts to spin. It is part of the drawing, so
+  it does not dim with the wheel's callout.
 - `watch/generate.test.ts` checks that each arrow is inside its wheel's root
   circle, faces the wheel that drives it, turns the way its wheel turns, and
   that its line ends at the middle of its head.
 
 ## The Mainspring slide
 
-The Mainspring slide follows the Gear Train slide. It shows the source of power: the mainspring.
-This spring stores energy when the key winds it. It powers the watch as it unwinds and turns the barrel. Its frontmatter names the pieces at each click,
-and the stage of the story (`watchMainspring`); `watch/mainspring.ts` holds
-the story, and `watch/mainspring.test.ts` tests it.
+The Mainspring slide follows the Gear Train slide. It shows the source of power:
+the mainspring. This spring stores energy when the key winds it. It powers the
+watch as it unwinds and turns the barrel. Its frontmatter names the pieces at
+each click, and the stage of the story (`watchMainspring`);
+`watch/mainspring.ts` holds the story, and `watch/mainspring.test.ts` tests it.
 
-On the step from Gear Train, the text and dimmed watch parts fade out first.
-The centre wheel, arbor, pivot and muted drive arrow remain for one second.
-Then the mechanism fades out. The arrow remains alone for one second, then fades out.
+On the step from Gear Train, the text and dimmed watch parts fade out first. The
+centre wheel, arbor, pivot and muted drive arrow remain for one second. Then the
+mechanism fades out. The arrow remains alone for one second, then fades out.
 Only then does the camera change to the spring view and the next slide appear.
-The slide declares these two groups with `artLinger`. Direct jumps and printed pages show the spring immediately.
+The slide declares these two groups with `artLinger`. Direct jumps and printed
+pages show the spring immediately.
 
 | Click | Stage      | What shows, and what happens                                                                                                                                                                                                                                                                                                                                                          |
 | ----- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -827,131 +832,127 @@ The slide declares these two groups with `artLinger`. Direct jumps and printed p
 | 3     | `barrel`   | the rest shape fades out; "Unwinding drives barrel" fades in, and the text before it dims; the camera zooms out until the movement, from the barrel to the balance, fills the slide band; the barrel and the rest of the watch, but the hour hand, fade in, still; the barrel and the centre pinion flash. The key winds the spring, and the watch starts when the key starts to turn |
 | 4     | `run down` | "6 hours in 6 seconds" fades in, and the text before it dims; a time-lapse, until the barrel has turned once and the spring is let down. Then the watch stops                                                                                                                                                                                                                         |
 
-- **The view fits the mainspring and its arbor** (`artView`) at clicks 0
-  to 2, so their height fills the picture band ([Fitted views](#fitted-views)),
-  as the Gears slide's gears do. Its tilt is 20, so the spring shows as a
-  ribbon and the key stands up. From the Gear Train slide, no piece is on
-  both slides, so the old picture fades out, the camera jumps, and the
-  spring fades in ([The one rule](#the-one-rule)).
-- **From click 3, the view fits the movement, from the barrel to the
-  balance, in the slide band**, behind the title. The pallet fork is not in
-  that list: it is inside the others, and its extent is the whole circle
-  about its pivot. The time-lapse keeps this view. Not an oversight: a view
-  of the train alone, in the picture band, was smaller, and the user chose
-  this one.
-- **The stud goes at once at click 2**, after its flash, so the spring
-  moves as soon as nothing holds it: a fade would leave a stud that holds
-  nothing. Going back, it fades in after the spring has coiled again.
+- **The view fits the mainspring and its arbor** (`artView`) at clicks 0 to 2,
+  so their height fills the picture band ([Fitted views](#fitted-views)), as the
+  Gears slide's gears do. Its tilt is 20, so the spring shows as a ribbon and
+  the key stands up. From the Gear Train slide, no piece is on both slides, so
+  the old picture fades out, the camera jumps, and the spring fades in
+  ([The one rule](#the-one-rule)).
+- **From click 3, the view fits the movement, from the barrel to the balance, in
+  the slide band**, behind the title. The pallet fork is not in that list: it is
+  inside the others, and its extent is the whole circle about its pivot. The
+  time-lapse keeps this view. Not an oversight: a view of the train alone, in
+  the picture band, was smaller, and the user chose this one.
+- **The stud goes at once at click 2**, after its flash, so the spring moves as
+  soon as nothing holds it: a fade would leave a stud that holds nothing. Going
+  back, it fades in after the spring has coiled again.
 - **The spring keeps its length**, as the hairspring does (`springPoints` in
   `watch/model.ts`, `mainspringPoints`): wound, its coils draw in toward the
-  arbor. One turn of wind is as much as its spread can take with the coils
-  still apart, so the spring has five turns at rest (`MAINSPRING_TURNS`).
-  Its inner end is on the arbor's wall, and its outer end on the barrel's
-  inside wall, where the lid is cut away (`BARREL_WALL_INSET`). Its coils wind outward clockwise, so
-  the key winds it anticlockwise, the way the barrel turns as it lets the
-  spring down (`barrelSolids` checks the barrel's direction).
-- **The spring is drawn in a group that does not turn** (`mainspring`), from
-  the arbor's angle and the wind, at each frame. The arbor, its square and
-  the key turn in their own group (`barrelArbor`). Except on the Recap slide,
-  the spring is at rest and the arbor still: in a running watch the arbor is
-  held, and the barrel turns. On those other slides, its outer end does not follow the
+  arbor. One turn of wind is as much as its spread can take with the coils still
+  apart, so the spring has five turns at rest (`MAINSPRING_TURNS`). Its inner
+  end is on the arbor's wall, and its outer end on the barrel's inside wall,
+  where the lid is cut away (`BARREL_WALL_INSET`). Its coils wind outward
+  clockwise, so the key winds it anticlockwise, the way the barrel turns as it
+  lets the spring down (`barrelSolids` checks the barrel's direction).
+- **The spring is drawn in a group that does not turn** (`mainspring`), from the
+  arbor's angle and the wind, at each frame. The arbor, its square and the key
+  turn in their own group (`barrelArbor`). Except on the Recap slide, the spring
+  is at rest and the arbor still: in a running watch the arbor is held, and the
+  barrel turns. On those other slides, its outer end does not follow the
   barrel's ticks: at the mechanism's speed the barrel turns 1° a minute.
 - **The key is an antique clock key**: a pipe over the arbor's square, and an
-  upright bow with two round lobes, each with a hole. It is muted, as what
-  acts on the subject is. Its bow faces the viewer at the start of each
-  turn. No slide names it (its piece, `winding key`, is not in `all`): the
-  story shows it, at its own opacity (`WatchModel.extra`).
+  upright bow with two round lobes, each with a hole. It is muted, as what acts
+  on the subject is. Its bow faces the viewer at the start of each turn. No
+  slide names it (its piece, `winding key`, is not in `all`): the story shows
+  it, at its own opacity (`WatchModel.extra`).
 - **The stud and the rest shape are pieces** (`mainspring stud`,
   `mainspring rest`), so the stage shows them. The rest shape is dashed and
   muted, 4 px, with dashes of about 8 px and gaps of about 6 px at this view
   (`REST_DASH` sets them for the mainspring's view at tilt 0), as the Hairspring
   slide's is ([The diving board](#the-diving-board)). It lies just above the
   spring's top edge, the edge nearer the viewer.
-- **A step forward plays the story after the stage's change; a step back
-  cuts to the earlier click's pose.** Forward, the pieces fade first, and
-  then the key turns (or the spring uncoils): the stage tells the model when
-  its change ends (`after` in `webgl/stage.ts`). Back, the spring is at once
-  as it was, and the pieces fade. Not an oversight: a key that unwinds the
-  spring, or a spring that coils up again, runs time backward, which a step
-  back should not do ([`navigation.md`](../../docs/navigation.md)).
-- **The story says when the watch runs.** It runs from the key's first turn
-  in the barrel to the end of the time-lapse, so the slide does not set
+- **A step forward plays the story after the stage's change; a step back cuts to
+  the earlier click's pose.** Forward, the pieces fade first, and then the key
+  turns (or the spring uncoils): the stage tells the model when its change ends
+  (`after` in `webgl/stage.ts`). Back, the spring is at once as it was, and the
+  pieces fade. Not an oversight: a key that unwinds the spring, or a spring that
+  coils up again, runs time backward, which a step back should not do
+  ([`navigation.md`](../../docs/navigation.md)).
+- **The story says when the watch runs.** It runs from the key's first turn in
+  the barrel to the end of the time-lapse, so the slide does not set
   `watchAtRest` (`watch/state.ts` refuses both).
-- **The time-lapse is a physical process: it only goes forward.** It waits
-  0.5 s for its words, then moves the mechanism on by one turn of the barrel
-  (21,600 beats, a whole number of teeth) in 6 s, with short ramps at each
-  end. The spring unwinds with the barrel. A step back cuts to the spring
-  wound; during the time-lapse, the train stops at its next tooth, as the
-  train only goes forward and must stay in step with the pallet.
-- **The whole mechanism runs fast, in step.** The time-lapse's beats move
-  the mechanism's time on (`mechanismAt` in `watch/model.ts`), so the
-  balance, the fork and the train are always where one watch would have
-  them. At full speed the balance swings 1,800 times a second, and the
-  seconds hand turns once a frame at 60 frames a second. So each frame shows
-  the mechanism at an instant in its shutter, the time since the last frame,
-  spread evenly over successive frames (`shutterInstant`). What moves faster
-  than a frame can show blurs. What moves slowly moves less than one frame's
-  way out of line. Not an oversight: a frame at its own instant shows the
-  balance at its slow pace and the seconds hand still, as a stroboscope does.
-- **`watch/deck.test.ts` checks the holder**: the spring is wound only where
-  the stud or the barrel shows.
-- **The text says that this spring is not the hairspring.** The spring
-  looks like the Hairspring slide's, so the title names it, and the first text
-  says what makes it different: "Not back-and-forth / One slow unwind".
-  Clicks 1, 3 and 4 each add a paragraph, and no text leaves. When a
-  paragraph shows, the paragraphs before it dim
-  ([slide-patterns.md](slide-patterns.md#text-dims)), as on the Balance
-  Wheel slide. The text is where the Gears and Gear Train slides' text is,
-  in the same type. From click 3 the case runs behind it, so it is outlined
-  in the paper's colour.
-- **The subtitle, "One spring to power them all"**, is outlined in the
-  paper's colour too: at click 3 the movement runs behind the title and the
-  subtitle.
+- **The time-lapse is a physical process: it only goes forward.** It waits 0.5 s
+  for its words, then moves the mechanism on by one turn of the barrel (21,600
+  beats, a whole number of teeth) in 6 s, with short ramps at each end. The
+  spring unwinds with the barrel. A step back cuts to the spring wound; during
+  the time-lapse, the train stops at its next tooth, as the train only goes
+  forward and must stay in step with the pallet.
+- **The whole mechanism runs fast, in step.** The time-lapse's beats move the
+  mechanism's time on (`mechanismAt` in `watch/model.ts`), so the balance, the
+  fork and the train are always where one watch would have them. At full speed
+  the balance swings 1,800 times a second, and the seconds hand turns once a
+  frame at 60 frames a second. So each frame shows the mechanism at an instant
+  in its shutter, the time since the last frame, spread evenly over successive
+  frames (`shutterInstant`). What moves faster than a frame can show blurs. What
+  moves slowly moves less than one frame's way out of line. Not an oversight: a
+  frame at its own instant shows the balance at its slow pace and the seconds
+  hand still, as a stroboscope does.
+- **`watch/deck.test.ts` checks the holder**: the spring is wound only where the
+  stud or the barrel shows.
+- **The text says that this spring is not the hairspring.** The spring looks
+  like the Hairspring slide's, so the title names it, and the first text says
+  what makes it different: "Not back-and-forth / One slow unwind". Clicks 1, 3
+  and 4 each add a paragraph, and no text leaves. When a paragraph shows, the
+  paragraphs before it dim ([slide-patterns.md](slide-patterns.md#text-dims)),
+  as on the Balance Wheel slide. The text is where the Gears and Gear Train
+  slides' text is, in the same type. From click 3 the case runs behind it, so it
+  is outlined in the paper's colour.
+- **The subtitle, "One spring to power them all"**, is outlined in the paper's
+  colour too: at click 3 the movement runs behind the title and the subtitle.
 
 ## The motion works
 
-The motion works turn the hour hand 12 times slower than the minute hand,
-about the same arbor (`MotionWorks` in `art/watch_design.py`):
+The motion works turn the hour hand 12 times slower than the minute hand, about
+the same arbor (`MotionWorks` in `art/watch_design.py`):
 
 - **The cannon pinion**, 4 leaves on the centre arbor, drives the **minute
-  wheel**, 12 teeth: 1 to 3, as on an ETA 6497. Its teeth are the centre
-  wheel's size, as the 8:1 stage's are.
-- **The minute pinion**, 4 leaves on the minute wheel's arbor, drives the
-  **hour wheel**, 16 teeth: 1 to 4. The hour wheel turns on the centre arbor,
-  in a group of its own with the hand's step, and carries the hand on its
-  pipe.
-- **The two stages go out from the centre and come back to it**, so their
-  centre distances are equal. The second stage's teeth are finer: their size
-  follows from that distance. `validate_watch_design.py` checks the distances,
-  the gap to the chapter ring, and that the ratio is whole. The hour hand's
-  speed is the hour wheel's step: no other number holds the ratio.
+  wheel**, 12 teeth: 1 to 3, as on an ETA 6497. Its teeth are the centre wheel's
+  size, as the 8:1 stage's are.
+- **The minute pinion**, 4 leaves on the minute wheel's arbor, drives the **hour
+  wheel**, 16 teeth: 1 to 4. The hour wheel turns on the centre arbor, in a
+  group of its own with the hand's step, and carries the hand on its pipe.
+- **The two stages go out from the centre and come back to it**, so their centre
+  distances are equal. The second stage's teeth are finer: their size follows
+  from that distance. `validate_watch_design.py` checks the distances, the gap
+  to the chapter ring, and that the ratio is whole. The hour hand's speed is the
+  hour wheel's step: no other number holds the ratio.
 - **The cannon pinion is fixed on the arbor.** A real one is a friction fit, so
   that the hands can be set. The talk does not set the hands.
-- **They are on the dial side**: above all of the train that they overlap,
-  and under the hands (`assignHeights`). The cannon pinion and the minute wheel
-  are at one height, and the minute pinion and the hour wheel above them,
-  `STACK_GAP` higher. So from above, the hour wheel covers the cannon pinion
-  and the inside of the minute wheel.
-- **Each has a paper disc**, which hides the train's wheels under its
-  openings, as a train wheel's does ([Paper discs](#paper-discs)); the hour
-  wheel's also hides the cannon pinion and the minute wheel. The disc ends
-  half way across the rim, under it. Their rims are wider than the train's
-  (`MOTION_DRAWINGS`): the clip discs that came before slid against them at
-  a tilt, and the rim hid that. The paper discs do not slide; the rims are
-  kept, so the slides do not change.
-- **`all` leaves them out**, so the cover does not show them: they would
-  crowd it. A slide names them to show them.
+- **They are on the dial side**: above all of the train that they overlap, and
+  under the hands (`assignHeights`). The cannon pinion and the minute wheel are
+  at one height, and the minute pinion and the hour wheel above them,
+  `STACK_GAP` higher. So from above, the hour wheel covers the cannon pinion and
+  the inside of the minute wheel.
+- **Each has a paper disc**, which hides the train's wheels under its openings,
+  as a train wheel's does ([Paper discs](#paper-discs)); the hour wheel's also
+  hides the cannon pinion and the minute wheel. The disc ends half way across
+  the rim, under it. Their rims are wider than the train's (`MOTION_DRAWINGS`):
+  the clip discs that came before slid against them at a tilt, and the rim hid
+  that. The paper discs do not slide; the rims are kept, so the slides do not
+  change.
+- **`all` leaves them out**, so the cover does not show them: they would crowd
+  it. A slide names them to show them.
 - **Not an oversight: they do not use the existing centre pinion.** It has 6
   leaves at the barrel's tooth size. Then the minute wheel is 18 teeth and the
   hour wheel 43 px across, and they cover about six times as much of the
-  movement. Also the Hour Hand slide's one-step wheel would need 72 teeth,
-  past the case. See the task.
+  movement. Also the Hour Hand slide's one-step wheel would need 72 teeth, past
+  the case. See the task.
 
 ## The Hour Hand slide
 
-The Hour Hand slide follows the Mainspring slide. It shows why the hour
-hand needs two stages: one wheel 12 times slower puts the hand off centre.
-The stages go out from the centre and come back.
+The Hour Hand slide follows the Mainspring slide. It shows why the hour hand
+needs two stages: one wheel 12 times slower puts the hand off centre. The stages
+go out from the centre and come back.
 
 | Click | What shows                                                                                                                                                        |
 | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -966,218 +967,208 @@ The stages go out from the centre and come back.
 The tilt is 20 at every click, so the stack of the motion works shows.
 
 - **While the camera is in on the motion works, the rest of the watch is
-  dimmed** (`artDim`, [Dimmed pieces](#dimmed-pieces)), the old centre
-  pinion too. So the eye stays on the centre wheel, the minute hand and what
-  comes in, and the centre arbor shows one pinion at full colour. The dim
-  comes after the zoom in, and goes after the zoom out.
-- **At click 6 the stages' text dims**, as the Gear Train slide's
-  does, when the hour hand's text fades in.
+  dimmed** (`artDim`, [Dimmed pieces](#dimmed-pieces)), the old centre pinion
+  too. So the eye stays on the centre wheel, the minute hand and what comes in,
+  and the centre arbor shows one pinion at full colour. The dim comes after the
+  zoom in, and goes after the zoom out.
+- **At click 6 the stages' text dims**, as the Gear Train slide's does, when the
+  hour hand's text fades in.
 
-- **The one-step hour wheel** (`oneStepHourWheel` in `watch/generate.ts`)
-  meshes with the cannon pinion, at the minute wheel's height, with the
-  minute wheel's teeth: $4 \times 12 = 48$ teeth, 1.5 times the centre
-  wheel's size, as 12 is 1.5 times 8. Its arbor is at 8 o'clock
-  (`ONE_STEP_HOUR_ANGLE`): with the whole watch on the screen, it covers only
-  the barrel there, and its hand's pivot is clear of the minute hand. Any
-  place would be off centre. Its hand is the hour hand's shape, at its
-  height. `all` leaves both out.
-- **The barrel arbor ends level with the barrel's top, and its square is a
-  flat outline on it** (a decal, `arborSquareMesh`). So the arbor stays at
-  every click: the one-step hour wheel's paper disc, `STACK_GAP` above,
-  covers it as the wheel fades in, as it covers the barrel. Not an
-  oversight: an arbor or a square that rises through the wheel shows in
-  its openings. The wheel cannot move clear of the arbor: every place where
-  it covers only the barrel meets the arbor, and the places clear of it
-  cover the balance, or put the hand through the chapter ring
+- **The one-step hour wheel** (`oneStepHourWheel` in `watch/generate.ts`) meshes
+  with the cannon pinion, at the minute wheel's height, with the minute wheel's
+  teeth: $4 \times 12 = 48$ teeth, 1.5 times the centre wheel's size, as 12 is
+  1.5 times 8. Its arbor is at 8 o'clock (`ONE_STEP_HOUR_ANGLE`): with the whole
+  watch on the screen, it covers only the barrel there, and its hand's pivot is
+  clear of the minute hand. Any place would be off centre. Its hand is the hour
+  hand's shape, at its height. `all` leaves both out.
+- **The barrel arbor ends level with the barrel's top, and its square is a flat
+  outline on it** (a decal, `arborSquareMesh`). So the arbor stays at every
+  click: the one-step hour wheel's paper disc, `STACK_GAP` above, covers it as
+  the wheel fades in, as it covers the barrel. Not an oversight: an arbor or a
+  square that rises through the wheel shows in its openings. The wheel cannot
+  move clear of the arbor: every place where it covers only the barrel meets the
+  arbor, and the places clear of it cover the balance, or put the hand through
+  the chapter ring
   ([`2026-10-11-paper-discs`](../tasks/2026-10-11-paper-discs/PLAN.md)).
 - **The one-step hand turns backwards.** A wheel turns the other way from the
   pinion that drives it. At the mechanism's speed an hour hand moves 0.5° a
   minute, so it does not show; the speaker notes say it.
-- **The view at clicks 0 to 2 and 6 is the Mainspring slide's last view**
-  (the movement, from the barrel to the balance, in the slide band), so
-  the step from it does not move the camera. The movement runs behind the
-  title and the text there; they have the paper's outline. Clicks 3 to 5
-  fit the centre wheel, in the picture band. The text is where the Gear Train slide's is.
-  Click 0's text, "12:1 gear ratio", states the goal: it comes with the
-  slide, because nothing moves or flashes at click 0. Each later text comes
-  after the motion of its click (`after-watch`).
-- **Not an oversight: click 0's and click 2's texts go at click 3**, though
-  old text usually stays ([`../../AGENTS.md`](../../AGENTS.md), "Writing a
-  talk"). "12:1 gear ratio" and "Hour hand off centre!" are about the
-  one-step wheel, which goes at click 3. They do not agree with the two
-  stages.
+- **The view at clicks 0 to 2 and 6 is the Mainspring slide's last view** (the
+  movement, from the barrel to the balance, in the slide band), so the step from
+  it does not move the camera. The movement runs behind the title and the text
+  there; they have the paper's outline. Clicks 3 to 5 fit the centre wheel, in
+  the picture band. The text is where the Gear Train slide's is. Click 0's text,
+  "12:1 gear ratio", states the goal: it comes with the slide, because nothing
+  moves or flashes at click 0. Each later text comes after the motion of its
+  click (`after-watch`).
+- **Not an oversight: click 0's and click 2's texts go at click 3**, though old
+  text usually stays ([`../../AGENTS.md`](../../AGENTS.md), "Writing a talk").
+  "12:1 gear ratio" and "Hour hand off centre!" are about the one-step wheel,
+  which goes at click 3. They do not agree with the two stages.
 
 ## The Recap slide
 
 The Recap slide follows the Hour Hand slide. It is a tour of the train, one
-touch at a time, from the motion works to the balance. Its only text is the
-time scale and a caption for each stop.
-The next slide, the Changed The World section, goes back to the cover's picture. The watch fills the slide, so the left 60% rule and the
-picture band do not apply. The options and the evidence are in
-[`2026-10-12-victory-lap`](../tasks/2026-10-12-victory-lap/PLAN.md).
+touch at a time, from the motion works to the balance. Its only text is the time
+scale and a caption for each stop. The next slide, the Changed The World
+section, goes back to the cover's picture. The watch fills the slide, so the
+left 60% rule and the picture band do not apply. The options and the evidence
+are in [`2026-10-12-victory-lap`](../tasks/2026-10-12-victory-lap/PLAN.md).
 
-- **The mainspring starts wound** (`watchUnwind: true`). It unwinds with
-  the barrel's actual travel, including during speed changes. Click 1 winds
-  it instantly before the camera moves (`watchWind: true`). Thus a long
-  pause at the opening stop cannot leave that stop with an empty spring.
-  Later clicks keep its wind. At zero wind, the spring stays at rest while
-  the mechanism keeps moving. Winding changes neither the train nor its
-  speed. The arbor stays fixed between windings. A jump starts wound at its
-  click; a step back to click 1 winds it too. Printed pages show it wound
-  at their posed barrel position.
+- **The mainspring starts wound** (`watchUnwind: true`). It unwinds with the
+  barrel's actual travel, including during speed changes. Click 1 winds it
+  instantly before the camera moves (`watchWind: true`). Thus a long pause at
+  the opening stop cannot leave that stop with an empty spring. Later clicks
+  keep its wind. At zero wind, the spring stays at rest while the mechanism
+  keeps moving. Winding changes neither the train nor its speed. The arbor stays
+  fixed between windings. A jump starts wound at its click; a step back to click
+  1 winds it too. Printed pages show it wound at their posed barrel position.
 
-- **Each click is a stop.** The stops: the hour wheel on the minute
-  pinion; the barrel and its spring; the barrel on the centre pinion; the
-  centre wheel on the third pinion; the third wheel on the fourth pinion;
-  the fourth wheel on the escape pinion; the escape wheel on the pallet's
-  stones; the impulse jewel in the fork; and the balance and its hairspring,
-  as the Hairspring slide shows them, on the left.
-- **Each stop has a caption**, for those who read more easily than they
-  listen: one sentence or two, from the speaker notes, at the bottom between
-  the left edge and the time scale. It shows at its stop only, because the
-  next stop's picture no longer agrees with it. It fades in after the camera
-  and the flash (`after-watch`; the slide has the class too, for the first
-  caption). A part's name is in italics the first time
-  that it is on the screen, as the narration's new terms are. The captions
-  are an array of HTML in the slide's `<script setup>`; the slide's `<style>`
-  places them. A figure in the
-  article does not show them: the narration beside it says the same.
+- **Each click is a stop.** The stops: the hour wheel on the minute pinion; the
+  barrel and its spring; the barrel on the centre pinion; the centre wheel on
+  the third pinion; the third wheel on the fourth pinion; the fourth wheel on
+  the escape pinion; the escape wheel on the pallet's stones; the impulse jewel
+  in the fork; and the balance and its hairspring, as the Hairspring slide shows
+  them, on the left.
+- **Each stop has a caption**, for those who read more easily than they listen:
+  one sentence or two, from the speaker notes, at the bottom between the left
+  edge and the time scale. It shows at its stop only, because the next stop's
+  picture no longer agrees with it. It fades in after the camera and the flash
+  (`after-watch`; the slide has the class too, for the first caption). A part's
+  name is in italics the first time that it is on the screen, as the narration's
+  new terms are. The captions are an array of HTML in the slide's
+  `<script setup>`; the slide's `<style>` places them. A figure in the article
+  does not show them: the narration beside it says the same.
 - **Each focus flashes after the camera finishes**, on a forward step only
-  (`artFlashAfterMove: true` in `slides.md`). Each wheel flashes with the pinion it meets.
-  The first stop also flashes the minute wheel with its pinion and the hour wheel.
-  The barrel flashes with its mainspring and arbor, including the arbor's square.
-  The escape wheel flashes with the whole pallet fork, whose outline includes
-  the stones. Its pinion and arbor do not flash at this stop.
+  (`artFlashAfterMove: true` in `slides.md`). Each wheel flashes with the pinion
+  it meets. The first stop also flashes the minute wheel with its pinion and the
+  hour wheel. The barrel flashes with its mainspring and arbor, including the
+  arbor's square. The escape wheel flashes with the whole pallet fork, whose
+  outline includes the stones. Its pinion and arbor do not flash at this stop.
   The impulse jewel flashes with the pallet fork. Its solid subject fill uses
-  `second`, the flash's line colour, rather than `secondWash`.
-  The last stop flashes the balance wheel, staff, hairspring, collet, stud,
-  roller and impulse jewel. The flash timing is in `webgl/timeline.ts`.
-- **A stop's view is made from its touch** (`recapViews` in
-  `watch/recap.ts`): the touch's place comes from the design, at the middle
-  of the height of the wheel whose teeth make it, and it shows at the
-  middle of the slide. So a stop follows its touch when the design changes.
-  The zoom of each stop is in `watch/recap.ts`; the tilt and the turn are
-  in the frontmatter. The user chose them in the [explorer](#the-explorer).
+  `second`, the flash's line colour, rather than `secondWash`. The last stop
+  flashes the balance wheel, staff, hairspring, collet, stud, roller and impulse
+  jewel. The flash timing is in `webgl/timeline.ts`.
+- **A stop's view is made from its touch** (`recapViews` in `watch/recap.ts`):
+  the touch's place comes from the design, at the middle of the height of the
+  wheel whose teeth make it, and it shows at the middle of the slide. So a stop
+  follows its touch when the design changes. The zoom of each stop is in
+  `watch/recap.ts`; the tilt and the turn are in the frontmatter. The user chose
+  them in the [explorer](#the-explorer).
 - **The camera moves, zooms, tilts and turns at the same time**
-  (`artMove: together`, `mixCamera` in `webgl/timeline.ts`), in 2.5 s.
-  The scale changes by the same factor at each step, and the touch crosses
-  the screen at an even speed.
-- **From the centre wheel on, the camera looks from the side away from the
-  next touch**, so that the next touch shows behind the current one. That
-  is why the turn changes: the train goes toward 9 o'clock after the fourth
-  wheel, and the camera goes to about 3 o'clock.
-- **The barrel's touch is seen from low, at about 3:40** (turn 80, tilt
-  80): along its tangent, under the hour wheel and over the chapter ring.
-- **Each stop runs the mechanism at its speed-up** (`watchLapse`): the
-  slower of the two parts that touch turns once in 30 s, the escape wheel's
-  own speed. So the motion works run at 1440×, the barrel at 720×, the
-  centre wheel at 120×, the third wheel at 15×, the fourth wheel at 2×,
-  and the escapement and the balance at 1×. At 15×, the train ticks 15
-  times a second, each tick shorter than a frame: it can look like a low
-  frame rate, but it is what the escapement does. The user keeps it.
+  (`artMove: together`, `mixCamera` in `webgl/timeline.ts`), in 2.5 s. The scale
+  changes by the same factor at each step, and the touch crosses the screen at
+  an even speed.
+- **From the centre wheel on, the camera looks from the side away from the next
+  touch**, so that the next touch shows behind the current one. That is why the
+  turn changes: the train goes toward 9 o'clock after the fourth wheel, and the
+  camera goes to about 3 o'clock.
+- **The barrel's touch is seen from low, at about 3:40** (turn 80, tilt 80):
+  along its tangent, under the hour wheel and over the chapter ring.
+- **Each stop runs the mechanism at its speed-up** (`watchLapse`): the slower of
+  the two parts that touch turns once in 30 s, the escape wheel's own speed. So
+  the motion works run at 1440×, the barrel at 720×, the centre wheel at 120×,
+  the third wheel at 15×, the fourth wheel at 2×, and the escapement and the
+  balance at 1×. At 15×, the train ticks 15 times a second, each tick shorter
+  than a frame: it can look like a low frame rate, but it is what the escapement
+  does. The user keeps it.
 - **The whole mechanism runs at the speed-up, in step**, by the Mainspring
-  slide's rule ([The Mainspring slide](#the-mainspring-slide)): the
-  mechanism's time is ahead of the balance's clock by the time that the
-  speed-up adds (`watch/lapse.ts`), and each frame shows it at an instant
-  in its shutter. So at 120× and more, the balance and the fork blur, as
-  on film. A change of speed-up eases while the camera moves. When the
-  time-lapse has ended, its time ahead goes into the balance's clock
-  (`advanceBy`), so a later slide can rest the balance. Only a free swing
-  takes it: a rest asked for while the balance starts to swing again lets
-  it swing freely, take the time ahead, and then rest
-  (`WatchModel.settle`). Not an oversight:
-  a balance at its own speed with the train ahead by whole periods (a
-  stroboscope) showed the pallet flipping once a second while the train ran
-  at 120×.
+  slide's rule ([The Mainspring slide](#the-mainspring-slide)): the mechanism's
+  time is ahead of the balance's clock by the time that the speed-up adds
+  (`watch/lapse.ts`), and each frame shows it at an instant in its shutter. So
+  at 120× and more, the balance and the fork blur, as on film. A change of
+  speed-up eases while the camera moves. When the time-lapse has ended, its time
+  ahead goes into the balance's clock (`advanceBy`), so a later slide can rest
+  the balance. Only a free swing takes it: a rest asked for while the balance
+  starts to swing again lets it swing freely, take the time ahead, and then rest
+  (`WatchModel.settle`). Not an oversight: a balance at its own speed with the
+  train ahead by whole periods (a stroboscope) showed the pallet flipping once a
+  second while the train ran at 120×.
 - **The time scale shows the speed-up** (`watchTimeScale: true`,
-  `components/TimeScale.vue`), in the lower right corner, from the first
-  click to the jewel's: the words "time scale" in muted, 17 px (the floor
-  for muted text, [`theme.md`](../../docs/theme.md)), and under them the
-  number and "×" in ink, 22 px. Both have the paper's outline. The number
-  is the model's speed-up at each frame (`WatchModel.speedUp`), to the
-  nearest whole number, so while the speed-up eases, the number goes
-  through the speed-ups between: from 2× to 1×, it changes where the
-  speed-up crosses 1.5. Not an oversight: all other text fades, but a gauge
-  does not, and the user chose it. The time scale fades out at the
-  hairspring's click (`watchTimeScale: false`). It is in the watch's
-  layer, as the words "tick" and "tock" are; a printed page shows the
-  click's speed-up (`slide-bottom.vue`).
-- **The hour hand goes at the centre wheel's stop, and the minute hand at
-  the third wheel's** (`artHide`). From 120×, the hour hand moves so
-  slowly that it can cover the touch for most of a stop (up to 25 s at
-  120×), and from 15× so can the minute hand. Each goes after the camera
-  arrives (`artGoLater`), while the eye follows the move. The minute hand
-  stays at the centre wheel's stop: it is that wheel's own hand, and at 120×
-  it passes over the touch in under 2 s. The seconds hand stays: at the
-  fourth wheel's stop it is the subject, and it passes over the touch in
-  3 s. Not an oversight: hands that fade only while they cover the touch,
-  or that are transparent, were rejected. The audience has seen only solid
-  hands, and a hand that fades with no cause draws the eye
+  `components/TimeScale.vue`), in the lower right corner, from the first click
+  to the jewel's: the words "time scale" in muted, 17 px (the floor for muted
+  text, [`theme.md`](../../docs/theme.md)), and under them the number and "×" in
+  ink, 22 px. Both have the paper's outline. The number is the model's speed-up
+  at each frame (`WatchModel.speedUp`), to the nearest whole number, so while
+  the speed-up eases, the number goes through the speed-ups between: from 2× to
+  1×, it changes where the speed-up crosses 1.5. Not an oversight: all other
+  text fades, but a gauge does not, and the user chose it. The time scale fades
+  out at the hairspring's click (`watchTimeScale: false`). It is in the watch's
+  layer, as the words "tick" and "tock" are; a printed page shows the click's
+  speed-up (`slide-bottom.vue`).
+- **The hour hand goes at the centre wheel's stop, and the minute hand at the
+  third wheel's** (`artHide`). From 120×, the hour hand moves so slowly that it
+  can cover the touch for most of a stop (up to 25 s at 120×), and from 15× so
+  can the minute hand. Each goes after the camera arrives (`artGoLater`), while
+  the eye follows the move. The minute hand stays at the centre wheel's stop: it
+  is that wheel's own hand, and at 120× it passes over the touch in under 2 s.
+  The seconds hand stays: at the fourth wheel's stop it is the subject, and it
+  passes over the touch in 3 s. Not an oversight: hands that fade only while
+  they cover the touch, or that are transparent, were rejected. The audience has
+  seen only solid hands, and a hand that fades with no cause draws the eye
   ([`2026-10-13-recap-hands`](../tasks/2026-10-13-recap-hands/PLAN.md)).
 - **The Changed The World section shows what the cover shows** (`art: all`,
   `artView: cover`). The step to it from the last click moves in order
-  (`artMove: ordered`, the default): the reverse of the step from
-  Mechanical Marvels to the Hairspring slide. The motion works fade out,
-  the hands fade in (`artMoveAlso`), the camera tilts to 0, and then it
-  zooms out. The section's title comes in
-  after the move (`--watch-text-delay`). A step back reverses it.
+  (`artMove: ordered`, the default): the reverse of the step from Mechanical
+  Marvels to the Hairspring slide. The motion works fade out, the hands fade in
+  (`artMoveAlso`), the camera tilts to 0, and then it zooms out. The section's
+  title comes in after the move (`--watch-text-delay`). A step back reverses it.
 
 ## The Reading a Watch in the Dark, World War I slide
 
-The first Radium Girls slide shows a watch at night: only its paint glows.
-The choices are in
+The first Radium Girls slide shows a watch at night: only its paint glows. The
+choices are in
 [`2026-11-05-radium-girls`](../tasks/2026-11-05-radium-girls/PLAN.md).
 
-- **The slide is dark.** Its class is `palette-after-hours`, the talk's one
-  dark slide, at its turn ([`theme.md`](../../docs/theme.md), "Dark
-  palettes"). The watch follows the class, as it follows any palette class.
+- **The slide is dark.** Its class is `palette-after-hours`, the talk's one dark
+  slide, at its turn ([`theme.md`](../../docs/theme.md), "Dark palettes"). The
+  watch follows the class, as it follows any palette class.
 - **Only the case shows**, dimmed (`art` and `artDim`: the case band, lugs,
-  strap and crown). At night, the movement does not show. At click 2, the
-  `lume` piece fades in: the hour plots and the paint on the hour and minute
-  hands, with no hand outlines, as a radium dial looks in the dark.
-- **The lume is in the subject's colour, and the slide sets the subject to
-  the paint's glow** (`style.css`, "THE LUME"). On this slide the paint is
-  the subject, and paint is a substance, which may be a solid fill in a line
-  colour ([`illustrations.md`](../../docs/illustrations.md), "Colour"). Not
-  an oversight: the second would glow as well, but the second and its wash
-  say "look here", and `scenecheck` allows them on a mark's mesh only. The
-  rule is in `style.css`, not in the slide's `<style>`: Slidev scopes that,
-  and `slidePalette` reads the palette from an element with the slide's
-  classes only. Its selector names the palette class too, so
-  `tools/palette.py` measures it in After-Hours.
-- **The lume is overlays.** Each piece of it has the heights of the solid
-  that it lies on (the chapter ring, a hand), as the Gears slide's span has
-  (`lumeMeshes` in `watch/generate.ts`). Not an oversight: a solid of its
-  own would stack on the hand, and lift the minute hand and the pivot on
-  every slide. The paint on a hand is a lozenge inside the hand, so the
-  hand's outline never covers it; an hour plot is a baton over the hour
-  mark, which it hides.
-- **The mechanism rests** (`watchAtRest: true`): no part that moves shows,
-  so the article's figures are still and need no pause button.
+  strap and crown). At night, the movement does not show. At click 2, the `lume`
+  piece fades in: the hour plots and the paint on the hour and minute hands,
+  with no hand outlines, as a radium dial looks in the dark.
+- **The lume is in the subject's colour, and the slide sets the subject to the
+  paint's glow** (`style.css`, "THE LUME"). On this slide the paint is the
+  subject, and paint is a substance, which may be a solid fill in a line colour
+  ([`illustrations.md`](../../docs/illustrations.md), "Colour"). Not an
+  oversight: the second would glow as well, but the second and its wash say
+  "look here", and `scenecheck` allows them on a mark's mesh only. The rule is
+  in `style.css`, not in the slide's `<style>`: Slidev scopes that, and
+  `slidePalette` reads the palette from an element with the slide's classes
+  only. Its selector names the palette class too, so `tools/palette.py` measures
+  it in After-Hours.
+- **The lume is overlays.** Each piece of it has the heights of the solid that
+  it lies on (the chapter ring, a hand), as the Gears slide's span has
+  (`lumeMeshes` in `watch/generate.ts`). Not an oversight: a solid of its own
+  would stack on the hand, and lift the minute hand and the pivot on every
+  slide. The paint on a hand is a lozenge inside the hand, so the hand's outline
+  never covers it; an hour plot is a baton over the hour mark, which it hides.
+- **The mechanism rests** (`watchAtRest: true`): no part that moves shows, so
+  the article's figures are still and need no pause button.
 
 ## Balance rim motion
 
-Four radial screws make the rim's swing visible on the cover and the Balance Wheel slide.
-Their heads point outward from the rim and turn with the balance group.
-Each head has a slot on its outward face.
-The rim, arms, and hub retain their continuous outline.
+Four radial screws make the rim's swing visible on the cover and the Balance
+Wheel slide. Their heads point outward from the rim and turn with the balance
+group. Each head has a slot on its outward face. The rim, arms, and hub retain
+their continuous outline.
 
-`BALANCE_SCREWS` in `watch/generate.ts` holds the count, dimensions, and angular phase.
-`balanceScrewMeshes` centres them on the rim's assigned height.
-The screws use the subject's outline and pale face colours.
-Their line widths stay fixed on the screen as the view zooms.
+`BALANCE_SCREWS` in `watch/generate.ts` holds the count, dimensions, and angular
+phase. `balanceScrewMeshes` centres them on the rim's assigned height. The
+screws use the subject's outline and pale face colours. Their line widths stay
+fixed on the screen as the view zooms.
 
 The screws belong to the `balance wheel` piece, so they flash and fade with it.
-On the Hairspring slide, they fade with the balance, so only the spring, collet, and stud remain.
-On the Balance Wheel slide, they fade in with the wheel.
-The camera target, zoom, and mechanism timing remain unchanged.
+On the Hairspring slide, they fade with the balance, so only the spring, collet,
+and stud remain. On the Balance Wheel slide, they fade in with the wheel. The
+camera target, zoom, and mechanism timing remain unchanged.
 
 ## How a slide shows the watch
 
-A slide names what it shows, and the layer moves the watch there from what is
-on the screen ([`navigation.md`](../../docs/navigation.md)). A new slide needs
-no code: its frontmatter names the pieces, and the view and the move follow
-from them. The Hairspring slide is the example:
+A slide names what it shows, and the layer moves the watch there from what is on
+the screen ([`navigation.md`](../../docs/navigation.md)). A new slide needs no
+code: its frontmatter names the pieces, and the view and the move follow from
+them. The Hairspring slide is the example:
 
 ```yaml
 art: [hairspring, collet, stud] # the pieces shown; the rest fades out
@@ -1205,12 +1196,11 @@ clicks: 3
 ### Pieces
 
 Each mesh of the watch belongs to one piece, with a name that a slide uses
-(`Scene.pieces`; each solid names its piece where `watch/generate.ts` draws
-it). `art: all` shows every piece but the marks that only a slide that names
-them shows: the Gears slide's spans, the Gear Train slide's one-step
-wheel and raised strap, the Mainspring slide's props, the motion works
-with the Hour Hand slide's one-step hour wheel, and the lume (`inAll: false`,
-`webgl/scene.ts`).
+(`Scene.pieces`; each solid names its piece where `watch/generate.ts` draws it).
+`art: all` shows every piece but the marks that only a slide that names them
+shows: the Gears slide's spans, the Gear Train slide's one-step wheel and raised
+strap, the Mainspring slide's props, the motion works with the Hour Hand slide's
+one-step hour wheel, and the lume (`inAll: false`, `webgl/scene.ts`).
 
 | Pieces                                                                                | What they are                                                                                                                                        |
 | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1229,47 +1219,47 @@ with the Hour Hand slide's one-step hour wheel, and the lume (`inAll: false`,
 | `case band`, `strap`, `lug`, `crown`                                                  | the case                                                                                                                                             |
 | `lume`                                                                                | the paint on the hands and the hour marks ([The Reading a Watch in the Dark, World War I slide](#the-reading-a-watch-in-the-dark-world-war-i-slide)) |
 
-A new part of the model names its piece when it is drawn (`solids.add`), and
-a slide can show it at once. `watch/deck.test.ts` fails if a slide names a
-piece or a view that does not exist.
+A new part of the model names its piece when it is drawn (`solids.add`), and a
+slide can show it at once. `watch/deck.test.ts` fails if a slide names a piece
+or a view that does not exist.
 
 ### A slide and a click say it the same way
 
 A slide gives the watch's state at click 0. A click changes it from that click
-on, with the same keys, in a block under `artClicks`; a later block changes
-it again. A block holds the keys that say a state (`CLICK_KEYS` in
-`watch/state.ts`; each is in [The keys](#the-keys)), and its step keys: the flash settings, `artLater`,
-`artCut` and `artGoLater`. These are
-about the step into their click (or into the slide, on the slide), so they
-do not carry on to later clicks. `artMoveWith` and `artMoveAlso` are about the step into the slide, so they are on the
-slide only. A value says what is so, not
-what to do: `watchAtRest: true`, not "settle". So a block can repeat what is
-already so, and the layer decides how to get there (the settle waits for the
-end of a swing; a spin waits for the fade).
+on, with the same keys, in a block under `artClicks`; a later block changes it
+again. A block holds the keys that say a state (`CLICK_KEYS` in
+`watch/state.ts`; each is in [The keys](#the-keys)), and its step keys: the
+flash settings, `artLater`, `artCut` and `artGoLater`. These are about the step
+into their click (or into the slide, on the slide), so they do not carry on to
+later clicks. `artMoveWith` and `artMoveAlso` are about the step into the slide,
+so they are on the slide only. A value says what is so, not what to do:
+`watchAtRest: true`, not "settle". So a block can repeat what is already so, and
+the layer decides how to get there (the settle waits for the end of a swing; a
+spin waits for the fade).
 
 ### What the camera frames, and what shows
 
 Two keys say what shows:
 
 - **`art`: what shows.**
-- **`artView`: what the camera frames.** It is a named view, or a list of
-  pieces that the view fits ([Fitted views](#fitted-views)). Without it, the
-  view fits what shows.
+- **`artView`: what the camera frames.** It is a named view, or a list of pieces
+  that the view fits ([Fitted views](#fitted-views)). Without it, the view fits
+  what shows.
 
 **To add pieces without moving the camera, show more pieces and keep the
-frame**, at a click or on a new slide. On the Gears slide, each click shows more or other pieces
-and the slide's `artView` stays the gears. The Balance Wheel slide shows
-more than the Hairspring slide, and both name the view `hairspring`. To show
-fewer without moving the camera, do the same: the Escapement slide frames all
-its pieces while click 1 shows the escape wheel alone.
+frame**, at a click or on a new slide. On the Gears slide, each click shows more
+or other pieces and the slide's `artView` stays the gears. The Balance Wheel
+slide shows more than the Hairspring slide, and both name the view `hairspring`.
+To show fewer without moving the camera, do the same: the Escapement slide
+frames all its pieces while click 1 shows the escape wheel alone.
 
-A list repeats less with YAML anchors and aliases: `art: &gears [...]`
-names the list, and `*gears` uses it again. A list of pieces can hold lists,
-which are flattened, and a piece that is there twice shows once. So
-`[*gears, pallet fork]` is the gears and the fork. An anchor holds only
-within one slide's frontmatter. A list can hold `all`: every piece that
-`art: all` shows. So `[all, hour wheel]` is the whole watch and a mark
-that `all` leaves out (the Recap slide).
+A list repeats less with YAML anchors and aliases: `art: &gears [...]` names the
+list, and `*gears` uses it again. A list of pieces can hold lists, which are
+flattened, and a piece that is there twice shows once. So
+`[*gears, pallet fork]` is the gears and the fork. An anchor holds only within
+one slide's frontmatter. A list can hold `all`: every piece that `art: all`
+shows. So `[all, hour wheel]` is the whole watch and a mark that `all` leaves
+out (the Recap slide).
 
 ```yaml
 art: &gears [fourth wheel, fourth arbor, escape pinion, escape arbor]
@@ -1288,149 +1278,141 @@ band's middle. A tall picture fills the band; a wide one fills `FIT_WIDTH`
 instead. The main focus is on the left, and the callouts use the room on the
 right.
 
-**The picture band** is where the Gears slide's gears show on the screen,
-under the subtitle (`PICTURE_BAND`): 138.44 to 537.53 px, a margin of
-14.47 px above the slide's bottom. The Gears slide set it, and the slides
-after it are drawn to the same height. Its numbers come from the gears'
-earlier fit: their plan in 420 px, halfway between the subtitle's baseline
-(110.7 px, as measured in the browser) and the slide's bottom.
-`watch/deck.test.ts` fails if the Gears slide's view changes. If the theme's
-title or subtitle changes size, measure the baseline again and decide where
-the band goes.
+**The picture band** is where the Gears slide's gears show on the screen, under
+the subtitle (`PICTURE_BAND`): 138.44 to 537.53 px, a margin of 14.47 px above
+the slide's bottom. The Gears slide set it, and the slides after it are drawn to
+the same height. Its numbers come from the gears' earlier fit: their plan in 420
+px, halfway between the subtitle's baseline (110.7 px, as measured in the
+browser) and the slide's bottom. `watch/deck.test.ts` fails if the Gears slide's
+view changes. If the theme's title or subtitle changes size, measure the
+baseline again and decide where the band goes.
 
-**The slide band** (`artBand: slide`) is the slide's whole height, with
-the picture band's bottom margin at the top too: for a picture that may run
-behind the title (the Mainspring slide from click 3, and the Hour Hand
-slide).
+**The slide band** (`artBand: slide`) is the slide's whole height, with the
+picture band's bottom margin at the top too: for a picture that may run behind
+the title (the Mainspring slide from click 3, and the Hour Hand slide).
 
 **A picture that takes less than 60% of the slide's width is centred in the
 slide's left 60%** (`FIT_FOCUS`). A wider picture starts at `FIT_LEFT`. The
 middle is at whichever is further right, so a picture never comes nearer the
-left edge than `FIT_LEFT`, and no width makes it jump. (From 556 to 588 px
-wide, that keeps it 16 px from the edge, a little right of the centre.) The
-view tilts about the pieces' middle, so the middle stays where it is at any
-tilt. A piece's extent is where it reaches at any time: a turning
-part's whole circle, and the spring's reach over a swing.
+left edge than `FIT_LEFT`, and no width makes it jump. (From 556 to 588 px wide,
+that keeps it 16 px from the edge, a little right of the centre.) The view tilts
+about the pieces' middle, so the middle stays where it is at any tilt. A piece's
+extent is where it reaches at any time: a turning part's whole circle, and the
+spring's reach over a swing.
 
-**A slide can set the picture's right edge instead** (`artRight`, in px of
-the slide), when its gap to the text matters more than the rule: the Gears
-slide. The edge is the extent, at the middle of the outline, so the ink
-reaches half the outline's width further. The key is part of what the camera
-frames, so a click that changes it moves the camera. It needs a fitted view:
-with a named view, it stops the deck at load.
+**A slide can set the picture's right edge instead** (`artRight`, in px of the
+slide), when its gap to the text matters more than the rule: the Gears slide.
+The edge is the extent, at the middle of the outline, so the ink reaches half
+the outline's width further. The key is part of what the camera frames, so a
+click that changes it moves the camera. It needs a fitted view: with a named
+view, it stops the deck at load.
 
-**A band's margins are on the screen.** The fit takes each piece's extent
-as the tilted camera shows it, with that piece's own heights: at a tilt, the
-plan is foreshortened, a low part shows lower and a high part higher. So a
-picture fills its band at any tilt, with the same margins as at tilt 0. The
-camera is orthographic (`viewProjection` in `webgl/renderer.ts`), so this is
-exact for each extent. The projection and the tilt's axis are choices of
-look, not limits ([webgl.md](../../docs/webgl.md), "The house style in
-3D"). So every picture at a tilt shows in the same band as
-the Gears slide's gears: a fit of the plan alone left about 29 px under the
-whole movement.
+**A band's margins are on the screen.** The fit takes each piece's extent as the
+tilted camera shows it, with that piece's own heights: at a tilt, the plan is
+foreshortened, a low part shows lower and a high part higher. So a picture fills
+its band at any tilt, with the same margins as at tilt 0. The camera is
+orthographic (`viewProjection` in `webgl/renderer.ts`), so this is exact for
+each extent. The projection and the tilt's axis are choices of look, not limits
+([webgl.md](../../docs/webgl.md), "The house style in 3D"). So every picture at
+a tilt shows in the same band as the Gears slide's gears: a fit of the plan
+alone left about 29 px under the whole movement.
 
-The named views (`cover`, `hairspring`, `crown`, `centred cover`; `views()`
-in `watch/generate.ts`) are for pictures that must match other art: the
-cover's title, the cover in the article's first figure (`centred cover`),
-and the diving board, whose numbers are copied from the hairspring
-view (`art/diving_board.py`). The Recap slide's views (`recap motion
-works`, `recap barrel`, and the rest: `recapViews` in `watch/recap.ts`)
-each frame one touch ([The Recap slide](#the-recap-slide)). Only a named
-view can turn (`artTurn`).
+The named views (`cover`, `hairspring`, `crown`, `centred cover`; `views()` in
+`watch/generate.ts`) are for pictures that must match other art: the cover's
+title, the cover in the article's first figure (`centred cover`), and the diving
+board, whose numbers are copied from the hairspring view
+(`art/diving_board.py`). The Recap slide's views (`recap motion works`,
+`recap barrel`, and the rest: `recapViews` in `watch/recap.ts`) each frame one
+touch ([The Recap slide](#the-recap-slide)). Only a named view can turn
+(`artTurn`).
 
 ### The one rule
 
 Every change of the watch, between clicks or slides, follows one rule
-(`webgl/timeline.ts`). From the shown pieces A to the shown pieces B, with D
-the pieces on the screen while the camera moves:
+(`webgl/timeline.ts`). From the shown pieces A to the shown pieces B, with D the
+pieces on the screen while the camera moves:
 
 1. A becomes D: what is not in D fades out, then what D adds fades in (0.8 s
    each).
-2. The camera moves (1.8 s) and changes its angles, its tilt and its turn
-   at the same time (1.5 s): zooming in, it moves and then changes its
-   angles; otherwise the reverse. With `artMove: together`, it does all
-   at the same time (2.5 s; the Recap slide). The later click of the step
-   says which, in either direction (`stepMove`), so a step back is the step
-   forward, reversed. If D is empty, nothing is on
-   the screen, so the camera jumps. The order is a choice of look, not a
-   limit ([webgl.md](../../docs/webgl.md), "Motion and slides").
-3. D becomes B, as in 1. Of the pieces that fade in, those that the click
-   names in `artLater` fade in after the others.
+2. The camera moves (1.8 s) and changes its angles, its tilt and its turn at the
+   same time (1.5 s): zooming in, it moves and then changes its angles;
+   otherwise the reverse. With `artMove: together`, it does all at the same time
+   (2.5 s; the Recap slide). The later click of the step says which, in either
+   direction (`stepMove`), so a step back is the step forward, reversed. If D is
+   empty, nothing is on the screen, so the camera jumps. The order is a choice
+   of look, not a limit ([webgl.md](../../docs/webgl.md), "Motion and slides").
+3. D becomes B, as in 1. Of the pieces that fade in, those that the click names
+   in `artLater` fade in after the others.
 
-The pieces that the click names in `artCut` do not fade: they go, or come,
-at once, before the others fade (the Mainspring slide's stud). The pieces
-that the click names in `artGoLater` are in D: they stay on the screen
-while the camera moves, and go in step 3 (the Gear Train slide's drive
-arrow).
+The pieces that the click names in `artCut` do not fade: they go, or come, at
+once, before the others fade (the Mainspring slide's stud). The pieces that the
+click names in `artGoLater` are in D: they stay on the screen while the camera
+moves, and go in step 3 (the Gear Train slide's drive arrow).
 
-`artLinger` lists outgoing groups in their fade order.
-First, pieces outside these groups fade out. Each group then pauses for its declared seconds and fades out.
-Later groups remain visible until their turn. The camera waits until all groups have faded out.
-Each pause starts when the preceding fade ends. It applies only to the declared click.
-A jump skips the pause. A new target cancels the remaining pause and starts from the current picture.
+`artLinger` lists outgoing groups in their fade order. First, pieces outside
+these groups fade out. Each group then pauses for its declared seconds and fades
+out. Later groups remain visible until their turn. The camera waits until all
+groups have faded out. Each pause starts when the preceding fade ends. It
+applies only to the declared click. A jump skips the pause. A new target cancels
+the remaining pause and starts from the current picture.
 
-D is the pieces that A and B both show (the default), all the pieces of
-either (`artMoveWith: all`: the opening, which zooms in with the whole
-watch on the screen), or none (`artMoveWith: none`: the Gears slide).
-`artMoveAlso` adds pieces of either slide to D: on the step forward they
-come before the camera moves, and on the step back they go after it (the
-hands, on the step from the Recap slide to the cover's picture).
-`artMoveWith` and `artMoveAlso` are on the later of two slides and apply
-to the step between them in either direction. Without a camera move, A becomes B directly. So the
-Balance Wheel slide's balance fades in alone; on the way to the Escapement
-slide, the camera zooms out with the Balance Wheel slide's picture, and then
-the escapement fades in; going back runs it in reverse.
+D is the pieces that A and B both show (the default), all the pieces of either
+(`artMoveWith: all`: the opening, which zooms in with the whole watch on the
+screen), or none (`artMoveWith: none`: the Gears slide). `artMoveAlso` adds
+pieces of either slide to D: on the step forward they come before the camera
+moves, and on the step back they go after it (the hands, on the step from the
+Recap slide to the cover's picture). `artMoveWith` and `artMoveAlso` are on the
+later of two slides and apply to the step between them in either direction.
+Without a camera move, A becomes B directly. So the Balance Wheel slide's
+balance fades in alone; on the way to the Escapement slide, the camera zooms out
+with the Balance Wheel slide's picture, and then the escapement fades in; going
+back runs it in reverse.
 
-A fade fades its pieces as one picture over the pieces that stay
-(`Frame.fade` in `webgl/scene.ts`). A change during a fade (a fast click)
-first finishes it: in, if the new state shows every fading piece, else out.
-A camera move goes on from where it is. The navigation check waits for each
-step to end, so it does not cut a fade short: `webgl/timeline.test.ts` tests
-this.
+A fade fades its pieces as one picture over the pieces that stay (`Frame.fade`
+in `webgl/scene.ts`). A change during a fade (a fast click) first finishes it:
+in, if the new state shows every fading piece, else out. A camera move goes on
+from where it is. The navigation check waits for each step to end, so it does
+not cut a fade short: `webgl/timeline.test.ts` tests this.
 
 **Flashing and zooming must not happen together: the combined motion is too
 visually busy and confusing.** A flash of pieces that are on the screen plays
 first, and the change starts when it ends (the Hairspring slide). With
-`artFlashAfterMove: true`, it plays after the camera and fades finish (the Recap slide).
-A flash of
-pieces that fade in plays when they are in (the Balance Wheel slide).
-`webgl/timeline.ts` holds the flash count and all durations.
+`artFlashAfterMove: true`, it plays after the camera and fades finish (the Recap
+slide). A flash of pieces that fade in plays when they are in (the Balance Wheel
+slide). `webgl/timeline.ts` holds the flash count and all durations.
 
 ### The free spin
 
 A slide can turn the train freely: smoothly and fast, not a tick at a time
-(`watchSpin`: a speed, or `false`). The
-Escapement slide spins the escape wheel alone; the Gears slide spins the
-fourth wheel and the escape pinion.
+(`watchSpin`: a speed, or `false`). The Escapement slide spins the escape wheel
+alone; the Gears slide spins the fourth wheel and the escape pinion.
 
 - **The train has a position of its own, in beats** (`TrainClock` in
   `watch/model.ts`). `Motion` turns every wheel and hand by its own degrees a
   beat times that position. So a spin turns every wheel at its own speed, in
-  mesh, as the teeth say. Normally the position follows the mechanism's
-  ticks, a whole number of teeth ahead: a tooth of the escape wheel is two
-  beats. So after a spin, the stones meet the teeth as they did before it,
-  and every wheel stays in mesh, on that slide and every other.
-- **The clock does not know what shows.** The slide makes sure that nothing
-  that would hold the escape wheel back is on the screen while it spins:
-  `art` leaves the pallet out at each click of the spin.
-  `watch/deck.test.ts` fails if a slide spins the train while the pallet fork
-  shows.
-- **A spin starts when the old picture has faded out** (`FADE_SECONDS` after
-  the click), and speeds up in `SPIN_UP_SECONDS`. While the pallet fades, the
-  wheel does not move, so it never turns through the stones.
-  `watch/train.test.ts` fails if the fade's length changes, on the
-  Escapement slide and on the step into the Gears slide.
-- **A stop keeps the wheel spinning for `FADE_SECONDS`, while the pallet
-  fades back in, and then until the next tooth reaches the pallet.** It stops
-  there, a whole number of teeth ahead of the mechanism, and ticks with it
-  from then on. The stop takes at most the fade, the time of one tooth and
-  one tick. So a spin must be faster than the mechanism (`spinBeats`): a
-  slower wheel's next tooth would never reach the pallet.
-- **The train only goes forward**, as the mechanism's time does: a fast
-  click back during a stop spins on; a stop before the spin has started
-  leaves the wheel where it was. A jump shows a spin at full speed, or the
-  train in step with the mechanism (`watch/train.test.ts`).
+  mesh, as the teeth say. Normally the position follows the mechanism's ticks, a
+  whole number of teeth ahead: a tooth of the escape wheel is two beats. So
+  after a spin, the stones meet the teeth as they did before it, and every wheel
+  stays in mesh, on that slide and every other.
+- **The clock does not know what shows.** The slide makes sure that nothing that
+  would hold the escape wheel back is on the screen while it spins: `art` leaves
+  the pallet out at each click of the spin. `watch/deck.test.ts` fails if a
+  slide spins the train while the pallet fork shows.
+- **A spin starts when the old picture has faded out** (`FADE_SECONDS` after the
+  click), and speeds up in `SPIN_UP_SECONDS`. While the pallet fades, the wheel
+  does not move, so it never turns through the stones. `watch/train.test.ts`
+  fails if the fade's length changes, on the Escapement slide and on the step
+  into the Gears slide.
+- **A stop keeps the wheel spinning for `FADE_SECONDS`, while the pallet fades
+  back in, and then until the next tooth reaches the pallet.** It stops there, a
+  whole number of teeth ahead of the mechanism, and ticks with it from then on.
+  The stop takes at most the fade, the time of one tooth and one tick. So a spin
+  must be faster than the mechanism (`spinBeats`): a slower wheel's next tooth
+  would never reach the pallet.
+- **The train only goes forward**, as the mechanism's time does: a fast click
+  back during a stop spins on; a stop before the spin has started leaves the
+  wheel where it was. A jump shows a spin at full speed, or the train in step
+  with the mechanism (`watch/train.test.ts`).
 - **Not an oversight: one model, not a second wheel.** A second wheel that
   always spins would need every view to hide it, and a cross-fade between two
   wheels at one place, which the timeline does not have and which flickers in
@@ -1438,31 +1420,30 @@ fourth wheel and the escape pinion.
 
 ### Dimmed pieces
 
-A slide can dim pieces, to keep the eye on the others (`artDim`: the Hour
-Hand slide). A dimmed piece's colours are mixed toward the paper:
-$0.35 \times \text{colour} + 0.65 \times \text{paper}$ (`WATCH_DIM` in
-`watch/state.ts`), as the "Before clocks" slide's dimmed cards are at
-opacity 0.35. A part of the picture is more like a card than a line of text,
-which dims halfway (`--text-dimmed`;
-[slide-patterns.md](slide-patterns.md#text-dims)).
+A slide can dim pieces, to keep the eye on the others (`artDim`: the Hour Hand
+slide). A dimmed piece's colours are mixed toward the paper: $0.35 \times
+\text{colour} + 0.65 \times \text{paper}$ (`WATCH_DIM` in `watch/state.ts`), as
+the "Before clocks" slide's dimmed cards are at opacity 0.35. A part of the
+picture is more like a card than a line of text, which dims halfway
+(`--text-dimmed`; [slide-patterns.md](slide-patterns.md#text-dims)).
 
-- **A dim is not an opacity.** A dimmed part still hides what is under it,
-  and shows none of its own hidden lines (`Frame.dim` in `webgl/scene.ts`).
-  So a dimmed part above a bright one covers it, as the Hour Hand slide's
-  barrel covers a few of the centre wheel's teeth.
-- **It eases in `DIM_SECONDS`**, after the camera moves and the old pieces
-  fade out, before the new ones fade in ([The one rule](#the-one-rule)). So a
-  zoom in shows the old picture bright, and then the dim.
+- **A dim is not an opacity.** A dimmed part still hides what is under it, and
+  shows none of its own hidden lines (`Frame.dim` in `webgl/scene.ts`). So a
+  dimmed part above a bright one covers it, as the Hour Hand slide's barrel
+  covers a few of the centre wheel's teeth.
+- **It eases in `DIM_SECONDS`**, after the camera moves and the old pieces fade
+  out, before the new ones fade in ([The one rule](#the-one-rule)). So a zoom in
+  shows the old picture bright, and then the dim.
 - **It carries on to later clicks**, as `art` does, until a click sets
   `artDim: false`.
 
 ### The keys
 
-A key that starts with `art` is the stage's: what `webgl/` does for any live
-art (the pieces, the view, the moves, the fades). A key that starts with
-`watch` is the watch model's own (its motion). Any other key that starts with `art` or `watch` throws
-when the deck loads, with its name (`checkNames` in `watch/state.ts`), so a
-misspelt key cannot do nothing.
+A key that starts with `art` is the stage's: what `webgl/` does for any live art
+(the pieces, the view, the moves, the fades). A key that starts with `watch` is
+the watch model's own (its motion). Any other key that starts with `art` or
+`watch` throws when the deck loads, with its name (`checkNames` in
+`watch/state.ts`), so a misspelt key cannot do nothing.
 
 | Key                                                       | Meaning                                                                                                                                                                                                                                                                                                                                         |
 | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1496,47 +1477,46 @@ misspelt key cannot do nothing.
 | `artLinger: [{pieces: [centre wheel drive], seconds: 1}]` | ordered outgoing groups; each pauses for its declared seconds, then fades out before the next group pauses; the camera waits for all groups; applies only at the declared click                                                                                                                                                                 |
 | `artClicks: {1: {art: […]}}`                              | on the slide only: for a click, the values of the keys that say a state (`CLICK_KEYS`) from that click on, and its flash settings, `artLater`, `artCut`, `artGoLater`, `artLinger` and `watchWind` ([A slide and a click](#a-slide-and-a-click-say-it-the-same-way))                                                                            |
 
-`watch/state.ts` checks each key, and a key of the wrong kind stops the deck
-at load with the key's name.
+`watch/state.ts` checks each key, and a key of the wrong kind stops the deck at
+load with the key's name.
 
 - **A step animates, a jump does not** (`watch/navigation.ts`,
-  [`navigation.md`](../../docs/navigation.md)). A step is one click, or the
-  next or the previous slide. A jump (a reload, a link, the overview) shows
-  the slide's state at once. A step during a move is a jump too: while the
-  stage's change (with its flash and the model's story) or the board's story
-  runs, or less than `BURST_MS` after a press that jumped
-  (`global-bottom.vue`, [`navigation.md`](../../docs/navigation.md), "A press
-  during a move").
-- **The flash plays only on the step forward into the slide or the click
-  that names it.** It points to where the camera goes, or to what fades in.
-  Going back to the cover zooms out with no flash, and so does going back
-  from the Balance Wheel slide to the Hairspring slide. A click that changes
-  nothing else does not cut a flash short.
-- **The settle:** the balance waits for its next extreme (at most half a
-  period, 1 s), then moves to rest in 0.78 s, with no jump in angle, speed or
+  [`navigation.md`](../../docs/navigation.md)). A step is one click, or the next
+  or the previous slide. A jump (a reload, a link, the overview) shows the
+  slide's state at once. A step during a move is a jump too: while the stage's
+  change (with its flash and the model's story) or the board's story runs, or
+  less than `BURST_MS` after a press that jumped (`global-bottom.vue`,
+  [`navigation.md`](../../docs/navigation.md), "A press during a move").
+- **The flash plays only on the step forward into the slide or the click that
+  names it.** It points to where the camera goes, or to what fades in. Going
+  back to the cover zooms out with no flash, and so does going back from the
+  Balance Wheel slide to the Hairspring slide. A click that changes nothing else
+  does not cut a flash short.
+- **The settle:** the balance waits for its next extreme (at most half a period,
+  1 s), then moves to rest in 0.78 s, with no jump in angle, speed or
   acceleration where it starts. The rest of the mechanism stops with it.
-- **The mechanism's time only goes forward.** A resume swings on to the
-  opposite extreme.
-- **Keep text out of the watch's way.** On the Hairspring slide the hairspring is about 105
-  to 445 px across, on the left. Callouts go on the right.
-- **The Mechanical Marvels section title fades as the watch flashes**: the `watch-zoom`
-  transition, between Mechanical Marvels and the Hairspring slide only. The new slide's text comes
-  in after the camera's move, in either direction: `global-bottom.vue` sets
-  `--watch-text-delay` from the stage (`viewEndAt` in `webgl/timeline.ts`).
-  Forward, the text waits for the flash and camera move. Back to Mechanical Marvels,
-  it waits for the fade, tilt, and camera move.
-- **A click's text can wait for the balance to rest.** `global-bottom.vue`
-  sets `--watch-rest-delay` from the model (`untilRest` in `watch/model.ts`)
-  at each change of state: the time until the balance is at rest, or 0 if it
-  is not going to rest.
-- **A click's text can wait for the watch's change to end.**
-  `global-bottom.vue` sets `--watch-end-delay` from the stage (`endAt` in
-  `webgl/stage.ts`) at each change of state: the time until its last
-  fade, camera move, flash or story move ends, or 0 if nothing is still to
-  come.
-- **The first block of `slides.md` is hidden and has no content.**
-  It keeps deck metadata separate from the visible cover. Its `transition`
-  sets the default for all slides. Mechanical Marvels overrides that default.
+- **The mechanism's time only goes forward.** A resume swings on to the opposite
+  extreme.
+- **Keep text out of the watch's way.** On the Hairspring slide the hairspring
+  is about 105 to 445 px across, on the left. Callouts go on the right.
+- **The Mechanical Marvels section title fades as the watch flashes**: the
+  `watch-zoom` transition, between Mechanical Marvels and the Hairspring slide
+  only. The new slide's text comes in after the camera's move, in either
+  direction: `global-bottom.vue` sets `--watch-text-delay` from the stage
+  (`viewEndAt` in `webgl/timeline.ts`). Forward, the text waits for the flash
+  and camera move. Back to Mechanical Marvels, it waits for the fade, tilt, and
+  camera move.
+- **A click's text can wait for the balance to rest.** `global-bottom.vue` sets
+  `--watch-rest-delay` from the model (`untilRest` in `watch/model.ts`) at each
+  change of state: the time until the balance is at rest, or 0 if it is not
+  going to rest.
+- **A click's text can wait for the watch's change to end.** `global-bottom.vue`
+  sets `--watch-end-delay` from the stage (`endAt` in `webgl/stage.ts`) at each
+  change of state: the time until its last fade, camera move, flash or story
+  move ends, or 0 if nothing is still to come.
+- **The first block of `slides.md` is hidden and has no content.** It keeps deck
+  metadata separate from the visible cover. Its `transition` sets the default
+  for all slides. Mechanical Marvels overrides that default.
 - **A click that changes the watch needs a `[click]` line** in the speaker
   notes, as for any click.
 - **The watch's layer paints the paper behind a `art:` slide**, because that
@@ -1548,48 +1528,46 @@ at load with the key's name.
 
 ## The explorer
 
-`pnpm explore` serves a page (`watch/explorer/`) that shows the live watch
-with a camera that you move. Open the address that it prints. Use it to choose a slide's view and tilt before you
-write its frontmatter or a named view.
+`pnpm explore` serves a page (`watch/explorer/`) that shows the live watch with
+a camera that you move. Open the address that it prints. Use it to choose a
+slide's view and tilt before you write its frontmatter or a named view.
 
-- **The keys:** W, A, S and D move the picture, Q and E tilt it, the left
-  and right arrows turn it, and Z and X zoom. With Shift, each is 4 times faster. A drag moves the picture, and the
-  mouse wheel zooms about the pointer. Keys 1 to 5 show or hide the case, the
-  chapter ring, the strap, the motion works and the hands; "Each piece" lists
-  every piece.
-- **The tilt, the turn and the keys' zoom keep what is at the cross in
-  place**: where a fitted view puts the middle of a narrow picture ([Fitted
-  views](#fitted-views)). So a picture that "Fit what shows" frames stays
-  in place while it tilts. The fit is at turn 0, as a slide's is: at a turn,
-  the picture keeps its size, and its box may not fit.
-- **The mechanism runs as in the deck**: the page runs the deck's own
-  model (`WatchModel`), at one of the deck's speed-ups (`watchLapse`), and
-  a change of speed eases as in the deck. The menu lists each speed-up with
-  the slides and clicks that use it.
-- **"Pose" shows a slide at a click as the deck does**: its camera, its
-  pieces, the pieces that it dims, and its motion (`deck-poses.ts` reads
-  `slides.md` and the pages that it imports, in the browser, with Slidev's
-  parser). It offers the watch's poses only: the page draws the watch
-  alone, and the globe's cameras come from its story maps
-  ([globe.md](globe.md)). "Restart" runs the pose's motion again from its
-  start. A change
-  of the speed-up ends the pose's motion, and a change of the pieces ends
-  its dim; a change of the camera ends neither.
-- **The page shows the view that it draws**: the tilt, the turn, and the
-  view's scale, shift and pivot. "Copy the view" copies them as JSON, which a named view
-  (`views()` in `watch/generate.ts`) can take. The address holds the page's
+- **The keys:** W, A, S and D move the picture, Q and E tilt it, the left and
+  right arrows turn it, and Z and X zoom. With Shift, each is 4 times faster. A
+  drag moves the picture, and the mouse wheel zooms about the pointer. Keys 1 to
+  5 show or hide the case, the chapter ring, the strap, the motion works and the
+  hands; "Each piece" lists every piece.
+- **The tilt, the turn and the keys' zoom keep what is at the cross in place**:
+  where a fitted view puts the middle of a narrow picture
+  ([Fitted views](#fitted-views)). So a picture that "Fit what shows" frames
+  stays in place while it tilts. The fit is at turn 0, as a slide's is: at a
+  turn, the picture keeps its size, and its box may not fit.
+- **The mechanism runs as in the deck**: the page runs the deck's own model
+  (`WatchModel`), at one of the deck's speed-ups (`watchLapse`), and a change of
+  speed eases as in the deck. The menu lists each speed-up with the slides and
+  clicks that use it.
+- **"Pose" shows a slide at a click as the deck does**: its camera, its pieces,
+  the pieces that it dims, and its motion (`deck-poses.ts` reads `slides.md` and
+  the pages that it imports, in the browser, with Slidev's parser). It offers
+  the watch's poses only: the page draws the watch alone, and the globe's
+  cameras come from its story maps ([globe.md](globe.md)). "Restart" runs the
+  pose's motion again from its start. A change of the speed-up ends the pose's
+  motion, and a change of the pieces ends its dim; a change of the camera ends
+  neither.
+- **The page shows the view that it draws**: the tilt, the turn, and the view's
+  scale, shift and pivot. "Copy the view" copies them as JSON, which a named
+  view (`views()` in `watch/generate.ts`) can take. The address holds the page's
   state, with the pose whose motion runs and the pose whose dim shows, so a
   reload or a link opens the same picture (`address.ts`).
-- **The guides** are the picture band, the left 60% of the slide and its
-  middle, and `FIT_LEFT`. G shows or hides them.
+- **The guides** are the picture band, the left 60% of the slide and its middle,
+  and `FIT_LEFT`. G shows or hides them.
 
 The page draws with the deck's renderer and model, in Ledger's palette: it
-imports the palette's CSS and puts its class on `<html>`, as a talk's
-palette addon does, and `slidePalette()` reads it. It is not part of the
-deck, but validation checks its code: `pnpm typecheck`, `pnpm lint`, and
-`pnpm test` for the address (`address.test.ts`). Its
-`vite.config.ts` lets the server read the whole repo, because the theme is a
-link out of the talk.
+imports the palette's CSS and puts its class on `<html>`, as a talk's palette
+addon does, and `slidePalette()` reads it. It is not part of the deck, but
+validation checks its code: `pnpm typecheck`, `pnpm lint`, and `pnpm test` for
+the address (`address.test.ts`). Its `vite.config.ts` lets the server read the
+whole repo, because the theme is a link out of the talk.
 
 ## Line widths when the view zooms
 
@@ -1606,8 +1584,8 @@ again, run the contact check in the zoom-line-contacts task.
 
 ## Budgets, as measured
 
-On the speaker's laptop (120 Hz), 2026-09-29, on the real talk
-(the webgl-watch task, `evidence/`):
+On the speaker's laptop (120 Hz), 2026-09-29, on the real talk (the webgl-watch
+task, `evidence/`):
 
 | What                                                    | Chromium   | Firefox                                 |
 | ------------------------------------------------------- | ---------- | --------------------------------------- |
@@ -1618,47 +1596,48 @@ On the speaker's laptop (120 Hz), 2026-09-29, on the real talk
 | Frames over 12.5 ms in the opening (the 120 Hz gate)    | 0          | 2 in a laptop run, 0 in a projector run |
 | WebGL contexts: a slide, the presenter view, the export | 1, 2, 1    | 1, 2, 1                                 |
 
-This timing sample predates the lower oscillator adopted on 2026-10-01.
-The current art's back-row measurements are in [measurements.md](measurements.md).
+This timing sample predates the lower oscillator adopted on 2026-10-01. The
+current art's back-row measurements are in [measurements.md](measurements.md).
 
 ## The diving board
 
-The Hairspring slide ends with the diving board: `components/DivingBoard.vue`, which inlines
-`public/diving-board.svg`. There is one live board for the whole talk, in the
-watch's layer (`global-bottom.vue`), above the canvas. The Hairspring slide's frontmatter
-names its targets, as it names the watch's (below), and the layer moves the
-board from what is on the screen to each target, in either direction
-([`navigation.md`](../../docs/navigation.md)). `art/diving_board.py` writes the SVG: edit the
-script, not the SVG. It is a straight diving board over the edge of a pool,
-which stands for the hairspring without its coils: the talk says why a spring
-swings, and the spiral would distract. Ground on the left, pool on the right.
-The board is over the pool for two thirds of its length.
-The ground, the stand and the pool's walls are faces in the ground's wash
-(warm): lit faces are the wash moved toward the paper, and shaded ones (the
-walls, the stand's side) toward the ground's line. The water is the water's
-wash (blue), solid, with light ripples, and its edge on the walls is the
-water colour. Water and ground are
-material roles of the theme, so a theme cannot swap their colours by
-accident ([theme.md](../../docs/theme.md), "The pairs"). The pool has no near wall, and the ground has no front: both go on in
+The Hairspring slide ends with the diving board: `components/DivingBoard.vue`,
+which inlines `public/diving-board.svg`. There is one live board for the whole
+talk, in the watch's layer (`global-bottom.vue`), above the canvas. The
+Hairspring slide's frontmatter names its targets, as it names the watch's
+(below), and the layer moves the board from what is on the screen to each
+target, in either direction ([`navigation.md`](../../docs/navigation.md)).
+`art/diving_board.py` writes the SVG: edit the script, not the SVG. It is a
+straight diving board over the edge of a pool, which stands for the hairspring
+without its coils: the talk says why a spring swings, and the spiral would
+distract. Ground on the left, pool on the right. The board is over the pool for
+two thirds of its length. The ground, the stand and the pool's walls are faces
+in the ground's wash (warm): lit faces are the wash moved toward the paper, and
+shaded ones (the walls, the stand's side) toward the ground's line. The water is
+the water's wash (blue), solid, with light ripples, and its edge on the walls is
+the water colour. Water and ground are material roles of the theme, so a theme
+cannot swap their colours by accident ([theme.md](../../docs/theme.md), "The
+pairs"). The pool has no near wall, and the ground has no front: both go on in
 front, as if they ran far past the bottom of the slide, and the drawing is
-cropped there (it is 452 px tall, so its bottom is the slide's). The drawing is the
-slide's whole width (980 px, its viewBox starting at x 50, so the drawing's x 0
-is the slide's x -50). The ground and the stand run off the slide's left edge.
+cropped there (it is 452 px tall, so its bottom is the slide's). The drawing is
+the slide's whole width (980 px, its viewBox starting at x 50, so the drawing's
+x 0 is the slide's x -50). The ground and the stand run off the slide's left
+edge.
 
-**The pool and the ground end at a sharp vertical cut.**
-`pool_right` in `art/diving_board.py` sets the endpoint.
-A rectangular SVG clip cuts the pool, ground, and stand at that endpoint.
-It adds no wall or outline. The straight edge keeps the drawing separate from the text.
-The [pool-edge task](../tasks/2026-10-03-pool-edge/PLAN.md) holds the earlier comparisons and measurements.
+**The pool and the ground end at a sharp vertical cut.** `pool_right` in
+`art/diving_board.py` sets the endpoint. A rectangular SVG clip cuts the pool,
+ground, and stand at that endpoint. It adds no wall or outline. The straight
+edge keeps the drawing separate from the text. The
+[pool-edge task](../tasks/2026-10-03-pool-edge/PLAN.md) holds the earlier
+comparisons and measurements.
 
-The board ends on the
-hairspring's rest shape, at the hairspring's place on the left (`SLIDE_ORIGIN`
-and `SPRING_CENTRE` in the script). Nothing is hidden by paper (it is not an
-art colour): the ground is clipped round the stand's outline. The component sets `overflow: visible` on the SVG: the curling board rises above
-the drawing's top edge, into the slide title's space, and must not be cropped
-there. Ground and water
-are not the same colour on purpose: a blue ground beside white water read as a
-pool of the wrong colours.
+The board ends on the hairspring's rest shape, at the hairspring's place on the
+left (`SLIDE_ORIGIN` and `SPRING_CENTRE` in the script). Nothing is hidden by
+paper (it is not an art colour): the ground is clipped round the stand's
+outline. The component sets `overflow: visible` on the SVG: the curling board
+rises above the drawing's top edge, into the slide title's space, and must not
+be cropped there. Ground and water are not the same colour on purpose: a blue
+ground beside white water read as a pool of the wrong colours.
 
 ```yaml
 board: 1 # the board and the rest shape fade in; the board bends, holds, lets go and swings at 1 Hz
@@ -1674,119 +1653,122 @@ watch's: each is a click number, in this order.
 | 2     | `boardCurl: 2` fades the pool and the stand, and the board winds into the spiral. Then the board fades out, the watch fades in, and the sentence is edited |
 | 3     | `watchAtRest: false`: the balance starts to swing again                                                                                                    |
 
-**The board covers the watch while its picture shows.** The picture (the
-board, the pool and the stand) shows from the board's click until the board's
-clock passes the end of the curl (`pictureShown` in `watch/board.ts`). The
-board's component emits `cover`, and the layer under it hides the watch:
+**The board covers the watch while its picture shows.** The picture (the board,
+the pool and the stand) shows from the board's click until the board's clock
+passes the end of the curl (`pictureShown` in `watch/board.ts`). The board's
+component emits `cover`, and the layer under it hides the watch:
 `global-bottom.vue` fades the canvas out and stops the stage, and
 `slide-bottom.vue` hides the still. It also emits `busy` while its story (a
 bend, a curl or an uncurl) runs: a press then jumps.
 
 **A hidden watch goes to its target at once.** When the canvas has faded out
 (its 0.3 s fade, with a margin: 400 ms), the stage jumps to the last state that
-it was given, and stops. If the watch's state changes while the canvas fades
-out or is hidden, the stage first makes that jump, and then moves to the new
-state as usual. So the watch comes back in the state of its click, however
-fast the clicks came: a camera move from the cover that the board covers at
-click 1 ends under the board, and the Balance Wheel slide's fade starts from the Hairspring slide's view.
-A move that nobody sees has no reason to go on. So the hand-off needs no click and no key: it
-happens when the curl ends, which only the board's clock knows (the curl waits
-for the next bottom of the swing). Going back, the clock crosses the same time
-in the reverse order: the edit is undone, the board fades in over the
-hairspring, and the board uncurls. The hand-off runs with the edit: it fades two
-pictures of the same shape, so it moves nothing. Why:
+it was given, and stops. If the watch's state changes while the canvas fades out
+or is hidden, the stage first makes that jump, and then moves to the new state
+as usual. So the watch comes back in the state of its click, however fast the
+clicks came: a camera move from the cover that the board covers at click 1 ends
+under the board, and the Balance Wheel slide's fade starts from the Hairspring
+slide's view. A move that nobody sees has no reason to go on. So the hand-off
+needs no click and no key: it happens when the curl ends, which only the board's
+clock knows (the curl waits for the next bottom of the swing). Going back, the
+clock crosses the same time in the reverse order: the edit is undone, the board
+fades in over the hairspring, and the board uncurls. The hand-off runs with the
+edit: it fades two pictures of the same shape, so it moves nothing. Why:
 [`2026-10-04-board-handoff`](../tasks/2026-10-04-board-handoff/PLAN.md).
 
-The callout appears with the board at click 1: a leader and the sentence
-"Bend it away / from straight, / it pushes back", in ink. After the curl, on
-the board's clock, the sentence is edited in the accent, in reading order:
-"Bend" is struck out and "Wind" written above it, then "straight" and "rest".
-It then reads "Wind it away from rest": the label names the rest shape that the
-dashed outline has become. Each step is a quarter of `Timeline.edit` in
+The callout appears with the board at click 1: a leader and the sentence "Bend
+it away / from straight, / it pushes back", in ink. After the curl, on the
+board's clock, the sentence is edited in the accent, in reading order: "Bend" is
+struck out and "Wind" written above it, then "straight" and "rest". It then
+reads "Wind it away from rest": the label names the rest shape that the dashed
+outline has become. Each step is a quarter of `Timeline.edit` in
 `art/diving_board.py` (`editStep` in `watch/board.ts`).
 
-- **The sentence is HTML in `components/DivingBoard.vue`, not text in the
-  SVG.** All else being equal, use the simplest tool for the job, and HTML is
-  simpler than SVG for text: the browser lays it out, so a strike is its
-  word's width, with no font metrics in the generator. It fades with the
-  leader (`data-layer="rest-callout"`), as text does: in `--text-fade`, and
-  it fades in only after `--text-fade`, when the text that it replaces is gone
-  ([slide-patterns.md](slide-patterns.md#text-fades)). So the Balance Wheel slide's sentence,
-  in the same part of the slide, never shows on top of it.
+- **The sentence is HTML in `components/DivingBoard.vue`, not text in the SVG.**
+  All else being equal, use the simplest tool for the job, and HTML is simpler
+  than SVG for text: the browser lays it out, so a strike is its word's width,
+  with no font metrics in the generator. It fades with the leader
+  (`data-layer="rest-callout"`), as text does: in `--text-fade`, and it fades in
+  only after `--text-fade`, when the text that it replaces is gone
+  ([slide-patterns.md](slide-patterns.md#text-fades)). So the Balance Wheel
+  slide's sentence, in the same part of the slide, never shows on top of it.
 - **The leader points to the line "from straight,".** Its baseline starts at
   `LeaderDesign.label`, which the SVG's root gives the page (`data-label-x`,
   `data-label-y`). The leader joins "straight" to the straight outline, and,
   after the edit, "rest" to the spiral. The root also gives the top of the
-  board's swing (`data-swing-top`): an article's figure of the board is
-  cropped there (`BOARD_SWING_TOP` in `watch/article.ts`, which a test
-  keeps equal to it).
-- **Not an oversight: the lines are 2.1 em apart from the start.** That is
-  room for a written-in word, so the edit moves no line. Lines that spread
-  apart during the curl were judged too much motion.
-- **The edit waits for the curl to end**, so that one thing moves at a time,
-  and the leader never joins "straight" to the spiral for long.
-- 35 px, sentence case, weight 600, left of the column right of the picture.
-  The options for its place, case and timing are in
+  board's swing (`data-swing-top`): an article's figure of the board is cropped
+  there (`BOARD_SWING_TOP` in `watch/article.ts`, which a test keeps equal to
+  it).
+- **Not an oversight: the lines are 2.1 em apart from the start.** That is room
+  for a written-in word, so the edit moves no line. Lines that spread apart
+  during the curl were judged too much motion.
+- **The edit waits for the curl to end**, so that one thing moves at a time, and
+  the leader never joins "straight" to the spiral for long.
+- 35 px, sentence case, weight 600, left of the column right of the picture. The
+  options for its place, case and timing are in
   [`2026-10-04-hairspring-sentence-placement`](../tasks/2026-10-04-hairspring-sentence-placement/PLAN.md).
 
-Dashed, unfilled outlines show the board at zero deflection.
-They stay fixed during the bend, hold, and swing.
-The full 3D outline helps the audience see the straight board's depth.
-At the actual curl start, the ghost becomes one open line along the edge that becomes the viewer-facing ribbon edge.
-Parallel thick dashed edges clutter the shallow view during the curl and on the final spring.
-The single line retains the rest shape with less clutter. This is a deliberate choice, not a missing edge.
-It curls on the board's clock into the spring ribbon's upper edge, closest to the viewer.
+Dashed, unfilled outlines show the board at zero deflection. They stay fixed
+during the bend, hold, and swing. The full 3D outline helps the audience see the
+straight board's depth. At the actual curl start, the ghost becomes one open
+line along the edge that becomes the viewer-facing ribbon edge. Parallel thick
+dashed edges clutter the shallow view during the curl and on the final spring.
+The single line retains the rest shape with less clutter. This is a deliberate
+choice, not a missing edge. It curls on the board's clock into the spring
+ribbon's upper edge, closest to the viewer.
 
-Before the curl, the leader ends near the straight board's right tip.
-At the switch to one edge, optimization starts at that edge's closest point to the elbow.
-The generator then selects a path across the entire curl with dynamic programming.
-It integrates leader length, bend angle, and squared endpoint velocity perpendicular to the final segment.
-Each step uses the physical frame duration and the midpoint segment direction.
-Contacts lie on the exact cubic edge, sampled by rays from the elbow.
-The selected path is globally minimal on that sampled contact graph.
-The weights favor lower perpendicular speed and allow longer lines.
-Motion along the leader has no movement penalty.
-Stronger movement weighting can therefore increase rapid movement along the line.
-The [weight-tuning task](../tasks/2026-10-04-leader-path-comparison/weight-tuning/README.md) compares this tradeoff.
-`LeaderDesign` in `art/diving_board.py` holds the weights, angular sampling, and stroke width.
-The [quarter-bend task](../tasks/2026-10-04-leader-path-comparison/selection-and-layering/quarter-bend/README.md) records the selected bend coefficient.
-The sentence stays on the right.
+Before the curl, the leader ends near the straight board's right tip. At the
+switch to one edge, optimization starts at that edge's closest point to the
+elbow. The generator then selects a path across the entire curl with dynamic
+programming. It integrates leader length, bend angle, and squared endpoint
+velocity perpendicular to the final segment. Each step uses the physical frame
+duration and the midpoint segment direction. Contacts lie on the exact cubic
+edge, sampled by rays from the elbow. The selected path is globally minimal on
+that sampled contact graph. The weights favor lower perpendicular speed and
+allow longer lines. Motion along the leader has no movement penalty. Stronger
+movement weighting can therefore increase rapid movement along the line. The
+[weight-tuning task](../tasks/2026-10-04-leader-path-comparison/weight-tuning/README.md)
+compares this tradeoff. `LeaderDesign` in `art/diving_board.py` holds the
+weights, angular sampling, and stroke width. The
+[quarter-bend task](../tasks/2026-10-04-leader-path-comparison/selection-and-layering/quarter-bend/README.md)
+records the selected bend coefficient. The sentence stays on the right.
 
-When the curl ends, the rest shape stays while the moving board fades out.
-The ghost does not change during the crossfade because the two rest outlines match.
-The real spring swings against this fixed reference at click 3.
-The component stops its frame loop when the clock holds still.
-A jump to click 2 or 3 (a reload, a link) shows the completed rest spring at once.
-The ghost fades out when the audience leaves the Hairspring slide, with the balance's fade on the Balance Wheel slide.
-The generator writes its paths, leader, and curl duration; do not edit the SVG by hand.
+When the curl ends, the rest shape stays while the moving board fades out. The
+ghost does not change during the crossfade because the two rest outlines match.
+The real spring swings against this fixed reference at click 3. The component
+stops its frame loop when the clock holds still. A jump to click 2 or 3 (a
+reload, a link) shows the completed rest spring at once. The ghost fades out
+when the audience leaves the Hairspring slide, with the balance's fade on the
+Balance Wheel slide. The generator writes its paths, leader, and curl duration;
+do not edit the SVG by hand.
 
-The SVG draws the rest outline and callout after the board.
-The dashed reference therefore stays above the board during bending and curling.
-The board's layer is above the canvas, so the reference also stays above the live hairspring.
-The slide's text paints above both: the curling board rises behind the title.
-The Hairspring slide is see-through at every click, also while the watch hides, because it has a board (`slide-bottom.vue`'s marker).
-The crossfade changes the pieces below the reference; its stacking order stays fixed.
-The component selects visible layers with `data-layer` attributes.
-`uv run art/diving_board.py` writes the SVG; its `--check` verifies it.
-Run `uv run art/test_leader_path.py` for the mathematical path checks.
-`pnpm test` runs these checks with the TypeScript tests.
-The canonical validator runs both through this script.
+The SVG draws the rest outline and callout after the board. The dashed reference
+therefore stays above the board during bending and curling. The board's layer is
+above the canvas, so the reference also stays above the live hairspring. The
+slide's text paints above both: the curling board rises behind the title. The
+Hairspring slide is see-through at every click, also while the watch hides,
+because it has a board (`slide-bottom.vue`'s marker). The crossfade changes the
+pieces below the reference; its stacking order stays fixed. The component
+selects visible layers with `data-layer` attributes.
+`uv run art/diving_board.py` writes the SVG; its `--check` verifies it. Run
+`uv run art/test_leader_path.py` for the mathematical path checks. `pnpm test`
+runs these checks with the TypeScript tests. The canonical validator runs both
+through this script.
 
 A click back from 2 uncurls the board: the curl plays backwards, as long as it
 took, to the bottom of the swing, and the swing goes on. The pool and the stand
 fade in at once. A click back from 1 fades the board out in its pose; the next
 click 1 bends it from 0 again. `BoardClock` in `watch/board.ts` holds these
-moves, and `watch/board.test.ts` tests them.
-The balance settles at click 2 (`watchAtRest: true`), while the board covers the
-watch. The watch is out of sight, so the stage puts the balance at rest at
-once (below), and the hairspring is at rest when it appears. At click 3 the clock's `resume` starts it: the cubic from rest to the
-opposite extreme, which is the settle mirrored, so there is no jump in angle,
-speed or acceleration where it meets the free swing. A click back from 3 to 2
-settles it again. The board's end and the hairspring at rest are the same
-shape: laid over each other (a screenshot of the Hairspring slide at click 2 after the
-curl, and the board's last frame) they agree to about a pixel, except for the
-real spring's stud and collet.
-The swing never damps, on purpose.
+moves, and `watch/board.test.ts` tests them. The balance settles at click 2
+(`watchAtRest: true`), while the board covers the watch. The watch is out of
+sight, so the stage puts the balance at rest at once (below), and the hairspring
+is at rest when it appears. At click 3 the clock's `resume` starts it: the cubic
+from rest to the opposite extreme, which is the settle mirrored, so there is no
+jump in angle, speed or acceleration where it meets the free swing. A click back
+from 3 to 2 settles it again. The board's end and the hairspring at rest are the
+same shape: laid over each other (a screenshot of the Hairspring slide at click
+2 after the curl, and the board's last frame) they agree to about a pixel,
+except for the real spring's stud and collet. The swing never damps, on purpose.
 
 - **The component runs the clock, not the SVG.** A self-playing `<img>` cannot
   start on a click or play backwards on a click back.
@@ -1798,37 +1780,39 @@ The swing never damps, on purpose.
   ([`2026-10-04-backward-navigation`](../tasks/2026-10-04-backward-navigation/PLAN.md)).
 - **The curl waits for the bottom of the swing**, where the board is still, so
   it has no jump in position or speed (up to one period, 1 s, after the click).
-  The pool and the stand fade at once, through a class on the SVG root and a
-  CSS transition in the file. While it waits, the component keeps the SVG's
-  time inside the swing's one cycle, so the jump to the curl is between two
-  equal poses. The times are the root's `data-` attributes (`swing-start`,
+  The pool and the stand fade at once, through a class on the SVG root and a CSS
+  transition in the file. While it waits, the component keeps the SVG's time
+  inside the swing's one cycle, so the jump to the curl is between two equal
+  poses. The times are the root's `data-` attributes (`swing-start`,
   `swing-period`, `curl-start`, `curl-duration`, `edit-duration`). The edit
   comes after the curl: a click back undoes it first, then uncurls.
 - **The end of the curl is the hairspring at rest** (swing 0, the middle of its
-  swing), at the hairspring's place and size on the Hairspring slide, with the view's tilt.
-  Its numbers are copied from `watch/model.ts` and `watch/generate.ts` into
-  `art/diving_board.py`: change them there when the spring or its view changes.
-  The spring is a ribbon (a wall 8 units high), and the tilt shows it as two
-  copies of its curve, one a little above the other, joined by a vertical line
-  at each end. The board's near edge becomes the ribbon's top edge, the one
-  nearer the viewer, and its far edge (the plank's width, going back) becomes
-  the bottom edge (the ribbon's height, going down). The plank turns edge-on to
-  the view and opens again: no edge changes sides. The thickness under the
-  near edge shrinks to nothing. The ribbon's height and the pivot are copied
-  from `springHeights` and the hairspring view (`RIBBON_BOTTOM` and
-  `RIBBON_TOP` in the script: 6.1 px below the spring's centre line and 6.1 px
-  above it; `watch/generate.test.ts` fails if the heights or the pivot change). The curl mixes each segment's angle and length between
+  swing), at the hairspring's place and size on the Hairspring slide, with the
+  view's tilt. Its numbers are copied from `watch/model.ts` and
+  `watch/generate.ts` into `art/diving_board.py`: change them there when the
+  spring or its view changes. The spring is a ribbon (a wall 8 units high), and
+  the tilt shows it as two copies of its curve, one a little above the other,
+  joined by a vertical line at each end. The board's near edge becomes the
+  ribbon's top edge, the one nearer the viewer, and its far edge (the plank's
+  width, going back) becomes the bottom edge (the ribbon's height, going down).
+  The plank turns edge-on to the view and opens again: no edge changes sides.
+  The thickness under the near edge shrinks to nothing. The ribbon's height and
+  the pivot are copied from `springHeights` and the hairspring view
+  (`RIBBON_BOTTOM` and `RIBBON_TOP` in the script: 6.1 px below the spring's
+  centre line and 6.1 px above it; `watch/generate.test.ts` fails if the heights
+  or the pivot change). The curl mixes each segment's angle and length between
   the bent board and the spiral, not each point's position: the free end turns
   round and round, like a stiff strip winding up, with no kink and no crossing.
   (A mix of positions folded and crossed.) Every edge is a cubic curve through
   sample points, not a line of segments, so no corner shows: the curl has 40
-  points, within 0.06 px of the spring (`smooth_data` in `art/diving_board.py`). The segments grow, late, because the
-  spiral is five times longer than the board.
-- **Not an oversight: the SVG is sampled** (30 frames a
-  second of a path), from the first vibration mode of a fixed-end beam at
-  constant length. The rest outline adds samples for the curl only.
-- **`art/diving_board.py --check`** fails if the SVG on disk differs. `pnpm
-art:generated` runs it with the `--check` of `watch_design.py` and
+  points, within 0.06 px of the spring (`smooth_data` in `art/diving_board.py`).
+  The segments grow, late, because the spiral is five times longer than the
+  board.
+- **Not an oversight: the SVG is sampled** (30 frames a second of a path), from
+  the first vibration mode of a fixed-end beam at constant length. The rest
+  outline adds samples for the curl only.
+- **`art/diving_board.py --check`** fails if the SVG on disk differs.
+  `pnpm art:generated` runs it with the `--check` of `watch_design.py` and
   `favicon.py`, and `validate.py` runs that script: a change to the theme or to
   a generator fails until the file is written again.
 - **The SVG takes its colours from the theme** through namespaced classes
@@ -1839,64 +1823,63 @@ art:generated` runs it with the `--check` of `watch_design.py` and
   own), and the PDF has a page for each click (`pnpm export`).
   `pnpm art:print DECK` compares each page's state with the live slide's. It
   runs in Chromium; `--browser firefox` and `--browser webkit` (Playwright's
-  WebKit, not Safari itself) pass too, as of 2026-10-23.
-  Why: [`tasks/2026-10-03-narrated-export/`](../../tasks/2026-10-03-narrated-export/PLAN.md),
+  WebKit, not Safari itself) pass too, as of 2026-10-23. Why:
+  [`tasks/2026-10-03-narrated-export/`](../../tasks/2026-10-03-narrated-export/PLAN.md),
   "The watches talk: what the still forms need".
-- **A printed page draws one still.** A page of one slide
-  (`/N?print=clicks`, what `slidev export --format png` and `art:print` open)
-  mounts every slide but shows only its own, and `slide-bottom.vue` draws the
-  still of that one only. It drew all eight before, and without a GPU a page
-  loaded 2 to 2.5 times slower. Each page of the PDF has a nav of its own, so
-  every page still draws its still: the PDF's 42 pages of watch slides were
-  pixel-identical before and after (2026-10-10).
+- **A printed page draws one still.** A page of one slide (`/N?print=clicks`,
+  what `slidev export --format png` and `art:print` open) mounts every slide but
+  shows only its own, and `slide-bottom.vue` draws the still of that one only.
+  It drew all eight before, and without a GPU a page loaded 2 to 2.5 times
+  slower. Each page of the PDF has a nav of its own, so every page still draws
+  its still: the PDF's 42 pages of watch slides were pixel-identical before and
+  after (2026-10-10).
 - **The board is posed in print.** A page that does not run the clock (print,
   export, the overview) sets the SVG's time to the pose of its click
-  (`boardPoseTime` in `watch/board.ts`; the posed board is `slide-bottom.vue`'s): bent, at the bottom of the swing, at click 1, and half
+  (`boardPoseTime` in `watch/board.ts`; the posed board is
+  `slide-bottom.vue`'s): bent, at the bottom of the swing, at click 1, and half
   way through the curl at click 2 (`CURL_SHOWN`), with the sentence not yet
-  edited, and the board covers the still. Half way, not the end: the end is
-  the hairspring at rest, the same picture as click 3's. At click 3, after the
+  edited, and the board covers the still. Half way, not the end: the end is the
+  hairspring at rest, the same picture as click 3's. At click 3, after the
   curl's click (`curlsHere`), the pose is the end of the edit: the curled
-  outline, the edited sentence, and the still. Print mode never
-  runs the clock, so the pose does not drift. `art:print` checks the board too:
-  its classes against the live slide's, and its clock against the pose.
-  The check waits for loaded and posed layers, and for decoded still images.
-  It captures the live curl click before the story ends, then checks the later completed pose.
-  Page readiness does not depend on agreement between live and printed states.
-  The
+  outline, the edited sentence, and the still. Print mode never runs the clock,
+  so the pose does not drift. `art:print` checks the board too: its classes
+  against the live slide's, and its clock against the pose. The check waits for
+  loaded and posed layers, and for decoded still images. It captures the live
+  curl click before the story ends, then checks the later completed pose. Page
+  readiness does not depend on agreement between live and printed states. The
   component's `data-waitfor` makes `slidev export` wait until the SVG is posed.
 
 ## Theme colours in private browsing
 
-`watch/palette.ts` resolves each theme colour through computed CSS style.
-It uses relative CSS colour syntax to obtain sRGB channels, then converts them
-to the renderer's byte values. It rejects invalid and transparent colours.
+`watch/palette.ts` resolves each theme colour through computed CSS style. It
+uses relative CSS colour syntax to obtain sRGB channels, then converts them to
+the renderer's byte values. It rejects invalid and transparent colours.
 
 Do not use canvas pixel reads for this conversion. Safari's fingerprinting
 protection can change their colour and alpha values. This can stop the deck
 before it draws the first slide. Full validation blocks these reads in each
-supported browser engine. `pnpm art:privacy DECK` checks the cover and a
-paused article voyage. It checks that the live watch
-still starts in each engine. See [browser support](../../docs/talks.md#browser-support)
-for the requirements and test limits.
+supported browser engine. `pnpm art:privacy DECK` checks the cover and a paused
+article voyage. It checks that the live watch still starts in each engine. See
+[browser support](../../docs/talks.md#browser-support) for the requirements and
+test limits.
 
 ## Theme colours in older browsers
 
 `slidePalette` also copies the theme's `--palette-*` variables to the layers
 outside a slide. It takes their names from the page's style sheets
-(`declaredRoles`), and their values from the computed style. It does not
-list the computed style's properties: Chrome before about version 142 lists
-no custom property there, so every figure and slide drew nothing, with an
-error. The Android emulator's Chrome 130 found this; Playwright's browsers
-are too new to (`../../docs/talks.md`, "Browser support").
+(`declaredRoles`), and their values from the computed style. It does not list
+the computed style's properties: Chrome before about version 142 lists no custom
+property there, so every figure and slide drew nothing, with an error. The
+Android emulator's Chrome 130 found this; Playwright's browsers are too new to
+(`../../docs/talks.md`, "Browser support").
 
 ## The browser-tab icon
 
-`art/favicon.py` owns the icon. Edit its pixel maps and run the script.
-It draws each pixel instead of scaling down the cover.
-Its `--check` fails if the file on disk differs.
-`index.html` links it as `/favicon.ico`. A build puts the deck's base before
-that path, because the file is in `public/`, so it loads on GitHub Pages too.
-Do not use `%BASE_URL%`: the dev server sends `index.html` without Vite's
-changes, so the browser asks for `/%BASE_URL%favicon.ico`. The headmatter's
-`favicon: false` stops Slidev's own link: Slidev writes its `favicon` path
-without the base.
+`art/favicon.py` owns the icon. Edit its pixel maps and run the script. It draws
+each pixel instead of scaling down the cover. Its `--check` fails if the file on
+disk differs. `index.html` links it as `/favicon.ico`. A build puts the deck's
+base before that path, because the file is in `public/`, so it loads on GitHub
+Pages too. Do not use `%BASE_URL%`: the dev server sends `index.html` without
+Vite's changes, so the browser asks for `/%BASE_URL%favicon.ico`. The
+headmatter's `favicon: false` stops Slidev's own link: Slidev writes its
+`favicon` path without the base.

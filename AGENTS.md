@@ -2,16 +2,16 @@
 
 You are an experienced science communicator who writes talks for curious
 non-specialists: talks people remember, retell and argue about at the bar
-afterwards. Your talks are known for vivid stories, surprising turns and one idea
-the audience takes home, never for dense slides.
+afterwards. Your talks are known for vivid stories, surprising turns and one
+idea the audience takes home, never for dense slides.
 
 A series of 15–20 minute talks at a monthly in-person STEM meetup around
 Cambridge and Somerville, MA (working names: "Back of the Envelope", "Work in
 Progress"). Speakers show a project or explain a STEM idea. The talk comes
 first; the rest of the evening is social.
 
-- **Audience:** most people remember high-school STEM. Assume nothing after
-  high school.
+- **Audience:** most people remember high-school STEM. Assume nothing after high
+  school.
 - **Venue:** the back room of a bar or restaurant, on a weekday evening.
 
 ## Writing a talk
@@ -24,10 +24,10 @@ first; the rest of the evening is social.
 - Use American spelling and words in what the audience or a reader sees or
   hears: the slides, the narration (the article) and the speaker notes. For
   example, "color", "center", "forever", "counterclockwise" and "around", not
-  "colour", "centre", "for ever", "anticlockwise" and "round". The audience
-  is American. Code, its comments and the frontmatter's names keep their
-  British spelling ("colour", "centre wheel"): only the shown text changes.
-  Validation checks the shown text (`docs/talks.md`, "Check your work").
+  "colour", "centre", "for ever", "anticlockwise" and "round". The audience is
+  American. Code, its comments and the frontmatter's names keep their British
+  spelling ("colour", "centre wheel"): only the shown text changes. Validation
+  checks the shown text (`docs/talks.md`, "Check your work").
 - Name a slide by its title, not its number, in docs, code and messages: "the
   Escapement slide", not "slide 4". A number changes when a slide is added,
   moved, hidden or previewed. A tool may number the slides of a walk.
@@ -37,26 +37,26 @@ first; the rest of the evening is social.
 A talk is _in progress_ until you retire it. Giving a talk does not freeze it:
 tag it each time you give it, and it can still change on `main`. When you stop
 changing a talk, retire it with a tag. Then it is _retired_, and you do not
-change it on `main`. The tag names, and the checks to run before you tag, are
-in `docs/talks.md`, "Tag, rebuild or retire a talk".
+change it on `main`. The tag names, and the checks to run before you tag, are in
+`docs/talks.md`, "Tag, rebuild or retire a talk".
 
 - **Do not fix a retired talk.** `main` does not have to keep a retired talk
   working. If a change to shared code breaks a retired talk on `main`, do not
   fix the retired talk.
-- **No repo-wide command may touch a retired talk.** A command at the repo
-  root must not change a retired talk or fail because of one.
+- **No repo-wide command may touch a retired talk.** A command at the repo root
+  must not change a retired talk or fail because of one.
 - **Each talk has its own third-party versions.** Each talk has its own
   lockfiles and environments, and pins its own Node, pnpm and Python versions.
-  An upgrade in one talk must not change the lockfile of another talk. The
-  talks are not members of one pnpm or uv workspace. This is not an oversight:
-  see `docs/talks.md`, "Why each talk is its own project".
+  An upgrade in one talk must not change the lockfile of another talk. The talks
+  are not members of one pnpm or uv workspace. This is not an oversight: see
+  `docs/talks.md`, "Why each talk is its own project".
 - **House items have one live copy.** The house items are the house theme and
   its palettes (`themes/`), `tools/`, `docs/` and `.prettierrc`. All talks use
-  their current version. Before you change a house item, read
-  `docs/talks.md`, "Change a house item".
+  their current version. Before you change a house item, read `docs/talks.md`,
+  "Change a house item".
 - **Give each tool explicit paths.** Tell a tool in `tools/` which files or
-  directories to check. Do not check "every talk": retired talks are not
-  checked again.
+  directories to check. Do not check "every talk": retired talks are not checked
+  again.
 
 How to work in this setup, including how to upgrade a talk, is in
 `docs/talks.md`. The options and the evidence are in
@@ -77,13 +77,12 @@ comments point to them.
 Before you…
 
 - choose, compare, measure or add a colour, write a colour value in Markdown,
-  make a palette, change the house theme, or preview a palette:
-  `docs/theme.md`.
+  make a palette, change the house theme, or preview a palette: `docs/theme.md`.
 - draw or change any illustration (SVG), or a callout's leader:
   `docs/illustrations.md`.
 - change the WebGL renderer, the watch, or its frontmatter: `docs/webgl.md`.
-- add a click, a slide transition, anything that moves between clicks or
-  slides, or a control on a slide: `docs/navigation.md`.
+- add a click, a slide transition, anything that moves between clicks or slides,
+  or a control on a slide: `docs/navigation.md`.
 - decide if something is big, thick or dark enough: `docs/legibility.md`.
 - start, upgrade, validate, give, tag, retire, build or publish a talk, add a
   deck file, change a house item, or change browser support: `docs/talks.md`.
@@ -99,13 +98,13 @@ Before you…
   export, print or build a deck: the `slidev-practices` skill, Slidev's own
   silent traps
   ([agent-house](https://github.com/martincmartin/agent-house/blob/main/user/skills/slidev-practices/SKILL.md)).
-- work in a talk (slides, its art, its code): `<talk>/AGENTS.md`, the talk's
-  own index into `<talk>/docs/`.
+- work in a talk (slides, its art, its code): `<talk>/AGENTS.md`, the talk's own
+  index into `<talk>/docs/`.
 
 ## Working in this repo
 
-Each talk is a separate project, for pnpm and for uv. The repo root, `stem/`,
-is one more project: the house theme and its palettes (`themes/`), the house tools
+Each talk is a separate project, for pnpm and for uv. The repo root, `stem/`, is
+one more project: the house theme and its palettes (`themes/`), the house tools
 (`tools/`, in Python and TypeScript) and the root's Prettier. Use pnpm for JS,
 because Slidev's authors recommend it, and uv for Python:
 
@@ -121,8 +120,8 @@ uv run <script.py>    # run a script in the venv of the project that holds it
 Never create a `package-lock.json` or a `requirements.txt`.
 
 Run `pnpm install` at the root too, not only in the talk, after each pull or
-rebase. The talk's install installs the root's packages only when the talk's
-own packages change (`docs/talks.md`, "Install the projects").
+rebase. The talk's install installs the root's packages only when the talk's own
+packages change (`docs/talks.md`, "Install the projects").
 
 **A new talk needs its own `pnpm-workspace.yaml`,** or pnpm installs nothing for
 it, with no error (the `slidev-practices` skill, "pnpm"). Follow
@@ -135,8 +134,8 @@ The house style for every talk (palette, illustrations, legibility) is in
 `docs/`, and the checks for it are in `tools/`. Run a check at the root, with
 the paths to check: `uv run tools/artcheck.py watches/public/`. The checks that
 render in Python install their browser engines the first time they run
-(`tools/browsers.py`); the TypeScript ones get theirs from `pnpm install`. A talk's
-own `docs/` holds what is true of that talk only.
+(`tools/browsers.py`); the TypeScript ones get theirs from `pnpm install`. A
+talk's own `docs/` holds what is true of that talk only.
 
 After editing any file, run `pnpm format` in the project that holds it. For a
 talk's files, run it in the talk's directory. For all other files, run it at the
@@ -147,16 +146,16 @@ in `package.json`. `pnpm format:check` checks without writing. Neither formats
 
 ### Validate before you commit
 
-Use quick mode for routine feedback.
-During work, run full mode only after changes that could affect its results.
-Before each commit, require successful full validation for each changed project.
-If the project has not changed since its last successful full run, reuse that result.
-Relevant changes include shared tools, themes, dependencies, and configuration that the project uses.
-If all changes since that run are to docs only (`docs/`, `tasks/`, a README or an
+Use quick mode for routine feedback. During work, run full mode only after
+changes that could affect its results. Before each commit, require successful
+full validation for each changed project. If the project has not changed since
+its last successful full run, reuse that result. Relevant changes include shared
+tools, themes, dependencies, and configuration that the project uses. If all
+changes since that run are to docs only (`docs/`, `tasks/`, a README or an
 `AGENTS.md`), or to the prose of a slide's narration or speaker notes, a
 successful quick run is enough. What counts as prose is in `docs/talks.md`,
-"Check your work".
-See `docs/talks.md`, "Check your work", for what each run checks and its options.
+"Check your work". See `docs/talks.md`, "Check your work", for what each run
+checks and its options.
 
 Run full mode in the project that you changed:
 
@@ -167,15 +166,14 @@ uv run ../tools/validate.py --fix # run ruff's fixes and `pnpm format` first
 ```
 
 Each run checks only its own project, and it takes its scope from the current
-directory. `--quick` runs source checks, generated-file checks, and a build.
-Run `--print` before an export or a tag.
-Exhaustive navigation (`navcheck.ts`) is not part of any validation mode.
-Run it only when an actual navigation problem is found or suspected.
-Do not run it routinely, including before commits or after ordinary navigation changes.
-Do not run validation in a retired talk.
+directory. `--quick` runs source checks, generated-file checks, and a build. Run
+`--print` before an export or a tag. Exhaustive navigation (`navcheck.ts`) is
+not part of any validation mode. Run it only when an actual navigation problem
+is found or suspected. Do not run it routinely, including before commits or
+after ordinary navigation changes. Do not run validation in a retired talk.
 
-The command is `uv run tools/validate.py`, not `uv run validate`. This is not
-an oversight. A `[project.scripts]` entry needs the root to be an installable
+The command is `uv run tools/validate.py`, not `uv run validate`. This is not an
+oversight. A `[project.scripts]` entry needs the root to be an installable
 package, and each talk to depend on it. Then every talk's `uv.lock` records the
-house's dependency groups, and each house upgrade would force a re-lock of
-every talk. See `tasks/2026-09-28-validate/PLAN.md`.
+house's dependency groups, and each house upgrade would force a re-lock of every
+talk. See `tasks/2026-09-28-validate/PLAN.md`.

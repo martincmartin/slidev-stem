@@ -4,8 +4,7 @@
 that bleeds off the slide's edges, the type of that text, how clicks add to it,
 how to move the border between picture and text, and when to leave the default.
 **Read before** you place a picture or text on a slide, or choose the type of a
-slide's text.
-**Tasks:**
+slide's text. **Tasks:**
 [`watches/tasks/2026-10-04-hairspring-sentence-placement/`](../watches/tasks/2026-10-04-hairspring-sentence-placement/)
 (why 35 px),
 [`watches/tasks/2026-10-30-part-2-visual-language/`](../watches/tasks/2026-10-30-part-2-visual-language/README.md)
@@ -25,38 +24,38 @@ example.
   outline. The house theme's class `bleed` does this. Each slide sets the
   picture's `width`: no width keeps the picture's shape (the John Harrison
   slide), and a smaller width crops its sides (the Waltham Watch Company slide).
-- **Corners:** a picture with its four corners free, inset on the slide,
-  has rounded corners, 4 slide px (`--picture-radius` in the house theme's
+- **Corners:** a picture with its four corners free, inset on the slide, has
+  rounded corners, 4 slide px (`--picture-radius` in the house theme's
   `house.css`); a bleed keeps square corners at the slide's edges, where a
-  rounded one would show slivers of paper. In a talk's article, every
-  picture is inset on the page, so every one is rounded, 6 px on the page
-  at any size. Why: a rounded corner softens a scan's hard edge, and old
-  photos and paintings were seldom crisp rectangles (the daguerreotype on
-  the A Minute Is Life or Death slide sat in an oval mat). Keep the radius
-  small: a large one makes a document look like an app's thumbnail.
-- **A picture across the whole slide is better still,** if it has a place for the
-  title and for the text: `width: 100%`. Then the text stands on the picture too,
-  in the paper's outline. The A Minute Is Life or Death slide is an example.
-  Each rule writes the outline out (`-webkit-text-stroke` in
-  `var(--palette-background)`). This is not an oversight: a variable that
-  holds the background takes it where the variable is declared, so a dark
-  slide would get the light paper's outline
+  rounded one would show slivers of paper. In a talk's article, every picture is
+  inset on the page, so every one is rounded, 6 px on the page at any size. Why:
+  a rounded corner softens a scan's hard edge, and old photos and paintings were
+  seldom crisp rectangles (the daguerreotype on the A Minute Is Life or Death
+  slide sat in an oval mat). Keep the radius small: a large one makes a document
+  look like an app's thumbnail.
+- **A picture across the whole slide is better still,** if it has a place for
+  the title and for the text: `width: 100%`. Then the text stands on the picture
+  too, in the paper's outline. The A Minute Is Life or Death slide is an
+  example. Each rule writes the outline out (`-webkit-text-stroke` in
+  `var(--palette-background)`). This is not an oversight: a variable that holds
+  the background takes it where the variable is declared, so a dark slide would
+  get the light paper's outline
   ([the task](../watches/tasks/2026-11-21-simplify-served-code/PLAN.md)).
-- **60/40 is a guideline, not a measure.** Move the border between them until the
-  slide looks good.
+- **60/40 is a guideline, not a measure.** Move the border between them until
+  the slide looks good.
 - **Centre the text vertically, under the title.** Use the space from the bottom
-  of the title, or of the subtitle, to the bottom of the slide. Centre all of the
-  text of the last click, so that each paragraph keeps its place when a click adds
-  another. Text that leaves at a click is its own group, centred by itself. The
-  house theme's class `side-text` does this, and sets the type below. Each slide
-  sets its own `left`.
-- **The type is the body font at 35 px, weight 600, line height 1.25.** The author
-  sets each line break (`white-space: nowrap`).
+  of the title, or of the subtitle, to the bottom of the slide. Centre all of
+  the text of the last click, so that each paragraph keeps its place when a
+  click adds another. Text that leaves at a click is its own group, centred by
+  itself. The house theme's class `side-text` does this, and sets the type
+  below. Each slide sets its own `left`.
+- **The type is the body font at 35 px, weight 600, line height 1.25.** The
+  author sets each line break (`white-space: nowrap`).
 - **Each click adds a paragraph,** with 0.7 em above it.
-- **The paragraphs before the newest one dim.** The newest paragraph is the focus,
-  and the earlier ones stay so that the audience can look back.
-- **The one number to take home is larger:** 48 px, line height 1, in the accent.
-  All other text stays in the type above.
+- **The paragraphs before the newest one dim.** The newest paragraph is the
+  focus, and the earlier ones stay so that the audience can look back.
+- **The one number to take home is larger:** 48 px, line height 1, in the
+  accent. All other text stays in the type above.
 
 A label on a map is different. It stands at its place on the picture, in smaller
 type.
@@ -66,32 +65,33 @@ type.
 The picture and the text share the slide's width, so each slide finds its own
 border. These `watches` slides are examples:
 
-- **A wide picture leaves a narrow rail:** the Escapement is horizontal, so a text
-  rail beside it can be narrower than 40%. If that rail cannot hold the text that
-  the slide needs, shrink the picture and widen the rail.
-- **A supporting picture leaves more room for text:** on the Ticks and Turns slide,
-  the hand is small, and the text takes the room that its table needs.
-- **Long lines move the border left:** on the Gears and Gear Train slides, the text
-  starts left of the 60% line.
+- **A wide picture leaves a narrow rail:** the Escapement is horizontal, so a
+  text rail beside it can be narrower than 40%. If that rail cannot hold the
+  text that the slide needs, shrink the picture and widen the rail.
+- **A supporting picture leaves more room for text:** on the Ticks and Turns
+  slide, the hand is small, and the text takes the room that its table needs.
+- **Long lines move the border left:** on the Gears and Gear Train slides, the
+  text starts left of the 60% line.
 
 When only the place changes, keep the type.
 
 ## When to leave the default
 
-The default is a starting point, not a limit. Leave it when the slide's story needs
-something else:
+The default is a starting point, not a limit. Leave it when the slide's story
+needs something else:
 
-- **Clicks replace some of the text, so no one click shows all of it:** on the Gears
-  slide, callouts stand next to their gears, above the rule, and leave before the
-  last click. The callouts and the text are one stack, and the stack is centred.
-- **The picture is the whole slide:** on the Recap slide, the only text is a caption
-  and a time scale.
+- **Clicks replace some of the text, so no one click shows all of it:** on the
+  Gears slide, callouts stand next to their gears, above the rule, and leave
+  before the last click. The callouts and the text are one stack, and the stack
+  is centred.
+- **The picture is the whole slide:** on the Recap slide, the only text is a
+  caption and a time scale.
 - **The title would cover something that matters in the picture:** on the Radium
-  Girls slide, a bleed puts the title across Grace Fryer's head. So her
-  portrait stands inside the slide, with a margin.
-- **There is no picture:** on the Longitude Prize slide, the words are on two cards.
-  On the How Good a Watch slide, a chain of steps leads to a number in big type, in
-  one centred column.
+  Girls slide, a bleed puts the title across Grace Fryer's head. So her portrait
+  stands inside the slide, with a margin.
+- **There is no picture:** on the Longitude Prize slide, the words are on two
+  cards. On the How Good a Watch slide, a chain of steps leads to a number in
+  big type, in one centred column.
 - **The words are the picture:** on the Isaac Newton slide, his words are in a
   script, with a short note beside each reason, and the two columns are centred.
   They still use `side-text` to centre them.
