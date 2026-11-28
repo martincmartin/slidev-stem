@@ -2,10 +2,15 @@
   "plugins": ["./tools/prettier-math.ts"],
   "overrides": [
     {
+      "files": ["*.md"],
+      "options": { "proseWrap": "always" }
+    },
+    {
       "files": ["slides.md", "slides-*.md", "**/pages/*.md"],
       "options": {
         "parser": "slidev",
-        "plugins": ["prettier-plugin-slidev", "./tools/prettier-slidev.ts"]
+        "plugins": ["prettier-plugin-slidev", "./tools/prettier-slidev.ts"],
+        "proseWrap": "preserve"
       }
     }
   ]

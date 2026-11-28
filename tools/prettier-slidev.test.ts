@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { format } from "prettier";
+import { fileURLToPath } from "node:url";
+import { format, resolveConfig } from "prettier";
 import slidevPlugin from "prettier-plugin-slidev";
 import * as prettierSlidev from "./prettier-slidev.ts";
 
@@ -79,4 +80,25 @@ test("`*` in math is still refused, before any wrap", async () => {
     format(deck("<!--\nIn $a^*$ and $b^*$.\n-->"), OPTIONS),
     /Write \\ast instead/,
   );
+});
+
+test("with the root's config, a doc is wrapped, and a deck's slide keeps its lines", async () => {
+  const doc = fileURLToPath(new URL("../docs/example.md", import.meta.url));
+  const slides = fileURLToPath(
+    new URL("../watches/slides.md", import.meta.url),
+  );
+  const docConfig = await resolveConfig(doc);
+  const slidesConfig = await resolveConfig(slides);
+  assert.ok(docConfig && slidesConfig);
+  const wrappedDoc = await format(`${LONG}\n`, {
+    ...docConfig,
+    filepath: doc,
+  });
+  assert.ok(fits(wrappedDoc), wrappedDoc);
+  const markup = `<Callout :left="680" :top="136"><span class="word">${LONG}</span></Callout>`;
+  const deckOut = await format(deck(markup), {
+    ...slidesConfig,
+    filepath: slides,
+  });
+  assert.ok(deckOut.includes(markup), deckOut);
 });

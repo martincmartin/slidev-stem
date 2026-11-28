@@ -1,6 +1,9 @@
 # Prettier wraps the narration and the speaker notes
 
-**Status:** built (2026-11-28). The current rules are in
+**Status:** built (2026-11-28). 2026-11-28, later: the user chose to wrap all
+other Markdown too (`proseWrap: "always"`); decks keep `"preserve"`, because
+a wrap splits a slide's component markup (85 lines of `watches/slides.md`).
+The current rules are in
 [`docs/talks.md`](../../docs/talks.md), "Add a deck file", and
 [`docs/export.md`](../../docs/export.md), "Rules that hold now".
 

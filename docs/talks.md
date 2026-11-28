@@ -81,6 +81,15 @@ deck, and some hold lists or sketches that a wrap would join. The decision
 and its check are in
 [`tasks/2026-11-28-wrap-comments/`](../tasks/2026-11-28-wrap-comments/PLAN.md).
 
+Prettier wraps all other Markdown at the print width too (`proseWrap:
+"always"`, in `.prettierrc`): write a paragraph at any width. A deck file
+keeps `"preserve"`. Not an oversight: on a slide, a wrap splits a component's
+markup and the frontmatter's long values, where a line break can be syntax
+for Slidev or Vue. A reflow commit goes in `.git-blame-ignore-revs`, so that
+`git blame` skips it; run
+`git config blame.ignoreRevsFile .git-blame-ignore-revs` once in a clone
+(GitHub reads the file itself).
+
 ## Set up a clone
 
 The steps for a new clone or worktree, on macOS or Linux. Windows is
