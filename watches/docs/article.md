@@ -126,7 +126,9 @@ they are: the cues for the speaker. `watch/article.test.ts` fails if a slide's
 last comment is its narration.
 
 The narration is Markdown, written for readers: no stage directions ("the
-camera zooms out"). `[click]` markers split it into parts, as in the notes.
+camera zooms out"). Prettier wraps it, and the notes, at the print width
+([export.md](../../docs/export.md), "Rules that hold now"); a marker can move within its
+paragraph, and is still found there. `[click]` markers split it into parts, as in the notes.
 A part goes with its click: it picks the figure that stands beside it. A
 part need not exist for every click, and a part may hold several
 paragraphs.

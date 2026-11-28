@@ -5,7 +5,7 @@
       "files": ["slides.md", "slides-*.md", "**/pages/*.md"],
       "options": {
         "parser": "slidev",
-        "plugins": ["prettier-plugin-slidev", "./tools/prettier-math.ts"]
+        "plugins": ["prettier-plugin-slidev", "./tools/prettier-slidev.ts"]
       }
     }
   ]

@@ -63,13 +63,23 @@ Prettier corrupts it. `tools/talkcheck.py` fails if a Markdown file of a talk
 that starts with frontmatter (other than the docs, the tasks and the READMEs)
 does not get the Slidev parser.
 
-`.prettierrc` also loads `tools/prettier-math.ts`, at the top level and in the
-deck override: an override's `plugins` replace the top-level list, so the
-override names it again, after `prettier-plugin-slidev`. It refuses a file with
-`*` in its math, before Prettier changes it: Prettier reads two `*` in one
-paragraph as emphasis, also inside `$…$`, and writes them as `_`, with no
-error. Write `\ast` instead. If you add an override with its own `plugins`,
-name it there too.
+`.prettierrc` also loads `tools/prettier-math.ts` at the top level, and
+`tools/prettier-slidev.ts` in the deck override, after
+`prettier-plugin-slidev` (an override's `plugins` replace the top-level list).
+Both refuse a file with `*` in its math, before Prettier changes it: Prettier
+reads two `*` in one paragraph as emphasis, also inside `$…$`, and writes them
+as `_`, with no error. Write `\ast` instead. If you add an override with its
+own `plugins`, name the right one there too.
+
+`tools/prettier-slidev.ts` also wraps the prose of a slide's speaker notes and
+its narration (`<!-- narration … -->`) at the print width. Prettier copies
+any other HTML comment as it is. Both are Markdown, so the wrap changes the
+file, not what anyone sees. A quote block's marker line (`> [!aside] Title`,
+`> [!credit]`) stays as it is, and a pull quote (`> [!quote]`) keeps every
+line. Other comments are not wrapped: they are notes for whoever edits the
+deck, and some hold lists or sketches that a wrap would join. The decision
+and its check are in
+[`tasks/2026-11-28-wrap-comments/`](../tasks/2026-11-28-wrap-comments/PLAN.md).
 
 ## Set up a clone
 

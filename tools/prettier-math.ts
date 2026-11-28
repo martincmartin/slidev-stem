@@ -6,14 +6,13 @@
 //
 // The root's .prettierrc loads it, so every run of Prettier checks first: the
 // root's and each talk's `pnpm format` and `format:check`, a direct
-// `prettier`, and an editor's format on save. The config names it twice: at
-// the top level, for Prettier's Markdown parser, and in the deck override,
-// after prettier-plugin-slidev, for the Slidev parser (an override's
-// `plugins` replace the top-level list). A copy of the Bogleheads survey
-// deck's scripts/prettier-math.ts.
+// `prettier`, and an editor's format on save. The config loads it at the top
+// level, for Prettier's Markdown parser. A deck's parser
+// (prettier-slidev.ts, in the deck override) checks with
+// `refusingStarsInMath` too. A copy of the Bogleheads survey deck's
+// scripts/prettier-math.ts.
 import type { Parser } from "prettier";
 import { parsers as markdownParsers } from "prettier/plugins/markdown";
-import slidevPlugin from "prettier-plugin-slidev";
 
 /** A formula that holds `*`, and the line where it starts (from 1). */
 export interface StarInMath {
@@ -58,7 +57,7 @@ export function starsInMath(text: string): StarInMath[] {
 }
 
 /** The parser, but it first refuses a text with `*` in its math. */
-function refusingStarsInMath(parser: Parser<unknown>): Parser<unknown> {
+export function refusingStarsInMath(parser: Parser<unknown>): Parser<unknown> {
   return {
     ...parser,
     parse(text, options) {
@@ -76,12 +75,6 @@ function refusingStarsInMath(parser: Parser<unknown>): Parser<unknown> {
   };
 }
 
-const slidevParser = slidevPlugin.parsers?.["slidev"];
-if (slidevParser === undefined) {
-  throw new Error("prettier-plugin-slidev has no slidev parser");
-}
-
 export const parsers: Record<string, Parser<unknown>> = {
   markdown: refusingStarsInMath(markdownParsers.markdown),
-  slidev: refusingStarsInMath(slidevParser),
 };

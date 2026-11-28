@@ -49,6 +49,10 @@ voice that reads the narration. The task's `PLAN.md` has their sizes.
 -->`, with the notes' `[click]` markers. So the narration shows neither in the
   presenter view nor on the slide (the `slidev-practices` skill, "Speaker
   notes"). The notes become cues for the speaker.
+- **Prettier wraps the narration and the speaker notes**, as Markdown, at the
+  print width (`tools/prettier-slidev.ts`; [talks.md](talks.md), "Add a deck
+  file"). Write a paragraph at any width. A line break that must stay is a
+  pull quote's (`> [!quote]`) or a Markdown hard break.
 - **A given talk can still change.** Its tag keeps the version that you gave;
   the narration and the page can improve after the talk
   ([`../AGENTS.md`](../AGENTS.md), "Given talks, retired talks and versions").
