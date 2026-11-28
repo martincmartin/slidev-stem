@@ -84,9 +84,8 @@ Prettier wraps all other Markdown at the print width too (`proseWrap: "always"`,
 in `.prettierrc`): write a paragraph at any width. A deck file keeps
 `"preserve"`. Not an oversight: on a slide, a wrap splits a component's markup
 and the frontmatter's long values, where a line break can be syntax for Slidev
-or Vue. A reflow commit goes in `.git-blame-ignore-revs`, so that `git blame`
-skips it; run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once in a
-clone (GitHub reads the file itself).
+or Vue. A commit that only reflows text goes in `.git-blame-ignore-revs`, so
+that `git blame` skips it ([Install the projects](#install-the-projects)).
 
 ## Set up a clone
 
@@ -168,6 +167,14 @@ they run (`tools/browsers.py`).
 Playwright keeps its browsers in one cache for your user:
 `~/Library/Caches/ms-playwright` on macOS, `~/.cache/ms-playwright` on Linux.
 All checkouts and worktrees share it, so a new one downloads no browser.
+
+Once in each clone (its worktrees share the setting), tell `git blame` to skip
+the commits that only reflow text (`.git-blame-ignore-revs`; GitHub reads the
+file itself):
+
+```bash
+git config blame.ignoreRevsFile .git-blame-ignore-revs
+```
 
 To check the setup, run quick validation in the talk
 (`uv run ../tools/validate.py --quick`), and then full validation, which also

@@ -1,0 +1,8 @@
+# Commits that only reflow text, which `git blame` skips (docs/talks.md,
+# "Add a deck file"). Run once in a clone:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# Reflow slides.md's notes and narration (whitespace only)
+e1bd47ed4e0ac8e07f72404f0f3e19fefb41b3a1
+# Reflow the docs and READMEs at the print width (whitespace only)
+ad83f2c5f9f436cad0622a24ccc64e1926bab0cc
