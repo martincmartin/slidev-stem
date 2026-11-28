@@ -57,15 +57,17 @@ fascinating that a well-calibrated, purely mechanical $100 device can keep time
 with 99.99% accuracy. Mechanical watches also changed the world and look good on
 your wrist.
 
-This page was partially inspired by Bartosz Ciechanowski's [Mechanical
-Watch](https://ciechanow.ski/mechanical-watch/) article. Think of this page as a simpler
-introduction. When you finish here, his article goes into more depth.
+This page was partially inspired by Bartosz Ciechanowski's
+[Mechanical Watch](https://ciechanow.ski/mechanical-watch/) article. Think of
+this page as a simpler introduction. When you finish here, his article goes into
+more depth.
 
-You can drag any of the 3D figures to turn them and see the parts from the
-side; on a phone, drag sideways.
+You can drag any of the 3D figures to turn them and see the parts from the side;
+on a phone, drag sideways.
 
-[figure: The whole watch, running: its wheels, its balance wheel and its
-hands, inside the case.]
+[figure: The whole watch, running: its wheels, its balance wheel and its hands,
+inside the case.]
+
 -->
 
 <!--
@@ -138,8 +140,8 @@ history: "c. 1675"
 <!-- narration
 
 [figure: A hairspring, seen at an angle: a flat spiral of steel ribbon. Its
-outer end is held in a small block, and its inner end is on a hub at the
-center. The spiral winds and unwinds.]
+outer end is held in a small block, and its inner end is on a hub at the center.
+The spiral winds and unwinds.]
 
 In 1675, Christiaan Huygens, a Dutch scientist, invented the _hairspring_. It is
 a flat spiral of steel ribbon, finer than a hair. Its outer end is held still,
@@ -150,9 +152,9 @@ of the watch follows that beat.
 
 [click]
 
-[figure: A diving board over a pool. It bends, is let go, and swings up and
-down past its straight shape, which a dashed line shows. The label reads: "Bend
-it away from straight, it pushes back".]
+[figure: A diving board over a pool. It bends, is let go, and swings up and down
+past its straight shape, which a dashed line shows. The label reads: "Bend it
+away from straight, it pushes back".]
 
 Why does a spring swing? Picture a diving board. Bend it down, and it pushes
 back. That's an _elastic restoring force_. Let go, and it won't stop once it's
@@ -167,14 +169,15 @@ figure to the right.
 [figure 2: The diving board curls up into the hairspring, at rest.]
 
 [click] "Bend" becomes "wind", and "straight" becomes "rest". Now give the
-hairspring a twist: drag the slider to wind the spiral away from its rest
-shape, and let go.
+hairspring a twist: drag the slider to wind the spiral away from its rest shape,
+and let go.
 
 [figure 3: The hairspring at rest. Wound away from rest and let go, it swings
 back and forth.]
 
 It pushes back, overshoots and swings, just as the board did. It's the same
 physics, coiled up to fit inside a watch.
+
 -->
 
 <!--
@@ -266,8 +269,7 @@ wheel_. Most of its mass sits at the rim, and its center is fixed to the
 spring's inner end. The spring provides the _restoring force_. The wheel
 provides the _mass_ and _inertia_.
 
-[figure 3: The balance wheel on the hairspring, swinging. The wheel is
-marked.]
+[figure 3: The balance wheel on the hairspring, swinging. The wheel is marked.]
 
 > [!aside] Why a wheel, and not a disc?
 >
@@ -275,8 +277,8 @@ marked.]
 > arms out. Old balance wheels had screws around the rim, and watchmakers moved
 > them in or out to make the watch run faster or slower.
 
-A hairspring alone would oscillate far too fast. The wheel slows it to
-a pace the gears can handle.
+A hairspring alone would oscillate far too fast. The wheel slows it to a pace
+the gears can handle.
 
 [click] Mass also makes the swing steady. Push an empty playground swing, and it
 jerks about. But put a child on it, and it swings much more gracefully. A heavy
@@ -284,15 +286,15 @@ wheel carries its own momentum, so a knock to your wrist, or flipping the watch
 upside down, barely changes its rhythm.
 
 [click] How good is it? A well-calibrated mechanical watch, even an everyday
-Seiko or Citizen, is about 99.99% accurate.  A day has 86,400 seconds, so that
+Seiko or Citizen, is about 99.99% accurate. A day has 86,400 seconds, so that
 watch gains or loses about nine seconds a day.
 
 I'm not particularly handy with mechanical things. If I tried to build a table,
 it would be wobbly and crooked because the cuts would be off by a few percent.
-So it kind of blows my mind that, for $100, I can buy a purely
-mechanical system and tune it to 99.99% accuracy!
+So it kind of blows my mind that, for $100, I can buy a purely mechanical system
+and tune it to 99.99% accuracy!
 
- -->
+-->
 
 <!--
 [click] - wrist bump or upside down
@@ -396,8 +398,8 @@ The wheel's and the pallet's leaders end LEADER_GAP px outside their parts
 
 <!-- narration
 
-A second hand that just moves back and forth isn't very useful.  We need it to
-turn one way only.  The _escapement_ turns the swing into steps.
+A second hand that just moves back and forth isn't very useful. We need it to
+turn one way only. The _escapement_ turns the swing into steps.
 
 The _escape wheel_ is driven by a mechanism we'll explain soon, left out of
 these figures for now. Without something to stop it, it would just turn and
@@ -407,15 +409,14 @@ turn.
 
 [click]
 
-[figure: The escape wheel alone, spinning freely. A curved arrow shows the
-push on it.]
+[figure: The escape wheel alone, spinning freely. A curved arrow shows the push
+on it.]
 
 [click] The _pallet fork_ stops it.
 
-[figure: The balance wheel on the left, the pallet fork in the middle, and
-the escape wheel on the right. A stone at the end of the fork holds a tooth
-of the wheel. Labels: "Wheel driven by hidden mechanism" and "Pallet blocks
-wheel".]
+[figure: The balance wheel on the left, the pallet fork in the middle, and the
+escape wheel on the right. A stone at the end of the fork holds a tooth of the
+wheel. Labels: "Wheel driven by hidden mechanism" and "Pallet blocks wheel".]
 
 The _stones_ at the tips of its two prongs catch the wheel's teeth. A tooth
 lands on a stone, and the wheel stops. Each time the fork rocks, one stone lets
@@ -427,18 +428,18 @@ small _impulse jewel_, which sits in the notch at the end of the fork. It's
 actually a synthetic ruby or sapphire, so it really is a jewel, a precious
 stone.
 
-[figure: The escapement at rest, labeled: the escape wheel, the pallet
-fork, and the impulse jewel in the fork's notch.]
+[figure: The escapement at rest, labeled: the escape wheel, the pallet fork, and
+the impulse jewel in the fork's notch.]
 
 As the balance wheel swings through the middle, the jewel strikes the fork and
 flips it one way. On the return swing, it flips the fork the other way.
 
 [click]
 
-[figure: The escapement at work. The balance swings, its jewel strikes the
-fork, the fork rocks, and the escape wheel moves on one tooth. "Tick" and
-"tock" show each time a tooth lands on a stone. Labels: "Jewel strikes
-pallet", "Wheel driven by hidden mechanism" and "Pallet blocks wheel".]
+[figure: The escapement at work. The balance swings, its jewel strikes the fork,
+the fork rocks, and the escape wheel moves on one tooth. "Tick" and "tock" show
+each time a tooth lands on a stone. Labels: "Jewel strikes pallet", "Wheel
+driven by hidden mechanism" and "Pallet blocks wheel".]
 
 So, at each swing, the balance wheel lets the escape wheel take one small step.
 The step ends when the next tooth lands on a stone, hard enough to make a sound.
@@ -449,12 +450,13 @@ This is the tick and the tock of a watch.
 <!--
 - second hand: turn one direction
 
-[click]  turning force, explained soon
+[click] turning force, explained soon
 
-[click]  Stick in teeth.
+[click] Stick in teeth.
+
 - Each rock lets a tooth _escape_.
 
-[click] Synthetic ruby or sapphire.  Really is a jewel!
+[click] Synthetic ruby or sapphire. Really is a jewel!
 
 [click] Tooth lands on stone: tick, tock.
 -->
@@ -551,8 +553,7 @@ rule for the other two hands. -->
 Before we go on, something that trips people up until they think it through. How
 long does the second hand take to go once around the dial?
 
-[figure 3: The second hand alone, pinned on its arbor, ticking once a
-second.]
+[figure 3: The second hand alone, pinned on its arbor, ticking once a second.]
 
 Each tick is one second, and sixty ticks bring it all the way around. So the
 second hand makes a complete circle once a minute. A hand is named for what it
@@ -567,9 +568,9 @@ counts, not for how long it takes to make a full 360° turn.
 -->
 
 <!--
-Trips people up until they think it through.  How long for a full circle?
+Trips people up until they think it through. How long for a full circle?
 
-[click] 
+[click]
 
 [click] Named for what it counts.
 
@@ -724,17 +725,17 @@ second would merge with the span (docs/watch.md, "The Gears slide"). -->
 
 <!-- narration
 
-The escapement gets the escape wheel turning at a precise rate.  But the second
+The escapement gets the escape wheel turning at a precise rate. But the second
 hand must turn once a minute, and the escape wheel turns faster than that. To
-convert a faster rotation into a slower one, a watch uses a pair of gears: a small gear
-that meshes with a big one.
+convert a faster rotation into a slower one, a watch uses a pair of gears: a
+small gear that meshes with a big one.
 
 [nofigure]
 
 [click]
 
-[figure 4: Two gears, turning: a small gear with eight teeth drives a big
-gear with sixteen. Four teeth on each gear are colored.]
+[figure 4: Two gears, turning: a small gear with eight teeth drives a big gear
+with sixteen. Four teeth on each gear are colored.]
 
 > [!aside] Must the teeth be the same size?
 > Strictly, the _pitch_ must match: a tooth and its gap on one gear must be as
@@ -750,9 +751,9 @@ means half the rotational speed.
 
 [click:5]
 
-[figure: The pinion, now under the escape wheel, meshes with the big gear,
-and the pallet fork is beside the escape wheel. The second hand is on the big
-gear's axle, and steps around clockwise, once a minute.]
+[figure: The pinion, now under the escape wheel, meshes with the big gear, and
+the pallet fork is beside the escape wheel. The second hand is on the big gear's
+axle, and steps around clockwise, once a minute.]
 
 > [!aside] Why does this second hand jump, when mine sweeps?
 >
@@ -770,9 +771,9 @@ explain soon.
 
 > [!aside] Why "fourth"?
 >
-> Watchmakers number the wheels starting from the hidden mechanism that
-> powers the watch. We're building the watch from the other end, from the
-> part that keeps time, so the first wheel we meet is called the _fourth wheel_.
+> Watchmakers number the wheels starting from the hidden mechanism that powers
+> the watch. We're building the watch from the other end, from the part that
+> keeps time, so the first wheel we meet is called the _fourth wheel_.
 
 In this watch, the big gear (called the _fourth wheel_) turns exactly once a
 minute, just what the second hand needs! So the second hand goes on the big
@@ -787,15 +788,16 @@ Teeth must move at same speed because they mesh.
 
 [click] These 4 teeth move at same speed.
 
-[click] 
+[click]
 
 [click] Same length of rim.
 
-[click] 
+[click]
 
 [click] Attach the small gear to the escape wheel.
 
-[click] IF ASKED: This watch ticks once a second. Most real mechanical watches tick 5 to 8 times a second, so their second hands seem to sweep.
+[click] IF ASKED: This watch ticks once a second. Most real mechanical watches
+tick 5 to 8 times a second, so their second hands seem to sweep.
 -->
 
 ---
@@ -995,9 +997,9 @@ hand's axle with a gear 60 times bigger.
 
 [click]
 
-[figure: The watch, with a gear sixty times the size of the second hand's
-pinion drawn in place. The gear is far larger than the whole watch, and sticks
-out of the case.]
+[figure: The watch, with a gear sixty times the size of the second hand's pinion
+drawn in place. The gear is far larger than the whole watch, and sticks out of
+the case.]
 
 But there's a limit to how small you can make the small gear, so the big gear
 would be huge. And it would have hundreds of teeth, which drives up the cost.
@@ -1207,8 +1209,9 @@ the ribbon stays the same length, its coils pull in toward the center.
 turns the arbor.]
 
 Wound away from its rest shape (the dashed line), it pushes back just as the
-hairspring does. A tiny one-way ratchet keeps the axle (_arbor_) from spinning backward.
-To unwind the mainspring, let go of the outer end by pressing the button.
+hairspring does. A tiny one-way ratchet keeps the axle (_arbor_) from spinning
+backward. To unwind the mainspring, let go of the outer end by pressing the
+button.
 
 [click]
 
@@ -1227,7 +1230,7 @@ barrel is the watch's _first wheel_, the start of the watchmaker's count.
 hours pass in six seconds.]
 
 As the mainspring pushes the barrel, the barrel's teeth drive the gear train we
-just built.  This is the "hidden mechanism" we mentioned earlier.
+just built. This is the "hidden mechanism" we mentioned earlier.
 
 [click] Because the ratchet stops the arbor from turning backward, the spring
 has only one way to unwind. Its outer end has to turn the barrel. Press the
@@ -1256,7 +1259,8 @@ Currently too slow to see
 
 [click] Time lapse.
 
-Barrel turns once, the minute hand six times, and the mainspring moves out to the wall.
+Barrel turns once, the minute hand six times, and the mainspring moves out to
+the wall.
 -->
 
 ---
@@ -1427,18 +1431,18 @@ The hour hand must turn twice a day. That's once every twelve hours. Unlike a
 
 [nofigure]
 
-[click] But the big gear's axle (_arbor_) sits off center, so the hour hand would too! And
-it would run backward (counterclockwise) because two meshing gears turn in opposite
-directions.
+[click] But the big gear's axle (_arbor_) sits off center, so the hour hand
+would too! And it would run backward (counterclockwise) because two meshing
+gears turn in opposite directions.
 
-[figure 2: The movement, with a 12:1 gear beside the center wheel. The hour
-hand is on that gear's axle, far from the center of the dial.]
+[figure 2: The movement, with a 12:1 gear beside the center wheel. The hour hand
+is on that gear's axle, far from the center of the dial.]
 
-[click:3] So we use the same two-step trick we used for the minute hand.  This
-time, 3:1 going out and 4:1 coming back.  3:1 × 4:1 = 12:1.
+[click:3] So we use the same two-step trick we used for the minute hand. This
+time, 3:1 going out and 4:1 coming back. 3:1 × 4:1 = 12:1.
 
-[figure 5: The motion works, close up: the cannon pinion, the minute wheel
-and its pinion, and the hour wheel. The rest of the watch is dimmed.]
+[figure 5: The motion works, close up: the cannon pinion, the minute wheel and
+its pinion, and the hour wheel. The rest of the watch is dimmed.]
 
 [click] The hour hand goes on the hour wheel's hollow tube (called a _pipe_).
 The pipe slips _over_ the minute hand's axle, so both hands share the center of
@@ -1447,6 +1451,7 @@ the dial. The hour hand turns clockwise, twice a day.
 [figure 6: The finished movement. The hour hand and the minute hand share the
 center of the dial; the hour hand is the shorter one. The barrel is at the
 bottom.]
+
 -->
 
 <!--
@@ -1622,7 +1627,9 @@ ticking sound.
 
 [click] The pallet fork moves when the _impulse jewel_ hits it.
 
-[click] The balance wheel and the hairspring swing back and forth, setting the rate of the whole watch.
+[click] The balance wheel and the hairspring swing back and forth, setting the
+rate of the whole watch.
+
 -->
 
 <!--
@@ -1640,7 +1647,8 @@ Two gears run the hour hand.
 
 [click] Fourth wheel drives escape wheel.
 
-[click] Escape wheel wants to turn, pallet stops it.  Once/sec, a tooth escapes, next lands: tick.
+[click] Escape wheel wants to turn, pallet stops it. Once/sec, a tooth escapes,
+next lands: tick.
 
 [click] Impulse jewel hits pallet, rocks it.
 
@@ -1677,10 +1685,10 @@ article:
 
 <!-- narration
 
-[figure: The whole watch, running: its wheels, its balance wheel and its
-hands, inside the case.]
+[figure: The whole watch, running: its wheels, its balance wheel and its hands,
+inside the case.]
 
-The gears and springs we just explored aren't just clever engineering.  They
+The gears and springs we just explored aren't just clever engineering. They
 shaped modern history, starting on the open ocean.
 
 -->
@@ -1728,15 +1736,16 @@ Around Cape Horn, then heading north, 1741
 <BigWords v-click="5">Longitude<br><em>400 miles</em> off</BigWords>
 
 <!-- narration
+
 [figure: The globe shows South America, with Cape Horn at its southern tip.]
 
-In April 1741, George Anson's squadron rounded Cape Horn and turned north
-into the Pacific. They estimated they were safely hundreds of miles from the coast.
+In April 1741, George Anson's squadron rounded Cape Horn and turned north into
+the Pacific. They estimated they were safely hundreds of miles from the coast.
 
 But around 1–2 a.m. on April 14, 1741, the weather suddenly cleared, and
 moonlight revealed cliffs only about two miles away. The ships were heading
-straight toward them.  If the clouds had stayed, the could easily have wrecked
-on the rocks.
+straight toward them. If the clouds had stayed, the could easily have wrecked on
+the rocks.
 
 [click:5]
 
@@ -1744,8 +1753,8 @@ on the rocks.
 its estimated position to the west. A bracket measures the gap between them.]
 
 _Latitude_, how far north or south you are, they could find from the height of
-the Sun at noon or the angle of the north star.  But _longitude_ is their
-position east or west.  Throughout most of the age of sail, it was a guess.
+the Sun at noon or the angle of the north star. But _longitude_ is their
+position east or west. Throughout most of the age of sail, it was a guess.
 
 -->
 
@@ -1753,6 +1762,7 @@ position east or west.  Throughout most of the age of sail, it was a guess.
 Rounding Cape Horn, heading north
 
 [click:2] Weather suddenly cleared
+
 - If weather hadn't cleared, could easily have wrecked
 
 [click] Latitude is north-south
@@ -1779,9 +1789,8 @@ artView: south america
 
 Sailors during the Age of Sail could easily track their _latitude_ (north–south)
 by sighting the noon sun or the North Star. _Longitude_ (east–west), however,
-was a deadly blind spot.  Without a reliable way to calculate longitude on the open ocean, ships routinely drifted 400
-miles or more off course.
-
+was a deadly blind spot. Without a reliable way to calculate longitude on the
+open ocean, ships routinely drifted 400 miles or more off course.
 
 -->
 
@@ -1835,23 +1844,23 @@ north to a horizontal dashed line, with a label "Sail to latitude. Then east or
 west?"]
 
 > [!aside] What the count means
-> The figure's daily count is illustrative. [Walter's account](https://www.gutenberg.org/cache/epub/47130/pg47130-images.html),
+> The figure's daily count is illustrative.
+> [Walter's account](https://www.gutenberg.org/cache/epub/47130/pg47130-images.html),
 > Book I, chapter X, reports four to six deaths a day, and 70 to 80 in all.
 
-
 In May 1741, Commodore George Anson's three ships were low on fresh water and
-provisions.  Scurvy was rapidly spreading, killing four to six sailors a day.
-They headed for Juan Fernández island, off the coast of Chile.  They used a
+provisions. Scurvy was rapidly spreading, killing four to six sailors a day.
+They headed for Juan Fernández island, off the coast of Chile. They used a
 common tactic, sailing north to the correct latitude, then turning and sailing
 east or west.
 
-[figure 1-4: A ship searches east then west between Chile and Juan
-Fernández. Its route gains a dot for each day at sea. A scurvy death count rises
-as the ship sails.]
+[figure 1-4: A ship searches east then west between Chile and Juan Fernández.
+Its route gains a dot for each day at sea. A scurvy death count rises as the
+ship sails.]
 
 When they reached its latitude, they didn't know whether the island was east or
-west of them.  Commodore Anson sailed east. Two days later, when they saw land, it wasn't the island they desperately
-needed---it was Chile, enemy territory.
+west of them. Commodore Anson sailed east. Two days later, when they saw land,
+it wasn't the island they desperately needed---it was Chile, enemy territory.
 
 [click:3]
 
@@ -1863,14 +1872,14 @@ sailors dying every day.
 
 [nofigure]
 
-At dawn on the eleventh day, they finally saw the island.  Not being able to
-tell their longitude led them on a detour costing 70 to 80 lives. They had been
-only a few hours from the island when they turned the wrong way.
+At dawn on the eleventh day, they finally saw the island. Not being able to tell
+their longitude led them on a detour costing 70 to 80 lives. They had been only
+a few hours from the island when they turned the wrong way.
 
 -->
 
 <!--
-1741, Commodore George Anson.  Low on food and water.
+1741, Commodore George Anson. Low on food and water.
 -->
 
 ---
@@ -1909,15 +1918,16 @@ hide: true
 <BigWords v-click="4">4 warships lost,<br>over <em>1,400 lives.</em></BigWords>
 
 <!-- narration
+
 [figure: The globe shows the English Channel between England and France.]
 
-Thirty-four years earlier, Admiral Shovell's fleet was sailing home from
-the Mediterranean. Twenty-one ships approached the English Channel in poor weather.
+Thirty-four years earlier, Admiral Shovell's fleet was sailing home from the
+Mediterranean. Twenty-one ships approached the English Channel in poor weather.
 
 [click]
 
-On October 22, 1707, the fleet's estimated position lay south and west of
-the Isles of Scilly. The ships sailed on.
+On October 22, 1707, the fleet's estimated position lay south and west of the
+Isles of Scilly. The ships sailed on.
 
 [click]
 
@@ -1930,17 +1940,18 @@ between the ships' estimated and actual positions was now a line to the rocks.
 
 [click]
 
-[figure: A map of Scilly shows the ship at the rocks. A dashed ship marks
-its estimated position to the southwest. A bracket joins the two positions.]
+[figure: A map of Scilly shows the ship at the rocks. A dashed ship marks its
+estimated position to the southwest. A bracket joins the two positions.]
 
 Four warships sank. More than 1,400 lives lost.
 
 > [!aside] A disputed cause
-> The [Royal Museums Greenwich account](https://www.rmg.co.uk/collections/objects/rmgc-object-140657)
+> The
+> [Royal Museums Greenwich account](https://www.rmg.co.uk/collections/objects/rmgc-object-140657)
 > discusses errors in navigation, compasses, and weather. The cause remains
-> disputed. This map shows the position error; it does not establish one
-> cause for the wreck. The museum also finds no firm evidence that this
-> disaster caused the Longitude Act.
+> disputed. This map shows the position error; it does not establish one cause
+> for the wreck. The museum also finds no firm evidence that this disaster
+> caused the Longitude Act.
 > [Accounts of the disaster](https://en.wikipedia.org/wiki/Scilly_naval_disaster_of_1707)
 > give death tolls from 1,400 to more than 2,000.
 
@@ -2063,11 +2074,11 @@ Noon comes later
 
 [figure: A globe from above the Equator, with the Atlantic in the middle and a
 meridian every 15 degrees. The Sun is under the globe, and a line runs from the
-pole down the meridian through Greenwich. It is noon in Greenwich, and a clock beside
-the globe says so. The ship is 30 degrees to the west.]
+pole down the meridian through Greenwich. It is noon in Greenwich, and a clock
+beside the globe says so. The ship is 30 degrees to the west.]
 
-What does this have to do with watches?  Noon does not come to everyone at once,
-which is why we have time zones. The Earth turns toward the east.  When it is
+What does this have to do with watches? Noon does not come to everyone at once,
+which is why we have time zones. The Earth turns toward the east. When it is
 noon at the Royal Observatory in Greenwich, England (the definition of 0°
 longitude), a ship 30 degrees to the west has not reached noon yet.
 
@@ -2078,14 +2089,14 @@ meridian 15 degrees west of Greenwich. The clock says 1 p.m.]
 
 [click]
 
-The Earth turns a full 360° in 24 hours.  That's 15° per hour, one meridian line
+The Earth turns a full 360° in 24 hours. That's 15° per hour, one meridian line
 on this globe. Noon has moved 15 degrees west, and it has not reached the ship
 yet.
 
 [click]
 
-[figure: The line runs through the ship, and Greenwich is 30 degrees to the east of
-it. The clock says 2 p.m.]
+[figure: The line runs through the ship, and Greenwich is 30 degrees to the east
+of it. The clock says 2 p.m.]
 
 A navigator can measure noon at sea: it is when the Sun stands highest. After a
 second hour, noon reaches the ship. If the ship carried a watch that keeps
@@ -2157,8 +2168,8 @@ clicks: 1
 
 <!-- narration
 
-How good must that watch be?  Sixty minutes divided by 15 degrees is 4 minutes a
-degree.  To find it within half a degree, the Act's top prize, the clock must be
+How good must that watch be? Sixty minutes divided by 15 degrees is 4 minutes a
+degree. To find it within half a degree, the Act's top prize, the clock must be
 right within 2 minutes.
 
 [nofigure]
@@ -2335,7 +2346,8 @@ clicks: 1
 him, in the shadows, a large clock in a glass case.]
 
 > [!credit]
-> Painting by Thomas King, about 1767. [Public domain](https://commons.wikimedia.org/wiki/File:John_Harrison_(Gem%C3%A4lde)_01.jpg).
+> Painting by Thomas King, about 1767.
+> [Public domain](<https://commons.wikimedia.org/wiki/File:John_Harrison_(Gem%C3%A4lde)_01.jpg>).
 
 > [!aside] What is in the painting?
 >
@@ -2343,9 +2355,9 @@ him, in the shadows, a large clock in a glass case.]
 > watch in his hand is a watch of 1753, made to his design by John Jefferys.
 
 John Harrison was a village carpenter by trade. He taught himself to build
-clocks.  His first clocks, from 1713, were made almost entirely of wood.  A
-metal clock had to stop to be cleaned and oiled.  So he made clocks that need no
-oil. Their bearings are _lignum vitae_, a tropical hardwood that oils itself.
+clocks. His first clocks, from 1713, were made almost entirely of wood. A metal
+clock had to stop to be cleaned and oiled. So he made clocks that need no oil.
+Their bearings are _lignum vitae_, a tropical hardwood that oils itself.
 
 In about 1722, he built a wooden clock for the tower at Brocklesby Park, in
 Lincolnshire. It still runs, over 300 years later, and it has never been oiled.
@@ -2357,7 +2369,8 @@ It started as a side project, and it changed the world.
 
 [click] over 300 years later.
 
-IF ASKED: The portrait shows H3 behind him and a 1753 watch by John Jefferys in his hand, not H4.
+IF ASKED: The portrait shows H3 behind him and a 1753 watch by John Jefferys in
+his hand, not H4.
 
 Began as side project; from 1737 the Board of Longitude paid him.
 -->
@@ -2470,26 +2483,26 @@ function dimAt(clock) {
 
 In 1730, at about 37 years old, he took on Newton's obstacles: he began work on
 a clock for the Longitude prize. His first took 5 years and, like his wooden
-clocks, needed no oil. To see it move, watch this [30-second
-clip](https://www.youtube.com/watch?v=_mRTMZ3pTtM).
+clocks, needed no oil. To see it move, watch this
+[30-second clip](https://www.youtube.com/watch?v=_mRTMZ3pTtM).
 
 It had its sea trial in 1736, to Lisbon and back. It did poorly on the way out,
 but on the way home, the ship's master put the ship about 70 miles east of where
-it was, while Harrison's clock got the longitude right. It had started as a
-side project. Now it worked, and from 1737 the Board of Longitude paid him to
-build a better one.
+it was, while Harrison's clock got the longitude right. It had started as a side
+project. Now it worked, and from 1737 the Board of Longitude paid him to build a
+better one.
 
 [click]
 
 [nofigure]
 
-After 2 years on his second, he realized a design flaw and abandoned it.  It
+After 2 years on his second, he realized a design flaw and abandoned it. It
 never sailed.
 
-He spent 19 years on his third clock. Along the way, he invented the
-_bimetallic strip_, his answer to Newton's heat and cold, and the _caged roller
-bearing_, to cut friction. Both are still in wide use today.  But he couldn't get it to keep time
-regularly in all conditions.
+He spent 19 years on his third clock. Along the way, he invented the _bimetallic
+strip_, his answer to Newton's heat and cold, and the _caged roller bearing_, to
+cut friction. Both are still in wide use today. But he couldn't get it to keep
+time regularly in all conditions.
 
 [click:2]
 
@@ -2498,19 +2511,27 @@ regularly in all conditions.
 [click]
 
 By 1755, after twenty-five years of heavy, table-sized clocks, the third was
-still not right. But a watch that John Jefferys made to his design, in 1753,
-had shown him that a small timekeeper could work. And a small, fast-beating balance wheel resisted a ship's
-motion, Newton's first obstacle, far better than a large, slow one. So he began a
-fourth, and kept working on the third alongside it. The fourth was an oversized
-pocket watch, just five inches across and three pounds in weight. He finished
-both in 1759. In 1761, the watch went to sea.
+still not right. But a watch that John Jefferys made to his design, in 1753, had
+shown him that a small timekeeper could work. And a small, fast-beating balance
+wheel resisted a ship's motion, Newton's first obstacle, far better than a
+large, slow one. So he began a fourth, and kept working on the third alongside
+it. The fourth was an oversized pocket watch, just five inches across and three
+pounds in weight. He finished both in 1759. In 1761, the watch went to sea.
 
-[figure: A timeline from 1730 to 1760, with a bar for each clock, and its photo at the
-start of its bar. H1's bar is 5 years long and H2's is 2. H3's is 19, the longest. H4's
-is 4, the same 4 years as the end of H3's.]
+[figure: A timeline from 1730 to 1760, with a bar for each clock, and its photo
+at the start of its bar. H1's bar is 5 years long and H2's is 2. H3's is 19, the
+longest. H4's is 4, the same 4 years as the end of H3's.]
 
 > [!credit]
-> Photos of [H1](https://commons.wikimedia.org/wiki/File:Clock_at_Royal_Observatory_Greenwich_(32416544837).jpg), [H2](https://commons.wikimedia.org/wiki/File:Clock_at_Royal_Observatory_Greenwich_(46635402754).jpg) and [H4](https://commons.wikimedia.org/wiki/File:Clock_at_Royal_Observatory_Greenwich_(32416554787).jpg) by Mike Prince, and of [H3](https://commons.wikimedia.org/wiki/File:Harrison_H3_Clock_(35491292866).jpg) by Tony Hisgett, under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+> Photos of
+> [H1](<https://commons.wikimedia.org/wiki/File:Clock_at_Royal_Observatory_Greenwich_(32416544837).jpg>),
+> [H2](<https://commons.wikimedia.org/wiki/File:Clock_at_Royal_Observatory_Greenwich_(46635402754).jpg>)
+> and
+> [H4](<https://commons.wikimedia.org/wiki/File:Clock_at_Royal_Observatory_Greenwich_(32416554787).jpg>)
+> by Mike Prince, and of
+> [H3](<https://commons.wikimedia.org/wiki/File:Harrison_H3_Clock_(35491292866).jpg>)
+> by Tony Hisgett, under
+> [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 
 -->
 
@@ -2519,9 +2540,9 @@ is 4, the same 4 years as the end of H3's.]
 
 [click] 5 years.
 
-[click] 2 years on second, realized design flaw.  Never sailed.
+[click] 2 years on second, realized design flaw. Never sailed.
 
-[click] 19 years on 3rd.  Never sailed.
+[click] 19 years on 3rd. Never sailed.
 
 bimetallic strip, caged roller bearing.
 
@@ -2595,7 +2616,7 @@ _seconds_ slow, or 0.06 seconds per day.
 But the Board was not convinced, and sent the watch on a second trial. In 1765,
 it agreed that the watch had kept time within the strictest limit of the Act.
 But it paid only half the prize, holding the rest until Harrison proved his
-watch could be copied.  Harrison appealed to King George III, who declared, "By
+watch could be copied. Harrison appealed to King George III, who declared, "By
 God, Harrison, I will see you righted!"
 
 The last payment came in 1773, 43 years after he started, from Parliament, not
@@ -2711,10 +2732,13 @@ clicks: 4
 
 <!-- narration
 
-On land, for the next eighty years, a minute here or there didn't matter.  Then
+On land, for the next eighty years, a minute here or there didn't matter. Then
 came the railroads.
 
-[figure 2: A map of southern New England, with Boston, Worcester and Providence, and the state lines dashed. A railroad runs from Uxbridge, Massachusetts, down the Blackstone River to Providence, Rhode Island. A burst marks the crash, just south of Valley Falls.]
+[figure 2: A map of southern New England, with Boston, Worcester and Providence,
+and the state lines dashed. A railroad runs from Uxbridge, Massachusetts, down
+the Blackstone River to Providence, Rhode Island. A burst marks the crash, just
+south of Valley Falls.]
 
 A train of the Providence & Worcester Railroad left Uxbridge, Massachusetts,
 with about 475 people, heading south for Providence.
@@ -2727,10 +2751,12 @@ Just past a blind curve, the two trains collided head-on.
 
 [click:3]
 
-[figure: A daguerreotype of the wreck: one locomotive reared up over the other, the cars behind them broken, and a crowd beside the track.]
+[figure: A daguerreotype of the wreck: one locomotive reared up over the other,
+the cars behind them broken, and a crowd beside the track.]
 
 > [!credit]
-> Daguerreotype attributed to L. Wright, 1853. [Public domain](https://commons.wikimedia.org/wiki/File:L._Wright_-_Train_wreck_on_the_Providence_Worcester_Railroad_near_Pawtucket,_Rhode_Island_-_Google_Art_Project.jpg).
+> Daguerreotype attributed to L. Wright, 1853.
+> [Public domain](https://commons.wikimedia.org/wiki/File:L._Wright_-_Train_wreck_on_the_Providence_Worcester_Railroad_near_Pawtucket,_Rhode_Island_-_Google_Art_Project.jpg).
 
 [click]
 
@@ -2739,26 +2765,25 @@ Just past a blind curve, the two trains collided head-on.
 Fourteen people died, and seventeen were seriously injured.
 
 A photographer from Pawtucket, L. Wright, made this daguerreotype 10 minutes
-later.  It may be the first photograph of a train wreck.
+later. It may be the first photograph of a train wreck.
 
 It was the second crash of its kind that week. Three days earlier, two trains of
 the Camden & Amboy Railroad collided in New Jersey. Four people died. The
 watches of the two crews were two and a half minutes apart.
 
-The public was outraged, and the railroads changed their rules. Within days,
-the Boston & Providence Railroad, whose line met this one at Boston Switch,
-made each conductor have his watch certified as reliable by Bond & Sons of
-Boston. Bond repaired the watches at the railroad's cost, and lent a reliable
-one while a conductor's watch was in the shop. And the railroads of New
-England agreed on one time, sent by telegraph from the Harvard College
-Observatory, in Cambridge.
+The public was outraged, and the railroads changed their rules. Within days, the
+Boston & Providence Railroad, whose line met this one at Boston Switch, made
+each conductor have his watch certified as reliable by Bond & Sons of Boston.
+Bond repaired the watches at the railroad's cost, and lent a reliable one while
+a conductor's watch was in the shop. And the railroads of New England agreed on
+one time, sent by telegraph from the Harvard College Observatory, in Cambridge.
 
 -->
 
 <!--
 80 years later
 
-Train heads south.  Another train is heading north.
+Train heads south. Another train is heading north.
 
 [click:3] First known photograph of a train wreck.
 -->
@@ -2820,29 +2845,29 @@ clicks: 3
 <!-- narration
 
 A reliable watch, the kind railroads needed, cost $150, about $5,000 in 2026.
-Nearly every good watch was made by hand by a craftsman.  If a part broke, a
+Nearly every good watch was made by hand by a craftsman. If a part broke, a
 watchmaker had to make a new one, by hand.
 
 [click:3]
 
 [figure: A long factory room in the 1870s, with tall windows: rows of young
-women at small machines, each driven by a belt from a pulley under the
-ceiling.]
+women at small machines, each driven by a belt from a pulley under the ceiling.]
 
 > [!credit]
-> Photo by Thomas R. Lewis, 1870s. [Public domain](<https://commons.wikimedia.org/wiki/File:Gezicht_op_een_ruimte_van_de_American_Watch_Company_in_Waltham,_Massachusetts,_waar_tandwielen_worden_gemaakt_Pinion_Finishing_Room,_Watch_Factory_(titel_op_object),_RP-F-2001-7-980-60.jpg>).
+> Photo by Thomas R. Lewis, 1870s.
+> [Public domain](<https://commons.wikimedia.org/wiki/File:Gezicht_op_een_ruimte_van_de_American_Watch_Company_in_Waltham,_Massachusetts,_waar_tandwielen_worden_gemaakt_Pinion_Finishing_Room,_Watch_Factory_(titel_op_object),_RP-F-2001-7-980-60.jpg>).
 
 In the 1850s, the Waltham Watch Company pioneered the mass production of
 precision watches using machines and standardized parts. Steam engines turned
 long shafts under the ceilings, and belts from the shafts drove rows of machines
 that cut brass and steel finer than a hair. You could order replacement parts by
-number.  In 1876, the factory made 2,200 watches a week.
+number. In 1876, the factory made 2,200 watches a week.
 
 And the watches were good. Waltham's everyday watch, the P.S. Bartlett, kept
 time to within 10 to 15 seconds a day. Before, only a watch fitted by hand kept
-time that well.  And the Bartlett was cheap, just $25, about $800
-in 2026. An accurate watch became an everyday thing, for railroad workers,
-soldiers and the general public.
+time that well. And the Bartlett was cheap, just $25, about $800 in 2026. An
+accurate watch became an everyday thing, for railroad workers, soldiers and the
+general public.
 
 > [!aside] Watch City
 >
@@ -2914,15 +2939,15 @@ clicks: 2
 <!-- narration
 
 [figure: A wristwatch in the dark: only its case, crown and strap show, faint
-shapes barely lighter than the night around them. Its face shows no hands and
-no hour marks.]
+shapes barely lighter than the night around them. Its face shows no hands and no
+hour marks.]
 
 [click]
 
 World War I pioneered synchronized assaults, coining the phrase "synchronize
-watches." Soldiers need time at a glance, pushing watches out of pockets
-and onto wrists.  But in a dark trench at night, striking a match invited a
-sniper's bullet.
+watches." Soldiers need time at a glance, pushing watches out of pockets and
+onto wrists. But in a dark trench at night, striking a match invited a sniper's
+bullet.
 
 [click]
 
@@ -2930,9 +2955,9 @@ sniper's bullet.
 hands glow a pale green, and they show the time.]
 
 The answer was a paint that glowed by itself. Its secret was _radium_, an
-element that Marie and Pierre Curie had discovered in 1898.  A company later
+element that Marie and Pierre Curie had discovered in 1898. A company later
 named U.S. Radium sold its paint as _Undark_. On a watch's hands and hour marks,
-it showed the time all night, without needing light to charge it first.  Demand
+it showed the time all night, without needing light to charge it first. Demand
 for luminous watches and instruments surged in the war.
 
 -->
@@ -3000,11 +3025,13 @@ paint those tiny dials by hand. It was considered an elite factory job. The work
 was clean, and it paid well.
 
 [figure 3: A dial painter in Britain, 1932: a young woman paints the numbers on
-an alarm clock's dial with a fine brush, beside tins of dials and small vials
-of paint. Two more painters work behind her.]
+an alarm clock's dial with a fine brush, beside tins of dials and small vials of
+paint. Two more painters work behind her.]
 
 > [!credit]
-> Photo by Leslie Cardew for the _Daily Herald_, January 14, 1932. Daily Herald Archive, Science Museum Group, [© Mirrorpix/SMG Images](https://collection.sciencemuseumgroup.org.uk/objects/co8801010/daily-herald-photograph-clock-making).
+> Photo by Leslie Cardew for the _Daily Herald_, January 14, 1932. Daily Herald
+> Archive, Science Museum Group,
+> [© Mirrorpix/SMG Images](https://collection.sciencemuseumgroup.org.uk/objects/co8801010/daily-herald-photograph-clock-making).
 
 At the time, people thought small doses of radium were actually good for you.
 Doctors administered it, and people drank radium water for health the way we
@@ -3022,8 +3049,8 @@ more radium.
 [click]
 
 Within a few years, the women began to sicken. The human body mistakes radium
-for calcium and builds it straight into bone.  First their teeth ached and came
-loose.  Then their jaws rotted, their hips and ankles shattered under their own
+for calcium and builds it straight into bone. First their teeth ached and came
+loose. Then their jaws rotted, their hips and ankles shattered under their own
 weight, and dozens died of severe anemia and bone cancer.
 
 [click]
@@ -3106,14 +3133,15 @@ clicks: 3
 <!-- narration
 
 Former dial painter Grace Fryer fought back. Wearing a steel brace because
-radium had crushed her spine, she and four co-workers, called the "Radium
-Girls" by the press, sued U.S. Radium in 1927.
+radium had crushed her spine, she and four co-workers, called the "Radium Girls"
+by the press, sued U.S. Radium in 1927.
 
 [figure 3: Grace Fryer in a studio portrait: a young woman with short, dark,
 waved hair and a pearl necklace.]
 
 > [!credit]
-> Photo by an unknown photographer, 1925. [Public domain](https://commons.wikimedia.org/wiki/File:Grace_Fryer.jpg).
+> Photo by an unknown photographer, 1925.
+> [Public domain](https://commons.wikimedia.org/wiki/File:Grace_Fryer.jpg).
 
 [click]
 
@@ -3129,10 +3157,10 @@ Grace Fryer died in 1933, age 34.
 
 > [!aside] What their bodies taught
 >
-> For decades, hundreds of former dial painters let scientists at MIT, and
-> later at Argonne National Laboratory, measure the radium in their bodies and
-> study their bones after death. They are still the main human evidence for
-> how radioactive metals in bone cause cancer.
+> For decades, hundreds of former dial painters let scientists at MIT, and later
+> at Argonne National Laboratory, measure the radium in their bodies and study
+> their bones after death. They are still the main human evidence for how
+> radioactive metals in bone cause cancer.
 
 Their fight changed both law and science. Until then, the law paid workers for a
 lost finger, but not for a poison that took years to strike. Cases like theirs
@@ -3147,7 +3175,7 @@ Papers: the Radium Girls.
 
 [click:3] Before, only immediate problems, like lost finger.
 
-Studying their bones: safe limit for radiation in body.  Manhattan Project.
+Studying their bones: safe limit for radiation in body. Manhattan Project.
 -->
 
 ---
@@ -3172,8 +3200,8 @@ articleDescription: "Why wear a mechanical watch today, when your phone keeps be
 
 <!-- narration
 
-[figure: The whole watch, running: its wheels, its balance wheel and its
-hands, inside the case.]
+[figure: The whole watch, running: its wheels, its balance wheel and its hands,
+inside the case.]
 
 For two centuries, watches were tools, and lives depended on them. They found
 ships at sea, kept trains from colliding, and told soldiers the time in the
@@ -3269,17 +3297,27 @@ const cards = [
 <!--
 Before clocks, people told time by watching something flow.
 
-[click] Sundials go back to about 1500 BCE, and a good one reads to within a few minutes. But no sun, no time. And even a perfect one can be off by up to 16 minutes from a steady clock, because the Sun itself doesn't keep steady time.
+[click] Sundials go back to about 1500 BCE, and a good one reads to within a few
+minutes. But no sun, no time. And even a perfect one can be off by up to 16
+minutes from a steady clock, because the Sun itself doesn't keep steady time.
 
-[click] Water clocks work at night, but they slow down as they drain, and they freeze in winter. The best managed about 15 minutes a day.
+[click] Water clocks work at night, but they slow down as they drain, and they
+freeze in winter. The best managed about 15 minutes a day.
 
-[click] Alfred the Great burned four-hour candles, until drafts made them burn out early. How accurate? I couldn't find anyone who measured it.
+[click] Alfred the Great burned four-hour candles, until drafts made them burn
+out early. How accurate? I couldn't find anyone who measured it.
 
-[click] Hourglass sand flows at a constant rate and doesn't mind a rolling ship. But someone has to flip a half-hour glass 48 times a day.
+[click] Hourglass sand flows at a constant rate and doesn't mind a rolling ship.
+But someone has to flip a half-hour glass 48 times a day.
 
-[click] Every one of these runs at a rate set by the outside world. A clock sets its own. Remember 15 minutes a day: the first mechanical clocks probably didn't beat it.
+[click] Every one of these runs at a rate set by the outside world. A clock sets
+its own. Remember 15 minutes a day: the first mechanical clocks probably didn't
+beat it.
 
-IF ASKED: Rome's first public sundial was war loot from Sicily; Pliny says Romans followed its wrong hours for 99 years (the latitude explanation is debated). Roman hours were 1/12 of daylight, about 45 min in winter to 75 in summer. Sailors shook the glass to end a watch early: "flogging the glass."
+IF ASKED: Rome's first public sundial was war loot from Sicily; Pliny says
+Romans followed its wrong hours for 99 years (the latitude explanation is
+debated). Roman hours were 1/12 of daylight, about 45 min in winter to 75 in
+summer. Sailors shook the glass to end a watch early: "flogging the glass."
 -->
 
 ---
@@ -3348,7 +3386,14 @@ secondsATitle: 4
 </style>
 
 <!--
-Thank you. Questions? The song lines run by themselves, so this slide can stay up for the rest of the evening.
+Thank you. Questions? The song lines run by themselves, so this slide can stay
+up for the rest of the evening.
 
-IF ASKED: The lines are an Easter egg, so the slide does not name them: Rock Around the Clock (Freedman and Myers), My Grandfather's Clock (Henry Clay Work), The Windmills of Your Mind (Legrand and the Bergmans), Time (Pink Floyd), Clocks (Coldplay), Does Anybody Really Know What Time It Is? (Chicago), Time After Time (Cyndi Lauper), TiK ToK (Kesha), Stay (Zedd and Alessia Cara), In the End (Linkin Park), 4 Minutes (Madonna, with Justin Timberlake and Timbaland), and Lose Yourself (Eminem).
+IF ASKED: The lines are an Easter egg, so the slide does not name them: Rock
+Around the Clock (Freedman and Myers), My Grandfather's Clock (Henry Clay Work),
+The Windmills of Your Mind (Legrand and the Bergmans), Time (Pink Floyd), Clocks
+(Coldplay), Does Anybody Really Know What Time It Is? (Chicago), Time After Time
+(Cyndi Lauper), TiK ToK (Kesha), Stay (Zedd and Alessia Cara), In the End
+(Linkin Park), 4 Minutes (Madonna, with Justin Timberlake and Timbaland), and
+Lose Yourself (Eminem).
 -->
