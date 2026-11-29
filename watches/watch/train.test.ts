@@ -24,8 +24,6 @@ const watch = generate();
 const { design, groups } = watch;
 const ESCAPEMENT_SLIDE = await slideFrontmatter("Escapement");
 const GEARS_SLIDE = await slideFrontmatter("Gears");
-/** The slide before the Gears slide. */
-const TICKS_AND_TURNS_SLIDE = await slideFrontmatter("Ticks and Turns");
 /** A slide's stage state at a click. */
 function stageAt(frontmatter: Record<string, unknown>, clicks: number) {
   return stageState(
@@ -248,13 +246,13 @@ test("on the Gears slide, the gears spin from the start, and start to fade in as
   );
   const timeline = new Timeline(watch.scene.slide);
   timeline.show(
-    stageAt(TICKS_AND_TURNS_SLIDE, Number(TICKS_AND_TURNS_SLIDE["clicks"])),
+    stageAt(ESCAPEMENT_SLIDE, Number(ESCAPEMENT_SLIDE["clicks"])),
     0,
     true,
   );
   timeline.show(gears, 1000, false);
   // the spin starts FADE_SECONDS after the click (TrainClock.show): when the
-  // Ticks and Turns slide's picture has faded out, and the gears start to fade in
+  // Escapement slide's picture has faded out, and the gears start to fade in
   const spinStart = 1000 + FADE_SECONDS * 1000;
   const before = timeline.valuesAt(spinStart - 1);
   assert.ok(before.fade.size > 0 && before.rest < 1e-3);

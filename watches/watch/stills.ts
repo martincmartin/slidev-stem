@@ -7,12 +7,16 @@ import type { PoseGroups } from "../webgl/stage.ts";
 import type { Palette } from "../webgl/scene.ts";
 import type { Watch } from "./generate.ts";
 import { linePose, runningSpringPose, stagePose } from "./mainspring.ts";
-import { Motion, stillPose } from "./model.ts";
+import { Motion, escapeHandBeats, stillPose } from "./model.ts";
 import { stageState } from "./state.ts";
 import type { WatchState } from "./state.ts";
 
 /** s: a pose with nothing at a keyframe. */
 const STILL_TIME = 0.37;
+/** Beats since the escape wheel's hand and its ghost pointed at 12, in a
+ *  still: a still of that moment would show the hand alone, over the
+ *  ghost. */
+const STILL_GHOST_BEATS = 5;
 
 export class WatchStills {
   private readonly watch: Watch;
@@ -55,6 +59,7 @@ export class WatchStills {
       state.settled,
       state.mainspring,
       state.unwind,
+      state.escapeHand,
       state.dim,
       state.hide,
       size,
@@ -84,7 +89,15 @@ export class WatchStills {
         tilt: stage.tilt,
         turn: stage.turn,
         groupMatrices: new Map([
-          ...this.motion.matrices(time, swing, beats, spring.arbor),
+          ...this.motion.matrices(
+            time,
+            swing,
+            beats,
+            spring.arbor,
+            state.escapeHand
+              ? escapeHandBeats(beats, beats - STILL_GHOST_BEATS)
+              : undefined,
+          ),
           ...this.poseGroups(stage),
         ]),
         keep: stage.shown,

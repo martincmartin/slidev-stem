@@ -28,6 +28,11 @@ const TIP_POINTS = 120;
 export const LEADER_GAP = 10;
 /** In px: the gap between a label's word and the start of its leader. */
 export const WORD_GAP = 4;
+/** A callout's type: the theme's sans, IBM Plex Sans, at this size (px) and
+ *  line height (components/WatchCallout.vue; the Escapement slide's ghost
+ *  key, components/GhostKey.vue, has the same type). */
+export const LABEL_SIZE = 28;
+export const LABEL_LINE_HEIGHT = 1.2;
 
 /** A tip circle of `radius` about `centre` (world xy), at height `z`, as
  *  `shown` projects it to the slide. */

@@ -29,6 +29,10 @@
 //     (`TrainClock`); false (default): it follows the mechanism
 //   watchTickTock: true: the words "tick" and "tock" show at each strike of
 //     a tooth on a pallet stone; false (default): they do not (`tickTockState`)
+//   watchEscapeHand: true: the hand on the escape wheel (the piece `escape
+//     hand`) and its ghost (`escape ghost`) point at 12 when the click
+//     shows, and the ghost turns at half the hand's speed; false (default):
+//     they turn with the escape wheel
 //   watchTimeScale: true: the time scale shows the speed-up, live, in the
 //     lower right corner; false (default): it does not (`timeScaleState`)
 //   watchMainspring: a stage of the Mainspring slide's story (free, wound,
@@ -155,6 +159,9 @@ export interface WatchState {
   unwind: boolean;
   /** Wind at this click only, before the camera moves. */
   wind: boolean;
+  /** The escape wheel's hand starts at 12, and its ghost turns at half its
+   *  speed (`watchEscapeHand`). */
+  escapeHand: boolean;
   /** How the camera goes to this click. */
   move: CameraMove;
   /** Outgoing groups that pause before their fade, on this step only. */
@@ -336,6 +343,7 @@ const CLICK_KEYS = {
   watchAtRest: booleanOf,
   watchSpin: spinOf,
   watchTickTock: booleanOf,
+  watchEscapeHand: booleanOf,
   watchTimeScale: booleanOf,
   watchMainspring: mainspringOf,
   watchLapse: lapseOf,
@@ -609,6 +617,7 @@ export function watchState(
     lapse,
     unwind,
     wind: now.watchWind ?? false,
+    escapeHand: now.watchEscapeHand ?? false,
     move,
   };
 }
@@ -822,5 +831,6 @@ export function modelState(state: WatchState): WatchModelState {
     lapse: state.lapse,
     unwind: state.unwind,
     wind: state.wind,
+    escapeHand: state.escapeHand,
   };
 }

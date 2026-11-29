@@ -28,7 +28,13 @@ import { computed, ref, useTemplateRef } from "vue";
 import { onLaidOut } from "./laid-out.ts";
 import { at } from "../webgl/checked.ts";
 import type { Point2 } from "../webgl/mesh.ts";
-import { firstCrossing, straightStart, WORD_GAP } from "../watch/callouts.ts";
+import {
+  firstCrossing,
+  LABEL_LINE_HEIGHT,
+  LABEL_SIZE,
+  straightStart,
+  WORD_GAP,
+} from "../watch/callouts.ts";
 import { toward } from "../watch/shapes.ts";
 
 const props = withDefaults(
@@ -56,11 +62,8 @@ const props = withDefaults(
 /** A bent leader's level run, in px: the Hairspring slide's (`LeaderDesign`,
  *  from `start` to `elbow`, in art/diving_board.py). Keep them equal. */
 const ELBOW_RUN = 40;
-/** The label's type: the theme's sans, IBM Plex Sans, at this size (px) and
- *  line height. Set here, not in a stylesheet, as a `fromEnd` leader is
- *  placed from them. */
-const LABEL_SIZE = 28;
-const LABEL_LINE_HEIGHT = 1.2;
+/* The label's type (LABEL_SIZE, LABEL_LINE_HEIGHT) is set here, not in a
+   stylesheet, as a `fromEnd` leader is placed from it. */
 /** IBM Plex Sans's metrics, in ems (its OS/2 and hhea tables). The font sets
  *  USE_TYPO_METRICS, and its typo and hhea ascent and descent agree, so every
  *  browser lays a line out with them. */

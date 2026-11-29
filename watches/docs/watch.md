@@ -8,10 +8,12 @@ the diving board on the Hairspring slide. **Read before** you change `watch/`,
 `art/`, the watch's frontmatter, `global-bottom.vue`, `slide-bottom.vue`, the
 diving board, or the slides that show them. The rules for WebGL art in any talk
 are in [`stem/docs/webgl.md`](../../docs/webgl.md); read it first for `webgl/`.
-**Tasks:** [`2026-11-05-radium-girls`](../tasks/2026-11-05-radium-girls/PLAN.md)
-(the lume, and the dark slide that shows it),
+**Tasks:** [`2026-11-27-escape-hand`](../tasks/2026-11-27-escape-hand/PLAN.md)
+(the hand on the escape wheel, and its ghost),
+[`2026-11-05-radium-girls`](../tasks/2026-11-05-radium-girls/PLAN.md) (the lume,
+and the dark slide that shows it),
 [`2026-10-13-hand-periods`](../tasks/2026-10-13-hand-periods/PLAN.md) (the Ticks
-and Turns slide: how often each hand turns),
+and Turns slide, now removed: how often each hand turns),
 [`2026-10-13-recap-hands`](../tasks/2026-10-13-recap-hands/PLAN.md) (the hands
 hidden from the Recap slide's slow stops),
 [`2026-10-13-arbor-seams`](../tasks/2026-10-13-arbor-seams/PLAN.md) (a line
@@ -65,37 +67,37 @@ outline and its callout), and
 
 ## The files
 
-| Path                                                        | What it holds                                                                                                                                                                                                                                               |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `webgl/scene.ts`                                            | the types of a scene: `INKS`, meshes, lines, silhouette edges, holdouts, groups, views, pieces, the palette; `checkScene`, `checkPalette`                                                                                                                   |
-| `webgl/renderer.ts`, `mesh.ts`, `stage.ts`, `stills.ts`     | the renderer; extrusions, ribbons and their triangles (earcut); the stage (renderer, model and frame loop); the stills                                                                                                                                      |
-| `webgl/timeline.ts`                                         | the choreography, with no DOM: the one rule for every move (fades, camera, tilt), and the flash; the durations                                                                                                                                              |
-| `webgl/math.ts`, `checked.ts`                               | matrices; `at` and `check`, for what is a bug if it is false                                                                                                                                                                                                |
-| `webgl/probe/`                                              | a page with one canvas and `window.watchProbe.render(options)`, for the pixel and fade checks; `checks.ts`: `window.webglChecks()`, the renderer's browser checks                                                                                           |
-| `art/probe.ts`, `watch-stills.ts`                           | build the probe page and draw frames on it in Chromium, as PNGs; the stills for the legibility checks (`pnpm art:stills`)                                                                                                                                   |
-| `art/pixel-regression.ts`                                   | the frames to compare before and after a change to `webgl/`, and their comparison                                                                                                                                                                           |
-| `art/browser.ts`                                            | the three engines, and a built deck or page served to them offline, at a secure origin, each page in a fresh context                                                                                                                                        |
-| `art/print-check.ts`, `privacy-check.ts`                    | each printed page's watch and board against the live slide's (`pnpm art:print`); the cover and a paused article voyage work with canvas pixel reads blocked (`pnpm art:privacy`)                                                                            |
-| `watch/design.json`                                         | written by `art/watch_design.py`; never edit by hand. `art/watch_design.py --check` compares what the file means, not its bytes (`pnpm format` rewrites its spacing)                                                                                        |
-| `watch/design.ts`, `path.ts`, `shapes.ts`, `generate.ts`    | read and check the design; outlines; the meshes, heights, pieces and their extents, the named views, `fittedView`                                                                                                                                           |
-| `watch/teeth.ts`, `teeth.test.ts`                           | the teeth: cycloidal wheel teeth and the pinion leaves they mesh with, also a few at a time (a span); tests that each pair meshes without overlap                                                                                                           |
-| `watch/palette.ts`                                          | which theme variable colours each ink; `slidePalette()` reads them from the page, as a slide's classes change them, and the browser works out a recipe (`color-mix()`)                                                                                      |
-| `art/reference_palette.py`                                  | the reference palette, Ledger, for the scripts that write files (`diving_board.py`, `favicon.py`), whichever palette the talk loads: it works out each recipe as the browser does                                                                           |
-| `watch/model.ts`, `state.ts`, `stills.ts`, `instance.ts`    | the mechanism, the balance's settle and the train's free spin; frontmatter to state; the stills; the page's art, `loadedArt()`: the watch, and the globe if the page shows it, in one scene (`watch/art.ts`; [globe.md](globe.md), "The globe in the deck") |
-| `watch/mainspring.ts`                                       | the Mainspring slide's story: the key, the spring's wind and the time-lapse, at each moment                                                                                                                                                                 |
-| `watch/deck.ts`, `deck.test.ts`                             | slides.md as Slidev reads it, for the tests; the check that every slide's pieces and view exist                                                                                                                                                             |
-| `watch/explorer/`                                           | the [explorer](#the-explorer): a page to choose a view and its angles, with a camera that you move, and the deck's poses and speed-ups (`deck-poses.ts`); `pnpm explore` serves it                                                                          |
-| `watch/recap.ts`, `watch/lapse.ts`                          | the Recap slide's views, made from the touches; the time-lapse's clock at a speed-up ([The Recap slide](#the-recap-slide))                                                                                                                                  |
-| `watch/at-rest.ts`                                          | the meshes in the world at rest, and a face's heights over an outline, for the tests that check where parts are against each other                                                                                                                          |
-| `global-bottom.vue`, `slide-bottom.vue`                     | the live canvas and the live diving board, and the kind of each move; the still and the posed board on each printed page                                                                                                                                    |
-| `components/FigureLayer.vue`, `webgl/shared.ts`, `atlas.ts` | in a figure of the article, the layer: the watch at the figure's click, drawn by the one renderer that the page's figures share, each at its place on a sheet ([article.md](article.md))                                                                    |
-| `watch/article.ts`                                          | the article's rules for this talk: each slide's default figures, a picture's key and box, the marks, a slide's `article` settings ([article.md](article.md))                                                                                                |
-| `watch/board.ts`, `components/DivingBoard.vue`              | the board's frontmatter to its target, and its clock (`BoardClock`); the component that inlines the SVG and sets its time                                                                                                                                   |
-| `watch/navigation.ts`, `slide-state.ts`                     | a step forward, a step back or a jump; `window.slideState()` for `tools/navcheck.ts` ([`navigation.md`](../../docs/navigation.md))                                                                                                                          |
-| `watch/callouts.ts`, `components/WatchCallout.vue`          | where the slides' leaders end, on the slide (`escapementMarks`, `gearsMarks`, `gearTrainMarks`); a callout: a label, and a leader from one of its words                                                                                                     |
-| `components/TickTock.vue`                                   | the words "tick" and "tock" each time a tooth lands on a pallet stone, in the watch's layer; where they start (`stoneStrikes` in `watch/callouts.ts`)                                                                                                       |
-| `components/TimeScale.vue`                                  | the time scale: the time-lapse's speed-up, live, in the watch's layer, as "1440×" (`watchTimeScale`; [The Recap slide](#the-recap-slide))                                                                                                                   |
-| `types/`                                                    | small `.d.ts` files, mapped by `tsconfig.json` `paths` to `@slidev/client` and the internals that the article uses. `vue-tsc` would otherwise check Slidev's own source, which fails our strict settings.                                                   |
+| Path                                                        | What it holds                                                                                                                                                                                                                                                                              |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `webgl/scene.ts`                                            | the types of a scene: `INKS`, meshes, lines, silhouette edges, holdouts, groups, views, pieces, the palette; `checkScene`, `checkPalette`                                                                                                                                                  |
+| `webgl/renderer.ts`, `mesh.ts`, `stage.ts`, `stills.ts`     | the renderer; extrusions, ribbons and their triangles (earcut); the stage (renderer, model and frame loop); the stills                                                                                                                                                                     |
+| `webgl/timeline.ts`                                         | the choreography, with no DOM: the one rule for every move (fades, camera, tilt), and the flash; the durations                                                                                                                                                                             |
+| `webgl/math.ts`, `checked.ts`                               | matrices; `at` and `check`, for what is a bug if it is false                                                                                                                                                                                                                               |
+| `webgl/probe/`                                              | a page with one canvas and `window.watchProbe.render(options)`, for the pixel and fade checks; `checks.ts`: `window.webglChecks()`, the renderer's browser checks                                                                                                                          |
+| `art/probe.ts`, `watch-stills.ts`                           | build the probe page and draw frames on it in Chromium, as PNGs; the stills for the legibility checks (`pnpm art:stills`)                                                                                                                                                                  |
+| `art/pixel-regression.ts`                                   | the frames to compare before and after a change to `webgl/`, and their comparison                                                                                                                                                                                                          |
+| `art/browser.ts`                                            | the three engines, and a built deck or page served to them offline, at a secure origin, each page in a fresh context                                                                                                                                                                       |
+| `art/print-check.ts`, `privacy-check.ts`                    | each printed page's watch and board against the live slide's (`pnpm art:print`); the cover and a paused article voyage work with canvas pixel reads blocked (`pnpm art:privacy`)                                                                                                           |
+| `watch/design.json`                                         | written by `art/watch_design.py`; never edit by hand. `art/watch_design.py --check` compares what the file means, not its bytes (`pnpm format` rewrites its spacing)                                                                                                                       |
+| `watch/design.ts`, `path.ts`, `shapes.ts`, `generate.ts`    | read and check the design; outlines; the meshes, heights, pieces and their extents, the named views, `fittedView`                                                                                                                                                                          |
+| `watch/teeth.ts`, `teeth.test.ts`                           | the teeth: cycloidal wheel teeth and the pinion leaves they mesh with, also a few at a time (a span); tests that each pair meshes without overlap                                                                                                                                          |
+| `watch/palette.ts`                                          | which theme variable colours each ink; `slidePalette()` reads them from the page, as a slide's classes change them, and the browser works out a recipe (`color-mix()`)                                                                                                                     |
+| `art/reference_palette.py`                                  | the reference palette, Ledger, for the scripts that write files (`diving_board.py`, `favicon.py`), whichever palette the talk loads: it works out each recipe as the browser does                                                                                                          |
+| `watch/model.ts`, `state.ts`, `stills.ts`, `instance.ts`    | the mechanism, the balance's settle, the train's free spin and the escape wheel's ghost hand; frontmatter to state; the stills; the page's art, `loadedArt()`: the watch, and the globe if the page shows it, in one scene (`watch/art.ts`; [globe.md](globe.md), "The globe in the deck") |
+| `watch/mainspring.ts`                                       | the Mainspring slide's story: the key, the spring's wind and the time-lapse, at each moment                                                                                                                                                                                                |
+| `watch/deck.ts`, `deck.test.ts`                             | slides.md as Slidev reads it, for the tests; the check that every slide's pieces and view exist                                                                                                                                                                                            |
+| `watch/explorer/`                                           | the [explorer](#the-explorer): a page to choose a view and its angles, with a camera that you move, and the deck's poses and speed-ups (`deck-poses.ts`); `pnpm explore` serves it                                                                                                         |
+| `watch/recap.ts`, `watch/lapse.ts`                          | the Recap slide's views, made from the touches; the time-lapse's clock at a speed-up ([The Recap slide](#the-recap-slide))                                                                                                                                                                 |
+| `watch/at-rest.ts`                                          | the meshes in the world at rest, and a face's heights over an outline, for the tests that check where parts are against each other                                                                                                                                                         |
+| `global-bottom.vue`, `slide-bottom.vue`                     | the live canvas and the live diving board, and the kind of each move; the still and the posed board on each printed page                                                                                                                                                                   |
+| `components/FigureLayer.vue`, `webgl/shared.ts`, `atlas.ts` | in a figure of the article, the layer: the watch at the figure's click, drawn by the one renderer that the page's figures share, each at its place on a sheet ([article.md](article.md))                                                                                                   |
+| `watch/article.ts`                                          | the article's rules for this talk: each slide's default figures, a picture's key and box, the marks, a slide's `article` settings ([article.md](article.md))                                                                                                                               |
+| `watch/board.ts`, `components/DivingBoard.vue`              | the board's frontmatter to its target, and its clock (`BoardClock`); the component that inlines the SVG and sets its time                                                                                                                                                                  |
+| `watch/navigation.ts`, `slide-state.ts`                     | a step forward, a step back or a jump; `window.slideState()` for `tools/navcheck.ts` ([`navigation.md`](../../docs/navigation.md))                                                                                                                                                         |
+| `watch/callouts.ts`, `components/WatchCallout.vue`          | where the slides' leaders end, on the slide (`escapementMarks`, `gearsMarks`, `gearTrainMarks`); a callout: a label, and a leader from one of its words                                                                                                                                    |
+| `components/TickTock.vue`                                   | the words "tick" and "tock" each time a tooth lands on a pallet stone, in the watch's layer; where they start (`stoneStrikes` in `watch/callouts.ts`)                                                                                                                                      |
+| `components/TimeScale.vue`                                  | the time scale: the time-lapse's speed-up, live, in the watch's layer, as "1440×" (`watchTimeScale`; [The Recap slide](#the-recap-slide))                                                                                                                                                  |
+| `types/`                                                    | small `.d.ts` files, mapped by `tsconfig.json` `paths` to `@slidev/client` and the internals that the article uses. `vue-tsc` would otherwise check Slidev's own source, which fails our strict settings.                                                                                  |
 
 ## A new layer
 
@@ -347,10 +349,12 @@ Balance Wheel slide has no board.
 
 The Escapement slide shows the whole path from the escape wheel to the balance,
 except the escape wheel's pinion, at `artTilt: 20`, in a fitted view
-([Fitted views](#fitted-views)). Entering it, the camera zooms out with only the
-Balance Wheel slide's picture on the screen: the pieces that both slides show.
-Then the roller, the impulse jewel, the pallet fork and the escape wheel fade
-in. Going back, they fade out, and then the camera zooms in.
+([Fitted views](#fitted-views)). Its last click puts a hand on the escape wheel,
+with its ghost ([The hand on the escape wheel](#the-hand-on-the-escape-wheel)).
+Entering it, the camera zooms out with only the Balance Wheel slide's picture on
+the screen: the pieces that both slides show. Then the roller, the impulse
+jewel, the pallet fork and the escape wheel fade in. Going back, they fade out,
+and then the camera zooms in.
 
 - **The view fits the pieces.** The balance nearly fills the height under the
   subtitle, against the left edge. The callouts use the room on the right and in
@@ -364,7 +368,9 @@ in. Going back, they fade out, and then the camera zooms in.
 ### The callouts
 
 Three callouts appear, one at each click: "Wheel driven by hidden mechanism",
-"Pallet blocks wheel" and "Jewel strikes pallet". Each is a
+"Pallet blocks wheel" and "Jewel strikes pallet". At click 5 they fade out, for
+the hand on the escape wheel and its key
+([The hand on the escape wheel](#the-hand-on-the-escape-wheel)). Each is a
 `components/WatchCallout.vue` in `slides.md`: a label in ink, 28 px, weight 600,
 and a leader. Both callouts and map labels use `onLaidOut` in
 `components/laid-out.ts` to measure after layout and font loading. The drive
@@ -488,53 +494,74 @@ starts and stops is in [The free spin](#the-free-spin).
   empty space. The callout has the class `after-watch-fade` (`style.css`, and
   [slide-patterns.md](slide-patterns.md#text-fades)).
 
-## The Ticks and Turns slide
+### The hand on the escape wheel
 
-The Ticks and Turns slide follows the Escapement slide. It says how often each
-hand makes a full turn. That confused people who saw the talk: "the **second**
-hand turns once a **minute**" puts two units in one phrase. So the slide works
-through one case, the second hand, and then states the other two in a table.
+At click 5 a hand on the escape wheel's arbor fades in (`escape hand`), with its
+ghost under it (`escape ghost`, `watchEscapeHand: true`). Both point at 12
+o'clock when they show, as a second hand at the start of a minute. The hand
+steps 12° at each tick, so it turns once in 30 s: twice as fast as a second hand
+must. The ghost turns at half its speed: 6° a tick, where a second hand would
+be. So the hand gets twice as far as the ghost from the first tick, and the
+audience does not have to count ticks or wait for a whole turn. The ghost's half
+speed is the Gears slide's gear ratio, 2 to 1. The options are in
+[`2026-11-27-escape-hand`](../tasks/2026-11-27-escape-hand/PLAN.md).
 
-| Click | What shows                                                                        |
-| ----- | --------------------------------------------------------------------------------- |
-| 0     | the seconds hand alone, on its arbor, ticking once a second                       |
-| 1     | "Second hand: a tick a second"                                                    |
-| 2     | "60 ticks a turn: once a minute"; the line before it dims                         |
-| 3     | the table: each hand, and how often it makes a full turn; the lines before it dim |
+| Click | What shows                                                                                                                                                                                  |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 5     | the three callouts fade out; the hand on the escape arbor, and its ghost under it, both at 12 o'clock; the hand turns with the wheel, and the ghost at half its speed; then the ghost's key |
 
-- **The hand is alone**, so the eye has only its ticks to count. The watch beats
-  once a second, so the hand steps 6° once a second, and 60 steps make a turn.
-  The case, the dial and the other hands would take the eye from it.
-- **Its arbor shows as a post under its cap, at tilt 20**, as on the Gears
-  slide: the hand is pinned there, and it reads less as an arrow. At tilt 0 the
-  arbor is hidden exactly under the cap, so the arbor shows only at a tilt.
-- **The view fits the hand's whole turn** (`artView: [seconds hand]`; a turning
-  piece's extent is its whole circle, [Fitted views](#fitted-views)), so every
-  pose of the hand is on the slide. At this zoom a step moves its tip about 22
-  px; in a view of the whole watch it would be about 5 px.
-- **The hand's circle is against the left edge** (`artRight`), so that the text
-  gets the room on the right. A fitted view fills the picture band's height, so
-  the circle cannot be smaller. The widest line ("60 ticks a turn: once a
-  minute") and the table are each about 483 px wide, and they end where the
-  Gears slide's text ends. So the text's left is 44 px from the circle's edge,
-  which only the tip reaches, at 3 o'clock. The slide's comment and its style
-  give the numbers; if you move the circle or the text, check both.
-- **The table comes whole, at click 3.** Its first row is what the audience has
-  just worked out, and its other rows state the same rule for the other two
-  hands. The title row is in the subtitle's type, muted, so that it reads as
-  labels. The rows say "Second Hand", not "Second", for people who skim it.
-- **The one accent is the answer: how long a full turn takes**: the table's
-  second column, and "once a minute" in the line above it, which dims with its
-  line ([A full turn's time](slide-patterns.md#a-full-turns-time)). Not an
-  oversight: the column titles stay muted. In the accent, they draw the eye to
-  "Hand" and "A full turn", which carry no news.
-- **The hour hand turns "Twice a day"**, as the Hour Hand slide's subtitle says.
-  Not an oversight: "Once in 12 hours" (273 px) does not fit in the column at
-  the sentence's size.
-- **Both steps jump the camera.** The Escapement slide does not show the hand or
-  the fourth arbor, and the Gears slide jumps (`artMoveWith: none`;
-  [The Gears slide](#the-gears-slide)). At its click 6, the same hand comes
-  back, on its wheel.
+- **The hand is the seconds hand's shape, two thirds as long** (`ESCAPE_HAND` in
+  `watch/generate.ts`): it reaches past the escape wheel's teeth, so its tip
+  shows on the paper. The real seconds hand would dwarf the escapement. The hand
+  passes over the pallet fork for part of its turn. Not an oversight: the hand
+  is above the fork, as a hand is above the movement.
+- **It sits on the arbor's top**, as thick as the seconds hand, with its hub. At
+  tilt 20 the arbor shows as a post under it, as on the Gears slide.
+- **The ghost is the hand's outline, dashed, in muted, with no fill and no
+  tail**: a reference mark, as the rest shapes of the Hairspring and Mainspring
+  slides are. Its dashes are the rest shapes' at this view (`GHOST_DASH`;
+  `watch/escape-hand.test.ts` checks them on the slide), 3 px wide. Both edges
+  are dashed. The tail is left out: after the hands part, it would be one or two
+  dashes.
+- **The ghost is under the hand**, `GHOST_DEPTH` below the hand's bottom. So the
+  hand hides it where they overlap, at the pivot always, and the whole ghost
+  before the first tick. A still shows them `STILL_GHOST_BEATS` after 12
+  (`watch/stills.ts`), so that a printed page shows the two hands apart.
+- **The ghost leaves the hand at the first tick, also while it fades in.** Not
+  an oversight: it was built first to wait under the hand until it had faded in,
+  so that its first step would show at full strength. But a tick in the fade
+  then carried the ghost with the hand, and it did not show where a second hand
+  would be.
+- **The ghost turns in the hand's direction, which is not a second hand's.** The
+  escape wheel turns the other way from the fourth wheel, which carries the
+  seconds hand. The talk does not mention it.
+- **The hand and the ghost have their own groups, not the escape wheel's**, so
+  that they can start at 12 wherever the wheel's teeth are. The model keeps
+  where the train was when they showed, at the next whole beat, so that they
+  rest at 12 (`WatchModel.escapeHand`). The hand's group turns with the escape
+  wheel's beats since then, and the ghost's at half of them (`escapeHandBeats`
+  in `watch/model.ts`). On a step back, they turn on at their own pace while
+  they fade out: the train only goes forward. A step forward again starts both
+  at 12.
+- **The key names the ghost by its look, not with a leader**
+  (`components/GhostKey.vue`): a small copy of the ghost, upright, dashed in
+  muted as the ghost is, beside a label in a callout's type. A leader to the
+  ghost would point at it only part of the time, as it turns; one to the hub
+  would point at both hands. The copy's outline is the ghost's
+  (`escapeGhostOutline` in `watch/generate.ts`), about three lines of the label
+  tall, with the rest shapes' dashes in slide px (`REST_DASH`).
+- **The three callouts fade out at click 5**: the topic is now the hands, and
+  the key takes the wheel's callout's place. The key waits for the watch's fade
+  (`after-watch-fade`), so it never names a ghost that is not there yet, and it
+  comes after the callouts' fade.
+- **The key is in the upper right, off the hand's circle.** At 3 o'clock the
+  hand's tip reaches the wheel's callout's left edge, so a key level with the
+  arbor would be under the hand once a turn. The slide gives the key's place; if
+  you move the key or the view, check it against the hand's circle.
+- **"A minute" is the slide's one accent at click 5** (`turn-time`,
+  [slide-patterns.md](slide-patterns.md#a-full-turns-time)); the keyword
+  callouts that were in the second have gone. The label's words are the user's
+  to write.
 
 ## The Gears slide
 
@@ -554,11 +581,11 @@ names the pieces, the tilt (20), `artMoveWith: none` and the spin.
 | 5     | the gears and the rest of the Escapement slide's mechanism; the span and the callouts go, and the rule stays   | tick with it |
 | 6     | and the seconds hand, and then its text                                                                        | tick with it |
 
-- **The step from the Ticks and Turns slide, and back, jumps the camera.** The
+- **The step from the Escapement slide, and back, jumps the camera.** The
   audience has not seen these gears, so their place in the watch does not
   matter. With `artMoveWith: none`, nothing is on the screen while the camera
-  moves, so it jumps: the Ticks and Turns slide's hand fades out, and the gears
-  fade in ([The one rule](#the-one-rule)). The fourth arbor is on both slides,
+  moves, so it jumps: the Escapement slide's picture fades out, and the gears
+  fade in ([The one rule](#the-one-rule)). The escape arbor is on both slides,
   so without the key it would stay on the screen alone while the camera moves.
   The new slide's text waits for the old picture to go.
 - **The view fits the pair.** The pinion is above the fourth wheel in the
@@ -573,7 +600,7 @@ names the pieces, the tilt (20), `artMoveWith: none` and the spin.
   smoothly, not a tick at a time. Its value is the speed, in degrees a second of
   the escape wheel: the slide's comment says how many seconds a turn of the
   pinion and of the fourth wheel take. The pinion turns twice for each turn of
-  the fourth wheel. From the Ticks and Turns slide, the spin starts when the old
+  the fourth wheel. From the Escapement slide, the spin starts when the old
   picture has faded out, so the gears start to turn as they fade in.
 - The tilt shows the arbors as posts.
 - **At clicks 1 to 4, the span shows: the same four teeth on each gear, in the
@@ -1214,6 +1241,7 @@ one-step hour wheel, and the lume (`inAll: false`, `webgl/scene.ts`).
 | `roller`, `impulse jewel`, `pallet fork`                                              | the rest of the escapement                                                                                                                           |
 | `fourth wheel span`, `escape pinion span`; `… span plain`                             | the Gears slide's span, in the flash's colours; in the gear's own inks, to flash                                                                     |
 | `escape wheel drive`, `fourth wheel drive`, `third wheel drive`, `centre wheel drive` | the [drive arrow](#the-drive-arrow) on that wheel                                                                                                    |
+| `escape hand`, `escape ghost`                                                         | the Escapement slide's [hand on the escape wheel](#the-hand-on-the-escape-wheel), and its dashed ghost                                               |
 | `one-step wheel`, `raised strap`                                                      | the Gear Train slide's one-step wheel, and the strap above it                                                                                        |
 | `cannon pinion`, `minute wheel`, `minute pinion`, `minute arbor`, `hour wheel`        | the [motion works](#the-motion-works)                                                                                                                |
 | `one-step hour wheel`, `one-step hour hand`                                           | the Hour Hand slide's one-step wheel, and its hand                                                                                                   |
@@ -1468,6 +1496,7 @@ the watch model's own (its motion). Any other key that starts with `art` or
 | `globeLeg: east`                                          | on a story map's view: the last leg of its voyage that shows, with the ship at its end, from that click on; `false` (default): none ([`globe.md`](globe.md), "The marks")                                                                                                                                                                       |
 | `globeMarks: [scale, wind]`                               | on a story map's view: its marks that show, from that click on; `false` (default): none ([`globe.md`](globe.md), "The marks")                                                                                                                                                                                                                   |
 | `watchTickTock: true`                                     | the words "tick" and "tock" show each time a tooth lands on a pallet stone ([Tick and tock](#tick-and-tock)); `false` (default): they do not                                                                                                                                                                                                    |
+| `watchEscapeHand: true`                                   | the `escape hand` and the `escape ghost` point at 12 when the click shows, and the ghost turns at half the hand's speed ([The hand on the escape wheel](#the-hand-on-the-escape-wheel)); `false` (default): they turn with the escape wheel                                                                                                     |
 | `watchTimeScale: true`                                    | the time scale shows the speed-up, live, in the lower right corner ([The Recap slide](#the-recap-slide)); `false` (default): it does not                                                                                                                                                                                                        |
 | `artFlash: [balance wheel]`                               | pieces that flash, on the step forward into the slide (on the slide) or into the block's click (in `artClicks`) only; it does not carry on to later clicks ([`stem/docs/illustrations.md`](../../docs/illustrations.md), "Flash")                                                                                                               |
 | `globeFlash: [crash]`                                     | on a story map's view: of `globeMarks`, the marks that flash, on the step forward into the slide or the block's click only; it does not carry on to later clicks ([`globe.md`](globe.md), "The marks")                                                                                                                                          |

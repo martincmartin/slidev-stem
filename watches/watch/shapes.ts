@@ -148,9 +148,9 @@ export interface DaggerOptions {
   neck?: number;
 }
 
-/** A hand pointing at 12 from the origin: widest at `widestAt` of its length,
- *  with a short tail. */
-export function dagger(options: DaggerOptions): Path {
+/** The corners of a hand pointing at 12 from the origin, from its tip, once
+ *  around: widest at `widestAt` of its length, with a short tail. */
+export function daggerPoints(options: DaggerOptions): Point2[] {
   const { length, maxWidth, widestAt, tail, tailWidth, neck } = options;
   const side: Point2[] = [[maxWidth / 2, -length * widestAt]];
   if (neck !== undefined) side.push([tailWidth / 2, -neck]);
@@ -158,5 +158,26 @@ export function dagger(options: DaggerOptions): Path {
   const mirrored = side
     .map(([across, along]): Point2 => [-across, along])
     .reverse();
-  return polygon([[0, -length], ...side, ...mirrored]);
+  return [[0, -length], ...side, ...mirrored];
+}
+
+/** A hand pointing at 12 from the origin (`daggerPoints`). */
+export function dagger(options: DaggerOptions): Path {
+  return polygon(daggerPoints(options));
+}
+
+/** The same hand, `factor` times the size. */
+export function scaledDagger(
+  options: DaggerOptions,
+  factor: number,
+): DaggerOptions {
+  const { length, maxWidth, widestAt, tail, tailWidth, neck } = options;
+  return {
+    length: length * factor,
+    maxWidth: maxWidth * factor,
+    widestAt,
+    tail: tail * factor,
+    tailWidth: tailWidth * factor,
+    ...(neck === undefined ? {} : { neck: neck * factor }),
+  };
 }

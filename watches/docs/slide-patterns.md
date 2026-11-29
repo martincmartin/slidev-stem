@@ -231,12 +231,11 @@ Watch slide either: its lines are one sum, read together
 
 ## A full turn's time
 
-**From the Ticks and Turns slide to the Hour Hand slide, how long a hand takes
-to make a full turn is the slide's one accent**
+**From the Escapement slide's last click to the Hour Hand slide, how long a hand
+takes to make a full turn is the slide's one accent**
 ([theme.md](../../docs/theme.md#the-roles), "One accent per slide"): "once a
-minute", "once an hour", "twice a day". The Ticks and Turns slide's table gives
-all three. Each later slide colours the one that it builds, so the eye links it
-back to the table.
+minute", "once an hour", "twice a day". Each slide colours the one that it
+builds.
 
 - **Give the words the class `turn-time`** (`style.css`). Its colour is a mix
   with `--text-dim`, so it dims with its text ([Text dims](#text-dims)).
@@ -262,15 +261,15 @@ the text is in the sentence's type, single-spaced; only the stat is larger, in
 the accent. The Escapement slide zooms out, and then the rest of the escapement
 fades in. Its callouts point to parts of the watch, one at each click. At its
 first click the wheel's callout appears and the escape wheel spins alone, and at
-the second the pallet comes back and stops it. The Ticks and Turns slide follows
-it: the seconds hand alone, on its arbor, ticks once a second. Two lines work
-through why it turns once a minute, and then a table states how often each hand
-turns ([watch.md](watch.md#the-ticks-and-turns-slide)). The Gears slide follows
-it: the hand fades out, the camera jumps, and the fourth wheel and the escape
-wheel's pinion fade in (`artMoveWith: none`), turning freely (`watchSpin`). At
-click 1, four teeth on each gear flash, and then stay in the flash's colours
-(the span). Clicks 2 to 4 add the text one line at a time: a callout to the
-small gear, a callout to the big gear, and the rule
+the second the pallet comes back and stops it. At its fifth click the callouts
+fade out, a hand on the escape wheel fades in, a dashed ghost leaves the hand at
+half its speed, and a key names the ghost, where a second hand would be
+([watch.md](watch.md#the-hand-on-the-escape-wheel)). The Gears slide follows it:
+the Escapement slide's picture fades out, the camera jumps, and the fourth wheel
+and the escape wheel's pinion fade in (`artMoveWith: none`), turning freely
+(`watchSpin`). At click 1, four teeth on each gear flash, and then stay in the
+flash's colours (the span). Clicks 2 to 4 add the text one line at a time: a
+callout to the small gear, a callout to the big gear, and the rule
 ([watch.md](watch.md#the-gears-slide)). At click 5, the rest of the Escapement
 slide's mechanism fades in around them, the span and the callouts go, the rule
 stays, and the gears tick with it (`artClicks`). The drive arrow moves from the

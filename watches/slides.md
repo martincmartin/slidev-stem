@@ -51,8 +51,8 @@ Martin C. Martin
 <!-- narration
 
 Mechanical watches have kept time for 500 years. Many of their core parts were
-invented even earlier for giant cathedral tower clocks before being shrunk into
-portable timepieces. This page explains how a modern watch works. I think it's
+invented even earlier for giant clock towers before being shrunk into portable
+timepieces. This page explains how a modern watch works. I think it's
 fascinating that a well-calibrated, purely mechanical $100 device can keep time
 with 99.99% accuracy. Mechanical watches also changed the world and look good on
 your wrist.
@@ -271,12 +271,6 @@ provides the _mass_ and _inertia_.
 
 [figure 3: The balance wheel on the hairspring, swinging. The wheel is marked.]
 
-> [!aside] Why a wheel, and not a disc?
->
-> Mass at the rim counts most, like a figure skater who spins slower with her
-> arms out. Old balance wheels had screws around the rim, and watchmakers moved
-> them in or out to make the watch run faster or slower.
-
 A hairspring alone would oscillate far too fast. The wheel slows it to a pace
 the gears can handle.
 
@@ -336,7 +330,13 @@ artClicks:
   4:
     watchAtRest: false
     watchTickTock: true
-clicks: 4
+  # a hand on the escape arbor fades in at 12 o'clock, with its ghost under
+  # it; the ghost turns at half its speed: where a second hand would be
+  # (docs/watch.md, "The hand on the escape wheel")
+  5:
+    art: [*escapement, escape wheel drive, escape hand, escape ghost]
+    watchEscapeHand: true
+clicks: 5
 history: "c. 1275"
 ---
 
@@ -354,7 +354,9 @@ const marks = escapementMarks(loadedArt(), useSlideContext().$frontmatter);
 
 <!-- The newest callout is the focus: while the pallet's (click 2) and then the
 jewel's (click 3) is the newest, the callouts before it dim. At click 4 the
-balance swings again, the jewel's leader fades, and all three come back.
+balance swings again, the jewel's leader fades, and all three come back. At
+click 5 they fade out, and the ghost's key fades in when the ghost has: the
+topic is now the hands (docs/watch.md, "The hand on the escape wheel").
 
 The wheel's and the pallet's leaders end LEADER_GAP px outside their parts
 (docs/watch.md, "The callouts").
@@ -362,13 +364,15 @@ The wheel's and the pallet's leaders end LEADER_GAP px outside their parts
 
 <div class="esc-callouts" :class="{ 'esc-focus-pallet': $clicks === 2, 'esc-focus-jewel': $clicks === 3 }">
 
-<WatchCallout keyword v-click="1" class="esc-wheel" bent :to="marks.escape" :stop="LEADER_GAP" :clear="[marks.escapeTips]" :left="680" :top="136"><span class="callout-word">Wheel</span> driven by<br>hidden mechanism</WatchCallout>
+<WatchCallout keyword v-click="[1, 5]" class="esc-wheel" bent :to="marks.escape" :stop="LEADER_GAP" :clear="[marks.escapeTips]" :left="680" :top="136"><span class="callout-word">Wheel</span> driven by<br>hidden mechanism</WatchCallout>
 
-<WatchCallout keyword v-click="2" class="after-watch-fade esc-pallet" :to="marks.pallet" :stop="LEADER_GAP" :clear="marks.forkOutlines" :left="470" :top="470"><span class="callout-word">Pallet</span> blocks wheel</WatchCallout>
+<WatchCallout keyword v-click="[2, 5]" class="after-watch-fade esc-pallet" :to="marks.pallet" :stop="LEADER_GAP" :clear="marks.forkOutlines" :left="470" :top="470"><span class="callout-word">Pallet</span> blocks wheel</WatchCallout>
 
-<WatchCallout keyword v-click="3" class="after-balance-rest" :to="marks.jewel" :show-leader="$clicks < 4" :left="330" :top="136"><span class="callout-word">Jewel</span> strikes pallet</WatchCallout>
+<WatchCallout keyword v-click="[3, 5]" class="after-balance-rest" :to="marks.jewel" :show-leader="$clicks < 4" :left="330" :top="136"><span class="callout-word">Jewel</span> strikes pallet</WatchCallout>
 
 </div>
+
+<GhostKey v-click="5" class="after-watch-fade" :left="690" :top="140">Second hand<br>A tick a second<br>A turn <span class="turn-time">a minute</span></GhostKey>
 
 <style>
 /* The callouts before the focus dim (style.css, "TEXT DIMS"): less than
@@ -445,6 +449,15 @@ So, at each swing, the balance wheel lets the escape wheel take one small step.
 The step ends when the next tooth lands on a stone, hard enough to make a sound.
 This is the tick and the tock of a watch.
 
+[click]
+
+[figure: A second hand on the escape wheel moves too fast. The same escapement,
+but with a second hand attached to the escape wheel's arbor turning twice as
+fast, and a ghost second hand rendered with a dashed outline.]
+
+The second hand counts seconds, and should take one minute to make a full 360°
+turn. Unfortunately the escape wheel turns twice as fast as we need.
+
 -->
 
 <!--
@@ -459,120 +472,6 @@ This is the tick and the tock of a watch.
 [click] Synthetic ruby or sapphire. Really is a jewel!
 
 [click] Tooth lands on stone: tick, tock.
--->
-
----
-# the seconds hand alone, so that the eye has only its ticks to count, one
-# a second (docs/watch.md, "The Ticks and Turns slide"). Its arbor shows as a
-# post under its cap at tilt 20, as on the Gears slide: the hand is pinned
-# there. The view fits the hand's whole turn; its circle is against the left
-# edge (FIT_LEFT, 16 px, plus its width at this tilt, about 421.6 px), so
-# that the table, 483 px wide, fits on the right. Neither the Escapement
-# slide nor the Gears slide shows these pieces at the step, so both steps
-# jump the camera
-art: [seconds hand, fourth arbor]
-artView: [seconds hand]
-artRight: 438
-artTilt: 20
-class: ticks-and-turns
-clicks: 3
----
-
-# Ticks and Turns
-
-Named for what they count
-
-<!-- Each click adds text, and none leaves. The text before the newest dims
-(style.css, "TEXT DIMS"). The table comes whole at click 3: its first row is
-what the audience has just worked out, and its other rows state the same
-rule for the other two hands. -->
-
-<div class="tt-sentence side-text">
-  <div v-click="1" class="tt-line text-dims">Second hand: a tick a second</div>
-  <div v-click="2" class="tt-line text-dims">60 ticks a turn: <span class="turn-time">once a minute</span></div>
-  <table v-click="3" class="tt-table">
-    <thead><tr><th>Hand</th><th>A full turn</th></tr></thead>
-    <tbody>
-      <tr><td>Second Hand</td><td class="turn-time">Once a minute</td></tr>
-      <tr><td>Minute Hand</td><td class="turn-time">Once an hour</td></tr>
-      <tr><td>Hour Hand</td><td class="turn-time">Twice a day</td></tr>
-    </tbody>
-  </table>
-</div>
-
-<style>
-/* The house's text beside a picture (side-text), further left than the
-   Gears slide's: 44 px right of the hand's circle (the frontmatter's artRight). The
-   circle's edge is where the tip reaches at 3 o'clock only. The widest
-   line, "60 ticks a turn: once a minute", and the table (216 + 32 + 235 px)
-   are each about 483 px: they end at 965 px, as the Gears slide's rule
-   does. The cells are left-aligned, so the eye runs down each column. */
-.slidev-layout.ticks-and-turns .tt-sentence {
-  left: 482px;
-}
-.slidev-layout.ticks-and-turns .tt-line + .tt-line,
-.slidev-layout.ticks-and-turns .tt-table {
-  margin-top: 0.7em;
-}
-.slidev-layout.ticks-and-turns .tt-table {
-  border-collapse: collapse;
-  color: var(--palette-ink);
-}
-/* no rules between the rows: Slidev's tables have them */
-.slidev-layout.ticks-and-turns .tt-table :is(thead, tbody, tr, th, td) {
-  border: 0;
-}
-.slidev-layout.ticks-and-turns .tt-table :is(th, td) {
-  padding: 0;
-  text-align: left;
-  font-weight: 600;
-}
-.slidev-layout.ticks-and-turns .tt-table :is(th, td) + :is(th, td) {
-  padding-left: 32px;
-}
-/* The title row labels the columns: the subtitle's type (22 px, muted, the
-   theme's `h1 + p`), so that it does not read as one more row. */
-.slidev-layout.ticks-and-turns .tt-table th {
-  font-size: 22px;
-  font-weight: 400;
-  line-height: 1.3;
-  color: var(--palette-muted);
-}
-.slidev-layout.ticks-and-turns .tt-table.slidev-vclick-target {
-  transition: opacity var(--text-fade);
-}
-/* When text shows, the lines before it dim, as on the Mainspring slide. */
-.slidev-layout.ticks-and-turns
-  .tt-line:has(~ :is(.tt-line, .tt-table):not(.slidev-vclick-hidden)) {
-  --text-dim: var(--text-dimmed);
-}
-</style>
-
-<!-- narration
-
-Before we go on, something that trips people up until they think it through. How
-long does the second hand take to go once around the dial?
-
-[figure 3: The second hand alone, pinned on its arbor, ticking once a second.]
-
-Each tick is one second, and sixty ticks bring it all the way around. So the
-second hand makes a complete circle once a minute. A hand is named for what it
-counts, not for how long it takes to make a full 360° turn.
-
-| Hand        | A full turn   |
-| ----------- | ------------- |
-| Second hand | Once a minute |
-| Minute hand | Once an hour  |
-| Hour hand   | Twice a day   |
-
--->
-
-<!--
-Trips people up until they think it through. How long for a full circle?
-
-[click]
-
-[click] Named for what it counts.
 
 [click]
 -->
@@ -588,7 +487,7 @@ art: [*gears, fourth wheel span plain, escape pinion span plain]
 artRight: 489
 artTilt: 20
 # the audience has not seen these gears, so their place in the watch does
-# not matter: the Ticks and Turns slide's picture fades out, the camera jumps,
+# not matter: the Escapement slide's picture fades out, the camera jumps,
 # and this one fades in, both ways (docs/watch.md, "The Gears slide")
 artMoveWith: none
 # the gears turn freely, from the start: the pinion once in 4 s (360 / 4 = 90
@@ -725,10 +624,9 @@ second would merge with the span (docs/watch.md, "The Gears slide"). -->
 
 <!-- narration
 
-The escapement gets the escape wheel turning at a precise rate. But the second
-hand must turn once a minute, and the escape wheel turns faster than that. To
-convert a faster rotation into a slower one, a watch uses a pair of gears: a
-small gear that meshes with a big one.
+The escapement gets the escape wheel turning at a precise rate, twice as fast as
+we need for the second hand. To convert a faster rotation into a slower one, a
+watch uses a pair of gears: a small gear that meshes with a big one.
 
 [nofigure]
 

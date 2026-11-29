@@ -2,6 +2,9 @@
 
 **Status:** built (2026-10-13), as the Three Hands slide. The current rules
 are in [`docs/watch.md`](../../docs/watch.md), "The Three Hands slide".
+Renamed to Ticks and Turns later. 2026-11-29: removed, at the user's request;
+click 5 of the Escapement slide now addresses the confusion
+([`2026-11-27-escape-hand`](../2026-11-27-escape-hand/PLAN.md)).
 
 ## Request (2026-10-13)
 

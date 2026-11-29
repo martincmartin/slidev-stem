@@ -68,8 +68,6 @@ border. These `watches` slides are examples:
 - **A wide picture leaves a narrow rail:** the Escapement is horizontal, so a
   text rail beside it can be narrower than 40%. If that rail cannot hold the
   text that the slide needs, shrink the picture and widen the rail.
-- **A supporting picture leaves more room for text:** on the Ticks and Turns
-  slide, the hand is small, and the text takes the room that its table needs.
 - **Long lines move the border left:** on the Gears and Gear Train slides, the
   text starts left of the 60% line.
 

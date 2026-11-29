@@ -317,6 +317,21 @@ function turnAt(x: number, y: number, degrees: number): Float32Array {
   ]);
 }
 
+/** Where the escape wheel's hand and its ghost are, in beats of the escape
+ *  wheel from 12 o'clock (docs/watch.md, "The hand on the escape wheel"). */
+export interface EscapeHandBeats {
+  readonly hand: number;
+  readonly ghost: number;
+}
+
+/** The escape wheel's hand and its ghost with the train at `beats`: both
+ *  pointed at 12 with the train at `up`, and the ghost has turned at half
+ *  the hand's speed since. So the ghost goes as far in two beats as the hand
+ *  in one: where a hand that turns once a minute would be. */
+export function escapeHandBeats(beats: number, up: number): EscapeHandBeats {
+  return { hand: beats - up, ghost: (beats - up) / 2 };
+}
+
 /** The watch's motion at a mechanism time. The train (the wheels and the
  *  hands) turns with one position, in beats: each of its groups turns its own
  *  degrees a beat. The mechanism steps it one beat at each tick (`beats`); a
@@ -367,13 +382,16 @@ export class Motion {
   }
 
   /** The world matrix of every group at mechanism time `time`, with the
-   *  balance at `swing` degrees, the train at `beats` and the barrel arbor
-   *  at `arbor` degrees. */
+   *  balance at `swing` degrees, the train at `beats`, the barrel arbor at
+   *  `arbor` degrees, and the escape wheel's hand and its ghost at
+   *  `escapeHand` (`escapeHandBeats`; by default, they turn with the escape
+   *  wheel). */
   matrices(
     time: number,
     swing: number,
     beats = this.beats(time),
     arbor = 0,
+    escapeHand: EscapeHandBeats = { hand: beats, ghost: beats },
   ): Map<Group, Float32Array> {
     const { design, groups } = this.watch;
     const [centreX, centreY] = design.watchCentre;
@@ -398,7 +416,9 @@ export class Motion {
     place(groups.balance, design.balance.arbor, swing);
     place(groups.springBase, design.balance.arbor, 0);
     place(groups.fork, design.fork.pivot, angleAt(this.forkTurning, time));
-    const { centre, fourth } = design.train;
+    const { centre, fourth, escape } = design.train;
+    place(groups.escapeHand, escape.arbor, escape.step * escapeHand.hand);
+    place(groups.escapeGhost, escape.arbor, escape.step * escapeHand.ghost);
     place(groups.seconds, fourth.arbor, turned(groups.seconds));
     place(groups.hour, centre.arbor, turned(groups.hour));
     place(groups.hourWheel, centre.arbor, turned(groups.hourWheel));
@@ -979,6 +999,20 @@ export interface WatchModelState {
   unwind?: boolean;
   /** Wind at this click before the camera moves. Default false. */
   wind?: boolean;
+  /** The escape wheel's hand and its ghost point at 12 when the state
+   *  shows, and the ghost turns at half the hand's speed. Default false:
+   *  they turn with the escape wheel. */
+  escapeHand?: boolean;
+}
+
+/** The escape wheel's hand and its ghost, from when a state shows them.
+ *  They point at 12 with the train at `up`: the next whole beat when the
+ *  state shows, so that they rest there. `shown`: the state still shows
+ *  them; after a step back, they turn on at their own pace while they fade
+ *  out. */
+interface EscapeHand {
+  readonly up: number;
+  readonly shown: boolean;
 }
 
 /** The train's beats in one turn of the barrel: one time-lapse. */
@@ -1023,6 +1057,9 @@ export class WatchModel implements Model<WatchModelState> {
   /** The barrel's angle when the running spring was wound, or null off
    *  that state. */
   private woundAt: number | null = null;
+  /** The escape wheel's hand and its ghost, once a state shows them;
+   *  `null`: they turn with the escape wheel. */
+  private escapeHand: EscapeHand | null = null;
   /** ms: the last frame's `now`, for the next frame's shutter. */
   private lastFrame: number | null = null;
   /** The frames drawn, to spread their instants over their shutters. */
@@ -1111,6 +1148,26 @@ export class WatchModel implements Model<WatchModelState> {
     else if (instantly || state.wind || this.woundAt === null) {
       this.woundAt = this.barrelAngle(this.mechanismAt(now).beats);
     }
+    const escapeHand = this.escapeHand;
+    if (state.escapeHand === true) {
+      if (instantly || !escapeHand?.shown) {
+        // a whole beat: the train rests on one, and steps between two
+        const up = Math.ceil(this.mechanismAt(now).beats);
+        this.escapeHand = { up, shown: true };
+      }
+    } else if (instantly) this.escapeHand = null;
+    else if (escapeHand !== null) {
+      this.escapeHand = { ...escapeHand, shown: false };
+    }
+  }
+
+  /** The escape wheel's hand and its ghost with the train at `beats`
+   *  (`escapeHandBeats`). */
+  private escapeHandAt(beats: number): EscapeHandBeats {
+    const escapeHand = this.escapeHand;
+    return escapeHand === null
+      ? { hand: beats, ghost: beats }
+      : escapeHandBeats(beats, escapeHand.up);
   }
 
   /** The mechanism and train at `now`, with the lapse in beats. */
@@ -1164,7 +1221,13 @@ export class WatchModel implements Model<WatchModelState> {
       this.watch.mainspring,
       this.motion.mainspringGeometry(pose),
     );
-    return this.motion.matrices(time, swing, beats, pose.arbor);
+    return this.motion.matrices(
+      time,
+      swing,
+      beats,
+      pose.arbor,
+      this.escapeHandAt(beats),
+    );
   }
 
   /** Hold the balance at `angle` (degrees), in place of its clock, or with

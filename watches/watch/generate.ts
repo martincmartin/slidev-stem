@@ -47,12 +47,14 @@ import type { Contour } from "./path.ts";
 import {
   clock,
   dagger,
+  daggerPoints,
   disc,
   dShape,
   escapeOutline,
   openings,
   polar,
   polygon,
+  scaledDagger,
 } from "./shapes.ts";
 import { degrees, radians } from "../webgl/math.ts";
 import type { DaggerOptions } from "./shapes.ts";
@@ -330,6 +332,11 @@ export interface WatchGroups {
   readonly springBase: Group;
   readonly fork: Group;
   readonly seconds: Group;
+  /** The Escapement slide's hand on the escape arbor, and its ghost: they
+   *  turn with the escape wheel, from 12 o'clock, and the ghost at half its
+   *  speed (`Motion.matrices`). */
+  readonly escapeHand: Group;
+  readonly escapeGhost: Group;
   /** The hour hand, about the centre arbor. */
   readonly hour: Group;
   /** The hour wheel, about the centre arbor, with the hour hand's step. It is
@@ -768,7 +775,7 @@ function makeGroups(
   oneStep: Wheel,
   oneStepHour: DrivenWheel,
 ): GroupTree {
-  const { barrel, centre, fourth } = design.train;
+  const { barrel, centre, fourth, escape } = design.train;
   const root: Group = { name: "watch", parent: null };
   const origins = new Map<Group, Point2>([[root, [0, 0]]]);
   const all: Group[] = [root];
@@ -795,6 +802,8 @@ function makeGroups(
       springBase: groupAt("spring base", design.balance.arbor),
       fork: groupAt("fork", design.fork.pivot),
       seconds: groupAt("seconds hand", fourth.arbor),
+      escapeHand: groupAt("escape hand", escape.arbor),
+      escapeGhost: groupAt("escape ghost", escape.arbor),
       hour: groupAt("hour hand", centre.arbor),
       hourWheel: groupAt("hour wheel", centre.arbor),
       minute: groupAt("minute hand", centre.arbor),
@@ -1363,8 +1372,9 @@ const KEY = {
 };
 /** The dashes of the mainspring's rest shape, in slide px, as the Hairspring
  *  slide's (art/diving_board.py), at the view that fits the mainspring at
- *  tilt 0; at the slide's tilt they are a little longer. */
-const REST_DASH = { dash: 8, gap: 6, width: 4 };
+ *  tilt 0; at the slide's tilt they are a little longer. The Escapement
+ *  slide's ghost key draws its dashes with them (components/GhostKey.vue). */
+export const REST_DASH = { dash: 8, gap: 6, width: 4 };
 
 /** The barrel arbor's square: an outline that lies on the arbor's top (a
  *  decal). It does not rise, so the one-step hour wheel's paper disc covers
@@ -1512,30 +1522,25 @@ function keyMeshes(arborTop: number, group: Group, paint: Paint): Mesh[] {
   return [pipe, transformMesh(flat, upright)];
 }
 
-/** The mainspring's rest shape, dashed, on its top edge (the edge nearer the
- *  viewer at a tilt), as the Hairspring slide's is: a reference mark, in
- *  muted. `scale`: the view's, which sets the dashes' length in the model. */
-function restDashMesh(
-  restSpring: Point2[],
-  top: number,
-  scale: number,
-  group: Group,
-  paint: Paint,
-): Mesh {
-  const dash = REST_DASH.dash / scale;
-  const period = (REST_DASH.dash + REST_DASH.gap) / scale;
+/** The dashes along the line through `points`, each `dash` long, one
+ *  starting every `period` (model units) from the first point: each an open
+ *  ring that `ring` makes from its points. */
+function dashRings(
+  points: readonly Point2[],
+  dash: number,
+  period: number,
+  ring: (points: Point2[]) => Ring,
+): Ring[] {
   const dashes: Ring[] = [];
   let along = 0;
   let current: Point2[] = [];
   const close = (): void => {
-    if (current.length >= 2) {
-      dashes.push(smoothRing(current, paint.mutedLine(REST_DASH.width), false));
-    }
+    if (current.length >= 2) dashes.push(ring(current));
     current = [];
   };
-  for (let index = 1; index < restSpring.length; index++) {
-    const start = at(restSpring, index - 1);
-    const end = at(restSpring, index);
+  for (let index = 1; index < points.length; index++) {
+    const start = at(points, index - 1);
+    const end = at(points, index);
     const length = Math.hypot(end[0] - start[0], end[1] - start[1]);
     // split the segment where a dash starts or ends
     const cuts = [0, length];
@@ -1568,6 +1573,25 @@ function restDashMesh(
     along += length;
   }
   close();
+  return dashes;
+}
+
+/** The mainspring's rest shape, dashed, on its top edge (the edge nearer the
+ *  viewer at a tilt), as the Hairspring slide's is: a reference mark, in
+ *  muted. `scale`: the view's, which sets the dashes' length in the model. */
+function restDashMesh(
+  restSpring: Point2[],
+  top: number,
+  scale: number,
+  group: Group,
+  paint: Paint,
+): Mesh {
+  const dashes = dashRings(
+    restSpring,
+    REST_DASH.dash / scale,
+    (REST_DASH.dash + REST_DASH.gap) / scale,
+    (points) => smoothRing(points, paint.mutedLine(REST_DASH.width), false),
+  );
   // just above the spring's top edge, so that the spring does not hide it
   const height = top + 0.1;
   return extrude(
@@ -2282,17 +2306,7 @@ function dialSolids(kit: Kit): Solid {
     secondsPart,
     "body",
     secondsGroup,
-    ringsOf([
-      dagger({
-        length: 60,
-        maxWidth: 9,
-        widestAt: 0.7,
-        tail: 6,
-        tailWidth: 2,
-        neck: 16,
-      }),
-      line(2),
-    ]),
+    ringsOf([dagger(SECONDS_HAND), line(2)]),
     mutedFill,
   );
   solids.add(
@@ -2346,6 +2360,16 @@ function dialSolids(kit: Kit): Solid {
   return ringSolid;
 }
 
+/** The seconds hand, pointing at 12 from its arbor. */
+const SECONDS_HAND: DaggerOptions = {
+  length: 60,
+  maxWidth: 9,
+  widestAt: 0.7,
+  tail: 6,
+  tailWidth: 2,
+  neck: 16,
+};
+
 /** The hour hand, pointing at 12 from its arbor. */
 const HOUR_HAND: DaggerOptions = {
   length: 140,
@@ -2384,6 +2408,83 @@ function hourHandPath(design: Design): Path {
 /** The minute hand about its arbor, at the design's time. */
 function minuteHandPath(design: Design): Path {
   return turnedPath(dagger(MINUTE_HAND), minuteHandAngle(design));
+}
+
+// ---- the hand on the escape wheel (docs/watch.md, "The hand on the escape wheel") ----
+/** The Escapement slide's hand on the escape arbor: the seconds hand's
+ *  shape, two thirds as long, so that it reaches past the escape wheel's
+ *  teeth (33) and the seconds hand would not dwarf the escapement. */
+const ESCAPE_HAND = scaledDagger(SECONDS_HAND, 40 / SECONDS_HAND.length);
+/** The ghost's dashes, in model units: about the rest shapes' 8 px and 6 px
+ *  (REST_DASH) at the Escapement slide's scale (about 3.2, an example), and
+ *  their width in slide px. watch/escape-hand.test.ts checks them on the
+ *  slide. */
+export const GHOST_DASH = { dash: 2.5, gap: 1.9, width: 3 };
+/** The ghost's outline, pointing at 12 from the arbor, in model units: the
+ *  hand's, with no tail. The slide's key draws it too
+ *  (components/GhostKey.vue). */
+export function escapeGhostOutline(): Point2[] {
+  return daggerPoints({ ...ESCAPE_HAND, tail: 0 });
+}
+/** How far under the escape hand the ghost lies, so that the hand hides it. */
+const GHOST_DEPTH = 0.1;
+
+/** The hand on the escape arbor, on the arbor's top, as thick as the
+ *  seconds hand (`seconds`: its hand's and its hub's heights); and its ghost,
+ *  just under it: the hand's outline, dashed, in muted, with no fill and no
+ *  tail. Both are props, which `all` leaves out. */
+function escapeHandMeshes(
+  arborTop: number,
+  seconds: { hand: Heights; hub: Heights },
+  groups: { hand: Group; ghost: Group },
+  paint: Paint,
+): { hand: Mesh[]; ghost: Mesh } {
+  const { line, mutedLine, mutedFill, subjectWash } = paint;
+  const handTop = arborTop + seconds.hand.top - seconds.hand.bottom;
+  const hubTop = handTop + seconds.hub.top - seconds.hub.bottom;
+  const outline = escapeGhostOutline();
+  const ghostHeight = arborTop - GHOST_DEPTH;
+  return {
+    hand: [
+      extrude(ringsOf([dagger(ESCAPE_HAND), line(2)]), arborTop, handTop, {
+        name: "escape hand",
+        part: "escape hand",
+        group: groups.hand,
+        fill: mutedFill,
+        lineOrder: handTop,
+      }),
+      extrude(
+        ringsOf([circlePath(0, 0, ARBOR_RADIUS), line(2)]),
+        handTop,
+        hubTop,
+        {
+          name: "escape hand hub",
+          part: "escape hand",
+          group: groups.hand,
+          fill: subjectWash,
+          lineOrder: hubTop,
+        },
+      ),
+    ],
+    ghost: extrude(
+      dashRings(
+        [...outline, at(outline, 0)],
+        GHOST_DASH.dash,
+        GHOST_DASH.dash + GHOST_DASH.gap,
+        (points) => polygonRing(points, mutedLine(GHOST_DASH.width), false),
+      ),
+      ghostHeight,
+      ghostHeight,
+      {
+        name: "escape ghost (added)",
+        part: "escape ghost",
+        group: groups.ghost,
+        fill: null,
+        lineOrder: ghostHeight,
+      },
+      { decal: true },
+    ),
+  };
 }
 
 // ---- the lume (docs/watch.md, "The Reading a Watch in the Dark, World War I slide") ----
@@ -2642,6 +2743,33 @@ export function generate(design: Design = DESIGN): Watch {
       meshes.push(mesh);
     }
   }
+  // the Escapement slide's hand, on the escape arbor's top, and its ghost
+  const escapePart = partOf(train.escape);
+  const escapeHand = escapeHandMeshes(
+    Math.max(
+      ...solids
+        .filter((solid) => solid.part === escapePart)
+        .map((solid) => heightOf(solid).top),
+    ),
+    {
+      hand: heightOf(solidAt(parts.seconds, "body")),
+      hub: heightOf(solidAt(parts.seconds, "circle")),
+    },
+    {
+      hand: tree.groups.escapeHand,
+      ghost: tree.groups.escapeGhost,
+    },
+    paint,
+  );
+  const escapeHandPiece = kit.pieces.make("escape hand", { inAll: false });
+  for (const mesh of escapeHand.hand) {
+    escapeHandPiece.meshes.add(mesh);
+    meshes.push(mesh);
+  }
+  kit.pieces
+    .make("escape ghost", { inAll: false })
+    .meshes.add(escapeHand.ghost);
+  meshes.push(escapeHand.ghost);
   const balanceScrews = balanceScrewMeshes(
     design.balance,
     heightOf(balanceSolid),

@@ -43,6 +43,7 @@ test("the fields and their defaults", () => {
     lapse: 1,
     unwind: false,
     wind: false,
+    escapeHand: false,
     move: "ordered",
   });
   const frontmatter = {
@@ -75,6 +76,7 @@ test("the fields and their defaults", () => {
     lapse: 1,
     unwind: false,
     wind: false,
+    escapeHand: false,
     move: "ordered",
   });
 });
@@ -385,12 +387,15 @@ test("a slide shows the meshes of its pieces, or all but the marks, in its named
   // every mesh but those of the pieces that only a slide that names them
   // shows: the drive arrows, the Gears slide's spans, the Gear Train slide's
   // one-step wheel and raised strap, the Mainspring slide's props, the
-  // motion works with the Hour Hand slide's one-step hour wheel, and the
-  // Reading a Watch in the Dark, World War I slide's lume
+  // motion works with the Hour Hand slide's one-step hour wheel, the
+  // Escapement slide's hand and its ghost, and the Reading a Watch in the
+  // Dark, World War I slide's lume
   const marks = watch.scene.pieces.filter((piece) => !piece.inAll);
   assert.deepEqual(marks.map((piece) => piece.name).sort(), [
     "cannon pinion",
     "centre wheel drive",
+    "escape ghost",
+    "escape hand",
     "escape pinion span",
     "escape pinion span plain",
     "escape wheel drive",
@@ -641,6 +646,7 @@ test("the Mainspring slide's stage says when the watch runs: only in the barrel,
     lapse: 1,
     unwind: false,
     wind: false,
+    escapeHand: false,
   });
   // the story says when the balance swings: watchAtRest would say it twice
   assert.throws(
