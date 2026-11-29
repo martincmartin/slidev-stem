@@ -1,4 +1,4 @@
-# What Everyone Should Know About Watches
+# Springs, Scurvy, and Style: How Mechanical Watches Work, Meant Life or Death, and Look Good
 
 The house rules for every STEM talk are in `../AGENTS.md` and `../docs/`. This
 talk's own docs are in `docs/`.

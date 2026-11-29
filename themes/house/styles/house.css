@@ -102,6 +102,18 @@
 .slidev-layout.cover h1 {
   font-size: 56px;
 }
+/* A cover's subtitle is larger, in step with its larger title. The paragraph
+   after the subtitle, the byline, has the subtitle size of other slides. The
+   sizes: stem/docs/legibility.md, "Text sizes". */
+.slidev-layout.cover h1 + p {
+  font-size: 30px;
+}
+.slidev-layout.cover h1 + p + p {
+  margin-top: 1.5rem;
+  font-size: 22px;
+  line-height: 1.3;
+  color: var(--palette-muted);
+}
 
 .slidev-layout.section h1 {
   font-size: 46px;

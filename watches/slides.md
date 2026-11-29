@@ -4,7 +4,7 @@
 # (../docs/theme.md, "Palettes").
 theme: house
 colorSchema: light
-title: What Everyone Should Know About Watches
+title: "Springs, Scurvy, and Style: How Mechanical Watches Work, Meant Life or Death, and Look Good"
 author: Martin C. Martin
 # The article's last line links to the talk's source (docs/article.md)
 articleSource: https://github.com/martincmartin/slidev-stem/tree/main/watches
@@ -44,7 +44,9 @@ article:
     view: centred cover
 ---
 
-# What Everyone Should Know About Mechanical Watches
+# Springs, Scurvy, and Style
+
+How Mechanical Watches Work, Meant Life or Death, and Look Good
 
 Martin C. Martin
 
@@ -54,8 +56,7 @@ Mechanical watches have kept time for 500 years. Many of their core parts were
 invented even earlier for giant clock towers before being shrunk into portable
 timepieces. This page explains how a modern watch works. I think it's
 fascinating that a well-calibrated, purely mechanical $100 device can keep time
-with 99.99% accuracy. Mechanical watches also changed the world and look good on
-your wrist.
+with 99.99% accuracy.
 
 This page was partially inspired by Bartosz Ciechanowski's
 [Mechanical Watch](https://ciechanow.ski/mechanical-watch/) article. Think of
@@ -88,7 +89,7 @@ transition: watch-zoom
 # shows), the line under it, and what a link's preview shows under the
 # title (docs/article.md, "The pages")
 articleTitle: "How a Mechanical Watch Keeps Time"
-articleSubtitle: "Piece by piece, in interactive 3D"
+articleSubtitle: "Piece by piece"
 articleDocumentTitle: "How a Mechanical Watch Keeps Time (Interactive 3D)"
 articleDescription: "How a mechanical watch keeps time, piece by piece: the hairspring, the balance wheel, the escapement and the gears, in live figures you can step through."
 ---

@@ -273,3 +273,5 @@ Run each tool from the talk's directory (`PLAN.md`, section 11).
   Newton slide now also names, with its notes such as "±1 °F: ±6 sec/day". "Four Clocks" was
   not used: the slide's last click shows that H4 is a pocket watch. Earlier lines keep the old
   name.
+- 2026-11-29: the talk's name is now "Springs, Scurvy, and Style: How Mechanical Watches Work, Meant
+  Life or Death, and Look Good". Earlier lines and tasks keep the old names.

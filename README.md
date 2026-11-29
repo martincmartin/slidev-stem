@@ -4,7 +4,8 @@ Slide decks for a monthly STEM meetup around Cambridge and Somerville, MA: 15–
 minute talks for curious non-specialists, in the back room of a bar. Each deck
 is a [Slidev](https://sli.dev) project.
 
-- What Everyone Should Know About Watches: [`watches/`](watches/)
+- Springs, Scurvy, and Style: How Mechanical Watches Work, Meant Life or Death,
+  and Look Good: [`watches/`](watches/)
 
 ## Set up, and run a talk
 

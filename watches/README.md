@@ -1,4 +1,4 @@
-# What Everyone Should Know About Watches
+# Springs, Scurvy, and Style: How Mechanical Watches Work, Meant Life or Death, and Look Good
 
 A [Slidev](https://github.com/slidevjs/slidev) deck for a monthly STEM meetup:
 15–20 minutes, weekday evening, back room of a bar.
