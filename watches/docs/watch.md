@@ -452,7 +452,10 @@ shows its stone (`stoneStrikes` with the figure's orbit).
 - **The words follow the model's clock, not a timer.** At each animation frame,
   the component asks the model for the strikes since the last frame
   (`WatchModel.strikes`), with the moment of each. A timer would drift from the
-  wheel.
+  wheel. A strike whose word would have faded already makes no word. A hidden
+  tab runs no frames, so its first frame back gets every strike since the tab
+  was hidden: without this rule, thousands of words came at once, and the tab
+  hung.
 - **They drift straight out from the escape wheel's arbor**, through the strike:
   NW and SW on the Escapement slide. So the lower word moves away from the
   pallet's leader, which ends just right of where it appears. Each word starts

@@ -13,7 +13,9 @@
 // passed. In a figure, `now` gives the figure's time, which stands while the
 // figure is paused; without it, the frame's time. While `paused` (a figure
 // that is paused or far from the screen), no frame runs, and the strikes in
-// the gap make no words. A word that has started ends its fade, in its own
+// the gap make no words. A strike whose word would have faded already makes
+// none either: a hidden tab runs no frames, so its first frame back gets
+// every strike since it was hidden. A word that has started ends its fade, in its own
 // style, even if the words stop (a click, another slide): the sound has been
 // made.
 //
@@ -73,6 +75,10 @@ function frame(stamp: number): void {
   }
   const found = model.strikes(last, now);
   for (const { at, window } of found.strikes) {
+    const late = (now - at) / 1000;
+    // a word whose fade is over shows nothing: after a gap with no frames (a
+    // hidden tab), the strikes in it would make thousands at once
+    if (late >= WORD_SECONDS) continue;
     const strike = shown.strikes[window];
     if (!strike) throw new Error(`no strike for window ${String(window)}`);
     const along = (distance: number): Point2 => [
@@ -84,7 +90,7 @@ function frame(stamp: number): void {
       tick: window === upperWindow(shown.strikes),
       from: along(WORD_START),
       to: along(WORD_START + WORD_DRIFT),
-      late: (now - at) / 1000,
+      late,
     });
   }
   last = { now, time: found.time };
