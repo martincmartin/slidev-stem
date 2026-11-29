@@ -445,6 +445,15 @@ the fork rocks, and the escape wheel moves on one tooth. "Tick" and "tock" show
 each time a tooth lands on a stone. Labels: "Jewel strikes pallet", "Wheel
 driven by hidden mechanism" and "Pallet blocks wheel".]
 
+> [!aside] What keeps the balance wheel swinging?
+>
+> When the impulse jewel strikes the pallet fork, the balance wheel loses a
+> little momentum. To replace it, and what's lost to friction, the escape wheel
+> pushes on the pallet stone as a tooth slides free. The fork swings faster than
+> the jewel, so the other side of its notch catches up and pushes the jewel
+> along. All of this happens in a hundredth of a second.
+> [Bartosz](https://ciechanow.ski/mechanical-watch/#balance) covers it well.
+
 So, at each swing, the balance wheel lets the escape wheel take one small step.
 The step ends when the next tooth lands on a stone, hard enough to make a sound.
 This is the tick and the tock of a watch.
@@ -636,6 +645,7 @@ watch uses a pair of gears: a small gear that meshes with a big one.
 with sixteen. Four teeth on each gear are colored.]
 
 > [!aside] Must the teeth be the same size?
+>
 > Strictly, the _pitch_ must match: a tooth and its gap on one gear must be as
 > wide as a tooth and its gap on the other. One gear can have wider teeth than
 > the other, as long as it has narrower gaps.
