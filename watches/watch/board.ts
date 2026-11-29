@@ -41,7 +41,7 @@ function curlEnd(timing: BoardTiming): number {
 }
 
 /** The edit's steps, in reading order: strike "Bend", write "Wind", strike
- *  "straight", write "rest". Each takes an equal share of the edit. */
+ *  "straight", write "this spiral". Each takes an equal share of the edit. */
 export const EDIT_STEPS = 4;
 
 /** How far step `index` of the edit is at the SVG's `time` (s): 0 before it,

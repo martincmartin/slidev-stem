@@ -156,21 +156,21 @@ of the watch follows that beat.
 past its straight shape, which a dashed line shows. The label reads: "Bend it
 away from straight, it pushes back".]
 
-Why does a spring swing? Picture a diving board. Bend it down, and it pushes
-back. That's an _elastic restoring force_. Let go, and it won't stop once it's
-straight. Instead, its momentum carries it right past, bending it the other way
-before it snaps back again. It _oscillates_, and without friction, it would keep
-going forever.
+Why does it swing? It's similar in spirit to a diving board. Bend a diving board
+down and it pushes back. That's an _elastic restoring force_. Let go, and once
+it gets to straight, its momentum carries it right past, overshooting. It
+_oscillates_, and without friction, it would keep going forever.
 
-[click] A hairspring is a diving board rolled up. The board's rest shape is a
-straight line; the hairspring's is a spiral. Drag the slider under the next
-figure to the right.
+[click]
+
+A hairspring works the same way, except at rest, it's a specific spiral, not a
+straight line. Drag the slider under the next figure to the right.
 
 [figure 2: The diving board curls up into the hairspring, at rest.]
 
-[click] "Bend" becomes "wind", and "straight" becomes "rest". Now give the
-hairspring a twist: drag the slider to wind the spiral away from its rest shape,
-and let go.
+[click] Instead of bending away from straight, we wind away from the specific
+spiral that is its rest shape. Below, you can drag the slider to wind the spiral
+away from its rest shape, and let go.
 
 [figure 3: The hairspring at rest. Wound away from rest and let go, it swings
 back and forth.]

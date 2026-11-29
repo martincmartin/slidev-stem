@@ -61,9 +61,9 @@ function boardMarkup(): Promise<string> {
 // leader (`data-layer="rest-callout"`), and its line "from straight," starts
 // where the SVG's root says (`data-label-x`, `data-label-y`). After the curl,
 // on the board's clock, "Bend" and "straight" are struck out and "Wind" and
-// "rest" written above them (`editStep`): the label names the rest shape that
-// the dashed outline now is. The rows for the new words are there from the
-// start, so no line moves.
+// "this spiral" written above them (`editStep`): the label names the new rest
+// shape, the spiral that the dashed outline now is. The rows for the new words
+// are there from the start, so no line moves.
 import {
   computed,
   nextTick,
@@ -320,7 +320,7 @@ const classes = computed(() => ({
       <!-- prettier-ignore -->
       <div><span class="diving-board-edit" style="--strike: var(--edit-0)">Bend<span class="diving-board-insert" style="--insert: var(--edit-1)">Wind</span></span> it away</div>
       <!-- prettier-ignore -->
-      <div>from <span class="diving-board-edit" style="--strike: var(--edit-2)">straight<span class="diving-board-insert" style="--insert: var(--edit-3)">rest</span></span>,</div>
+      <div>from <span class="diving-board-edit" style="--strike: var(--edit-2)">straight<span class="diving-board-insert" style="--insert: var(--edit-3)">this spiral</span></span>,</div>
       <div>it pushes back</div>
     </div>
   </div>

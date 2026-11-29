@@ -1711,10 +1711,12 @@ edit: it fades two pictures of the same shape, so it moves nothing. Why:
 The callout appears with the board at click 1: a leader and the sentence "Bend
 it away / from straight, / it pushes back", in ink. After the curl, on the
 board's clock, the sentence is edited in the accent, in reading order: "Bend" is
-struck out and "Wind" written above it, then "straight" and "rest". It then
-reads "Wind it away from rest": the label names the rest shape that the dashed
-outline has become. Each step is a quarter of `Timeline.edit` in
-`art/diving_board.py` (`editStep` in `watch/board.ts`).
+struck out and "Wind" written above it, then "straight" and "this spiral". It
+then reads "Wind it away from this spiral": the label names the new rest shape,
+the spiral that the dashed outline has become. Not an oversight: the new word is
+not "rest". The board's straight line is a rest shape too, so "straight → rest"
+says that the board had none; what changes is the shape. Each step is a quarter
+of `Timeline.edit` in `art/diving_board.py` (`editStep` in `watch/board.ts`).
 
 - **The sentence is HTML in `components/DivingBoard.vue`, not text in the SVG.**
   All else being equal, use the simplest tool for the job, and HTML is simpler
@@ -1727,10 +1729,10 @@ outline has become. Each step is a quarter of `Timeline.edit` in
 - **The leader points to the line "from straight,".** Its baseline starts at
   `LeaderDesign.label`, which the SVG's root gives the page (`data-label-x`,
   `data-label-y`). The leader joins "straight" to the straight outline, and,
-  after the edit, "rest" to the spiral. The root also gives the top of the
-  board's swing (`data-swing-top`): an article's figure of the board is cropped
-  there (`BOARD_SWING_TOP` in `watch/article.ts`, which a test keeps equal to
-  it).
+  after the edit, "this spiral" to the spiral. The root also gives the top of
+  the board's swing (`data-swing-top`): an article's figure of the board is
+  cropped there (`BOARD_SWING_TOP` in `watch/article.ts`, which a test keeps
+  equal to it).
 - **Not an oversight: the lines are 2.1 em apart from the start.** That is room
   for a written-in word, so the edit moves no line. Lines that spread apart
   during the curl were judged too much motion.
