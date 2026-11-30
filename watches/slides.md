@@ -485,7 +485,7 @@ escape wheel, and the escape wheel keeps the balance wheel swinging.
 [click]
 
 [figure: A second hand on the escape wheel moves too fast. The same escapement,
-but with a second hand attached to the escape wheel's arbor turning twice as
+but with a second hand attached to the escape wheel's axle turning twice as
 fast, and a ghost second hand rendered with a dashed outline.]
 
 The second hand counts seconds and should make a full 360° turn in one minute.
@@ -682,8 +682,8 @@ means half the rotational speed.
 > [!aside] Must the teeth be the same size?
 >
 > Strictly, the width of a tooth plus the width of a gap, called the _pitch_,
-> must match. A tooth on one gear must fit snugly in a gap on the other, and
-> vice versa. That means one gear can have narrower teeth if its gaps are wider.
+> must match. A tooth on one gear must fit in a gap on the other, and vice
+> versa. That means one gear can have narrower teeth if its gaps are wider.
 > Watchmakers use this. The small gears are steel, which is stronger than the
 > brass of the big gears, so their teeth are narrower and gaps wider.
 
@@ -694,8 +694,9 @@ the pallet fork is beside the escape wheel. The second hand is on the big gear's
 axle, and steps around clockwise, once a minute.]
 
 We mount the small gear (called a _pinion_) on the escape wheel's axle so they
-turn together. The gears advance one tick at a time, with the escape wheel. The
-escapement controls the speed of the whole train of gears.
+turn together. Watchmakers call axles _arbors_. The gears advance one tick at a
+time, with the escape wheel. The escapement controls the speed of the whole
+train of gears.
 
 The driving force, though, flows the other way. The big gear (called the _fourth
 wheel_) pushes the pinion, driving the escape wheel. The same hidden mechanism
@@ -922,21 +923,21 @@ recap for anyone who missed clicks 2 and 3. -->
 <!-- narration
 
 The second hand turns once a minute. The minute hand must turn once an hour, 60
-times slower. So we could try the same trick and mesh a small gear on the second
-hand's axle with a gear 60 times bigger.
+times slower. So we could try the same trick, a small gear on the fourth wheel
+that meshes with a gear 60 times bigger.
 
 [nofigure]
 
 [click]
 
-[figure: The watch, with a gear sixty times the size of the second hand's pinion
-drawn in place. The gear is far larger than the whole watch, and sticks out of
-the case.]
+[figure: The watch, with a gear sixty times the size of the fourth wheel's small
+gear drawn in place. The gear is far larger than the whole watch, and sticks out
+of the case.]
 
-But there's a limit to how small you can make the small gear, so the big gear
-would be huge. And it would have hundreds of teeth, which drives up the cost.
-Plus, it would turn the wrong way, counterclockwise, because every gear turns in
-the opposite direction from the one it meshes with.
+But there's a limit to how small that gear can be, so the big gear would be far
+too large to fit in the case. It would also have hundreds of teeth, which would
+drive up the cost. Plus, it would turn the wrong way, counterclockwise, because
+every gear turns in the opposite direction from the one it meshes with.
 
 [click]
 
@@ -944,26 +945,26 @@ the opposite direction from the one it meshes with.
 center wheel.]
 
 So the gear train steps the speed down in two stages. The _third wheel_ runs 7½
-times slower, and the _center wheel_ runs 8 times slower than that. (The center
-wheel is also called the _second wheel_.)
+times slower than the fourth wheel, and the _center wheel_ runs 8 times slower
+than that. Since 7½ times 8 is 60, the center wheel turns once an hour. Each
+stage reverses direction, so after two stages it turns clockwise again. (The
+center wheel is also called the _second wheel_.)
 
-[click] 7½ times 8 is 60, so the center wheel turns once an hour.
+[click:2]
 
-[click]
+[figure: The minute hand on the center wheel's axle, in the middle of the case.]
 
-[figure: The minute hand on the center wheel's arbor, in the middle of the
-case.]
-
-The minute hand goes on the center wheel's axle (called an _arbor_), in the
-middle of the dial. It makes a full turn once an hour.
+The minute hand goes on the center wheel's axle, in the middle of the dial.
 
 > [!aside] Why is this second hand not in the middle?
 >
-> On most watches it is, but that takes more parts. Many older watches had it
-> off center, as this one does. Watchmakers call it _small seconds_.
+> Most modern watches put it in the middle, but that takes more parts. Many
+> older watches had it off center, as this one does. Watchmakers call it _small
+> seconds_.
 
-[click] The center wheel pushes the third wheel, which pushes the fourth wheel,
-which pushes the escape wheel. [nofigure]
+[click] As before, the driving force flows the other way. The center wheel
+pushes the third wheel, which pushes the fourth wheel, which pushes the escape
+wheel. [nofigure]
 
 -->
 
@@ -1126,25 +1127,24 @@ One spring to power them all
 
 <!-- narration
 
-[figure: The bare mainspring: a long ribbon of steel, coiled around its arbor,
-at rest.]
+[figure: The bare mainspring: a long ribbon of steel, coiled around its axle, at
+rest.]
 
-The _mainspring_ is a spiral spring, like the hairspring. But instead of
-swinging back and forth, it unwinds slowly over a day or two. In the figure
-above, it's at rest.
+The "hidden mechanism" that turns all these wheels is the _mainspring_. It's a
+spiral spring, like the hairspring. But instead of swinging back and forth, it
+unwinds slowly over a day or two. In the figure above, it's at rest.
 
 Below, the outer end is held in place. Drag the slider to wind it up. Because
 the ribbon stays the same length, its coils pull in toward the center.
 
 [click]
 
-[figure: The mainspring on its arbor. A stud holds its outer end, and a key
-turns the arbor.]
+[figure: The mainspring on its axle. A stud holds its outer end, and a key turns
+the axle.]
 
 Wound away from its rest shape (the dashed line), it pushes back just as the
-hairspring does. A tiny one-way ratchet keeps the axle (_arbor_) from spinning
-backward. To unwind the mainspring, let go of the outer end by pressing the
-button.
+hairspring does. A tiny one-way ratchet keeps the axle from spinning backward.
+To unwind the mainspring, let go of the outer end by pressing the button.
 
 [click]
 
@@ -1163,13 +1163,13 @@ barrel is the watch's _first wheel_, the start of the watchmaker's count.
 hours pass in six seconds.]
 
 As the mainspring pushes the barrel, the barrel's teeth drive the gear train we
-just built. This is the "hidden mechanism" we mentioned earlier.
+just built.
 
-[click] Because the ratchet stops the arbor from turning backward, the spring
-has only one way to unwind. Its outer end has to turn the barrel. Press the
-button under the figure, and six hours pass in six seconds. The barrel turns
-once, the minute hand six times, and the coils expand back out against the
-barrel wall. When the spring is completely unwound, the watch stops.
+[click] Because the ratchet stops the axle from turning backward, the spring has
+only one way to unwind. Its outer end has to turn the barrel. Press the button
+under the figure, and six hours pass in six seconds. The barrel turns once, the
+minute hand six times, and the coils expand back out against the barrel wall.
+When the spring is completely unwound, the watch stops.
 
 -->
 
@@ -1364,9 +1364,9 @@ The hour hand must turn twice a day. That's once every twelve hours. Unlike a
 
 [nofigure]
 
-[click] But the big gear's axle (_arbor_) sits off center, so the hour hand
-would too! And it would run backward (counterclockwise) because two meshing
-gears turn in opposite directions.
+[click] But the big gear's axle sits off center, so the hour hand would too! And
+it would run backward (counterclockwise) because two meshing gears turn in
+opposite directions.
 
 [figure 2: The movement, with a 12:1 gear beside the center wheel. The hour hand
 is on that gear's axle, far from the center of the dial.]
