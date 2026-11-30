@@ -265,24 +265,23 @@ history: "c. 1364"
 
 <!-- narration
 
-The hairspring is only half of the timekeeper. The other half is the _balance
-wheel_. Most of its mass sits at the rim, and its center is fixed to the
-spring's inner end. The spring provides the _restoring force_. The wheel
-provides the _mass_ and _inertia_.
+A hairspring on its own would swing back and forth quite rapidly. Each swing has
+to move some of the watch's other parts, so a slower swing helps reduce wear and
+tear. We slow it down by attaching the _balance wheel_ to its inner end. The
+hairspring provides a _restoring force_. The wheel provides _inertia_.
 
 [figure 3: The balance wheel on the hairspring, swinging. The wheel is marked.]
 
-A hairspring alone would oscillate far too fast. The wheel slows it to a pace
-the gears can handle.
+Notice that most of the balance wheel's mass is out at its rim. The farther the
+mass is from the center, the slower the wheel turns from the hairspring's push,
+and the harder it is to stop. That's _rotational inertia_. Inertia also makes
+the swing steadier. A knock to your wrist barely changes it. And because its
+mass is balanced around its axis, gravity doesn't try to turn it either way,
+however you hold the watch.
 
-[click] Mass also makes the swing steady. Push an empty playground swing, and it
-jerks about. But put a child on it, and it swings much more gracefully. A heavy
-wheel carries its own momentum, so a knock to your wrist, or flipping the watch
-upside down, barely changes its rhythm.
-
-[click] How good is it? A well-calibrated mechanical watch, even an everyday
-Seiko or Citizen, is about 99.99% accurate. A day has 86,400 seconds, so that
-watch gains or loses about nine seconds a day.
+[click:2] How good is it? A fine-tuned mechanical watch, even an everyday Seiko
+or Citizen, can be 99.99% accurate. A day has 86,400 seconds, so that watch
+gains or loses about nine seconds a day.
 
 I'm not particularly handy with mechanical things. If I tried to build a table,
 it would be wobbly and crooked because the cuts would be off by a few percent.
@@ -292,7 +291,7 @@ and tune it to 99.99% accuracy!
 -->
 
 <!--
-[click] - wrist bump or upside down
+[click] - wrist bump or however you hold it.
 
 [click:3] - wobbly and crooked.
 -->
@@ -403,18 +402,18 @@ The wheel's and the pallet's leaders end LEADER_GAP px outside their parts
 
 <!-- narration
 
-A second hand that just moves back and forth isn't very useful. We need it to
-turn one way only. The _escapement_ turns the swing into steps.
+The _escapement_ uses the back-and-forth motion of the balance wheel to pace the
+one-way rotation of the hands.
 
-The _escape wheel_ is driven by a mechanism we'll explain soon, left out of
-these figures for now. Without something to stop it, it would just turn and
-turn.
+The _escape wheel_ turns in only one direction. A hidden mechanism (which we'll
+explain soon) constantly pushes on the wheel, trying to turn it. Without
+something to stop it, it would just turn and turn.
 
 [nofigure]
 
 [click]
 
-[figure: The escape wheel alone, spinning freely. A curved arrow shows the push
+[figure: The escape wheel alone, spinning freely. A curved arrow shows the force
 on it.]
 
 [click] The _pallet fork_ stops it.
@@ -423,15 +422,15 @@ on it.]
 escape wheel on the right. A stone at the end of the fork holds a tooth of the
 wheel. Labels: "Wheel driven by hidden mechanism" and "Pallet blocks wheel".]
 
-The _stones_ at the tips of its two prongs catch the wheel's teeth. A tooth
-lands on a stone, and the wheel stops. Each time the fork rocks, one stone lets
-a tooth go, and the other stone catches the next tooth. The tooth _escapes_, and
-that is where the name comes from.
+The _pallet stones_ at the tips of its two prongs catch the wheel's teeth. A
+tooth lands on a stone, and the wheel stops. Each time the fork rocks, one stone
+lets a tooth go, and the other stone catches another tooth. The tooth _escapes_,
+and that's where the escapement gets its name.
 
-[click] What rocks the fork? The balance wheel does. Attached to its axle is a
-small _impulse jewel_, which sits in the notch at the end of the fork. It's
-actually a synthetic ruby or sapphire, so it really is a jewel, a precious
-stone.
+[click] The balance wheel rocks the pallet fork back and forth. Attached to its
+axle is a small _impulse jewel_, which sits in the notch at the end of the fork.
+Watchmakers use a synthetic ruby or sapphire because it's extremely hard and
+slides against steel with very little friction and wear.
 
 [figure: The escapement at rest, labeled: the escape wheel, the pallet fork, and
 the impulse jewel in the fork's notch.]
@@ -446,18 +445,25 @@ the fork rocks, and the escape wheel moves on one tooth. "Tick" and "tock" show
 each time a tooth lands on a stone. Labels: "Jewel strikes pallet", "Wheel
 driven by hidden mechanism" and "Pallet blocks wheel".]
 
+So at each swing, the balance wheel lets the escape wheel take one small step.
+The step ends when the next tooth lands on a stone, hard enough to make a sound.
+This is the tick and the tock of a watch.
+
 > [!aside] What keeps the balance wheel swinging?
 >
 > When the impulse jewel strikes the pallet fork, the balance wheel loses a
-> little momentum. To replace it, and what's lost to friction, the escape wheel
-> pushes on the pallet stone as a tooth slides free. The fork swings faster than
-> the jewel, so the other side of its notch catches up and pushes the jewel
-> along. All of this happens in a hundredth of a second.
+> little momentum. To replace that momentum and what's lost to friction, the
+> escaping tooth pushes against the pallet stone as it slides free. The fork
+> swings faster than the jewel, so the other side of its notch catches up and
+> pushes the jewel along. First, the balance wheel pushes the pallet fork, and
+> then the pallet fork pushes the balance wheel! All of this happens in a
+> hundredth of a second.
 > [Bartosz](https://ciechanow.ski/mechanical-watch/#balance) covers it well.
 
-So, at each swing, the balance wheel lets the escape wheel take one small step.
-The step ends when the next tooth lands on a stone, hard enough to make a sound.
-This is the tick and the tock of a watch.
+Without a boost, friction would soon bring the balance wheel to a stop. Instead,
+as the escape wheel moves, it pushes the pallet fork, which gives the balance
+wheel a small nudge to replace the lost momentum. The balance wheel paces the
+escape wheel, and the escape wheel keeps the balance wheel swinging.
 
 [click]
 
@@ -465,8 +471,9 @@ This is the tick and the tock of a watch.
 but with a second hand attached to the escape wheel's arbor turning twice as
 fast, and a ghost second hand rendered with a dashed outline.]
 
-The second hand counts seconds, and should take one minute to make a full 360°
-turn. Unfortunately the escape wheel turns twice as fast as we need.
+The second hand counts seconds and should make a full 360° turn in one minute.
+If we put the second hand on the escape wheel, it turns once every 30 seconds,
+twice as fast as we need.
 
 -->
 
