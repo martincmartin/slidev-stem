@@ -310,7 +310,7 @@ art:
     escape wheel,
     escape arbor,
   ]
-artView: *escapement # the camera stays when click 2 shows less
+artView: *escapement # the camera stays when clicks 1 to 5 show less
 artTilt: 20
 artClicks:
   # the wheel's callout appears; the pallet and the balance fade, and then
@@ -318,26 +318,42 @@ artClicks:
   1:
     art: [escape wheel, escape arbor, escape wheel drive]
     watchSpin: 135 # degrees a second
-  # they fade back in, and the pallet stops the wheel (docs/watch.md)
+  # the pallet fork fades back in alone, and stops the wheel; a hand holds
+  # it, with the balance away (docs/watch.md, "The fork, rocked by hand")
   2:
-    art: [*escapement, escape wheel drive]
+    art: [pallet fork, escape wheel, escape arbor, escape wheel drive]
     watchSpin: false
-  # the balance comes to rest, with the jewel under its leader
+    watchRocks: 0
+  # the fork rocks once at each click, and a tooth escapes
   3:
+    watchRocks: 1
+  4:
+    watchRocks: 2
+  5:
+    watchRocks: 3
+  # the balance fades in at rest while the fork turns to its centre line,
+  # with the jewel under its leader
+  6:
+    art: [*escapement, escape wheel drive]
+    watchRocks: false
     watchAtRest: true
   # it swings again, and the leader fades out; "tick" and "tock" show each
   # time a tooth lands on a pallet stone (docs/watch.md)
-  4:
+  7:
     watchAtRest: false
     watchTickTock: true
   # a hand on the escape arbor fades in at 12 o'clock, with its ghost under
   # it; the ghost turns at half its speed: where a second hand would be
   # (docs/watch.md, "The hand on the escape wheel")
-  5:
+  8:
     art: [*escapement, escape wheel drive, escape hand, escape ghost]
     watchEscapeHand: true
-clicks: 5
+clicks: 8
 history: "c. 1275"
+# the figure of the fork alone has a button that rocks it (docs/article.md)
+article:
+  2:
+    action: rock
 ---
 
 # Escapement
@@ -352,33 +368,34 @@ import { loadedArt } from "./watch/instance.ts";
 const marks = escapementMarks(loadedArt(), useSlideContext().$frontmatter);
 </script>
 
-<!-- The newest callout is the focus: while the pallet's (click 2) and then the
-jewel's (click 3) is the newest, the callouts before it dim. At click 4 the
-balance swings again, the jewel's leader fades, and all three come back. At
-click 5 they fade out, and the ghost's key fades in when the ghost has: the
-topic is now the hands (docs/watch.md, "The hand on the escape wheel").
+<!-- The newest callout is the focus: while the pallet's (clicks 2 to 5, as the
+fork rocks) and then the jewel's (click 6) is the newest, the callouts before
+it dim. At click 7 the balance swings again, the jewel's leader fades, and all
+three come back. At click 8 they fade out, and the ghost's key fades in when
+the ghost has: the topic is now the hands (docs/watch.md, "The hand on the
+escape wheel").
 
 The wheel's and the pallet's leaders end LEADER_GAP px outside their parts
 (docs/watch.md, "The callouts").
 -->
 
-<div class="esc-callouts" :class="{ 'esc-focus-pallet': $clicks === 2, 'esc-focus-jewel': $clicks === 3 }">
+<div class="esc-callouts" :class="{ 'esc-focus-pallet': $clicks >= 2 && $clicks <= 5, 'esc-focus-jewel': $clicks === 6 }">
 
-<WatchCallout keyword v-click="[1, 5]" class="esc-wheel" bent :to="marks.escape" :stop="LEADER_GAP" :clear="[marks.escapeTips]" :left="680" :top="136"><span class="callout-word">Wheel</span> driven by<br>hidden mechanism</WatchCallout>
+<WatchCallout keyword v-click="[1, 8]" class="esc-wheel" bent :to="marks.escape" :stop="LEADER_GAP" :clear="[marks.escapeTips]" :left="680" :top="136"><span class="callout-word">Wheel</span> driven by<br>hidden mechanism</WatchCallout>
 
-<WatchCallout keyword v-click="[2, 5]" class="after-watch-fade esc-pallet" :to="marks.pallet" :stop="LEADER_GAP" :clear="marks.forkOutlines" :left="470" :top="470"><span class="callout-word">Pallet</span> blocks wheel</WatchCallout>
+<WatchCallout keyword v-click="[2, 8]" class="after-watch-fade esc-pallet" :to="marks.pallet" :stop="LEADER_GAP" :clear="marks.forkOutlines" :left="470" :top="470"><span class="callout-word">Pallet</span> blocks wheel</WatchCallout>
 
-<WatchCallout keyword v-click="[3, 5]" class="after-balance-rest" :to="marks.jewel" :show-leader="$clicks < 4" :left="330" :top="136"><span class="callout-word">Jewel</span> strikes pallet</WatchCallout>
+<WatchCallout keyword v-click="[6, 8]" class="after-balance-rest" :to="marks.jewel" :show-leader="$clicks < 7" :left="330" :top="136"><span class="callout-word">Jewel</span> strikes pallet</WatchCallout>
 
 </div>
 
-<GhostKey v-click="5" class="after-watch-fade" :left="690" :top="140">Second hand<br>A tick a second<br>A turn <span class="turn-time">a minute</span></GhostKey>
+<GhostKey v-click="8" class="after-watch-fade" :left="690" :top="140">Second hand<br>A tick a second<br>A turn <span class="turn-time">a minute</span></GhostKey>
 
 <style>
 /* The callouts before the focus dim (style.css, "TEXT DIMS"): less than
    the "Before clocks" cards (0.35), so that a dimmed callout stays easy to
-   read. The dim waits for the new callout: at click 3 for the watch's fade
-   (after-watch-fade), at click 4 for the balance's rest
+   read. The dim waits for the new callout: at click 2 for the watch's fade
+   (after-watch-fade), at click 6 for the balance's rest
    (after-balance-rest). Going back, the callouts come back at once. The
    callout's own root carries its v-click classes and their fade, so the
    dim is on its parts. */
@@ -418,19 +435,19 @@ on it.]
 
 [click] The _pallet fork_ stops it.
 
-[figure: The balance wheel on the left, the pallet fork in the middle, and the
-escape wheel on the right. A stone at the end of the fork holds a tooth of the
-wheel. Labels: "Wheel driven by hidden mechanism" and "Pallet blocks wheel".]
+[figure: The pallet fork in the middle, and the escape wheel on the right. A
+stone at the end of the fork holds a tooth of the wheel. Labels: "Wheel driven
+by hidden mechanism" and "Pallet blocks wheel".]
 
 The _pallet stones_ at the tips of its two prongs catch the wheel's teeth. A
 tooth lands on a stone, and the wheel stops. Each time the fork rocks, one stone
 lets a tooth go, and the other stone catches another tooth. The tooth _escapes_,
 and that's where the escapement gets its name.
 
-[click] The balance wheel rocks the pallet fork back and forth. Attached to its
-axle is a small _impulse jewel_, which sits in the notch at the end of the fork.
-Watchmakers use a synthetic ruby or sapphire because it's extremely hard and
-slides against steel with very little friction and wear.
+[click:4] The balance wheel rocks the pallet fork back and forth. Attached to
+its axle is a small _impulse jewel_, which sits in the notch at the end of the
+fork. Watchmakers use a synthetic ruby or sapphire because it's extremely hard
+and slides against steel with very little friction and wear.
 
 [figure: The escapement at rest, labeled: the escape wheel, the pallet fork, and
 the impulse jewel in the fork's notch.]
@@ -484,7 +501,11 @@ twice as fast as we need.
 
 [click] Stick in teeth.
 
-- Each rock lets a tooth _escape_.
+[click] Each rock lets a tooth _escape_.
+
+[click]
+
+[click]
 
 [click] Synthetic ruby or sapphire. Really is a jewel!
 

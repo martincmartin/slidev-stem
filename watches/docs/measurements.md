@@ -164,11 +164,10 @@ subject are absent from these isolated measurements.
 ## Escapement leaders alone
 
 Measured 2026-10-07 at `TV 55in @7m`, from a Chromium screenshot of the
-Escapement slide at the jewel's click (then click 6, now click 3; 1960 × 1104),
-with the balance at rest and only the three leaders shown (the second,
-`#B5601E`, 4 px). The wheel's and the pallet's leaders then ended inside their
-parts. They now end on the paper and are shorter; they have not been measured
-again.
+Escapement slide at the jewel's click (click 6, then and now; 1960 × 1104), with
+the balance at rest and only the three leaders shown (the second, `#B5601E`, 4
+px). The wheel's and the pallet's leaders then ended inside their parts. They
+now end on the paper and are shorter; they have not been measured again.
 
 | Leaders           | hold | p90  | Fmax  |
 | ----------------- | ---- | ---- | ----- |

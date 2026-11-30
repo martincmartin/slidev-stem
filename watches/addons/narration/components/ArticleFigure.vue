@@ -507,6 +507,14 @@ watch(picture, measureSoon);
           </span>
         </label>
         <button
+          v-else-if="control.kind === 'action'"
+          type="button"
+          class="article-button article-action"
+          @click="control.press()"
+        >
+          {{ control.label }}
+        </button>
+        <button
           v-else
           type="button"
           class="article-button article-action"

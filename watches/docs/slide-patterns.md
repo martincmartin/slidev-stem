@@ -261,21 +261,23 @@ the text is in the sentence's type, single-spaced; only the stat is larger, in
 the accent. The Escapement slide zooms out, and then the rest of the escapement
 fades in. Its callouts point to parts of the watch, one at each click. At its
 first click the wheel's callout appears and the escape wheel spins alone, and at
-the second the pallet comes back and stops it. At its fifth click the callouts
-fade out, a hand on the escape wheel fades in, a dashed ghost leaves the hand at
-half its speed, and a key names the ghost, where a second hand would be
-([watch.md](watch.md#the-hand-on-the-escape-wheel)). The Gears slide follows it:
-the Escapement slide's picture fades out, the camera jumps, and the fourth wheel
-and the escape wheel's pinion fade in (`artMoveWith: none`), turning freely
-(`watchSpin`). At click 1, four teeth on each gear flash, and then stay in the
-flash's colours (the span). Clicks 2 to 4 add the text one line at a time: a
-callout to the small gear, a callout to the big gear, and the rule
-([watch.md](watch.md#the-gears-slide)). At click 5, the rest of the Escapement
-slide's mechanism fades in around them, the span and the callouts go, the rule
-stays, and the gears tick with it (`artClicks`). The drive arrow moves from the
-escape wheel to the fourth wheel: the push still comes from something the
-audience cannot see. At click 6, the seconds hand fades in, and then its text,
-under the rule. Each click that adds text dims the text before it
+the second the pallet fork comes back alone and stops it. At each of the next
+three clicks the fork rocks once, and a tooth escapes; at the sixth the balance
+comes back at rest ([watch.md](watch.md#the-fork-rocked-by-hand)). At its eighth
+click the callouts fade out, a hand on the escape wheel fades in, a dashed ghost
+leaves the hand at half its speed, and a key names the ghost, where a second
+hand would be ([watch.md](watch.md#the-hand-on-the-escape-wheel)). The Gears
+slide follows it: the Escapement slide's picture fades out, the camera jumps,
+and the fourth wheel and the escape wheel's pinion fade in
+(`artMoveWith: none`), turning freely (`watchSpin`). At click 1, four teeth on
+each gear flash, and then stay in the flash's colours (the span). Clicks 2 to 4
+add the text one line at a time: a callout to the small gear, a callout to the
+big gear, and the rule ([watch.md](watch.md#the-gears-slide)). At click 5, the
+rest of the Escapement slide's mechanism fades in around them, the span and the
+callouts go, the rule stays, and the gears tick with it (`artClicks`). The drive
+arrow moves from the escape wheel to the fourth wheel: the push still comes from
+something the audience cannot see. At click 6, the seconds hand fades in, and
+then its text, under the rule. Each click that adds text dims the text before it
 ([Text dims](#text-dims)). The Gear Train slide follows it: the camera zooms out
 from the same picture, to frame the train from the escape wheel to the centre
 wheel. Click 1 zooms out to the case and shows one wheel that is 60 times

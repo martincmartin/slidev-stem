@@ -30,6 +30,7 @@ import {
 } from "../addons/narration/text.ts";
 import type { PageWords } from "../addons/narration/text.ts";
 import {
+  ACTION_WORDS,
   BUTTON_WORDS,
   speedUpWords,
   defaultFigures,
@@ -98,7 +99,7 @@ function slideInputs(slides: readonly DeckSlide[], watch: Watch): SlideInput[] {
 }
 
 /** The article as Markdown: part `part`'s page, or all of it (`null`). A
- *  figure's controls are its slider and its button, at any of its steps, in
+ *  figure's controls are its slider and its buttons, at any of its steps, in
  *  their own words. */
 export function articleText(
   slides: readonly DeckSlide[],
@@ -110,7 +111,10 @@ export function articleText(
     const frontmatter = shown[figure.slide - 1]?.frontmatter ?? {};
     const phrases = new Set<string>();
     for (const clicks of figure.steps) {
-      const { slider, button, speedUp } = figureSettings(frontmatter, clicks);
+      const { slider, button, action, speedUp } = figureSettings(
+        frontmatter,
+        clicks,
+      );
       if (slider) {
         const words = SLIDER_WORDS[slider];
         phrases.add(
@@ -125,6 +129,7 @@ export function articleText(
           `a button, "${words.label}"; a second press: "${words.undo}"`,
         );
       }
+      if (action) phrases.add(`a button, "${ACTION_WORDS[action].label}"`);
     }
     return [...phrases];
   };

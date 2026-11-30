@@ -73,6 +73,16 @@ export const BUTTON_WORDS: Readonly<
   },
 };
 
+/** What a figure's action does at each press, which a press does not undo:
+ *  `rock`, the fork held by hand rocks once (`WatchModel.rock`). */
+const ACTIONS = ["rock"] as const;
+export type ActionKind = (typeof ACTIONS)[number];
+
+/** What an action's button says. */
+export const ACTION_WORDS: Readonly<Record<ActionKind, { label: string }>> = {
+  rock: { label: "Rock the fork" },
+};
+
 /** s: the time over which a figure's speed-up button says what it does:
  *  "an hour in 30 seconds". The Recap slide's stops run their slowest part
  *  once in 30 s too (docs/watch.md, "The Recap slide"). */
@@ -110,6 +120,7 @@ export interface FigureSettings {
   readonly mark: readonly string[] | null;
   readonly slider: SliderKind | null;
   readonly button: ButtonKind | null;
+  readonly action: ActionKind | null;
   /** The speed-up of a button that runs the whole mechanism faster, in
    *  step (`watchLapse`'s scale), for a part too slow to see move: the
    *  figure starts at real speed. `null`: no such button. */
@@ -158,10 +169,11 @@ const NO_SETTINGS: FigureSettings = {
   mark: null,
   slider: null,
   button: null,
+  action: null,
   speedUp: null,
   view: null,
 };
-const SETTING_KEYS = ["mark", "slider", "button", "speedUp", "view"];
+const SETTING_KEYS = ["mark", "slider", "button", "action", "speedUp", "view"];
 
 /** The slide's `article` settings at `clicks`: the block whose key is that
  *  click. Throws on a key or a value of the wrong kind. */
@@ -192,6 +204,7 @@ export function figureSettings(
   const mark = block["mark"];
   const slider = block["slider"];
   const button = block["button"];
+  const action = block["action"];
   const speedUp = block["speedUp"];
   const view = block["view"];
   if (
@@ -217,6 +230,13 @@ export function figureSettings(
       `article.${String(clicks)}.button`,
       button,
       BUTTONS.join(" or "),
+    );
+  }
+  if (action !== undefined && !ACTIONS.some((kind) => kind === action)) {
+    return wrong(
+      `article.${String(clicks)}.action`,
+      action,
+      ACTIONS.join(" or "),
     );
   }
   // the button's words say whole minutes (`speedUpWords`)
@@ -246,6 +266,7 @@ export function figureSettings(
     mark: mark === undefined ? null : mark === false ? [] : mark,
     slider: (slider as SliderKind | undefined) ?? null,
     button: (button as ButtonKind | undefined) ?? null,
+    action: (action as ActionKind | undefined) ?? null,
     speedUp: typeof speedUp === "number" ? speedUp : null,
     view:
       view === undefined

@@ -536,7 +536,34 @@ function wheelGroup(groups: WatchGroups, wheel: Wheel): Group {
 // omega. So the train stops when the balance stops, with the fork on its centre
 // line, and it only runs forward.
 //
+// BY HAND. With the balance away, a hand holds the fork and rocks it
+// (docs/watch.md, "The fork, rocked by hand"). Held, the mechanism's time
+// stands between two tick windows: the fork is at a bank, and a tooth is on a
+// stone. A rock moves the time through the next tick window, eased: the fork
+// and the train move as the running watch moves them. Each move by hand takes
+// ROCK_SECONDS.
+// The time between two windows moves nothing that shows, so a move by hand
+// starts at the next window's start. To rest, the time moves on to the middle
+// of the next window, where the fork is on its centre line, while the balance
+// fades in at rest; from rest, it moves on to that window's end, while the
+// balance fades out. The balance's angle is 0 while the hand holds the fork:
+// it is away, and comes back at rest.
+//
 // Times: `now` in ms (performance.now()); mechanism time in s.
+
+/** s: a move of the fork by hand: a rock, from a tick window's start to its
+ *  end, or a turn to or from its centre line. At the mechanism's own speed a
+ *  window takes about 0.11 s: a snap, too fast to follow. */
+export const ROCK_SECONDS = 0.6;
+
+/** A tick window in mechanism time (s): the fork leaves one bank at
+ *  `start`, is on its centre line at `middle`, and reaches the other at
+ *  `end`. */
+interface TickWindow {
+  start: number;
+  middle: number;
+  end: number;
+}
 
 /** The cubic from `from` at `speed` (per unit of u) to `to`, still, at u =
  *  1. */
@@ -586,20 +613,75 @@ interface Resuming {
   /** Settle again from the opposite extreme. */
   settleAfter: boolean;
 }
-type Mode = Free | Waiting | Settling | Rest | Resuming;
+/** Held by hand, with the balance away: the mechanism's time stands at
+ *  `time`, between two tick windows, or at the end of one. */
+interface Held {
+  kind: "held";
+  time: number;
+}
+/** Moved by hand: the mechanism's time eases from `from` to `to`, from
+ *  `start` (ms), in ROCK_SECONDS. Then it is held there, or at rest (`rest`:
+ *  `to` is the middle of a tick window, with the fork on its centre line). */
+interface Rocking {
+  kind: "rocking";
+  start: number;
+  from: number;
+  to: number;
+  then: "held" | "rest";
+}
+type Mode = Free | Waiting | Settling | Rest | Resuming | Held | Rocking;
 
 export class BalanceClock {
   readonly amplitude: number;
   readonly period: number;
   /** D: how long a settle or a resume takes. */
   readonly settleSeconds: number;
+  /** The period's two tick windows, as fractions (`tickWindows`). */
+  private readonly windows: [[number, number], [number, number]];
   mode: Mode;
 
   constructor(timing: Timing, now: number) {
     this.amplitude = timing.amplitude;
     this.period = timing.period;
     this.settleSeconds = Math.sqrt(6) / ((2 * Math.PI) / timing.period);
+    this.windows = tickWindows(timing);
     this.mode = { kind: "free", anchor: now, from: 0 };
+  }
+
+  /** The first tick window that ends after mechanism time `time` (s). Its
+   *  middle is a quarter period after an extreme: the balance's centre. */
+  windowAfter(time: number): TickWindow {
+    const first = Math.floor(time / this.period);
+    for (const period of [first, first + 1]) {
+      for (const [start, end] of this.windows) {
+        const window = {
+          start: (period + start) * this.period,
+          middle: (period + (start + end) / 2) * this.period,
+          end: (period + end) * this.period,
+        };
+        if (window.end > time) return window;
+      }
+    }
+    throw new Error(`no tick window after ${String(time)} s`);
+  }
+
+  /** A move by hand from mechanism time `time` (s) at `now`: to the end of
+   *  the next tick window (`then: "held"`), or to its middle (`"rest"`). It
+   *  starts at the window's start: the time between two
+   *  windows moves nothing that shows while the balance is away. */
+  private byHand(now: number, time: number, then: Rocking["then"]): Rocking {
+    const window = this.windowAfter(time);
+    const target =
+      then === "rest" && time >= window.middle
+        ? this.windowAfter(window.end)
+        : window;
+    return {
+      kind: "rocking",
+      start: now,
+      from: Math.max(time, target.start),
+      to: then === "rest" ? target.middle : target.end,
+      then,
+    };
   }
 
   swingAt(time: number): number {
@@ -645,6 +727,16 @@ export class BalanceClock {
         : { kind: "free", anchor: start + milliseconds, from: opposite };
       this.advance(now);
     }
+    if (
+      this.mode.kind === "rocking" &&
+      now >= this.mode.start + ROCK_SECONDS * 1000
+    ) {
+      const { to, then } = this.mode;
+      this.mode =
+        then === "held"
+          ? { kind: "held", time: to }
+          : { kind: "rest", extreme: to - this.period / 4 };
+    }
   }
 
   /** The mechanism's time, which drives the train. */
@@ -653,6 +745,11 @@ export class BalanceClock {
     const mode = this.mode;
     if (mode.kind === "free" || mode.kind === "waiting") {
       return mode.from + (now - mode.anchor) / 1000;
+    }
+    if (mode.kind === "held") return mode.time;
+    if (mode.kind === "rocking") {
+      const share = Math.min(1, (now - mode.start) / (ROCK_SECONDS * 1000));
+      return mode.from + (mode.to - mode.from) * smoothstep(share);
     }
     const ratio = Math.min(
       1,
@@ -674,6 +771,8 @@ export class BalanceClock {
       case "settling":
         return mode.from * (1 - smoothstep(fraction(mode.start)));
       case "rest":
+      case "held":
+      case "rocking":
         return 0;
       case "resuming":
         return hermite(
@@ -703,7 +802,8 @@ export class BalanceClock {
     return Math.ceil(time / half) * half;
   }
 
-  /** Wait for the next extreme, then settle. */
+  /** Wait for the next extreme, then settle. Held by hand: the fork turns to
+   *  its centre line as the balance starts to fade in at rest. */
   settle(now: number): void {
     this.advance(now);
     const mode = this.mode;
@@ -717,13 +817,62 @@ export class BalanceClock {
       };
     } else if (mode.kind === "resuming") {
       mode.settleAfter = true; // going to the opposite extreme: settle from there
+    } else if (
+      mode.kind === "held" ||
+      (mode.kind === "rocking" && mode.then === "held")
+    ) {
+      this.mode = this.byHand(now, this.time(now), "rest");
     }
+  }
+
+  /** Hold the fork by hand, with the balance away. From a swing: at once
+   *  between two tick windows, or at the end of the window that runs. From
+   *  rest: on to the end of its window, as the balance starts to fade out. */
+  hold(now: number): void {
+    this.advance(now);
+    const mode = this.mode;
+    if (mode.kind === "held") return;
+    if (mode.kind === "rocking" && mode.then === "held") return;
+    const time = this.time(now);
+    if (mode.kind === "free" || mode.kind === "waiting") {
+      const window = this.windowAfter(time);
+      this.mode =
+        time <= window.start
+          ? { kind: "held", time }
+          : this.byHand(now, time, "held");
+    } else this.mode = this.byHand(now, time, "held");
+  }
+
+  /** Rock the held fork to its other bank, in ROCK_SECONDS, or `atOnce`. A
+   *  rock that runs ends at once first. Not held: hold it. */
+  rock(now: number, atOnce = false): void {
+    this.advance(now);
+    const mode = this.mode;
+    if (mode.kind === "rocking" && mode.then === "held") {
+      this.mode = { kind: "held", time: mode.to };
+    }
+    if (this.mode.kind !== "held") {
+      this.hold(now);
+      return;
+    }
+    const rock = this.byHand(now, this.mode.time, "held");
+    this.mode = atOnce ? { kind: "held", time: rock.to } : rock;
+  }
+
+  /** When a move by hand ends (ms), or `now` if none runs. */
+  handEnd(now: number): number {
+    this.advance(now);
+    const mode = this.mode;
+    return mode.kind === "rocking" ? mode.start + ROCK_SECONDS * 1000 : now;
   }
 
   resume(now: number): void {
     this.advance(now);
     const mode = this.mode;
-    if (mode.kind === "waiting") {
+    if (mode.kind === "held" || mode.kind === "rocking") {
+      // the balance is away: it swings on from where the time stands
+      this.mode = { kind: "free", anchor: now, from: this.time(now) };
+    } else if (mode.kind === "waiting") {
       this.mode = { kind: "free", anchor: mode.anchor, from: mode.from };
     } else if (mode.kind === "settling" || mode.kind === "rest") {
       this.mode = {
@@ -776,6 +925,12 @@ export class BalanceClock {
       case "resuming":
         // on to the opposite extreme, then a settle from there
         return mode.settleAfter ? restAt(mode.start + milliseconds) : null;
+      case "held":
+        return null;
+      case "rocking":
+        return mode.then === "rest"
+          ? Math.max(0, mode.start + ROCK_SECONDS * 1000 - now)
+          : null;
     }
   }
 
@@ -792,18 +947,27 @@ export class BalanceClock {
       ? { kind: "rest", extreme: 0 }
       : { kind: "free", anchor: now, from: 0 };
   }
+
+  /** Held by hand at once, after `rocks` rocks: at an extreme of the swing,
+   *  between two tick windows, so the fork's bank alternates with `rocks`. */
+  placeHeld(rocks: number): void {
+    this.mode = { kind: "held", time: (rocks * this.period) / 2 };
+  }
 }
 
 /** The mechanism's time and the balance's angle in a still, `seconds` after the
- *  slide was reached. Both come from one clock, as in the live watch, so a
+ *  slide was reached, or held by hand after `rocks` rocks (`null`: the
+ *  balance drives it). Both come from one clock, as in the live watch, so a
  *  settled still shows the pose that the live watch settles into. */
 export function stillPose(
   timing: Timing,
   settled: boolean,
   seconds: number,
+  rocks: number | null = null,
 ): { time: number; swing: number } {
   const clock = new BalanceClock(timing, 0);
-  clock.place(settled, 0);
+  if (rocks === null) clock.place(settled, 0);
+  else clock.placeHeld(rocks);
   return {
     time: clock.time(seconds * 1000),
     swing: clock.angle(seconds * 1000),
@@ -1003,6 +1167,10 @@ export interface WatchModelState {
    *  shows, and the ghost turns at half the hand's speed. Default false:
    *  they turn with the escape wheel. */
   escapeHand?: boolean;
+  /** The fork is held by hand, with the balance away, and has rocked this
+   *  many times on the slide: a change rocks it once. Absent: the balance
+   *  drives it. */
+  rocks?: number;
 }
 
 /** The escape wheel's hand and its ghost, from when a state shows them.
@@ -1060,6 +1228,9 @@ export class WatchModel implements Model<WatchModelState> {
   /** The escape wheel's hand and its ghost, once a state shows them;
    *  `null`: they turn with the escape wheel. */
   private escapeHand: EscapeHand | null = null;
+  /** The rocks of the fork by hand, as the last state had them; `null`: the
+   *  balance drives the fork. */
+  private rocks: number | null = null;
   /** ms: the last frame's `now`, for the next frame's shutter. */
   private lastFrame: number | null = null;
   /** The frames drawn, to spread their instants over their shutters. */
@@ -1128,15 +1299,21 @@ export class WatchModel implements Model<WatchModelState> {
       this.lapse.show(state.lapse, now, state.settled ? 0 : TOGETHER_SECONDS);
     }
     this.endLapse(now);
+    const rocks = state.rocks ?? null;
     if (instantly) {
-      this.clock.place(state.settled, now);
+      if (rocks === null) this.clock.place(state.settled, now);
+      else this.clock.placeHeld(rocks);
       this.settleAfterLapse = false;
       this.runs = state.mainspring === null ? null : !state.settled;
     } else if (state.mainspring === null) {
-      if (state.settled) this.settle(now);
+      if (rocks !== null) {
+        if (this.rocks === null) this.clock.hold(now);
+        else if (rocks !== this.rocks) this.clock.rock(now);
+      } else if (state.settled) this.settle(now);
       else this.resume(now);
       this.runs = null;
     }
+    this.rocks = rocks;
     // on the story, the frame starts and stops the balance when the story
     // says (`MainspringClock.runs`)
     this.train.show(
@@ -1249,13 +1426,19 @@ export class WatchModel implements Model<WatchModelState> {
     return key > 0 ? { meshes: this.watch.key, opacity: key } : null;
   }
 
-  /** When the story's last move ends (ms), or `now`. */
+  /** Rock the fork that a hand holds, as a press of the article's button
+   *  does: in ROCK_SECONDS, or `atOnce`. Nothing if the balance drives it. */
+  rock(now: number, atOnce: boolean): void {
+    if (this.rocks !== null) this.clock.rock(now, atOnce);
+  }
+
+  /** When the story's last move, or a move by hand, ends (ms), or `now`. */
   endAt(now: number): number {
-    return this.story.endAt(now);
+    return Math.max(this.story.endAt(now), this.clock.handEnd(now));
   }
 
   moving(now: number): boolean {
-    return this.story.moving(now);
+    return this.story.moving(now) || this.clock.handEnd(now) > now;
   }
 
   /** The time-lapse's speed-up at `now`: while it changes, between the two

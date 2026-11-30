@@ -117,6 +117,28 @@ test("no slide spins the train while the pallet fork shows: the escape wheel wou
   }
 });
 
+test("a hand holds the fork only where no part that turns with the balance shows: the balance is away, at rest", () => {
+  let held = 0;
+  for (const { title, frontmatter } of slides) {
+    const clicks = Number(frontmatter["clicks"] ?? 0);
+    for (let click = 0; click <= clicks; click++) {
+      const state = watchState(frontmatter, click);
+      if (state?.rocks === null || state === undefined) continue;
+      held++;
+      const { shown } = stageState(watch, state);
+      const balance = [...shown].filter(
+        (mesh) => mesh.group === watch.groups.balance,
+      );
+      assert.deepEqual(
+        balance.map((mesh) => mesh.name),
+        [],
+        `${title} @${String(click)}`,
+      );
+    }
+  }
+  assert.ok(held > 0, "no slide holds the fork by hand");
+});
+
 test("the mainspring winds only where its outer end is held: by the stud, or in the barrel", () => {
   let seen = 0;
   for (const { title, frontmatter } of slides) {

@@ -27,6 +27,11 @@
 //   watchAtRest: true: the balance is at rest; false (default): it swings
 //   watchSpin: degrees a second of the escape wheel: the train spins freely
 //     (`TrainClock`); false (default): it follows the mechanism
+//   watchRocks: the fork is held by hand, with the balance away, and has
+//     rocked this many times on the slide: a change rocks it once
+//     (`BalanceClock.rock`); false (default): the balance drives it. Not
+//     with watchAtRest: true, watchSpin, watchMainspring, watchLapse or
+//     watchUnwind
 //   watchTickTock: true: the words "tick" and "tock" show at each strike of
 //     a tooth on a pallet stone; false (default): they do not (`tickTockState`)
 //   watchEscapeHand: true: the hand on the escape wheel (the piece `escape
@@ -147,6 +152,9 @@ export interface WatchState {
   spin: number | null;
   /** The Mainspring slide's stage, or `null`. */
   mainspring: MainspringStage | null;
+  /** The rocks of the fork by hand (`watchRocks`), or `null`: the balance
+   *  drives the fork. */
+  rocks: number | null;
   /** The names of the pieces drawn dimmed, or `null`: none. */
   dim: readonly string[] | null;
   /** The names of the pieces that `show` holds but that do not show, or
@@ -267,6 +275,15 @@ function spinOf(name: string, value: unknown): number | null {
   return value;
 }
 
+/** A count of rocks of the fork by hand, or `null` for `false`. */
+function rocksOf(name: string, value: unknown): number | null {
+  if (value === false) return null;
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 0) {
+    return wrong(name, value, "a whole number of rocks, or false");
+  }
+  return value;
+}
+
 /** A list of pieces, or `null` for `false`: none. */
 function piecesOrNoneOf(
   name: string,
@@ -342,6 +359,7 @@ const CLICK_KEYS = {
   artFlashAfterMove: booleanOf,
   watchAtRest: booleanOf,
   watchSpin: spinOf,
+  watchRocks: rocksOf,
   watchTickTock: booleanOf,
   watchEscapeHand: booleanOf,
   watchTimeScale: booleanOf,
@@ -590,6 +608,22 @@ export function watchState(
       "1 where watchSpin, watchMainspring or watchAtRest: true is set",
     );
   }
+  // a hand holds the fork in place of the balance, which is away
+  const rocks = now.watchRocks ?? null;
+  if (
+    rocks !== null &&
+    (now.watchAtRest === true ||
+      (now.watchSpin ?? null) !== null ||
+      mainspring !== null ||
+      lapse !== 1 ||
+      unwind)
+  ) {
+    return wrong(
+      "watchRocks",
+      rocks,
+      "false where watchAtRest: true, watchSpin, watchMainspring, watchLapse or watchUnwind is set",
+    );
+  }
   return {
     view: "view" in framed ? framed.view : null,
     tilt: now.artTilt ?? null,
@@ -612,6 +646,7 @@ export function watchState(
         : mainspring !== "barrel",
     spin: now.watchSpin ?? null,
     mainspring,
+    rocks,
     dim: now.artDim ?? null,
     hide: now.artHide ?? null,
     lapse,
@@ -832,5 +867,6 @@ export function modelState(state: WatchState): WatchModelState {
     unwind: state.unwind,
     wind: state.wind,
     escapeHand: state.escapeHand,
+    ...(state.rocks === null ? {} : { rocks: state.rocks }),
   };
 }

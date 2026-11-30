@@ -38,6 +38,7 @@ test("the fields and their defaults", () => {
     settled: false,
     spin: null,
     mainspring: null,
+    rocks: null,
     dim: null,
     hide: null,
     lapse: 1,
@@ -71,6 +72,7 @@ test("the fields and their defaults", () => {
     settled: true,
     spin: null,
     mainspring: null,
+    rocks: null,
     dim: null,
     hide: null,
     lapse: 1,
@@ -607,6 +609,10 @@ test("a field of the wrong kind throws, with its name", () => {
     ["artBand", 1],
     ["watchMainspring", "wound up"],
     ["watchMainspring", true],
+    ["watchRocks", -1],
+    ["watchRocks", 1.5],
+    ["watchRocks", true],
+    ["watchRocks", "1"],
   ] as const) {
     assert.throws(
       () => watchState({ art: "all", [field]: value }, 0),
@@ -755,6 +761,35 @@ test("watchLapse, artMove, and all in a list of pieces", () => {
     assert.throws(
       () => watchState({ art: "all", watchLapse: 2, ...other }, 0),
       /^Error: watchLapse/,
+    );
+  }
+});
+
+test("watchRocks: a hand holds the fork, in place of the balance; the model gets the count only then", () => {
+  const frontmatter = {
+    art: ["pallet fork", "escape wheel"],
+    watchRocks: 0,
+    artClicks: { 1: { watchRocks: 1 }, 2: { watchRocks: false } },
+  };
+  const first = watchState(frontmatter, 0) ?? assert.fail();
+  assert.equal(first.rocks, 0);
+  assert.equal(modelState(first).rocks, 0);
+  assert.equal(watchState(frontmatter, 1)?.rocks, 1);
+  const last = watchState(frontmatter, 2) ?? assert.fail();
+  assert.equal(last.rocks, null);
+  assert.ok(!("rocks" in modelState(last)));
+  // the balance's own ways to move the train do not go with a hand's
+  for (const other of [
+    { watchAtRest: true },
+    { watchSpin: 135 },
+    { watchMainspring: "barrel" },
+    { watchLapse: 2 },
+    { watchUnwind: true },
+  ]) {
+    assert.throws(
+      () => watchState({ art: "all", watchRocks: 1, ...other }, 0),
+      /^Error: watchRocks/,
+      JSON.stringify(other),
     );
   }
 });

@@ -14,7 +14,7 @@
 // so that a step plays and then stands. While `jumps` is true, a step is a
 // jump. Draw only while `moving` is true, and once after any other change (a
 // control's), and nothing while `near` is false. A layer may add controls (a
-// slider, a button) to `controls`; the article draws them under the figure. Set
+// slider, a button, an action) to `controls`; the article draws them under the figure. Set
 // `still` while nothing in the figure moves by itself: the article then shows
 // no pause button. A layer that draws a 3D picture may let the reader turn it
 // by a drag: it sets `turner` while its picture can turn (see `FigureTurner`).
@@ -89,7 +89,15 @@ export interface FigureButton {
   readonly pressed: Ref<boolean>;
 }
 
-export type FigureControl = FigureSlider | FigureButton;
+/** A button under a figure that does the same thing at each press, which
+ *  a press does not undo: `press` is called at each. It says `label`. */
+export interface FigureAction {
+  readonly kind: "action";
+  readonly label: string;
+  readonly press: () => void;
+}
+
+export type FigureControl = FigureSlider | FigureButton | FigureAction;
 
 /** The reader's turn of a figure's 3D picture, which the talk's layer gives.
  *  The article owns the drag: on a drag over the figure, it calls `turn`,

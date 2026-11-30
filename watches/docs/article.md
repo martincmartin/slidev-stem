@@ -6,7 +6,7 @@ figures between the paragraphs, in the style of Bartosz Ciechanowski's
 "Mechanical Watch". The pages, the keys that place a slide on them, and what
 each page loads; how to write the narration and place the figures; asides; pull
 quotes; a slide's title for the article; what a figure shows, and why; the
-sliders, the button, the playing figure, and Part 2's story figures; how a page
+sliders, the buttons, the playing figure, and Part 2's story figures; how a page
 is checked on a phone; how the code is split between the addon and the talk; how
 a reader turns a figure of the watch; how to build the static page, and where it
 can go; how to export its text, and count its words. **Read before** you write
@@ -92,9 +92,10 @@ for the whole talk was too long, and each page loads only what its figures need
 - **A figure is the slide itself, live**, at one click: the WebGL watch, the
   diving board, the labels. It runs while it is on the screen. Near the screen,
   it gets one picture, so that it is not blank when it comes on.
-- Some figures have controls: steps (‹ ›), a slider, a button, or a tour that
-  plays by itself, with captions. A figure that moves by itself, or plays, has a
-  pause button; a still one has none (`still` in `addons/narration/figure.ts`).
+- Some figures have controls: steps (‹ ›), a slider, a button, an action (a
+  button that does the same at each press), or a tour that plays by itself, with
+  captions. A figure that moves by itself, or plays, has a pause button; a still
+  one has none (`still` in `addons/narration/figure.ts`).
 - A figure of the watch turns when the reader drags it ("Turning a figure",
   below).
 - At the end, a link to the next part and links to every part ("The pages",
@@ -413,6 +414,7 @@ article:
 | `mark`    | a list of pieces, or `false`                                                                                                                                                                                                                                                           |
 | `slider`  | `curl`: the diving board's curl, to the hairspring at rest (the Hairspring slide); `twist`: the hairspring's wind from rest, and a swing from there when the reader lets go (the Hairspring slide); `wind`: the Mainspring slide's story, from the bare spring through the key's turns |
 | `button`  | the figure shows the click before its own; the button plays the step to its own click. Its words: `release`, the Mainspring slide's release; `run down`, its time-lapse                                                                                                                |
+| `action`  | a button that does the same at each press: `rock`, the fork that a hand holds rocks once (the Escapement slide)                                                                                                                                                                        |
 | `speedUp` | a button that runs the whole mechanism this much faster, in step (`watchLapse`'s scale): `120` runs an hour in 30 s. An even whole number above 1                                                                                                                                      |
 | `view`    | the figure's camera, in place of the slide's, with the values of `artView`: a named view, or the pieces that a fitted view fits                                                                                                                                                        |
 
@@ -424,7 +426,7 @@ edge, beside the title. Its figure uses `view: centred cover`: the cover's view,
 moved so that the watch is in the slide's middle, so it shows as much of the
 strap as the talk does.
 
-## The sliders, the button and the playing figure
+## The sliders, the buttons and the playing figure
 
 A story animation that the talk plays at a click is under the reader's control
 in a figure. **A slider scrubs it**, as on Bartosz's pages: the board holds the
@@ -465,6 +467,17 @@ a button too (`run down`): "Speed up: 6 hours in 6 seconds", as the speed-up
 buttons below say their speed. It is not a `speedUp`: the time-lapse lets the
 spring down and stops the watch, so it plays once, as the talk's step does, and
 a second press winds the spring again ("Start again").
+
+**An action is a button that does the same at each press** (`action`). The
+Escapement slide's clicks 3 to 5 rock the fork that a hand holds, one rock at a
+click ([watch.md](watch.md#the-fork-rocked-by-hand)). Three figures of one
+picture would only differ in the fork's bank, so the figure of click 2 has a
+button instead: "Rock the fork". Each press rocks it once, as a click does, and
+a press does not undo the one before: the escape wheel only turns forward. A
+press while a rock runs ends that rock at once, then rocks. For a reader who
+asks for reduced motion, a press is a jump, as a step is. The button is a
+`FigureAction` (`addons/narration/figure.ts`), with its words in `ACTION_WORDS`
+(`watch/article.ts`).
 
 **A speed-up is a button** (`speedUp`), for a part too slow to see move: at real
 speed, the center wheel's rim moves about 0.17 px a second, and the hour hand's

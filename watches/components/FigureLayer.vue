@@ -51,6 +51,12 @@
 // goes, and the spring uncoils; `run down`, the time-lapse). A second press
 // shows the click before again, at once.
 //
+// THE ACTION. A figure's `action` is a button that does the same at each
+// press: `rock`, the fork that a hand holds rocks once, as a click does in
+// the talk (`WatchModel.rock`). A press while a rock runs ends that rock at
+// once, then rocks. For a reader who asks for reduced motion, a press is a
+// jump, as a step is.
+//
 // THE SPEED-UP. A figure with `speedUp` has a button that runs the whole
 // mechanism at that speed-up, in step, as the Recap slide's stops do
 // (`watchLapse`, watch/lapse.ts), for a part too slow to see move: the
@@ -89,6 +95,7 @@ import { ease, HIDE_STYLE } from "../webgl/timeline.ts";
 import type { FrameListener } from "../webgl/stage.ts";
 import type { SlideRect } from "../webgl/scene.ts";
 import {
+  ACTION_WORDS,
   BUTTON_WORDS,
   figureMarks,
   speedUpWords,
@@ -96,7 +103,7 @@ import {
   figureState,
   SLIDER_WORDS,
 } from "../watch/article.ts";
-import type { SliderKind } from "../watch/article.ts";
+import type { ActionKind, SliderKind } from "../watch/article.ts";
 import { boardState } from "../watch/board.ts";
 import type { BoardTarget } from "../watch/board.ts";
 import { tickTockAt } from "../watch/callouts.ts";
@@ -156,6 +163,16 @@ const sliderControls: Record<
 const played = ref(false);
 /** Whether the reader has pressed the speed-up button. */
 const spedUp = ref(false);
+
+/** The reader presses the `rock` action: the held fork rocks once, and the
+ *  figure is busy until it ends. */
+function rock(): void {
+  const now = figure.now();
+  model.value?.rock(now, figure.jumps.value);
+  if (view) setEnd("watch", view.endAt());
+  view?.redraw();
+}
+const actionControls: Record<ActionKind, () => void> = { rock };
 
 /** Degrees: the balance's angle at the `twist` slider's value. Negative: the
  *  coils draw in (`springPoints`). */
@@ -279,9 +296,10 @@ const timeScale = computed(() =>
 
 /** Whether nothing moves by itself at the figure's click, so that the
  *  figure needs no pause button: the watch does not show (the globe's
- *  slides), or its balance is at rest, the train neither spins nor unwinds,
- *  and the mainspring story is before the watch runs (a step's change, such
- *  as the release, plays once and ends); no wind blows on a story map; the
+ *  slides), or a hand holds its fork, or its balance is at rest, the train
+ *  neither spins nor unwinds, and the mainspring story is before the watch
+ *  runs (a step's change, such as the release or a rock, plays once and
+ *  ends); no wind blows on a story map; the
  *  board does not swing; and there is no `twist` slider (a let-go swings
  *  for ever). */
 const still = computed(() => {
@@ -289,6 +307,7 @@ const still = computed(() => {
   const watchStill =
     !now ||
     !showsWatch(now) ||
+    now.rocks !== null ||
     (now.settled &&
       now.spin === null &&
       (now.mainspring === null || !storyRuns(now.mainspring)) &&
@@ -513,7 +532,7 @@ onChange(crop, (now) => {
 });
 onChange(
   settings,
-  ({ slider, button, speedUp }) => {
+  ({ slider, button, action, speedUp }) => {
     const controls: FigureControl[] = [];
     if (slider !== null) {
       controls.push({
@@ -527,6 +546,13 @@ onChange(
         kind: "button",
         ...BUTTON_WORDS[button],
         pressed: played,
+      });
+    }
+    if (action !== null) {
+      controls.push({
+        kind: "action",
+        ...ACTION_WORDS[action],
+        press: actionControls[action],
       });
     }
     if (speedUp !== null) {

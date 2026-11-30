@@ -48,9 +48,10 @@ test("the default figures are the end of each build-up", async () => {
   assert.deepEqual(await defaultsOf("Hairspring"), [0, 1, 3]);
   // text only after click 0: one figure, at the end
   assert.deepEqual(await defaultsOf("Balance Wheel"), [3]);
-  // the escape wheel alone (1) takes pieces away; then they come back, and
-  // the hand and its ghost add to them
-  assert.deepEqual(await defaultsOf("Escapement"), [0, 5]);
+  // the escape wheel alone (1) takes pieces away; then they come back (the
+  // fork, rocked by hand, and the balance), and the hand and its ghost add
+  // to them
+  assert.deepEqual(await defaultsOf("Escapement"), [0, 8]);
   // the camera zooms in at 3 and out at 6
   assert.deepEqual(await defaultsOf("Hour Hand"), [2, 5, 6]);
 });
@@ -122,6 +123,7 @@ test("the article settings are checked", () => {
     mark: null,
     slider: null,
     button: null,
+    action: null,
     speedUp: null,
     view: null,
   });
@@ -129,6 +131,7 @@ test("the article settings are checked", () => {
     mark: null,
     slider: "curl",
     button: null,
+    action: null,
     speedUp: null,
     view: null,
   });
@@ -143,7 +146,15 @@ test("the article settings are checked", () => {
   assert.throws(() => figureSettings({ article: { x: {} } }, 0), /article/);
   assert.throws(
     () => figureSettings({ article: { 1: { zoom: 2 } } }, 1),
-    /mark, or slider, or button, or speedUp, or view/,
+    /mark, or slider, or button, or action, or speedUp, or view/,
+  );
+  assert.equal(
+    figureSettings({ article: { 2: { action: "rock" } } }, 2).action,
+    "rock",
+  );
+  assert.throws(
+    () => figureSettings({ article: { 2: { action: "spin" } } }, 2),
+    /article\.2\.action/,
   );
   assert.equal(
     figureSettings({ article: { 5: { speedUp: 120 } } }, 5).speedUp,
