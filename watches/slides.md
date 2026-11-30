@@ -446,8 +446,8 @@ and that's where the escapement gets its name.
 
 [click:4] The balance wheel rocks the pallet fork back and forth. Attached to
 its axle is a small _impulse jewel_, which sits in the notch at the end of the
-fork. Watchmakers use a synthetic ruby or sapphire because it's extremely hard
-and slides against steel with very little friction and wear.
+fork. Watchmakers use a synthetic ruby or sapphire because it's harder than any
+steel, and slides against the steel fork with very little friction and wear.
 
 [figure: The escapement at rest, labeled: the escape wheel, the pallet fork, and
 the impulse jewel in the fork's notch.]
@@ -662,9 +662,8 @@ second would merge with the span (docs/watch.md, "The Gears slide"). -->
 
 <!-- narration
 
-The escapement gets the escape wheel turning at a precise rate, twice as fast as
-we need for the second hand. To convert a faster rotation into a slower one, a
-watch uses a pair of gears: a small gear that meshes with a big one.
+To cut the escape wheel's speed in half, a watch meshes a small gear with a big
+one.
 
 [nofigure]
 
@@ -682,9 +681,11 @@ means half the rotational speed.
 
 > [!aside] Must the teeth be the same size?
 >
-> Strictly, the _pitch_ must match: a tooth and its gap on one gear must be as
-> wide as a tooth and its gap on the other. One gear can have wider teeth than
-> the other, as long as it has narrower gaps.
+> Strictly, the width of a tooth plus the width of a gap, called the _pitch_,
+> must match. A tooth on one gear must fit snugly in a gap on the other, and
+> vice versa. That means one gear can have narrower teeth if its gaps are wider.
+> Watchmakers use this. The small gears are steel, which is stronger than the
+> brass of the big gears, so their teeth are narrower and gaps wider.
 
 [click:5]
 
@@ -692,29 +693,23 @@ means half the rotational speed.
 the pallet fork is beside the escape wheel. The second hand is on the big gear's
 axle, and steps around clockwise, once a minute.]
 
-Now attach the smaller gear (called a _pinion_) to the escape wheel. The gears
-do not spin freely anymore. They advance one tick at a time, with the escape
-wheel. The escapement controls the speed of the whole train of gears.
+We mount the small gear (called a _pinion_) on the escape wheel's axle so they
+turn together. The gears advance one tick at a time, with the escape wheel. The
+escapement controls the speed of the whole train of gears.
 
-> [!aside] Why does this second hand jump, when mine sweeps?
->
-> This watch ticks once a second to make the hairspring slow enough to see. Most
-> real mechanical watches tick five to eight times a second, so their second
-> hands seem to sweep.
-
-The force actually flows the other way. The big gear pushes the pinion, driving
-the escape wheel. What turns the big gear is that same hidden mechanism we'll
-explain soon.
-
-In this watch, the big gear (called the _fourth wheel_) turns exactly once a
-minute, just what the second hand needs! So the second hand goes on the big
-gear's axle. It is the first part of the watch that we can read.
+The driving force, though, flows the other way. The big gear (called the _fourth
+wheel_) pushes the pinion, driving the escape wheel. The same hidden mechanism
+that we'll explain soon turns the fourth wheel.
 
 > [!aside] Why "fourth"?
 >
 > Watchmakers number the wheels starting from the hidden mechanism that powers
-> the watch. We're building the watch from the other end, from the part that
-> keeps time, so the first wheel we meet is called the _fourth wheel_.
+> the watch. We're building the watch from the other end, so the wheel numbers
+> count down.
+
+At half the escape wheel's speed, the fourth wheel turns exactly once a minute,
+just what the second hand needs! So the second hand goes on its axle. It's the
+first part of the watch that we can read.
 
 -->
 
@@ -949,7 +944,8 @@ the opposite direction from the one it meshes with.
 center wheel.]
 
 So the gear train steps the speed down in two stages. The _third wheel_ runs 7½
-times slower, and the _center wheel_ runs 8 times slower than that.
+times slower, and the _center wheel_ runs 8 times slower than that. (The center
+wheel is also called the _second wheel_.)
 
 [click] 7½ times 8 is 60, so the center wheel turns once an hour.
 
