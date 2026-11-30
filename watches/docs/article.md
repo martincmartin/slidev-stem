@@ -157,7 +157,7 @@ The speaker's cues, as before.
 | `[figure 2-3]`       | one figure with steps, from click 2 to click 3; it replaces the defaults in its range                          |
 | `[figure 0-8 play]`  | a figure that plays its steps by itself; the text after it, and the parts said at its clicks, are its captions |
 | `[nofigure]`         | no figure for the part's click, even by default                                                                |
-| `> [!aside] Title`   | a quote block that starts so is an aside, for the paragraph after it; put the `IF ASKED` material here         |
+| `> [!aside] Title`   | a quote block that starts so is an aside, for the paragraph before it; put the `IF ASKED` material here        |
 | `> [!credit]`        | a quote block that starts so is a photo's credit: small, under the figure before it                            |
 | `> [!quote classes]` | a quote block that starts so is a pull quote, a line for each line; the classes are the talk's, and optional   |
 
@@ -197,22 +197,24 @@ times eight is sixty".
 
 ### An aside
 
-**An aside goes with one paragraph: the next one in its slide.** So write it
-just before that paragraph. An aside at the end of a slide goes with the slide's
-last paragraph. A window at least 1,280 px wide shows the aside beside its
-paragraph, in the right margin. A narrower window and the text export show it
-after the paragraph. A paragraph here is one block of Markdown: a paragraph, a
-table or a list (`paragraphs` in `addons/narration/narration.ts`). The page
-model gives each paragraph its asides (`withAsides` in
-`addons/narration/plan.ts`), so the page and the text export agree. An aside in
-a slide with no paragraph is an error.
+**An aside goes with one paragraph: the one right before it in its slide.** So
+write it just after that paragraph. A window at least 1,280 px wide shows the
+aside beside its paragraph, in the right margin. A narrower window and the text
+export show it where it is written, after the paragraph. So the narration shows
+an aside where a narrow window does. A paragraph here is one block of Markdown:
+a paragraph, a table or a list (`paragraphs` in
+`addons/narration/narration.ts`). The page model gives each paragraph its asides
+(`withAsides` in `addons/narration/plan.ts`), so the page and the text export
+agree. Two asides after one paragraph both go with it. An aside with no
+paragraph right before it in its slide is an error: first in its slide, or after
+a figure, a pull quote or a credit, it could not show where it is written.
 
-**In the page, the aside comes before its paragraph.** Not an oversight: on a
-wide window the aside floats into the margin, and a float can only go down the
-page. So to float beside its paragraph, it must come first. On a narrow window,
-CSS shows the paragraph first (`order`, in `views/ArticlePage.vue`). But a
-screen reader, the Tab key and a copy of the page follow the page's order, so
-they get the aside first.
+**In the page's HTML, the aside comes before its paragraph**, although the
+narration writes it after. Not an oversight: on a wide window the aside floats
+into the margin, and a float can only go down the page. So to float beside its
+paragraph, it must come first. On a narrow window, CSS shows the paragraph first
+(`order`, in `views/ArticlePage.vue`). But a screen reader, the Tab key and a
+copy of the page follow the page's order, so they get the aside first.
 
 ### A pull quote
 

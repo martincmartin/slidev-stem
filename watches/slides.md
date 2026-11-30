@@ -449,6 +449,11 @@ So at each swing, the balance wheel lets the escape wheel take one small step.
 The step ends when the next tooth lands on a stone, hard enough to make a sound.
 This is the tick and the tock of a watch.
 
+Without a boost, friction would soon bring the balance wheel to a stop. Instead,
+as the escape wheel moves, it pushes the pallet fork, which gives the balance
+wheel a small nudge to replace the lost momentum. The balance wheel paces the
+escape wheel, and the escape wheel keeps the balance wheel swinging.
+
 > [!aside] What keeps the balance wheel swinging?
 >
 > When the impulse jewel strikes the pallet fork, the balance wheel loses a
@@ -459,11 +464,6 @@ This is the tick and the tock of a watch.
 > then the pallet fork pushes the balance wheel! All of this happens in a
 > hundredth of a second.
 > [Bartosz](https://ciechanow.ski/mechanical-watch/#balance) covers it well.
-
-Without a boost, friction would soon bring the balance wheel to a stop. Instead,
-as the escape wheel moves, it pushes the pallet fork, which gives the balance
-wheel a small nudge to replace the lost momentum. The balance wheel paces the
-escape wheel, and the escape wheel keeps the balance wheel swinging.
 
 [click]
 
@@ -652,12 +652,6 @@ watch uses a pair of gears: a small gear that meshes with a big one.
 [figure 4: Two gears, turning: a small gear with eight teeth drives a big gear
 with sixteen. Four teeth on each gear are colored.]
 
-> [!aside] Must the teeth be the same size?
->
-> Strictly, the _pitch_ must match: a tooth and its gap on one gear must be as
-> wide as a tooth and its gap on the other. One gear can have wider teeth than
-> the other, as long as it has narrower gaps.
-
 The teeth on the two gears must have the same spacing, so they mesh neatly. Each
 tooth fits in a gap of the other gear, so the teeth mesh one for one, and both
 rims move at the same speed. Four teeth on each gear are colored. Those four
@@ -665,11 +659,21 @@ teeth are half of the small gear, but only a quarter of the big one. So the
 small gear turns twice for each turn of the big one. Twice the circumference
 means half the rotational speed.
 
+> [!aside] Must the teeth be the same size?
+>
+> Strictly, the _pitch_ must match: a tooth and its gap on one gear must be as
+> wide as a tooth and its gap on the other. One gear can have wider teeth than
+> the other, as long as it has narrower gaps.
+
 [click:5]
 
 [figure: The pinion, now under the escape wheel, meshes with the big gear, and
 the pallet fork is beside the escape wheel. The second hand is on the big gear's
 axle, and steps around clockwise, once a minute.]
+
+Now attach the smaller gear (called a _pinion_) to the escape wheel. The gears
+do not spin freely anymore. They advance one tick at a time, with the escape
+wheel. The escapement controls the speed of the whole train of gears.
 
 > [!aside] Why does this second hand jump, when mine sweeps?
 >
@@ -677,23 +681,19 @@ axle, and steps around clockwise, once a minute.]
 > real mechanical watches tick five to eight times a second, so their second
 > hands seem to sweep.
 
-Now attach the smaller gear (called a _pinion_) to the escape wheel. The gears
-do not spin freely anymore. They advance one tick at a time, with the escape
-wheel. The escapement controls the speed of the whole train of gears.
-
 The force actually flows the other way. The big gear pushes the pinion, driving
 the escape wheel. What turns the big gear is that same hidden mechanism we'll
 explain soon.
+
+In this watch, the big gear (called the _fourth wheel_) turns exactly once a
+minute, just what the second hand needs! So the second hand goes on the big
+gear's axle. It is the first part of the watch that we can read.
 
 > [!aside] Why "fourth"?
 >
 > Watchmakers number the wheels starting from the hidden mechanism that powers
 > the watch. We're building the watch from the other end, from the part that
 > keeps time, so the first wheel we meet is called the _fourth wheel_.
-
-In this watch, the big gear (called the _fourth wheel_) turns exactly once a
-minute, just what the second hand needs! So the second hand goes on the big
-gear's axle. It is the first part of the watch that we can read.
 
 -->
 
@@ -937,13 +937,13 @@ times slower, and the _center wheel_ runs 8 times slower than that.
 [figure: The minute hand on the center wheel's arbor, in the middle of the
 case.]
 
+The minute hand goes on the center wheel's axle (called an _arbor_), in the
+middle of the dial. It makes a full turn once an hour.
+
 > [!aside] Why is this second hand not in the middle?
 >
 > On most watches it is, but that takes more parts. Many older watches had it
 > off center, as this one does. Watchmakers call it _small seconds_.
-
-The minute hand goes on the center wheel's axle (called an _arbor_), in the
-middle of the dial. It makes a full turn once an hour.
 
 [click] The center wheel pushes the third wheel, which pushes the fourth wheel,
 which pushes the escape wheel. [nofigure]
@@ -1759,16 +1759,16 @@ clicks: 5
 north to a horizontal dashed line, with a label "Sail to latitude. Then east or
 west?"]
 
-> [!aside] What the count means
-> The figure's daily count is illustrative.
-> [Walter's account](https://www.gutenberg.org/cache/epub/47130/pg47130-images.html),
-> Book I, chapter X, reports four to six deaths a day, and 70 to 80 in all.
-
 In May 1741, Commodore George Anson's three ships were low on fresh water and
 provisions. Scurvy was rapidly spreading, killing four to six sailors a day.
 They headed for Juan Fernández island, off the coast of Chile. They used a
 common tactic, sailing north to the correct latitude, then turning and sailing
 east or west.
+
+> [!aside] What the count means
+> The figure's daily count is illustrative.
+> [Walter's account](https://www.gutenberg.org/cache/epub/47130/pg47130-images.html),
+> Book I, chapter X, reports four to six deaths a day, and 70 to 80 in all.
 
 [figure 1-4: A ship searches east then west between Chile and Juan Fernández.
 Its route gains a dot for each day at sea. A scurvy death count rises as the
@@ -2265,15 +2265,15 @@ him, in the shadows, a large clock in a glass case.]
 > Painting by Thomas King, about 1767.
 > [Public domain](<https://commons.wikimedia.org/wiki/File:John_Harrison_(Gem%C3%A4lde)_01.jpg>).
 
-> [!aside] What is in the painting?
->
-> Behind him is his third attempt at a marine clock, in its traveling case. The
-> watch in his hand is a watch of 1753, made to his design by John Jefferys.
-
 John Harrison was a village carpenter by trade. He taught himself to build
 clocks. His first clocks, from 1713, were made almost entirely of wood. A metal
 clock had to stop to be cleaned and oiled. So he made clocks that need no oil.
 Their bearings are _lignum vitae_, a tropical hardwood that oils itself.
+
+> [!aside] What is in the painting?
+>
+> Behind him is his third attempt at a marine clock, in its traveling case. The
+> watch in his hand is a watch of 1753, made to his design by John Jefferys.
 
 In about 1722, he built a wooden clock for the tower at Brocklesby Park, in
 Lincolnshire. It still runs, over 300 years later, and it has never been oiled.
@@ -3071,18 +3071,18 @@ Grace Fryer died in 1933, age 34.
 
 [click]
 
+Their fight changed both law and science. Until then, the law paid workers for a
+lost finger, but not for a poison that took years to strike. Cases like theirs
+helped change that. And the radium in their bones set the first safe limit for
+radiation inside the body. The Manhattan Project set its limit for plutonium
+from it.
+
 > [!aside] What their bodies taught
 >
 > For decades, hundreds of former dial painters let scientists at MIT, and later
 > at Argonne National Laboratory, measure the radium in their bodies and study
 > their bones after death. They are still the main human evidence for how
 > radioactive metals in bone cause cancer.
-
-Their fight changed both law and science. Until then, the law paid workers for a
-lost finger, but not for a poison that took years to strike. Cases like theirs
-helped change that. And the radium in their bones set the first safe limit for
-radiation inside the body. The Manhattan Project set its limit for plutonium
-from it.
 
 -->
 

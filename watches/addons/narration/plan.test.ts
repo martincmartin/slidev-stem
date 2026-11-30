@@ -227,29 +227,20 @@ test("[nofigure] drops the default, and [figure] adds one where it stands", () =
   assert.equal(figures(page)[0]?.alt, "The wheel.");
 });
 
-test("an aside goes with the next paragraph of its slide, past a click and a figure", () => {
+test("an aside goes with the paragraph right before it, past a click", () => {
   const page = pagePlan([
     slide({
       parts: [
-        {
-          clicks: 0,
-          blocks: [{ kind: "prose", text: "zero" }, aside("Why?")],
-          noFigure: false,
-        },
-        prose(1, "one"),
+        prose(0, "zero"),
+        { clicks: 1, blocks: [aside("Why?")], noFigure: false },
+        prose(2, "two"),
       ],
-      defaults: [1],
     }),
   ]);
-  assert.deepEqual(outline(page).slice(1), [
-    "zero",
-    "figure 1",
-    "one",
-    "aside Why?",
-  ]);
+  assert.deepEqual(outline(page).slice(1), ["zero", "aside Why?", "two"]);
 });
 
-test("an aside at the end of its slide goes with the slide's last paragraph", () => {
+test("a paragraph takes each aside after it, and the next paragraph none", () => {
   const page = pagePlan([
     slide({
       parts: [
@@ -258,8 +249,8 @@ test("an aside at the end of its slide goes with the slide's last paragraph", ()
           blocks: [
             { kind: "prose", text: "zero" },
             aside("Why?"),
-            { kind: "prose", text: "last" },
             aside("How?"),
+            { kind: "prose", text: "last" },
           ],
           noFigure: false,
         },
@@ -270,23 +261,46 @@ test("an aside at the end of its slide goes with the slide's last paragraph", ()
   assert.deepEqual(outline(page), [
     "heading Escapement",
     "zero",
-    "last",
     "aside Why?",
     "aside How?",
+    "last",
     "heading Gears",
     "next",
   ]);
 });
 
-test("an aside in a slide with no paragraph is an error", () => {
+test("an aside first in its slide is an error", () => {
+  assert.throws(
+    () =>
+      pagePlan([
+        slide({ no: 1, title: "Hairspring", parts: [prose(0, "before")] }),
+        slide({
+          parts: [
+            {
+              clicks: 0,
+              blocks: [aside("Why?"), { kind: "prose", text: "after" }],
+              noFigure: false,
+            },
+          ],
+        }),
+      ]),
+    /the aside "Why\?" has no paragraph right before it in its slide/,
+  );
+});
+
+test("an aside after a default figure is an error", () => {
   assert.throws(
     () =>
       pagePlan([
         slide({
-          parts: [{ clicks: 0, blocks: [aside("Why?")], noFigure: false }],
+          parts: [
+            prose(0, "zero"),
+            { clicks: 1, blocks: [aside("Why?")], noFigure: false },
+          ],
+          defaults: [1],
         }),
       ]),
-    /the aside "Why\?" has no paragraph in its slide/,
+    /the aside "Why\?" has no paragraph right before it in its slide/,
   );
 });
 
@@ -535,8 +549,8 @@ test("a credit goes where the narration puts it, and takes no aside", () => {
               alt: "A photo.",
             },
             { kind: "credit", text: "Photo by someone." },
-            { kind: "aside", title: "Why?", text: "Because." },
             { kind: "prose", text: "The story." },
+            { kind: "aside", title: "Why?", text: "Because." },
           ],
         },
       ],

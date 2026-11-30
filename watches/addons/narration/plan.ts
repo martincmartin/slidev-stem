@@ -14,10 +14,10 @@
 // dropped if it would show the same picture as the page's figure before it,
 // on the slide before (`SlideInput.keyOf`).
 //
-// THE ASIDES. Each aside goes with one paragraph (a prose block): the next
-// one of its slide, or the slide's last one if none comes after it. The
-// paragraph holds it (`ProseBlock.asides`): the page and the text export show
-// it after the paragraph, or beside it in the margin.
+// THE ASIDES. Each aside goes with one paragraph (a prose block): the one
+// right before it in its slide, so that the narration shows the aside where a
+// narrow page does. The paragraph holds it (`PageProse.asides`): the page and
+// the text export show it after the paragraph, or beside it in the margin.
 
 import type { ArticleHooks } from "./figure.ts";
 import { frontmatterText } from "./frontmatter.ts";
@@ -316,31 +316,28 @@ export interface PageProse {
  *  paragraphs. */
 type PlacedBlock = Exclude<RenderedBlock, FigureMarker> | FigureBlock;
 
-/** `placed` with each aside in its paragraph: the next one, or the slide's
- *  last one if none comes after it. Throws on an aside in a slide with no
- *  paragraph. */
+/** `placed` with each aside in its paragraph: the one right before it, with
+ *  only that paragraph's other asides between them. Throws on an aside that
+ *  has no paragraph right before it in its slide: first in the slide, or after
+ *  a figure, a quote or a credit. */
 function withAsides(placed: readonly PlacedBlock[]): PageBlock[] {
   const blocks: PageBlock[] = [];
-  let waiting: Aside[] = [];
   for (const block of placed) {
-    if (block.kind === "aside") {
-      waiting.push({ title: block.title, text: block.text });
-    } else if (block.kind === "prose") {
-      blocks.push({ ...block, asides: waiting });
-      waiting = [];
-    } else {
-      blocks.push(block);
+    if (block.kind !== "aside") {
+      blocks.push(block.kind === "prose" ? { ...block, asides: [] } : block);
+      continue;
     }
+    const paragraph = blocks.at(-1);
+    if (paragraph?.kind !== "prose") {
+      throw new Error(
+        `narration: the aside "${block.title}" has no paragraph right before it in its slide`,
+      );
+    }
+    blocks[blocks.length - 1] = {
+      ...paragraph,
+      asides: [...paragraph.asides, { title: block.title, text: block.text }],
+    };
   }
-  if (waiting.length === 0) return blocks;
-  const last = blocks.findLastIndex((block) => block.kind === "prose");
-  const paragraph = blocks[last];
-  if (paragraph?.kind !== "prose") {
-    throw new Error(
-      `narration: the aside "${waiting[0]?.title ?? ""}" has no paragraph in its slide`,
-    );
-  }
-  blocks[last] = { ...paragraph, asides: [...paragraph.asides, ...waiting] };
   return blocks;
 }
 
