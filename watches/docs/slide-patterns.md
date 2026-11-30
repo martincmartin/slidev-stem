@@ -253,7 +253,7 @@ and any subtitle use the Gear Train outline style to stay legible over the
 watch. On the Balance Wheel slide, each click adds text, and no text leaves: at
 the last click, all of the slide's text is on the slide. Click 1 adds "and
 steadily" after "slowly", in a space that is kept for it, so no word moves.
-Click 2 adds the accuracy of a calibrated watch (99.99%) below the explanation.
+Click 2 adds the accuracy of a fine-tuned watch (99.99%) below the explanation.
 Click 3 adds what that is in seconds a day, so the audience takes in the
 percentage first. When a paragraph shows, the paragraphs before it dim
 ([Text dims](#text-dims)), as the Escapement slide's earlier callouts do. All

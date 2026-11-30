@@ -55,8 +55,8 @@ Martin C. Martin
 Mechanical watches have kept time for 500 years. Many of their core parts were
 invented even earlier for giant clock towers before being shrunk into portable
 timepieces. This page explains how a modern watch works. I think it's
-fascinating that a well-calibrated, purely mechanical $100 device can keep time
-with 99.99% accuracy.
+fascinating that a fine-tuned, purely mechanical $100 device can keep time with
+99.99% accuracy.
 
 This page was partially inspired by Bartosz Ciechanowski's
 [Mechanical Watch](https://ciechanow.ski/mechanical-watch/) article. Think of
@@ -204,7 +204,7 @@ history: "c. 1364"
 <div class="bw-sentence side-text">
   <div class="bw-paragraph text-dims">Add mass, it swings<br>slowly <span v-click="1">and steadily</span></div>
   <div v-click="2" class="bw-paragraph text-dims">
-    <div>Well calibrated</div>
+    <div>Fine-tuned</div>
     <div><span class="bw-percent">99.99%</span> accurate</div>
     <div>Seiko • Citizen</div>
   </div>
