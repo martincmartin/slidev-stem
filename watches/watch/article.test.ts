@@ -29,6 +29,7 @@ import {
   markdownPage,
   unwrapped,
 } from "./article-text.ts";
+import type { PageBlock } from "../addons/narration/plan.ts";
 import { historyOf } from "../addons/narration/history.ts";
 import { deckSlides, slideFrontmatter } from "./deck.ts";
 import { voyageState } from "./state.ts";
@@ -361,6 +362,30 @@ test("the text export finds one slide's section by its title, in any case", () =
     () => markdownPage(slides, watch, { kind: "section", title: "No Such" }),
     /no slide in the article has the title "No Such"; its titles:\n.*Hour Hand/s,
   );
+});
+
+test("the text export gives a part up to and including a section", () => {
+  const headings = (page: readonly PageBlock[]): string[] =>
+    page.flatMap((block) => (block.kind === "heading" ? [block.text] : []));
+  const through = (title: string): PageBlock[] =>
+    markdownPage(slides, watch, { kind: "through", title });
+  const part = (number: number): PageBlock[] =>
+    markdownPage(slides, watch, { kind: "part", number });
+  const toBalance = through("balance wheel");
+  assert.deepEqual(headings(toBalance), ["Hairspring", "Balance Wheel"]);
+  assert.deepEqual(
+    toBalance,
+    part(1).slice(0, toBalance.length),
+    "part 1, from its start",
+  );
+  const toNewton = through("Isaac Newton's Doubts, 1714");
+  assert.equal(headings(toNewton).at(-1), "Isaac Newton's Doubts, 1714");
+  assert.deepEqual(
+    toNewton,
+    part(2).slice(0, toNewton.length),
+    "part 2, from its start, with nothing from part 1",
+  );
+  assert.throws(() => through("No Such"), /no slide in the article/);
 });
 
 test("a reader can step to each leg of a voyage, and no voyage plays by itself", () => {

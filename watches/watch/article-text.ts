@@ -1,7 +1,9 @@
 // The article as Markdown, on standard output: `pnpm article:text`, all of
 // it; `pnpm article:text --part 2`, one of its pages; or
 // `pnpm article:text --section "hour hand"`, one slide's section
-// (`--list-sections` lists their titles). `--unwrap`: each paragraph on one
+// (`--list-sections` lists their titles); or
+// `pnpm article:text --through "balance wheel"`, its part's page up to and
+// including that section. `--unwrap`: each paragraph on one
 // line, for a reader that keeps the line breaks that Markdown ignores.
 // `--count`: the words of each part, and the time to read them, with and
 // without the asides. `--help`: the options. For a reader that takes text,
@@ -23,6 +25,7 @@ import {
 import type {
   FigureBlock,
   PageBlock,
+  PageSlide,
   RenderedBlock,
   SlideInput,
 } from "../addons/narration/plan.ts";
@@ -54,12 +57,14 @@ function shownSlides(slides: readonly DeckSlide[]): DeckSlide[] {
 }
 
 /** What to export: the whole article, as one page; a part's page (`number`,
- *  from 1); or one slide's section, found by its title in the article or on
+ *  from 1); one slide's section; or its part's page up to and including that
+ *  section (`through`). A section is found by its title in the article or on
  *  the slide (`title`, in any case). */
 export type ArticleExtract =
   | { readonly kind: "all" }
   | { readonly kind: "part"; readonly number: number }
-  | { readonly kind: "section"; readonly title: string };
+  | { readonly kind: "section"; readonly title: string }
+  | { readonly kind: "through"; readonly title: string };
 
 const WHOLE_ARTICLE: ArticleExtract = { kind: "all" };
 
@@ -81,13 +86,32 @@ export function markdownPage(
       if (!page) {
         throw new Error(`the article has no part ${String(extract.number)}`);
       }
-      return pagePlan(
-        page.slides.map(({ slide, titleOnly }) => pageInput(slide, titleOnly)),
-      );
+      return pageSlidesPlan(page.slides);
     }
     case "section":
       return pagePlan([sectionSlide(slides, inputs, extract.title)]);
+    case "through": {
+      const last = sectionSlide(slides, inputs, extract.title);
+      for (const page of articlePages(inputs)) {
+        // the cover's title on a later page is not the cover's section
+        const end = page.slides.findIndex(
+          ({ slide, titleOnly }) => slide === last && !titleOnly,
+        );
+        if (end >= 0) return pageSlidesPlan(page.slides.slice(0, end + 1));
+      }
+      // sectionSlide finds only a slide that is in the article
+      throw new Error(`no page has the section "${extract.title}"`);
+    }
   }
+}
+
+/** The plan of a page's slides, as the page plans them. */
+function pageSlidesPlan(
+  pageSlides: readonly PageSlide<SlideInput>[],
+): PageBlock[] {
+  return pagePlan(
+    pageSlides.map(({ slide, titleOnly }) => pageInput(slide, titleOnly)),
+  );
 }
 
 /** A slide in the article, with its titles: `--section` takes either. */
@@ -233,7 +257,8 @@ export async function unwrapped(markdown: string): Promise<string> {
 
 /** The words that a reader reads (`pageWords`) of each page that
  *  `extract` covers, in order, each with a row name and its title: every
- *  part's page for the whole article; else the one part or section. */
+ *  part's page for the whole article; else the one part, section, or part
+ *  up to a section. */
 export function articleWords(
   slides: readonly DeckSlide[],
   watch: Watch,
@@ -271,6 +296,8 @@ export function articleWords(
       return [part(extract.number)];
     case "section":
       return [counted("Section", markdownPage(slides, watch, extract))];
+    case "through":
+      return [counted("Through", markdownPage(slides, watch, extract))];
   }
 }
 
@@ -339,7 +366,8 @@ function wordTable(pages: readonly CountedPage[]): string {
   ].join("\n");
 }
 
-const USAGE = `usage: pnpm article:text [--part N | --section TITLE] [--count | --unwrap]
+const USAGE = `usage: pnpm article:text [--part N | --section TITLE | --through TITLE]
+                         [--count | --unwrap]
        pnpm article:text --list-sections
        pnpm article:text --help`;
 
@@ -351,7 +379,9 @@ The article as Markdown, on standard output, from slides.md
   --part N           one part's page, from 1
   --section TITLE    one slide's section, by its title in the article or
                      on the slide, in any case
-  --list-sections    the titles that --section takes
+  --through TITLE    that section's part, from its start up to and
+                     including the section
+  --list-sections    the titles that --section and --through take
   --count            the words, and the time to read them and to say them
   --unwrap           each paragraph on one line
   --help             this help
@@ -377,6 +407,7 @@ function request(argv: readonly string[]): Request {
       options: {
         part: { type: "string" },
         section: { type: "string" },
+        through: { type: "string" },
         count: { type: "boolean" },
         unwrap: { type: "boolean" },
         "list-sections": { type: "boolean" },
@@ -401,8 +432,14 @@ function request(argv: readonly string[]): Request {
       ? { kind: "list sections" }
       : { kind: "wrong", reason: "--list-sections takes no other option" };
   }
-  if (values.part !== undefined && values.section !== undefined) {
-    return { kind: "wrong", reason: "give --part or --section, not both" };
+  const extracts = [values.part, values.section, values.through].filter(
+    (value) => value !== undefined,
+  );
+  if (extracts.length > 1) {
+    return {
+      kind: "wrong",
+      reason: "give one of --part, --section and --through",
+    };
   }
   if (values.count === true && values.unwrap === true) {
     // the word count has no paragraphs to unwrap
@@ -414,6 +451,12 @@ function request(argv: readonly string[]): Request {
       return { kind: "wrong", reason: "--section needs a title" };
     }
     extract = { kind: "section", title: values.section };
+  }
+  if (values.through !== undefined) {
+    if (values.through.trim() === "") {
+      return { kind: "wrong", reason: "--through needs a title" };
+    }
+    extract = { kind: "through", title: values.through };
   }
   if (values.part !== undefined) {
     const number = Number(values.part);

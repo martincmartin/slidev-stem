@@ -753,10 +753,11 @@ Chromium, Firefox, Firefox with private browsing, and WebKit.
 pnpm article:text > article.md            # the whole article, as one page, in under a second
 pnpm article:text --part 2 > part-2.md    # one page, as the reader gets it
 pnpm article:text --section "hour hand"   # one slide's section, from its heading
-pnpm article:text --list-sections         # the titles that --section takes
-pnpm article:text --unwrap > article.md   # the same, with each paragraph on one line; also with --part or --section
+pnpm article:text --through "balance wheel"  # its part, from the start up to and including that section
+pnpm article:text --list-sections         # the titles that --section and --through take
+pnpm article:text --unwrap > article.md   # the same, with each paragraph on one line; also with --part, --section or --through
 pnpm article:text --count                 # each part's words, and the time to read and to say them
-pnpm article:text --part 2 --count        # the same, for one part; or for one section, with --section
+pnpm article:text --part 2 --count        # the same, for one part; or with --section or --through
 pnpm article:text --help                  # the options
 ```
 
@@ -776,11 +777,13 @@ is one page with every part, and the slides for every page once, at their place
 in the talk. A section (`--section`) is one slide: its heading and what follows
 it, up to the next slide's heading. It finds the slide by its title in the
 article (`articleTitle`) or on the slide, in any case, and fails with the
-article's titles if no slide has it, or more than one. `--list-sections` gives
-those titles, a slide on each line, with its title on the slide after it when
-the two differ. A copy of the page is not the same: it has no figures, because
-alt text is not copied, and it loses the headings' levels, the italics and the
-asides' marks. A print of the live page has blank figures (below).
+article's titles if no slide has it, or more than one. `--through` takes the
+same titles, and gives that slide's part as `--part` does, from its start up to
+and including the slide's section: nothing from another part. `--list-sections`
+gives those titles, a slide on each line, with its title on the slide after it
+when the two differ. A copy of the page is not the same: it has no figures,
+because alt text is not copied, and it loses the headings' levels, the italics
+and the asides' marks. A print of the live page has blank figures (below).
 
 **One line for each paragraph** (`--unwrap`): for a reader that keeps the line
 breaks that Markdown ignores. Prettier formats the text with no line length
@@ -789,13 +792,13 @@ and the blocks stay. A test checks that nothing else changes
 (`watch/article.test.ts`).
 
 **The word count** (`--count`) gives each part's words, or with `--part` or
-`--section` that one's, and the time to read them, without and with the asides:
-a reader who skips the asides reads the first; and the time to say them in the
-talk. It counts what a reader reads: the titles, headings, history lines, prose,
-pull quotes and a playing figure's captions (`pageWords` in
-`addons/narration/text.ts`). It leaves out the figures' alt text, which only a
-screen reader reads, their controls' words and the photo credits. The time is at
-238 words a minute (`READING_WORDS_PER_MINUTE`): the mean of adults' silent
+`--section` or `--through` that one's, and the time to read them, without and
+with the asides: a reader who skips the asides reads the first; and the time to
+say them in the talk. It counts what a reader reads: the titles, headings,
+history lines, prose, pull quotes and a playing figure's captions (`pageWords`
+in `addons/narration/text.ts`). It leaves out the figures' alt text, which only
+a screen reader reads, their controls' words and the photo credits. The time is
+at 238 words a minute (`READING_WORDS_PER_MINUTE`): the mean of adults' silent
 reading of English non-fiction (Brysbaert, 2019). It leaves out the time that a
 reader spends on the figures. The speaking time is an estimate of the talk's:
 the words without the asides, which the talk does not say, at 130 to 160 words a
