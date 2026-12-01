@@ -22,7 +22,12 @@ import {
   SLIDER_WORDS,
   speedUpWords,
 } from "./article.ts";
-import { articleText, articleWords, markdownPage } from "./article-text.ts";
+import {
+  articleText,
+  articleWords,
+  markdownPage,
+  unwrapped,
+} from "./article-text.ts";
 import { historyOf } from "../addons/narration/history.ts";
 import { deckSlides, slideFrontmatter } from "./deck.ts";
 import { voyageState } from "./state.ts";
@@ -297,6 +302,24 @@ test("the text export names each figure's controls in their own words", () => {
   ]) {
     assert.ok(text.includes(`"${words.label}"`), words.label);
   }
+});
+
+test("the unwrapped text export changes only the line breaks that Markdown ignores", async () => {
+  const text = articleText(slides, watch);
+  const long = await unwrapped(text);
+  // a quote's "> " starts each of its lines; Markdown reads a line break in
+  // a paragraph as a space
+  const words = (markdown: string): string =>
+    markdown.replace(/^> ?/gm, "").replace(/[ \n]+/g, " ");
+  assert.equal(words(long), words(text));
+  const blankLines = (markdown: string): number =>
+    markdown.split("\n").filter((line) => line === "").length;
+  assert.equal(blankLines(long), blankLines(text), "the same blocks");
+  assert.ok(
+    long.split("\n").length < text.split("\n").length,
+    "the paragraphs are on fewer lines",
+  );
+  assert.ok(long.includes("motion of a Ship,\\\n"), "a hard break stays");
 });
 
 test("the text export finds one slide's section by its title, in any case", () => {

@@ -2,11 +2,13 @@
 // it; `pnpm article:text --part 2`, one of its pages; or
 // `pnpm article:text --section "hour hand"`, one slide's section. For a
 // reader that takes text, such as a chatbot asked for feedback
-// (docs/article.md, "Export the text"). `pnpm article:text --count`: the
+// (docs/article.md, "Export the text"). `--unwrap`: each paragraph on one
+// line, for a reader that keeps the line breaks that Markdown ignores. `pnpm article:text --count`: the
 // words of each part, and the time to read them, with and without the
 // asides. It reads slides.md as the tests do: no build and no browser.
 
 import { parseArgs } from "node:util";
+import { format } from "prettier";
 import {
   narrationText,
   parseNarration,
@@ -187,6 +189,13 @@ export function articleText(
   return articleMarkdown(markdownPage(slides, watch, extract), controlsOf);
 }
 
+/** `markdown` with each paragraph on one line: Prettier, with no line
+ *  length, removes only the line breaks that Markdown ignores. A hard line
+ *  break (a pull quote's) stays. */
+export async function unwrapped(markdown: string): Promise<string> {
+  return await format(markdown, { parser: "markdown", proseWrap: "never" });
+}
+
 /** The words that a reader reads (`pageWords`) of each page that
  *  `extract` covers, in order, each with a row name and its title: every
  *  part's page for the whole article; else the one part or section. */
@@ -296,37 +305,44 @@ function wordTable(pages: readonly CountedPage[]): string {
 }
 
 const USAGE =
-  "usage: node watch/article-text.ts [--part N | --section TITLE] [--count]";
+  "usage: node watch/article-text.ts [--part N | --section TITLE] [--count | --unwrap]";
 
 /** What the command line asks for: an extract of the article, and whether
- *  to count its words; `null` if the arguments are wrong. */
-function request(
-  argv: readonly string[],
-): { readonly extract: ArticleExtract; readonly count: boolean } | null {
+ *  to count its words or to give each paragraph one line; `null` if the
+ *  arguments are wrong. */
+function request(argv: readonly string[]): {
+  readonly extract: ArticleExtract;
+  readonly count: boolean;
+  readonly unwrap: boolean;
+} | null {
   const { values, positionals } = parseArgs({
     args: [...argv],
     options: {
       part: { type: "string" },
       section: { type: "string" },
       count: { type: "boolean" },
+      unwrap: { type: "boolean" },
     },
     allowPositionals: true,
   });
   if (positionals.length > 0) return null;
   if (values.part !== undefined && values.section !== undefined) return null;
   const count = values.count === true;
+  const unwrap = values.unwrap === true;
+  // the word count has no paragraphs to unwrap
+  if (count && unwrap) return null;
   if (values.section !== undefined) {
     return values.section.trim() === ""
       ? null
-      : { extract: { kind: "section", title: values.section }, count };
+      : { extract: { kind: "section", title: values.section }, count, unwrap };
   }
   if (values.part !== undefined) {
     const number = Number(values.part);
     return Number.isInteger(number) && number >= 1
-      ? { extract: { kind: "part", number }, count }
+      ? { extract: { kind: "part", number }, count, unwrap }
       : null;
   }
-  return { extract: WHOLE_ARTICLE, count };
+  return { extract: WHOLE_ARTICLE, count, unwrap };
 }
 
 if (import.meta.main) {
@@ -338,11 +354,14 @@ if (import.meta.main) {
     const slides = await deckSlides();
     const watch = makeArt(makeGlobe).art;
     try {
-      process.stdout.write(
-        asked.count
-          ? wordTable(articleWords(slides, watch, asked.extract))
-          : articleText(slides, watch, asked.extract),
-      );
+      if (asked.count) {
+        process.stdout.write(
+          wordTable(articleWords(slides, watch, asked.extract)),
+        );
+      } else {
+        const text = articleText(slides, watch, asked.extract);
+        process.stdout.write(asked.unwrap ? await unwrapped(text) : text);
+      }
     } catch (error) {
       // a part or a section that the article does not have
       console.error(error instanceof Error ? error.message : error);

@@ -645,7 +645,7 @@ support".
 | `setup/main.ts`                                                 | makes the page's art before the app mounts, with the globe only where the page shows it ("What a page loads"), and gives the article the talk's rules (`ARTICLE_HOOKS`)                                   |
 | `watch/article.ts`                                              | the talk's rules: default figures, a picture's key and box, the camera's key, marks, the `article` settings, the controls' words                                                                          |
 | `addons/narration/text.ts`                                      | the page plan as Markdown, for the text export                                                                                                                                                            |
-| `watch/article-text.ts`                                         | the text export (`pnpm article:text`, of a part with `--part`, of a section with `--section`) and its word count (`--count`), and the page that the talk's tests check, from `slides.md`                  |
+| `watch/article-text.ts`                                         | the text export (`pnpm article:text`, and its options in "Export the text") and its word count, and the page that the talk's tests check, from `slides.md`                                                |
 | `global-bottom.vue`, `components/FigureLayer.vue`               | in a figure, the layer is the figure's: the watch at the figure's click, the board, "tick" and "tock", the time scale                                                                                     |
 | `webgl/shared.ts`, `watch/instance.ts`                          | one renderer, one WebGL context, for all the figures (`sharedStage`)                                                                                                                                      |
 
@@ -753,6 +753,7 @@ Chromium, Firefox, Firefox with private browsing, and WebKit.
 pnpm article:text > article.md            # the whole article, as one page, in under a second
 pnpm article:text --part 2 > part-2.md    # one page, as the reader gets it
 pnpm article:text --section "hour hand"   # one slide's section, from its heading
+pnpm article:text --unwrap > article.md   # the same, with each paragraph on one line; also with --part or --section
 pnpm article:text --count                 # each part's words, and the time to read and to say them
 pnpm article:text --part 2 --count        # the same, for one part; or for one section, with --section
 ```
@@ -777,6 +778,12 @@ article's titles if no slide has it, or more than one. A copy of the page is not
 the same: it has no figures, because alt text is not copied, and it loses the
 headings' levels, the italics and the asides' marks. A print of the live page
 has blank figures (below).
+
+**One line for each paragraph** (`--unwrap`): for a reader that keeps the line
+breaks that Markdown ignores. Prettier formats the text with no line length
+(`proseWrap: "never"`), so only those line breaks go: a pull quote's hard breaks
+and the blocks stay. A test checks that nothing else changes
+(`watch/article.test.ts`).
 
 **The word count** (`--count`) gives each part's words, or with `--part` or
 `--section` that one's, and the time to read them, without and with the asides:
