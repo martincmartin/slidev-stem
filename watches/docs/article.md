@@ -179,7 +179,7 @@ own. `watch/article.test.ts` fails on a figure with no alt text.
   time.
 - A caption is read out when the reader steps to it, but not while a figure
   plays by itself (`aria-live` off), as for a carousel that rotates.
-- A slider is named by its label, and says its value as "40%, from Bare to
+- A slider is named by its label, and says its value as "40%, from Rest to
   Wound" (`aria-valuetext`); its end words are hidden from it.
 - A play or pause button says what a press does ("Play", "Pause"), and has no
   `aria-pressed`. Not an oversight: with both, a screen reader says "Play,

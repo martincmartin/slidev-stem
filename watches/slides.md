@@ -1131,45 +1131,53 @@ One spring to power them all
 rest.]
 
 The "hidden mechanism" that turns all these wheels is the _mainspring_. It's a
-spiral spring, like the hairspring. But instead of swinging back and forth, it
-unwinds slowly over a day or two. In the figure above, it's at rest.
+spiral spring, like the hairspring. But inside a watch, it unwinds slowly over a
+day or two instead of swinging back and forth. In the figure above, it's at
+rest.
 
-Below, the outer end is held in place. Drag the slider to wind it up. Because
-the ribbon stays the same length, its coils pull in toward the center.
+Below, the outer end is held in place. Drag the slider to turn the axle and wind
+the spring. The mainspring stays the same length, so each extra turn around the
+axle pulls the coils in toward the center.
 
 [click]
 
 [figure: The mainspring on its axle. A stud holds its outer end, and a key turns
-the axle.]
+the axle. A dashed line shows the spring's rest shape.]
 
-Wound away from its rest shape (the dashed line), it pushes back just as the
-hairspring does. A tiny one-way ratchet keeps the axle from spinning backward.
-To unwind the mainspring, let go of the outer end by pressing the button.
+Wound away from its rest shape (the dashed line), the mainspring pushes back
+just as the hairspring does. A tiny one-way ratchet keeps the axle from spinning
+backward. So to unwind the spring, press the button below to let go of the outer
+end.
 
 [click]
 
 [figure: The wound mainspring, its outer end held by the stud.]
 
 With the outer end freed, the mainspring whips around until it settles back into
-its rest shape. That rush releases the energy you put in by winding it.
+its rest shape. All the energy you put in by winding comes out at once.
 
-A watch harnesses that energy by attaching the spring's outer end to a toothed
-drum called the _barrel_, invented by Jean-Antoine Lépine around 1760. The
-barrel is the watch's _first wheel_, the start of the watchmaker's count.
+A watch harnesses that energy by placing the spring inside a toothed drum called
+the _barrel_, with the spring's outer end attached to the inside wall. Because
+the ratchet stops the axle from turning backward, the spring has only one way to
+unwind. Its outer end has to turn the barrel. The barrel is the watch's _first
+wheel_. Jean-Antoine Lépine invented the toothed barrel around 1760.
 
-[click]
+[click] Press the button under the next figure, and six hours pass in six
+seconds.
 
 [figure 4: The mainspring in its barrel, driving the whole movement. Then six
 hours pass in six seconds.]
 
-As the mainspring pushes the barrel, the barrel's teeth drive the gear train we
-just built.
+As the mainspring pushes the barrel, the barrel's teeth drive the center wheel
+and the rest of the gear train we just built.
 
-[click] Because the ratchet stops the axle from turning backward, the spring has
-only one way to unwind. Its outer end has to turn the barrel. Press the button
-under the figure, and six hours pass in six seconds. The barrel turns once, the
-minute hand six times, and the coils expand back out against the barrel wall.
-When the spring is completely unwound, the watch stops.
+[click] The barrel turns once, the minute hand six times, and the coils expand
+back out against the barrel wall. When the spring is completely unwound, the
+watch stops.
+
+Our model's mainspring has only a few coils, so you can see the spiral clearly.
+That gives it six hours of power. A real mainspring is much longer and packed
+tightly. It turns the barrel six or seven times, enough to run for a day or two.
 
 -->
 

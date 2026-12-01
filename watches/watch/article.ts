@@ -53,7 +53,7 @@ export const SLIDER_WORDS: Readonly<
     end: "Hairspring",
   },
   twist: { label: "Give it a twist, then let go", start: "Rest", end: "Wound" },
-  wind: { label: "Wind the mainspring", start: "Bare", end: "Wound" },
+  wind: { label: "Wind the mainspring", start: "Rest", end: "Wound" },
 };
 
 /** What a figure's button plays. Each shows the click before the figure's,

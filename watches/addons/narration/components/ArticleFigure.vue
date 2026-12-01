@@ -130,7 +130,7 @@ const moving = ref(true);
 const jumps = computed(() => paused.value && props.reducedMotion);
 const pausable = computed(() => props.figure.play || !still.value);
 
-/** What a screen reader says of a slider's value: "40%, from Bare to
+/** What a screen reader says of a slider's value: "40%, from Rest to
  *  Wound". */
 function sliderText(control: FigureSlider): string {
   const percent = Math.round(control.value.value * 100);
