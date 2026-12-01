@@ -23,6 +23,7 @@ import {
   speedUpWords,
 } from "./article.ts";
 import {
+  articleSections,
   articleText,
   articleWords,
   markdownPage,
@@ -341,6 +342,21 @@ test("the text export finds one slide's section by its title, in any case", () =
   assert.equal(more.length, 0, "a section's word count has one row");
   assert.equal(counted.title, "Hour Hand");
   assert.ok(counted.words.body > 0, "the section has words");
+  const part1 = articleSections(slides, watch).find(
+    (section) => section.input.title === "How a Mechanical Watch Keeps Time",
+  );
+  assert.equal(part1?.slideTitle, "Mechanical Marvels", "--list-sections");
+  assert.deepEqual(
+    markdownPage(slides, watch, {
+      kind: "section",
+      title: "mechanical marvels",
+    }),
+    markdownPage(slides, watch, {
+      kind: "section",
+      title: "How a Mechanical Watch Keeps Time",
+    }),
+    "--section takes a title on the slide or in the article",
+  );
   assert.throws(
     () => markdownPage(slides, watch, { kind: "section", title: "No Such" }),
     /no slide in the article has the title "No Such"; its titles:\n.*Hour Hand/s,

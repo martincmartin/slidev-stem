@@ -1,11 +1,12 @@
 // The article as Markdown, on standard output: `pnpm article:text`, all of
 // it; `pnpm article:text --part 2`, one of its pages; or
-// `pnpm article:text --section "hour hand"`, one slide's section. For a
-// reader that takes text, such as a chatbot asked for feedback
-// (docs/article.md, "Export the text"). `--unwrap`: each paragraph on one
-// line, for a reader that keeps the line breaks that Markdown ignores. `pnpm article:text --count`: the
-// words of each part, and the time to read them, with and without the
-// asides. It reads slides.md as the tests do: no build and no browser.
+// `pnpm article:text --section "hour hand"`, one slide's section
+// (`--list-sections` lists their titles). `--unwrap`: each paragraph on one
+// line, for a reader that keeps the line breaks that Markdown ignores.
+// `--count`: the words of each part, and the time to read them, with and
+// without the asides. `--help`: the options. For a reader that takes text,
+// such as a chatbot asked for feedback (docs/article.md, "Export the text").
+// It reads slides.md as the tests do: no build and no browser.
 
 import { parseArgs } from "node:util";
 import { format } from "prettier";
@@ -89,6 +90,45 @@ export function markdownPage(
   }
 }
 
+/** A slide in the article, with its titles: `--section` takes either. */
+export interface ArticleSection {
+  readonly input: SlideInput;
+  /** Its title on the slide, if it has one. */
+  readonly slideTitle: string | null;
+}
+
+/** The slides in the article, in order. `inputs` are `slideInputs(slides)`. */
+function sectionsOf(
+  slides: readonly DeckSlide[],
+  inputs: readonly SlideInput[],
+): ArticleSection[] {
+  const shown = shownSlides(slides);
+  return inputs
+    .filter((input) => !input.hidden)
+    .map((input) => ({
+      input,
+      // an empty title is none
+      slideTitle: (shown[input.no - 1]?.title ?? "") || null,
+    }));
+}
+
+/** The slides in the article, in order, with their titles. */
+export function articleSections(
+  slides: readonly DeckSlide[],
+  watch: Watch,
+): ArticleSection[] {
+  return sectionsOf(slides, slideInputs(slides, watch));
+}
+
+/** A section's titles, as a line: its title in the article, and its title
+ *  on the slide if that differs. */
+function sectionLine({ input, slideTitle }: ArticleSection): string {
+  const title = input.title ?? `(slide ${String(input.no)})`;
+  return slideTitle && slideTitle !== input.title
+    ? `${title} (on the slide: ${slideTitle})`
+    : title;
+}
+
 /** The one slide in the article whose title in the article or on the slide
  *  is `title`, in any case. `inputs` are `slideInputs(slides)`. Throws, with
  *  the article's titles, if none is, or more than one. */
@@ -98,22 +138,17 @@ function sectionSlide(
   title: string,
 ): SlideInput {
   const key = (text: string): string => text.trim().toLowerCase();
-  const shown = shownSlides(slides);
-  const inArticle = inputs.filter((input) => !input.hidden);
-  const matches = inArticle.filter((input) =>
-    [input.title, shown[input.no - 1]?.title].some(
-      (text) => text && key(text) === key(title),
-    ),
+  const sections = sectionsOf(slides, inputs);
+  const matches = sections.filter(({ input, slideTitle }) =>
+    [input.title, slideTitle].some((text) => text && key(text) === key(title)),
   );
   const [match] = matches;
-  if (match && matches.length === 1) return match;
-  const titles = (list: readonly SlideInput[]): string =>
-    list
-      .map((input) => `  ${input.title ?? `(slide ${String(input.no)})`}`)
-      .join("\n");
+  if (match && matches.length === 1) return match.input;
+  const titles = (list: readonly ArticleSection[]): string =>
+    list.map((section) => `  ${sectionLine(section)}`).join("\n");
   throw new Error(
     matches.length === 0
-      ? `no slide in the article has the title "${title}"; its titles:\n${titles(inArticle)}`
+      ? `no slide in the article has the title "${title}"; its titles:\n${titles(sections)}`
       : `more than one slide has the title "${title}":\n${titles(matches)}`,
   );
 }
@@ -304,64 +339,125 @@ function wordTable(pages: readonly CountedPage[]): string {
   ].join("\n");
 }
 
-const USAGE =
-  "usage: node watch/article-text.ts [--part N | --section TITLE] [--count | --unwrap]";
+const USAGE = `usage: pnpm article:text [--part N | --section TITLE] [--count | --unwrap]
+       pnpm article:text --list-sections
+       pnpm article:text --help`;
 
-/** What the command line asks for: an extract of the article, and whether
- *  to count its words or to give each paragraph one line; `null` if the
- *  arguments are wrong. */
-function request(argv: readonly string[]): {
-  readonly extract: ArticleExtract;
-  readonly count: boolean;
-  readonly unwrap: boolean;
-} | null {
-  const { values, positionals } = parseArgs({
-    args: [...argv],
-    options: {
-      part: { type: "string" },
-      section: { type: "string" },
-      count: { type: "boolean" },
-      unwrap: { type: "boolean" },
-    },
-    allowPositionals: true,
-  });
-  if (positionals.length > 0) return null;
-  if (values.part !== undefined && values.section !== undefined) return null;
-  const count = values.count === true;
-  const unwrap = values.unwrap === true;
-  // the word count has no paragraphs to unwrap
-  if (count && unwrap) return null;
+const HELP = `${USAGE}
+
+The article as Markdown, on standard output, from slides.md
+(docs/article.md, "Export the text").
+
+  --part N           one part's page, from 1
+  --section TITLE    one slide's section, by its title in the article or
+                     on the slide, in any case
+  --list-sections    the titles that --section takes
+  --count            the words, and the time to read them and to say them
+  --unwrap           each paragraph on one line
+  --help             this help
+`;
+
+/** What the command line asks for, or why its arguments are wrong. */
+type Request =
+  | { readonly kind: "help" }
+  | { readonly kind: "list sections" }
+  | {
+      readonly kind: "text";
+      readonly extract: ArticleExtract;
+      readonly unwrap: boolean;
+    }
+  | { readonly kind: "count"; readonly extract: ArticleExtract }
+  | { readonly kind: "wrong"; readonly reason: string };
+
+function request(argv: readonly string[]): Request {
+  let parsed;
+  try {
+    parsed = parseArgs({
+      args: [...argv],
+      options: {
+        part: { type: "string" },
+        section: { type: "string" },
+        count: { type: "boolean" },
+        unwrap: { type: "boolean" },
+        "list-sections": { type: "boolean" },
+        help: { type: "boolean" },
+      },
+      allowPositionals: true,
+    });
+  } catch (error) {
+    // an unknown option, or an option without its value
+    return {
+      kind: "wrong",
+      reason: error instanceof Error ? error.message : String(error),
+    };
+  }
+  const { values, positionals } = parsed;
+  if (values.help === true) return { kind: "help" };
+  if (positionals.length > 0) {
+    return { kind: "wrong", reason: `unexpected: ${positionals.join(" ")}` };
+  }
+  if (values["list-sections"] === true) {
+    return argv.length === 1
+      ? { kind: "list sections" }
+      : { kind: "wrong", reason: "--list-sections takes no other option" };
+  }
+  if (values.part !== undefined && values.section !== undefined) {
+    return { kind: "wrong", reason: "give --part or --section, not both" };
+  }
+  if (values.count === true && values.unwrap === true) {
+    // the word count has no paragraphs to unwrap
+    return { kind: "wrong", reason: "give --count or --unwrap, not both" };
+  }
+  let extract: ArticleExtract = WHOLE_ARTICLE;
   if (values.section !== undefined) {
-    return values.section.trim() === ""
-      ? null
-      : { extract: { kind: "section", title: values.section }, count, unwrap };
+    if (values.section.trim() === "") {
+      return { kind: "wrong", reason: "--section needs a title" };
+    }
+    extract = { kind: "section", title: values.section };
   }
   if (values.part !== undefined) {
     const number = Number(values.part);
-    return Number.isInteger(number) && number >= 1
-      ? { extract: { kind: "part", number }, count, unwrap }
-      : null;
+    if (!Number.isInteger(number) || number < 1) {
+      return { kind: "wrong", reason: "--part needs a number from 1" };
+    }
+    extract = { kind: "part", number };
   }
-  return { extract: WHOLE_ARTICLE, count, unwrap };
+  return values.count === true
+    ? { kind: "count", extract }
+    : { kind: "text", extract, unwrap: values.unwrap === true };
+}
+
+/** The output for `asked`, which is not wrong and not help. Throws if the
+ *  article has no such part or section. */
+async function output(
+  asked: Exclude<Request, { kind: "help" } | { kind: "wrong" }>,
+): Promise<string> {
+  const slides = await deckSlides();
+  const watch = makeArt(makeGlobe).art;
+  switch (asked.kind) {
+    case "list sections":
+      return articleSections(slides, watch)
+        .map((section) => `${sectionLine(section)}\n`)
+        .join("");
+    case "count":
+      return wordTable(articleWords(slides, watch, asked.extract));
+    case "text": {
+      const text = articleText(slides, watch, asked.extract);
+      return asked.unwrap ? await unwrapped(text) : text;
+    }
+  }
 }
 
 if (import.meta.main) {
   const asked = request(process.argv.slice(2));
-  if (asked === null) {
-    console.error(USAGE);
+  if (asked.kind === "help") {
+    process.stdout.write(HELP);
+  } else if (asked.kind === "wrong") {
+    console.error(`${asked.reason}\n${USAGE}\n(--help for more)`);
     process.exitCode = 2;
   } else {
-    const slides = await deckSlides();
-    const watch = makeArt(makeGlobe).art;
     try {
-      if (asked.count) {
-        process.stdout.write(
-          wordTable(articleWords(slides, watch, asked.extract)),
-        );
-      } else {
-        const text = articleText(slides, watch, asked.extract);
-        process.stdout.write(asked.unwrap ? await unwrapped(text) : text);
-      }
+      process.stdout.write(await output(asked));
     } catch (error) {
       // a part or a section that the article does not have
       console.error(error instanceof Error ? error.message : error);

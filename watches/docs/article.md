@@ -753,9 +753,11 @@ Chromium, Firefox, Firefox with private browsing, and WebKit.
 pnpm article:text > article.md            # the whole article, as one page, in under a second
 pnpm article:text --part 2 > part-2.md    # one page, as the reader gets it
 pnpm article:text --section "hour hand"   # one slide's section, from its heading
+pnpm article:text --list-sections         # the titles that --section takes
 pnpm article:text --unwrap > article.md   # the same, with each paragraph on one line; also with --part or --section
 pnpm article:text --count                 # each part's words, and the time to read and to say them
 pnpm article:text --part 2 --count        # the same, for one part; or for one section, with --section
+pnpm article:text --help                  # the options
 ```
 
 For a reader that takes text, such as a chatbot asked for feedback on the
@@ -774,10 +776,11 @@ is one page with every part, and the slides for every page once, at their place
 in the talk. A section (`--section`) is one slide: its heading and what follows
 it, up to the next slide's heading. It finds the slide by its title in the
 article (`articleTitle`) or on the slide, in any case, and fails with the
-article's titles if no slide has it, or more than one. A copy of the page is not
-the same: it has no figures, because alt text is not copied, and it loses the
-headings' levels, the italics and the asides' marks. A print of the live page
-has blank figures (below).
+article's titles if no slide has it, or more than one. `--list-sections` gives
+those titles, a slide on each line, with its title on the slide after it when
+the two differ. A copy of the page is not the same: it has no figures, because
+alt text is not copied, and it loses the headings' levels, the italics and the
+asides' marks. A print of the live page has blank figures (below).
 
 **One line for each paragraph** (`--unwrap`): for a reader that keeps the line
 breaks that Markdown ignores. Prettier formats the text with no line length
