@@ -140,43 +140,45 @@ history: "c. 1675"
 
 <!-- narration
 
-[figure: A hairspring, seen at an angle: a flat spiral of steel ribbon. Its
-outer end is held in a small block, and its inner end is on a hub at the center.
-The spiral winds and unwinds.]
+[figure: A hairspring, a ribbon of flat steel coiled into a spiral. The outer
+end is held still by a _stud_, while the inner end is attached to a axle and is
+free to wrap and unwrap around it. The spring is winding and unwinding while the
+axle is rotating.]
 
-In 1675, Christiaan Huygens, a Dutch scientist, invented the _hairspring_. It is
-a flat spiral of steel ribbon, finer than a hair. Its outer end is held still,
-and its inner end is free to turn. Twist the inner end and let go, and the
-spiral winds and unwinds, back and forth, at a steady rate. In this figure, it
-swings back and forth once every two seconds (one second each way), and the rest
-of the watch follows that beat.
+In 1675, Christiaan Huygens, a Dutch scientist, invented the _hairspring_. It's
+a ribbon of steel, thinner than a hair, bent into a spiral. The outer end is
+fixed (with a _stud_), while the inner end is free to turn about an axle.
+Watchmakers call axles _arbors_.
 
-[click]
-
-[figure: A diving board over a pool. It bends, is let go, and swings up and down
-past its straight shape, which a dashed line shows. The label reads: "Bend it
-away from straight, it pushes back".]
-
-Why does it swing? It works like a diving board. Bend a diving board down and it
-pushes back. That's an _elastic restoring force_. Let go, and once it gets to
-straight, its momentum carries it right past, overshooting. It _oscillates_, and
-without friction, it would keep going forever.
+Why does it swing? It's easier to understand for something straight, like a
+diving board. If you bend it down, it pushes back. If you let it go, it
+accelerates upward, but when it gets back to straight, momentum carries it right
+past and it overshoots. Eventually it reaches a high point, starts moving down,
+and when it reaches straight again, momentum again keeps it moving until it
+reaches the bottom. So it swings back and forth about its rest shape.
 
 [click]
 
-A hairspring is similar, except its rest shape is a spiral, not a straight line.
-Drag the slider under the next figure to the right.
+[figure: a diving board swinging up and down with its rest shape as a ghost
+drawn in dashed outline.]
 
-[figure 2: The diving board curls up into the hairspring, at rest.]
+The hairspring works the same way, except its rest shape is a certain specific
+spiral. Drag the slider under the next figure to metaphorically curl the diving
+board into the hairspring.
 
-[click] Instead of bending it away from straight, we wind it away from that rest
-spiral. Below, drag the slider to wind it up, then let go.
+[click]
 
-[figure 3: The hairspring at rest. Wound away from rest and let go, it swings
-back and forth.]
+[figure 2: Starts as the diving board, then as you drag the slider to the right,
+the pool fades away and the board curls into the hairspring.]
 
-It pushes back, overshoots and swings, just as the board did. It's the same
-physics, coiled up to fit inside a watch.
+[click] Twisting the inner end that's attached to the axle winds the spring up,
+just like bending the diving board. Let it go and swings back and forth around
+its rest position. In the figure below, drag the slider to the right then let it
+go.
+
+[figure 3: a hairspring at rest, as you drag the slider it curls up around the
+axle, then when you let go it uncurls, swinging back and forth around its rest
+spiral.]
 
 -->
 
@@ -945,14 +947,14 @@ gears that mesh turn opposite directions.
 [click] Instead, we can reduce the speed in two stages, with two pairs of gears.
 First the _third wheel_ runs 7½ times slower, then the _center wheel_ runs 8
 times slower. 7½ times 8 is 60, so the center wheel will run 60 times slower
-than the fourth wheel, one an hour. The center wheel is also called the _second
+than the fourth wheel, once an hour. The center wheel is also called the _second
 wheel_.
 
 [figure 2-3: Initially, the watch so far (balance, escapement, fourth wheel) and
 the first stage, namely the small gear on fourth wheel plus the big gear, the
-third wheel. The two gears of the first stage are hi-lighted. After a click, the
-two gears of the second stage fade in, the hi-light moves to them. They move too
-slow to be easily seen, so a speed toggle lets you speed them up.]
+third wheel. The two gears of the first stage are highlighted. After a click,
+the two gears of the second stage fade in, the highlight moves to them. They
+move too slow to be easily seen, so a speed toggle lets you speed them up.]
 
 [click:2] Also, because there are two gears, the direction of rotation is
 reversed twice and the center wheel turns clockwise. So we can stick a minute
@@ -965,9 +967,9 @@ hand on its axle and put it in the center of the watch, hence the name.
 > watches have it off center, including the ETA 6497 that this model is loosely
 > based on. Watchmakers call this "small seconds."
 
-[figure: same as previous figure, but without hi lighting and now with a minute
-hand attached to the center wheel's axle, in the middle of the watch case. A
-toggle can speed up the animation, making the motion of the hand visible.]
+[figure: Our watch now with a minute hand attached to the center wheel's axle,
+in the middle of the watch case. A toggle can speed up the animation, making the
+motion of the hand visible.]
 
 [click] So the hidden mechanism driving the fourth wheel is the third wheel,
 which is driven by the center wheel. The driving force still flows in the
