@@ -266,29 +266,29 @@ history: "c. 1364"
 
 <!-- narration
 
-On its own, a hairspring would swing back and forth much faster than we showed
-above. Each swing has to move some of the watch's other parts, so a slower swing
-helps reduce wear and tear. We slow it down by attaching the _balance wheel_ to
-its inner end. The hairspring provides a _restoring force_. The wheel provides
-_inertia_.
+On its own, the hairspring would swing much faster than we showed above. So
+fast, in fact, that the parts it touches would wear out quickly. Plus, it's so
+light that friction would throw off its rhythm. We attach a _balance wheel_ to
+it, a mass of metal to slow it down and make it swing more steadily.
 
-[figure 3: The balance wheel on the hairspring, swinging. The wheel is marked.]
+[figure 3: The balance wheel on the hairspring, swinging. The balance wheel is
+highlighted.]
 
-Notice that most of the balance wheel's mass is out at its rim. The farther the
-mass is from the center, the slower the wheel turns from the hairspring's push,
-and the harder it is to stop. That's _rotational inertia_. Inertia also makes
-the swing steadier. A knock to your wrist barely changes it. And because its
-mass is balanced around its axis, gravity doesn't try to turn it either way,
-however you hold the watch.
+The hairspring provides the _restoring force_, while the balance wheel provides
+the _inertia_. Most of its mass is at the rim, because the farther the mass is
+from the center, the slower the wheel turns and the less it's affected by
+friction. It's also finely balanced around its axle, which means gravity hardly
+affects it, no matter what angle you hold your wrist.
 
-[click:2] How good is it? A fine-tuned mechanical watch, even an everyday Seiko
-or Citizen, can be 99.99% accurate. A day has 86,400 seconds, so that watch
-gains or loses about nine seconds a day.
+[click:2] What amazes me is how accurate a modern mechanical watch is. You don't
+need an expensive Swiss watch. Even a fine-tuned everyday Seiko or Citizen can
+keep time to 99.99% accuracy. A day has 86,400 seconds, so that's about nine
+seconds a day.
 
 I'm not particularly handy with mechanical things. If I tried to build a table,
-it would be wobbly and crooked because the cuts would be off by a few percent.
-So it kind of blows my mind that, for $100, I can buy a purely mechanical system
-and tune it to a hundredth of a percent!
+it would be all wobbly and crooked because the cuts would be off. So it kind of
+blows my mind that, for $100, I can buy a purely mechanical system and tune it
+to a hundredth of a percent!
 
 -->
 
