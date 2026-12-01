@@ -164,8 +164,8 @@ without friction, it would keep going forever.
 
 [click]
 
-A hairspring works the same way, except its rest shape is a spiral, not a
-straight line. Drag the slider under the next figure to the right.
+A hairspring is similar, except its rest shape is a spiral, not a straight line.
+Drag the slider under the next figure to the right.
 
 [figure 2: The diving board curls up into the hairspring, at rest.]
 
@@ -924,50 +924,57 @@ recap for anyone who missed clicks 2 and 3. -->
 
 <!-- narration
 
-The second hand turns once a minute. The minute hand must turn once an hour, 60
-times slower. We could try the same trick and put a small gear (_pinion_) on the
-fourth wheel, meshing with a gear 60 times bigger.
+Our second hand turns once a minute, now we need a gear to attach the minute
+hand to, turning once an hour, 60 times slower. We could try the same trick, a
+small gear (_pinion_) on the fourth wheel meshing with one 60 times bigger.
 
 [nofigure]
 
 [click]
 
-[figure: The watch, with a gear sixty times the size of the fourth wheel's small
-gear drawn in place. The gear is far larger than the whole watch, and sticks out
-of the case.]
+[figure: Our watch with a tiny small gear on the fourth wheel and a new giant
+gear, 60 times bigger, sticking out of the case.]
 
-But there's a limit to how small the smaller gear can be, so the big gear would
-be far too large to fit in the case. It would also have hundreds of teeth, which
-would drive up the cost. Plus, it would turn the wrong way, counterclockwise,
-because every gear turns in the opposite direction from the one it meshes with.
+However, there's a limit to how small you can make the small gear before the
+teeth would be fragile and you'd need advanced, expensive manufacturing
+techniques. So the big gear would be so big it would stick out of the case.
+Also, it would have to have hundreds of teeth and so be expensive to
+manufacture. Plus, it would turn the wrong way, counterclockwise, because two
+gears that mesh turn opposite directions.
 
-[click]
+[click] Instead, we can reduce the speed in two stages, with two pairs of gears.
+First the _third wheel_ runs 7½ times slower, then the _center wheel_ runs 8
+times slower. 7½ times 8 is 60, so the center wheel will run 60 times slower
+than the fourth wheel, one an hour. The center wheel is also called the _second
+wheel_.
 
-[figure 2-3: Two more pairs of gears, between the second hand's wheel and the
-center wheel.]
+[figure 2-3: Initially, the watch so far (balance, escapement, fourth wheel) and
+the first stage, namely the small gear on fourth wheel plus the big gear, the
+third wheel. The two gears of the first stage are hi-lighted. After a click, the
+two gears of the second stage fade in, the hi-light moves to them. They move too
+slow to be easily seen, so a speed toggle lets you speed them up.]
 
-So the gear train steps the speed down in two stages. The _third wheel_ runs 7½
-times slower than the fourth wheel, and the _center wheel_ runs 8 times slower
-than that. Since 7½ times 8 is 60, the center wheel turns once an hour. Each
-stage reverses direction, so after two stages it turns clockwise again. (The
-center wheel is also called the _second wheel_.)
+[click:2] Also, because there are two gears, the direction of rotation is
+reversed twice and the center wheel turns clockwise. So we can stick a minute
+hand on its axle and put it in the center of the watch, hence the name.
 
-[click:2]
-
-[figure: The minute hand on the center wheel's axle, in the middle of the case.]
-
-The minute hand goes on the center wheel's axle (_arbor_), in the middle of the
-dial.
-
-> [!aside] Why is this second hand not in the middle?
+> [!aside] Why is this second hand off-center?
 >
-> Most modern watches put it in the middle, but that takes more parts. Many
-> older watches had it off center, as this one does. Watchmakers call it _small
-> seconds_.
+> In most modern watches the second hand is also in the center, but that takes
+> more parts, so I opted for the simpler mechanism in this explainer. Many older
+> watches have it off center, including the ETA 6497 that this model is loosely
+> based on. Watchmakers call this "small seconds."
 
-[click] As before, the driving force flows the other way. The center wheel
-pushes the third wheel, which pushes the fourth wheel, which pushes the escape
-wheel. [nofigure]
+[figure: same as previous figure, but without hi lighting and now with a minute
+hand attached to the center wheel's axle, in the middle of the watch case. A
+toggle can speed up the animation, making the motion of the hand visible.]
+
+[click] So the hidden mechanism driving the fourth wheel is the third wheel,
+which is driven by the center wheel. The driving force still flows in the
+opposite direction of the pacing and timing control. The hidden mechanism
+driving the center wheel is the topic of the next section.
+
+[nofigure]
 
 -->
 
@@ -1138,9 +1145,9 @@ spiral spring, like the hairspring. But inside a watch, it unwinds slowly over a
 day or two instead of swinging back and forth. In the figure above, it's at
 rest.
 
-Below, the outer end is held in place. Drag the slider to turn the axle and wind
-the spring. The mainspring stays the same length, so each extra turn around the
-axle pulls the coils in toward the center.
+If we hold the outer end still, turning the axle winds the spring. Try it with
+the slider below. The mainspring stays the same length, so each extra turn
+around the axle pulls the coils in toward the center.
 
 [click]
 
@@ -1574,9 +1581,8 @@ The _minute wheel_ drives the _hour wheel_, which holds the hour hand.
 
 [click] The fourth wheel drives the _escape wheel_.
 
-[click] The escape wheel wants to turn, but the _pallet fork_ stops it. Once a
-second, a tooth escapes, and another lands on a pallet stone, making the ticking
-sound.
+[click] The _pallet fork_ lets the escape wheel turn tooth by tooth, making the
+ticking sound.
 
 [click] The pallet fork rocks when the balance wheel's _impulse jewel_ strikes
 it.
@@ -1586,10 +1592,10 @@ pace for the whole watch.
 
 [endcaptions]
 
-That's a whole watch, stripped down to its essentials. In the real world,
-building accurate watches has repeatedly been a matter of life and death, both
-for the people who relied on them and for the people who built them.
-[Part 2](../2/) picks up with those stories.
+That's the inner workings of a watch, simplified to make it easier to
+understand. Throughout history, building accurate watches has repeatedly been a
+matter of life and death, both for the people who relied on them and for the
+people who built them. [Part 2](../2/) picks up with those stories.
 
 -->
 
