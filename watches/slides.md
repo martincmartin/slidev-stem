@@ -55,8 +55,8 @@ Martin C. Martin
 Mechanical watches have kept time for 500 years. Many of their core parts were
 invented even earlier for giant clock towers before being shrunk into portable
 timepieces. This page explains how a modern watch works. I think it's
-fascinating that a fine-tuned, purely mechanical $100 device can keep time with
-99.99% accuracy.
+fascinating that today a fine-tuned, purely mechanical $100 device can keep time
+with 99.99% accuracy.
 
 This page was partially inspired by Bartosz Ciechanowski's
 [Mechanical Watch](https://ciechanow.ski/mechanical-watch/) article. Think of
@@ -141,40 +141,40 @@ history: "c. 1675"
 <!-- narration
 
 [figure: A hairspring, a ribbon of flat steel coiled into a spiral. The outer
-end is held still by a _stud_, while the inner end is attached to a axle and is
+end is held still by a _stud_, while the inner end is attached to an axle and is
 free to wrap and unwrap around it. The spring is winding and unwinding while the
 axle is rotating.]
 
-In 1675, Christiaan Huygens, a Dutch scientist, invented the _hairspring_. It's
-a ribbon of steel, thinner than a hair, bent into a spiral. The outer end is
-fixed (with a _stud_), while the inner end is free to turn about an axle.
-Watchmakers call axles _arbors_.
+In 1675 Christiaan Huygens, a Dutch scientist, invented the _hairspring_. Like a
+metronome, it swings back and forth at a steady rate, setting the speed and
+accuracy of the watch. It's a ribbon of steel, thinner than a hair, bent into a
+spiral. The outer end is fixed (with a _stud_), while the inner end is attached
+to an axle that is free to turn. Watchmakers call axles _arbors_.
 
 Why does it swing? It's easier to understand for something straight, like a
 diving board. If you bend it down, it pushes back. If you let it go, it
-accelerates upward, but when it gets back to straight, momentum carries it right
-past and it overshoots. Eventually it reaches a high point, starts moving down,
-and when it reaches straight again, momentum again keeps it moving until it
-reaches the bottom. So it swings back and forth about its rest shape.
+accelerates upward, and when it reaches straight, momentum carries it right
+past. Now the board pulls back the other way, slows to a stop, and starts moving
+down. When it hits straight, it overshoots again and heads to the bottom. So it
+swings back and forth around its rest shape.
 
 [click]
 
 [figure: a diving board swinging up and down with its rest shape as a ghost
 drawn in dashed outline.]
 
-The hairspring works the same way, except its rest shape is a certain specific
-spiral. Drag the slider under the next figure to metaphorically curl the diving
-board into the hairspring.
+The hairspring works the same way, except its rest shape is a specific spiral.
+Drag the slider under the next figure to curl the diving board into the
+hairspring.
 
 [click]
 
 [figure 2: Starts as the diving board, then as you drag the slider to the right,
 the pool fades away and the board curls into the hairspring.]
 
-[click] Twisting the inner end that's attached to the axle winds the spring up,
-just like bending the diving board. Let it go and swings back and forth around
-its rest position. In the figure below, drag the slider to the right then let it
-go.
+[click] If you twist the inner end, you wind the spring up, just like bending
+the diving board. Let it go and it swings back and forth around its rest shape.
+In the figure below drag the slider to the right, then let it go.
 
 [figure 3: a hairspring at rest, as you drag the slider it curls up around the
 axle, then when you let go it uncurls, swinging back and forth around its rest
@@ -954,7 +954,7 @@ wheel_.
 the first stage, namely the small gear on fourth wheel plus the big gear, the
 third wheel. The two gears of the first stage are highlighted. After a click,
 the two gears of the second stage fade in, the highlight moves to them. They
-move too slow to be easily seen, so a speed toggle lets you speed them up.]
+move too slowly to be easily seen, so a speed toggle lets you speed them up.]
 
 [click:2] Also, because there are two gears, the direction of rotation is
 reversed twice and the center wheel turns clockwise. So we can stick a minute
