@@ -58,9 +58,11 @@ that reads the narration. The task's `PLAN.md` has their sizes.
 - **A figure does not flash: it marks.** A flash points at a part at the moment
   that the speaker names it. A reader's eyes are on the words, at a moment that
   nobody knows. So a figure draws the part in the flash's colours for as long as
-  it shows, and the text names it in italics where it first comes. Not an
-  oversight: coloured part names do not fit the house look (one accent on a
-  slide; one "look here" colour in the art, [theme.md](theme.md)).
+  it shows, and the text names it in italics where it introduces it, and in each
+  reminder (the `public-writing` skill, "Technical terms",
+  [agent-house](https://github.com/martincmartin/agent-house/blob/main/user/skills/public-writing/SKILL.md)).
+  Not an oversight: coloured part names do not fit the house look (one accent on
+  a slide; one "look here" colour in the art, [theme.md](theme.md)).
 - **A figure has one fixed camera.** The zooms between slides do not carry to a
   page. A figure with steps moves its camera when the reader steps it.
 - **A story animation is the reader's to play**, with a slider, a button or a

@@ -185,12 +185,14 @@ own. `watch/article.test.ts` fails on a figure with no alt text.
   `aria-pressed`. Not an oversight: with both, a screen reader says "Play,
   pressed", and the reader cannot tell whether the figure plays.
 
-**Name a new term in italics where it first comes** (`_impulse jewel_`), as a
-textbook does. The figure beside it marks the part (below). Not an oversight:
-coloured part names, as on Bartosz's page, do not fit the house look. The theme
-allows one accent on a slide, and the art has one "look here" colour, so two
-parts in one figure could not have two colours
-([`theme.md`](../../docs/theme.md)).
+**Name a new term in italics where you introduce it** (`_impulse jewel_`), as a
+textbook does, and again where you remind the reader of it. When to remind, and
+which name to use, are in the `public-writing` skill, "Technical terms"
+([agent-house](https://github.com/martincmartin/agent-house/blob/main/user/skills/public-writing/SKILL.md)).
+The figure beside it marks the part (below). Not an oversight: coloured part
+names, as on Bartosz's page, do not fit the house look. The theme allows one
+accent on a slide, and the art has one "look here" colour, so two parts in one
+figure could not have two colours ([`theme.md`](../../docs/theme.md)).
 
 The markdown is rendered with `markdown-exit`, as Slidev renders notes, with
 smart quotes. A table is Markdown. There is no math yet: write "seven and a half
