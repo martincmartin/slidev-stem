@@ -1624,12 +1624,9 @@ art: all
 artView: cover
 artMoveAlso: [hour hand, minute hand]
 articleTitle: "When Watches Meant Life or Death"
-articleSubtitle: "A carpenter, train wrecks, and radium"
-articleDocumentTitle: "A Carpenter, Train Wrecks, and Radium: When Watches Meant Life or Death"
+articleSubtitle: "A carpenter, train wrecks, and radium poison"
+articleDocumentTitle: "A Carpenter, Train Wrecks, and Radium Poison: When Watches Meant Life or Death"
 articleDescription: "How watches changed the world: longitude at sea and John Harrison's thirty-year quest, a deadly train wreck, the first watch factory, and the Radium Girls."
-# not ready: the page is built, but no other page links to it
-# (docs/article.md, "The pages")
-articleLinked: false
 # the page of Part 2 starts with the watch, whole, as the cover's figure
 # does (docs/article.md, "The pages")
 article:

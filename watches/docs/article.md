@@ -63,8 +63,8 @@ for the whole talk was too long, and each page loads only what its figures need
   One or two sentences, in quotes; the spell check reads it. The preview's image
   is the page's first figure's still ("Build the static page", below).
 - **A section with `articleLinked: false`** has its page, but no other page
-  links to it: a part that is not done yet. Parts 2 and 3, now. Remove the key
-  to launch the part.
+  links to it: a part that is not done yet. Part 3, now. Remove the key to
+  launch the part.
 - **Each page links to the next part, and then to every part,** at its end. The
   links load the page anew, so it starts with only its own figures. A page that
   links to no other part has no list of parts.
