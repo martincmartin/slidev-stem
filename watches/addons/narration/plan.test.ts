@@ -364,6 +364,71 @@ test("a playing figure's parts are its captions, not prose", () => {
   ]);
 });
 
+test("[endcaptions] in the last step's part ends the captions: the rest is prose", () => {
+  const tour = (last: RenderedPart): PageBlock[] =>
+    pagePlan([
+      slide({
+        parts: [
+          {
+            clicks: 0,
+            blocks: [
+              { kind: "figure", from: 0, to: 2, play: true, alt: "The tour." },
+              { kind: "prose", text: "stop 0" },
+            ],
+            noFigure: false,
+          },
+          prose(1, "stop 1"),
+          last,
+        ],
+        defaults: [0, 1, 2],
+      }),
+    ]);
+  const page = tour({
+    clicks: 2,
+    blocks: [
+      { kind: "prose", text: "stop 2" },
+      { kind: "endcaptions" },
+      { kind: "prose", text: "after the tour" },
+    ],
+    noFigure: false,
+  });
+  assert.deepEqual(outline(page).slice(1), ["figure 0,1,2", "after the tour"]);
+  assert.deepEqual(figures(page)[0]?.captions, ["stop 0", "stop 1", "stop 2"]);
+  // in a part that is not the last step's, or with no playing figure
+  const early: RenderedPart = {
+    clicks: 1,
+    blocks: [
+      { kind: "prose", text: "stop 1" },
+      { kind: "endcaptions" },
+      { kind: "prose", text: "too soon" },
+    ],
+    noFigure: false,
+  };
+  assert.throws(
+    () =>
+      pagePlan([
+        slide({
+          parts: [
+            {
+              clicks: 0,
+              blocks: [
+                { kind: "figure", from: 0, to: 2, play: true, alt: "Tour." },
+              ],
+              noFigure: false,
+            },
+            early,
+            prose(2, "stop 2"),
+          ],
+        }),
+      ]),
+    /\[endcaptions\] at click 1 of escapement is not in the part of a playing figure's last step/,
+  );
+  assert.throws(
+    () => pagePlan([slide({ parts: [{ ...early, clicks: 0 }] })]),
+    /\[endcaptions\] at click 0/,
+  );
+});
+
 test("a section slide has no default figure", () => {
   const page = pagePlan([slide({ layout: "section", defaults: [0] })]);
   assert.equal(figures(page).length, 0);

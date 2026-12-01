@@ -126,7 +126,9 @@ function slideInputs(slides: readonly DeckSlide[], watch: Watch): SlideInput[] {
         : parseNarration(text).map((part) => ({
             ...part,
             blocks: part.blocks.map((block): RenderedBlock =>
-              block.kind === "figure" || block.kind === "quote"
+              block.kind === "figure" ||
+              block.kind === "quote" ||
+              block.kind === "endcaptions"
                 ? block
                 : { ...block, text: block.markdown },
             ),

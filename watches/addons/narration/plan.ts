@@ -22,7 +22,11 @@
 import type { ArticleHooks } from "./figure.ts";
 import { frontmatterText } from "./frontmatter.ts";
 import { historyOf } from "./history.ts";
-import type { FigureMarker, QuoteBlock } from "./narration.ts";
+import type {
+  EndCaptionsMarker,
+  FigureMarker,
+  QuoteBlock,
+} from "./narration.ts";
 
 /** The frontmatter key for a slide's title in the article, in place of its
  *  title on the screen (../../docs/article.md, "A title for the article"). */
@@ -82,7 +86,8 @@ export type RenderedBlock =
   | { readonly kind: "credit"; readonly text: string }
   | ({ readonly kind: "aside" } & Aside)
   | QuoteBlock
-  | FigureMarker;
+  | FigureMarker
+  | EndCaptionsMarker;
 
 /** What the split into pages reads of a slide: its frontmatter's keys, and
  *  no talk's rules (`SlideInput` has them too). So a page can find its
@@ -314,7 +319,8 @@ export interface PageProse {
 
 /** A slide's blocks as the plan places them, before the asides join their
  *  paragraphs. */
-type PlacedBlock = Exclude<RenderedBlock, FigureMarker> | FigureBlock;
+type PlacedBlock =
+  Exclude<RenderedBlock, FigureMarker | EndCaptionsMarker> | FigureBlock;
 
 /** `placed` with each aside in its paragraph: the one right before it, with
  *  only that paragraph's other asides between them. Throws on an aside that
@@ -397,15 +403,21 @@ function slideBlocks(
             !ranges.some(([from, to]) => clicks >= from && clicks <= to),
         );
   // a playing figure's captions: the text after its marker, and the parts
-  // said in its range after the marker's part
+  // said in its range after the marker's part, each up to an `[endcaptions]`
   const captionOf = new Map<number, string>();
   const captioned = new Set<RenderedPart>();
+  // the parts that may end the captions: each that gives a playing figure's
+  // last step its caption
+  const closers = new Set<RenderedPart>();
+  const isEnd = (block: RenderedBlock): boolean => block.kind === "endcaptions";
   // a blank line between the blocks: in HTML it shows nothing, and in
   // Markdown it keeps two paragraphs apart
-  const captionText = (blocks: readonly RenderedBlock[]): string =>
-    blocks
+  const captionText = (blocks: readonly RenderedBlock[]): string => {
+    const end = blocks.findIndex(isEnd);
+    return (end === -1 ? blocks : blocks.slice(0, end))
       .flatMap((block) => (block.kind === "prose" ? [block.text] : []))
       .join("\n\n");
+  };
   for (const part of parts) {
     const index = part.blocks.findIndex(
       (block) => block.kind === "figure" && block.play,
@@ -421,7 +433,15 @@ function slideBlocks(
         captioned.add(other);
       }
     }
+    const last =
+      parts.find((other) => other !== part && other.clicks === to) ??
+      (from === to ? part : null);
+    if (last) closers.add(last);
   }
+  const misplaced = (part: RenderedPart): Error =>
+    new Error(
+      `narration: [endcaptions] at click ${String(part.clicks)} of ${name} is not in the part of a playing figure's last step`,
+    );
 
   const placed: PlacedBlock[] = [];
   let lastKey = previousKey;
@@ -463,9 +483,18 @@ function slideBlocks(
       pending.shift();
       addFigure([part.clicks], false, null, true);
     }
-    if (captioned.has(part)) continue;
+    const end = part.blocks.findIndex(isEnd);
+    if (end !== -1 && !closers.has(part)) throw misplaced(part);
+    // a caption's part: only its text after `[endcaptions]`, if any, is prose
+    let blocks = part.blocks;
+    if (captioned.has(part)) blocks = end === -1 ? [] : blocks.slice(end + 1);
     let playing = false;
-    for (const block of part.blocks) {
+    for (const block of blocks) {
+      if (block.kind === "endcaptions") {
+        if (!playing) throw misplaced(part);
+        playing = false;
+        continue;
+      }
       if (playing) continue; // the rest of the part is the first caption
       if (block.kind === "figure") {
         const steps =

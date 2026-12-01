@@ -1382,8 +1382,8 @@ is on that gear's axle, far from the center of the dial.]
 
 [click:3] So we use the same two-step trick we used for the minute hand. This
 time, the _minute wheel_ runs three times slower going out from the center
-wheel. (Confusingly, it doesn't hold the minute hand.) The hour wheel runs four
-times slower than that coming back, and 3 times 4 is 12.
+wheel. (Confusingly, it doesn't hold the minute hand.) The _hour wheel_ runs
+four times slower than that coming back, and 3 times 4 is 12.
 
 [figure 5: The motion works, close up: the cannon pinion, the minute wheel and
 its pinion, and the hour wheel. The rest of the watch is dimmed.]
@@ -1410,6 +1410,8 @@ bottom.]
 [click] Also runs backwards
 
 [click:4] Runs clockwise.
+
+That's how a mechanical watch works!
 -->
 
 ---
@@ -1550,18 +1552,18 @@ Slidev reads a range that starts at click 0 as one that starts at click 1. -->
 
 <!-- narration
 
-This tour retraces our steps in reverse, from the hour hand to the hairspring,
-playing by itself like a short film. The time scale in the corner says how much
-faster than real time each segment runs.
+This tour plays on its own, retracing our steps from the hour hand to the
+hairspring. The time scale in the corner shows how fast each segment runs
+compared to real time.
 
 [figure 0-8 play: A tour of the watch's train, from the motion works to the
 balance wheel, one touch at a time.]
 
-The _center wheel_ drives the hour hand through a two-step 12:1 reduction.
+The _center wheel_ drives the hour hand, slowing it down 12 times in two steps.
 
 [click] The wound mainspring drives the barrel.
 
-[click] The barrel drives the _center wheel_ holding the minute hand.
+[click] The _barrel_ drives the center wheel, which holds the minute hand.
 
 [click] The center wheel drives the _third wheel_.
 
@@ -1570,19 +1572,25 @@ The _center wheel_ drives the hour hand through a two-step 12:1 reduction.
 [click] The fourth wheel drives the _escape wheel_.
 
 [click] The escape wheel wants to turn, but the _pallet fork_ stops it. Once a
-second, a tooth escapes, and the next one lands on a pallet stone, creating the
-ticking sound.
+second, a tooth escapes, and another lands on a pallet stone, making the ticking
+sound.
 
-[click] The pallet fork moves when the _impulse jewel_ hits it.
+[click] The pallet fork rocks when the balance wheel's _impulse jewel_ strikes
+it.
 
-[click] The balance wheel and the hairspring swing back and forth, setting the
-rate of the whole watch.
+[click] The _balance wheel_ and _hairspring_ swing back and forth, setting the
+pace for the whole watch.
+
+[endcaptions]
+
+That's a whole watch, stripped down to its essentials. In the real world,
+building accurate watches has repeatedly been a matter of life and death, both
+for the people who relied on them and for the people who built them.
+[Part 2](../2/) picks up with those stories.
 
 -->
 
 <!--
-That's how a mechanical watch works!
-
 Two gears run the hour hand.
 
 [click] Mainspring drives barrel.

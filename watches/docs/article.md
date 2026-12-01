@@ -149,18 +149,19 @@ The speaker's cues, as before.
 -->
 ```
 
-| Marker               | Meaning                                                                                                        |
-| -------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `[click]`            | the next click; `[click:2]` two clicks                                                                         |
-| `[figure]`           | a figure of the part's click goes here; it replaces the part's default figure, or adds one                     |
-| `[figure: alt text]` | the same, with alt text for the figure                                                                         |
-| `[figure 3]`         | a figure of click 3, here; it replaces the default figure of click 3                                           |
-| `[figure 2-3]`       | one figure with steps, from click 2 to click 3; it replaces the defaults in its range                          |
-| `[figure 0-8 play]`  | a figure that plays its steps by itself; the text after it, and the parts said at its clicks, are its captions |
-| `[nofigure]`         | no figure for the part's click, even by default                                                                |
-| `> [!aside] Title`   | a quote block that starts so is an aside, for the paragraph before it; put the `IF ASKED` material here        |
-| `> [!credit]`        | a quote block that starts so is a photo's credit: small, under the figure before it                            |
-| `> [!quote classes]` | a quote block that starts so is a pull quote, a line for each line; the classes are the talk's, and optional   |
+| Marker               | Meaning                                                                                                                                                                                                                          |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `[click]`            | the next click; `[click:2]` two clicks                                                                                                                                                                                           |
+| `[figure]`           | a figure of the part's click goes here; it replaces the part's default figure, or adds one                                                                                                                                       |
+| `[figure: alt text]` | the same, with alt text for the figure                                                                                                                                                                                           |
+| `[figure 3]`         | a figure of click 3, here; it replaces the default figure of click 3                                                                                                                                                             |
+| `[figure 2-3]`       | one figure with steps, from click 2 to click 3; it replaces the defaults in its range                                                                                                                                            |
+| `[figure 0-8 play]`  | a figure that plays its steps by itself; the text after it, and the parts said at its clicks, are its captions                                                                                                                   |
+| `[endcaptions]`      | in the part of a playing figure's last step: the captions end there, and the text after it is prose, after the figure. Not an oversight: a `[click]` past the slide's last click would claim a click that the talk does not have |
+| `[nofigure]`         | no figure for the part's click, even by default                                                                                                                                                                                  |
+| `> [!aside] Title`   | a quote block that starts so is an aside, for the paragraph before it; put the `IF ASKED` material here                                                                                                                          |
+| `> [!credit]`        | a quote block that starts so is a photo's credit: small, under the figure before it                                                                                                                                              |
+| `> [!quote classes]` | a quote block that starts so is a pull quote, a line for each line; the classes are the talk's, and optional                                                                                                                     |
 
 **Every figure has alt text.** A screen reader gets only that, and so does a
 chatbot that reads the article as text. It says what the picture shows that the

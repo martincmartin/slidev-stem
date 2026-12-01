@@ -45,6 +45,7 @@ test("the narration shows, but not its markers; a figure's alt text shows", () =
     "<!-- narration",
     "Start here.",
     "[nofigure]",
+    "[endcaptions]",
     "",
     "[click:2] Then this.",
     "",

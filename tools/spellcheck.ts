@@ -150,7 +150,11 @@ export function visibleText(
       }
       blank(from, from + (narration?.[0].length ?? "<!--".length));
       blank(to - "-->".length, to);
-      blankMatches(from, to, /\[click(?::\d+)?\]|\[nofigure\]|\[!aside\]/g);
+      blankMatches(
+        from,
+        to,
+        /\[click(?::\d+)?\]|\[nofigure\]|\[endcaptions\]|\[!aside\]/g,
+      );
       // a figure's marker, but not its alt text
       blankMatches(from, to, /\[figure[^\]:]*(?::\s*([^\]]*?))?\s*\]/g);
     }

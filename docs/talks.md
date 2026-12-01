@@ -557,9 +557,9 @@ The same holds for a change to the prose of a slide's narration or speaker
 notes: words inside the comment, which no slide shows. Quick mode builds the
 deck, runs the tests that read the narration, and checks the spelling. A changed
 line that is not prose needs a full run: a marker (`[click]`, `[figure …]`,
-`[nofigure]`), the first line of a `> [!aside]`, `> [!quote]` or `> [!credit]`
-block, or HTML. A mistake there shows only in a browser: the article's figures
-and controls. Check the diff, not your memory of it.
+`[nofigure]`, `[endcaptions]`), the first line of a `> [!aside]`, `> [!quote]`
+or `> [!credit]` block, or HTML. A mistake there shows only in a browser: the
+article's figures and controls. Check the diff, not your memory of it.
 
 Full validation runs every check and exits non-zero if any check fails:
 

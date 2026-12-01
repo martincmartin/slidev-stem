@@ -68,6 +68,15 @@ test("a figure can show a range of clicks, and play them", () => {
   ]);
 });
 
+test("[endcaptions] stays in its place, as a marker", () => {
+  const [part] = parseNarration("Last stop. [endcaptions]\n\nAfter the tour.");
+  assert.deepEqual(part?.blocks, [
+    { kind: "prose", markdown: "Last stop." },
+    { kind: "endcaptions" },
+    { kind: "prose", markdown: "After the tour." },
+  ]);
+});
+
 test("a range that runs backward is an error", () => {
   assert.throws(() => parseNarration("[figure 3-2]"), /runs backward/);
 });

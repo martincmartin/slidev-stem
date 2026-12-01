@@ -33,6 +33,7 @@ function rendered(part: NarrationPart): RenderedPart {
             lines: block.lines.map((line) => MARKDOWN.renderInline(line)),
           };
         case "figure":
+        case "endcaptions":
           return block;
       }
     }),

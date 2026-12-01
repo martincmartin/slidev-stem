@@ -10,6 +10,9 @@
 //   [figure 2-3]        one figure with steps, from click 2 to click 3
 //   [figure 0-8 play]   a figure that plays its steps by itself; the parts of
 //                       those clicks are its captions, not prose
+//   [endcaptions]       in the part of a playing figure's last step: the
+//                       captions end, and the text after it is prose, after
+//                       the figure
 //   [nofigure]          the part's click has no figure, even by default
 // A quote block whose first line is `> [!aside] Title` is an aside. One whose
 // first line is `> [!quote]` is a pull quote: each line after it is a line of
@@ -39,6 +42,12 @@ export interface FigureMarker {
   readonly alt: string | null;
 }
 
+/** `[endcaptions]`: a playing figure's captions end here, and the text
+ *  after it is prose. */
+export interface EndCaptionsMarker {
+  readonly kind: "endcaptions";
+}
+
 export interface ProseBlock {
   readonly kind: "prose";
   readonly markdown: string;
@@ -66,7 +75,12 @@ export interface QuoteBlock {
 }
 
 export type NarrationBlock =
-  ProseBlock | AsideBlock | QuoteBlock | CreditBlock | FigureMarker;
+  | ProseBlock
+  | AsideBlock
+  | QuoteBlock
+  | CreditBlock
+  | FigureMarker
+  | EndCaptionsMarker;
 
 export interface NarrationPart {
   /** The click from which the part is said. */
@@ -79,7 +93,7 @@ export interface NarrationPart {
 const NARRATION = /<!--\s*narration\s*\n([\s\S]*?)-->/;
 const CLICK = /\[click(?::(\d+))?\]/gi;
 const FIGURE =
-  /\[figure(?:\s+(\d+)(?:-(\d+))?)?(?:\s+(play))?(?::\s*([^\]]*?))?\s*\]|\[nofigure\]/g;
+  /\[figure(?:\s+(\d+)(?:-(\d+))?)?(?:\s+(play))?(?::\s*([^\]]*?))?\s*\]|\[nofigure\]|\[endcaptions\]/g;
 const ASIDE = /^>\s*\[!aside\]\s*(.*)$/i;
 const QUOTE = /^>\s*\[!quote((?:\s+[\w-]+)*)\]\s*$/i;
 const CREDIT = /^>\s*\[!credit\]\s*$/i;
@@ -171,8 +185,8 @@ function clickNumber(text: string | undefined): number | null {
   return text === undefined ? null : Number(text);
 }
 
-/** One part's blocks and its `[nofigure]`. Throws on a figure whose range
- *  runs backward. */
+/** One part's blocks (with its markers) and its `[nofigure]`. Throws on a
+ *  figure whose range runs backward. */
 function partOf(clicks: number, text: string): NarrationPart {
   const blocks: NarrationBlock[] = [];
   let noFigure = false;
@@ -182,6 +196,10 @@ function partOf(clicks: number, text: string): NarrationPart {
     start = match.index + match[0].length;
     if (match[0] === "[nofigure]") {
       noFigure = true;
+      continue;
+    }
+    if (match[0] === "[endcaptions]") {
+      blocks.push({ kind: "endcaptions" });
       continue;
     }
     const from = clickNumber(match[1]);
