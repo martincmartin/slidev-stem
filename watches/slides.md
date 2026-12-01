@@ -1367,27 +1367,36 @@ recap, as on the Gear Train slide. -->
 
 <!-- narration
 
-The hour hand must turn twice a day. That's once every twelve hours. Unlike a
-60:1 reduction, a single 12:1 gear pair is doable.
+The hour hand must turn once every 12 hours, so it needs to run 12 times slower
+than the minute hand. Unlike the minute hand's 60 times, 12 times is small
+enough for a single pair of gears.
 
 [nofigure]
 
-[click] But the big gear's axle sits off center, so the hour hand would too! And
-it would run backward (counterclockwise) because two meshing gears turn in
-opposite directions.
+[click] But if we did that, the big gear's axle would be off center, so the hour
+hand would be too! And it would run backward (counterclockwise) because two
+meshing gears turn in opposite directions.
 
 [figure 2: The movement, with a 12:1 gear beside the center wheel. The hour hand
 is on that gear's axle, far from the center of the dial.]
 
 [click:3] So we use the same two-step trick we used for the minute hand. This
-time, 3:1 going out and 4:1 coming back. 3:1 × 4:1 = 12:1.
+time, the _minute wheel_ runs three times slower going out from the center
+wheel. (Confusingly, it doesn't hold the minute hand.) The hour wheel runs four
+times slower than that coming back, and 3 times 4 is 12.
 
 [figure 5: The motion works, close up: the cannon pinion, the minute wheel and
 its pinion, and the hour wheel. The rest of the watch is dimmed.]
 
 [click] The hour hand goes on the hour wheel's hollow tube (called a _pipe_).
-The pipe slips _over_ the minute hand's axle, so both hands share the center of
-the dial. The hour hand turns clockwise, twice a day.
+The pipe slips loosely _over_ the minute hand's axle, so both hands share the
+center of the dial while turning at different speeds. The hour hand turns
+clockwise, twice a day.
+
+And that's how a mechanical watch works! Everything we've built is in the figure
+below, with all three hands driven by one wound mainspring and paced by one tiny
+hairspring. Remember, you can drag the figure to look at it from the side. On a
+phone, drag sideways.
 
 [figure 6: The finished movement. The hour hand and the minute hand share the
 center of the dial; the hour hand is the shorter one. The barrel is at the
@@ -1540,8 +1549,6 @@ Slidev reads a range that starts at click 0 as one that starts at click 1. -->
 </style>
 
 <!-- narration
-
-And that's how a mechanical watch works!
 
 This tour retraces our steps in reverse, from the hour hand to the hairspring,
 playing by itself like a short film. The time scale in the corner says how much
