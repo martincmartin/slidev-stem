@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The time scale: the words "time scale", and under them the time-lapse's
 // speed-up (`watchLapse`, and see watch/lapse.ts), as "1440×", in the slide's
-// lower right corner: docs/watch.md, "The Recap slide". The slide says whether
+// lower right corner: docs/watch.md, "The Whole Watch slide". The slide says whether
 // it shows, at each click (`watchTimeScale`); `shown` is then the click's
 // speed-up, or `undefined` if it does not.
 //

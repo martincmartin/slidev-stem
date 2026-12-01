@@ -1,8 +1,8 @@
-// The Recap slide's stops: where the camera looks at each one, made from the
+// The Whole Watch slide's stops: where the camera looks at each one, made from the
 // design, so that a stop follows its touch if the design moves it. Each view
 // puts its point at the middle of the slide, at the zoom that the user chose
 // in the explorer; the slide's frontmatter gives the tilt and the turn
-// (docs/watch.md, "The Recap slide"; tasks/2026-10-12-victory-lap/PLAN.md).
+// (docs/watch.md, "The Whole Watch slide"; tasks/2026-10-12-victory-lap/PLAN.md).
 
 import type { Point2 } from "../webgl/mesh.ts";
 import type { View } from "../webgl/scene.ts";
@@ -17,7 +17,7 @@ export interface Layer {
 
 /** The heights of the parts that the stops look at: each touch is at the
  *  middle of its wheel's body, where the wheel's teeth meet the pinion. */
-export interface RecapLayers {
+export interface WholeWatchLayers {
   /** A wheel of the train's body. */
   readonly wheel: (wheel: Wheel) => Layer;
   readonly hourWheel: Layer;
@@ -26,7 +26,7 @@ export interface RecapLayers {
 
 /** Slide px a world unit, at each stop: the user's choices in the explorer
  *  and in the deck (2026-10-12). */
-const RECAP_ZOOM = {
+const WHOLE_WATCH_ZOOM = {
   motionWorks: 8,
   barrel: 3.5,
   barrelTouch: 15,
@@ -47,8 +47,11 @@ function middle(layer: Layer): number {
   return (layer.bottom + layer.top) / 2;
 }
 
-/** The Recap slide's views, in the order of its stops. */
-export function recapViews(design: Design, layers: RecapLayers): View[] {
+/** The Whole Watch slide's views, in the order of its stops. */
+export function wholeWatchViews(
+  design: Design,
+  layers: WholeWatchLayers,
+): View[] {
   const { barrel, centre, third, fourth, escape } = design.train;
   const { hour, minute } = design.motionWorks;
   const { balance, fork } = design;
@@ -76,52 +79,56 @@ export function recapViews(design: Design, layers: RecapLayers): View[] {
   };
   return [
     view(
-      "recap motion works",
+      "whole watch motion works",
       [
         touch(hour.arbor, hour.pitchRadius, minute.arbor),
         middle(layers.hourWheel),
       ],
-      RECAP_ZOOM.motionWorks,
+      WHOLE_WATCH_ZOOM.motionWorks,
     ),
     view(
-      "recap barrel",
+      "whole watch barrel",
       [barrel.arbor, middle(layers.wheel(barrel))],
-      RECAP_ZOOM.barrel,
+      WHOLE_WATCH_ZOOM.barrel,
     ),
     view(
-      "recap barrel touch",
+      "whole watch barrel touch",
       wheelTouch(barrel, centre),
-      RECAP_ZOOM.barrelTouch,
+      WHOLE_WATCH_ZOOM.barrelTouch,
     ),
     view(
-      "recap centre touch",
+      "whole watch centre touch",
       wheelTouch(centre, third),
-      RECAP_ZOOM.centreTouch,
+      WHOLE_WATCH_ZOOM.centreTouch,
     ),
-    view("recap third touch", wheelTouch(third, fourth), RECAP_ZOOM.thirdTouch),
     view(
-      "recap fourth touch",
+      "whole watch third touch",
+      wheelTouch(third, fourth),
+      WHOLE_WATCH_ZOOM.thirdTouch,
+    ),
+    view(
+      "whole watch fourth touch",
       wheelTouch(fourth, escape),
-      RECAP_ZOOM.fourthTouch,
+      WHOLE_WATCH_ZOOM.fourthTouch,
     ),
     // the pallet's stones reach the escape wheel's teeth on the line from
     // its arbor to the fork's pivot
     view(
-      "recap pallet",
+      "whole watch pallet",
       [
         touch(escape.arbor, escape.pitchRadius, fork.pivot),
         middle(layers.wheel(escape)),
       ],
-      RECAP_ZOOM.pallet,
+      WHOLE_WATCH_ZOOM.pallet,
     ),
     // the jewel in the fork's notch, with the balance at rest
     view(
-      "recap jewel",
+      "whole watch jewel",
       [
         polar(balance.impulsePinRadius, balance.pinDirection, balance.arbor),
         middle(layers.jewel),
       ],
-      RECAP_ZOOM.jewel,
+      WHOLE_WATCH_ZOOM.jewel,
     ),
   ];
 }

@@ -50,7 +50,7 @@
 //   artDim: pieces drawn dimmed (WATCH_DIM), to keep the eye on the
 //     others; false (default): none
 //   artHide: pieces that `art` shows but that do not show here, nor
-//     count in a fitted view (the Recap slide's hands: `art: [all, ...]`
+//     count in a fitted view (the Whole Watch slide's hands: `art: [all, ...]`
 //     with no other way to leave a piece out); false (default): none
 //   globeLeg: on a story map's view, the last leg of its voyage that
 //     shows, with the ship at its end; false (default): none

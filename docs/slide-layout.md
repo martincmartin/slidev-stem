@@ -82,8 +82,8 @@ needs something else:
   Gears slide, callouts stand next to their gears, above the rule, and leave
   before the last click. The callouts and the text are one stack, and the stack
   is centred.
-- **The picture is the whole slide:** on the Recap slide, the only text is a
-  caption and a time scale.
+- **The picture is the whole slide:** on the Whole Watch slide, the only text is
+  a caption and a time scale.
 - **The title would cover something that matters in the picture:** on the Radium
   Girls slide, a bleed puts the title across Grace Fryer's head. So her portrait
   stands inside the slide, with a margin.

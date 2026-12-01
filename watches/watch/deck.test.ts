@@ -313,22 +313,22 @@ test("each step back moves the camera as the step forward does, reversed", () =>
   assert.ok(compared > 0, "no step moves the watch");
 });
 
-test("only Recap flashes after the camera finishes, at every stop", () => {
+test("only the Whole Watch slide flashes after the camera finishes, at every stop", () => {
   for (const { title, frontmatter } of slides) {
     for (let click = 0; click <= Number(frontmatter["clicks"] ?? 0); click++) {
       const state = watchState(frontmatter, click);
       if (!state) continue;
-      assert.equal(state.flashAfterMove, title === "Recap");
+      assert.equal(state.flashAfterMove, title === "The Whole Watch");
     }
   }
 });
 
-test("the step from the Recap slide to the cover's picture moves in order both ways", () => {
-  const index = slides.findIndex(({ title }) => title === "Recap");
-  const recap = slides[index]?.frontmatter;
+test("the step from the Whole Watch slide to the cover's picture moves in order both ways", () => {
+  const index = slides.findIndex(({ title }) => title === "The Whole Watch");
+  const wholeWatch = slides[index]?.frontmatter;
   const section = slides[index + 1];
-  assert.ok(recap && section?.title === "Changed The World");
-  const hairspring = watchState(recap, Number(recap["clicks"]));
+  assert.ok(wholeWatch && section?.title === "Changed The World");
+  const hairspring = watchState(wholeWatch, Number(wholeWatch["clicks"]));
   const cover = watchState(section.frontmatter, 0);
   assert.ok(hairspring && cover);
   assert.equal(stepMove(hairspring, cover, "forward"), "ordered");
@@ -373,16 +373,17 @@ function aroundMove(
   };
 }
 
-test("the Recap slide hides the hour hand from the centre wheel's stop and the minute hand from the third wheel's; the cover's picture brings both back", () => {
-  const index = slides.findIndex(({ title }) => title === "Recap");
-  const recap = slides[index]?.frontmatter;
+test("the Whole Watch slide hides the hour hand from the centre wheel's stop and the minute hand from the third wheel's; the cover's picture brings both back", () => {
+  const index = slides.findIndex(({ title }) => title === "The Whole Watch");
+  const wholeWatch = slides[index]?.frontmatter;
   const section = slides[index + 1]?.frontmatter;
-  assert.ok(recap && section);
+  assert.ok(wholeWatch && section);
   const hourHand = pieceNamed("hour hand");
   const minuteHand = pieceNamed("minute hand");
-  const clicks = Number(recap["clicks"]);
+  const clicks = Number(wholeWatch["clicks"]);
   const at = (click: number) =>
-    watchState(recap, click) ?? assert.fail(`Recap @${String(click)}`);
+    watchState(wholeWatch, click) ??
+    assert.fail(`Whole Watch @${String(click)}`);
   for (let click = 0; click <= clicks; click++) {
     assert.equal(
       shows(at(click), hourHand),

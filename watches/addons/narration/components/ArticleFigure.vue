@@ -6,7 +6,7 @@
 //
 // A figure with steps has a control for each step; the talk's layers move
 // from step to step as the talk does (a step animates). A playing figure (the
-// Recap slide's tour) steps by itself while it is on the screen: each step
+// Whole Watch slide's tour) steps by itself while it is on the screen: each step
 // waits for the change at the click to end (`busyUntil`), then for
 // DWELL_MS, and after the last step it starts again. Its caption is the
 // narration of its step.

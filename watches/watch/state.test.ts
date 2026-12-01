@@ -719,7 +719,7 @@ test("a named view with angles gives them to a slide that sets none", () => {
 test("watchLapse, artMove, and all in a list of pieces", () => {
   const frontmatter = {
     art: ["all", "hour wheel"],
-    artView: "recap motion works",
+    artView: "whole watch motion works",
     watchLapse: 1440,
     artMove: "together",
     artClicks: { 1: { watchLapse: 2 } },

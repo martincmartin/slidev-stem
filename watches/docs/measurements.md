@@ -91,9 +91,9 @@ requests blocked.
   px.
 - The full-watch views on Mainspring and Hour Hand increase their zoom by 0.12%.
   Projected mesh bounds change by at most 2.10 CSS px.
-- In the Recap's pallet close-up, the pallet moves down by 7.07 CSS px. The
-  jewel view's pivot follows the oscillator. The final hairspring view retains
-  the oscillator's screen position.
+- In the Whole Watch slide's pallet close-up, the pallet moves down by 7.07 CSS
+  px. The jewel view's pivot follows the oscillator. The final hairspring view
+  retains the oscillator's screen position.
 
 ## Balance rim motion
 

@@ -144,7 +144,7 @@ these additions.
   The turn is clockwise on the slide: at 90°, the world's +x is at the bottom,
   nearest the camera when it tilts. So the model's z axis stays up on the
   screen, as when you look at a watch on a table from one side. The turn came
-  for the recap, which looks at the train from several sides
+  for the Whole Watch slide, which looks at the train from several sides
   ([`watches/tasks/2026-10-12-victory-lap/`](../watches/tasks/2026-10-12-victory-lap/PLAN.md)).
   **A reader's turn** of an article's figure is a third rotation, after the
   tilt, in the view's own axes (`Orbit` in `webgl/orbit.ts`, the pose's
@@ -262,10 +262,10 @@ these additions.
   angles; otherwise the reverse), and D becomes B. The order of the move and the
   angles is a choice of look, not a limit: a state with `StageState.move`
   `together` moves, zooms, tilts and turns the camera at the same time
-  (`mixCamera`; the watch talk's Recap slide). That mix takes the scale evenly
-  in its logarithm, and moves the pivot so that it crosses the screen at an even
-  speed. A state with `move` `fly`, between two views of one ball about one
-  pivot (`View.ball`, a globe), flies the camera over the ball
+  (`mixCamera`; the watch talk's Whole Watch slide). That mix takes the scale
+  evenly in its logarithm, and moves the pivot so that it crosses the screen at
+  an even speed. A state with `move` `fly`, between two views of one ball about
+  one pivot (`View.ball`, a globe), flies the camera over the ball
   (`webgl/flight.ts`): as in van Wijk and Nuij (2003), with $\rho = \sqrt{2}$,
   it zooms out as far as the pan needs, pans along the great circle between the
   two views' directions, and zooms in. It is not eased: it is paced by what the
@@ -304,11 +304,11 @@ these additions.
   on the screen, the flash plays first, and the change starts as soon as it
   ends; if they fade in, it plays when they are in. With
   `StageState.flashAfterMove`, it waits for the camera and fades to finish. The
-  watch talk uses this option only on Recap. It flashes only in a transition
-  that changes a channel, not in a state shown at once. A key press during the
-  flash does not start it again. `Stage.show` (from `Timeline.show`) returns the
-  seconds until the flash ends. The caller passes a flash only on the step
-  forward into the slide or the click that names it
+  watch talk uses this option only on the Whole Watch slide. It flashes only in
+  a transition that changes a channel, not in a state shown at once. A key press
+  during the flash does not start it again. `Stage.show` (from `Timeline.show`)
+  returns the seconds until the flash ends. The caller passes a flash only on
+  the step forward into the slide or the click that names it
   ([navigation.md](navigation.md)); the timeline itself never asks which way the
   viewer went. `viewEndAt` says when the camera's move ends, for text that waits
   for it.

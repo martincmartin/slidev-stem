@@ -58,7 +58,7 @@
 // jump, as a step is.
 //
 // THE SPEED-UP. A figure with `speedUp` has a button that runs the whole
-// mechanism at that speed-up, in step, as the Recap slide's stops do
+// mechanism at that speed-up, in step, as the Whole Watch slide's stops do
 // (`watchLapse`, watch/lapse.ts), for a part too slow to see move: the
 // centre wheel, the hour hand. It eases up and back down; it starts at real
 // speed, and goes back to it at a click with no speed-up.

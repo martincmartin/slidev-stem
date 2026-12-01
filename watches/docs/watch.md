@@ -18,7 +18,7 @@ and the dark slide that shows it),
 [`2026-10-13-hand-periods`](../tasks/2026-10-13-hand-periods/PLAN.md) (the Ticks
 and Turns slide, now removed: how often each hand turns),
 [`2026-10-13-recap-hands`](../tasks/2026-10-13-recap-hands/PLAN.md) (the hands
-hidden from the Recap slide's slow stops),
+hidden from the Whole Watch slide's slow stops),
 [`2026-10-13-arbor-seams`](../tasks/2026-10-13-arbor-seams/PLAN.md) (a line
 where an arbor comes up through a face),
 [`2026-10-09-motion-works`](../tasks/2026-10-09-motion-works/PLAN.md) (the
@@ -90,7 +90,7 @@ outline and its callout), and
 | `watch/mainspring.ts`                                       | the Mainspring slide's story: the key, the spring's wind and the time-lapse, at each moment                                                                                                                                                                                                                         |
 | `watch/deck.ts`, `deck.test.ts`                             | slides.md as Slidev reads it, for the tests; the check that every slide's pieces and view exist                                                                                                                                                                                                                     |
 | `watch/explorer/`                                           | the [explorer](#the-explorer): a page to choose a view and its angles, with a camera that you move, and the deck's poses and speed-ups (`deck-poses.ts`); `pnpm explore` serves it                                                                                                                                  |
-| `watch/recap.ts`, `watch/lapse.ts`                          | the Recap slide's views, made from the touches; the time-lapse's clock at a speed-up ([The Recap slide](#the-recap-slide))                                                                                                                                                                                          |
+| `watch/whole-watch.ts`, `watch/lapse.ts`                    | the Whole Watch slide's views, made from the touches; the time-lapse's clock at a speed-up ([The Whole Watch slide](#the-whole-watch-slide))                                                                                                                                                                        |
 | `watch/at-rest.ts`                                          | the meshes in the world at rest, and a face's heights over an outline, for the tests that check where parts are against each other                                                                                                                                                                                  |
 | `global-bottom.vue`, `slide-bottom.vue`                     | the live canvas and the live diving board, and the kind of each move; the still and the posed board on each printed page                                                                                                                                                                                            |
 | `components/FigureLayer.vue`, `webgl/shared.ts`, `atlas.ts` | in a figure of the article, the layer: the watch at the figure's click, drawn by the one renderer that the page's figures share, each at its place on a sheet ([article.md](article.md))                                                                                                                            |
@@ -99,7 +99,7 @@ outline and its callout), and
 | `watch/navigation.ts`, `slide-state.ts`                     | a step forward, a step back or a jump; `window.slideState()` for `tools/navcheck.ts` ([`navigation.md`](../../docs/navigation.md))                                                                                                                                                                                  |
 | `watch/callouts.ts`, `components/WatchCallout.vue`          | where the slides' leaders end, on the slide (`escapementMarks`, `gearsMarks`, `gearTrainMarks`); a callout: a label, and a leader from one of its words                                                                                                                                                             |
 | `components/TickTock.vue`                                   | the words "tick" and "tock" each time a tooth lands on a pallet stone, in the watch's layer; where they start (`stoneStrikes` in `watch/callouts.ts`)                                                                                                                                                               |
-| `components/TimeScale.vue`                                  | the time scale: the time-lapse's speed-up, live, in the watch's layer, as "1440×" (`watchTimeScale`; [The Recap slide](#the-recap-slide))                                                                                                                                                                           |
+| `components/TimeScale.vue`                                  | the time scale: the time-lapse's speed-up, live, in the watch's layer, as "1440×" (`watchTimeScale`; [The Whole Watch slide](#the-whole-watch-slide))                                                                                                                                                               |
 | `types/`                                                    | small `.d.ts` files, mapped by `tsconfig.json` `paths` to `@slidev/client` and the internals that the article uses. `vue-tsc` would otherwise check Slidev's own source, which fails our strict settings.                                                                                                           |
 
 ## A new layer
@@ -954,9 +954,9 @@ pages show the spring immediately.
   lets the spring down (`barrelSolids` checks the barrel's direction).
 - **The spring is drawn in a group that does not turn** (`mainspring`), from the
   arbor's angle and the wind, at each frame. The arbor, its square and the key
-  turn in their own group (`barrelArbor`). Except on the Recap slide, the spring
-  is at rest and the arbor still: in a running watch the arbor is held, and the
-  barrel turns. On those other slides, its outer end does not follow the
+  turn in their own group (`barrelArbor`). Except on the Whole Watch slide, the
+  spring is at rest and the arbor still: in a running watch the arbor is held,
+  and the barrel turns. On those other slides, its outer end does not follow the
   barrel's ticks: at the mechanism's speed the barrel turns 1° a minute.
 - **The key is an antique clock key**: a pipe over the arbor's square, and an
   upright bow with two round lobes, each with a hole. It is muted, as what acts
@@ -1104,11 +1104,11 @@ The tilt is 20 at every click, so the stack of the motion works shows.
   "12:1 gear ratio" and "Hour hand off centre!" are about the one-step wheel,
   which goes at click 3. They do not agree with the two stages.
 
-## The Recap slide
+## The Whole Watch slide
 
-The Recap slide follows the Hour Hand slide. It is a tour of the train, one
-touch at a time, from the motion works to the balance. Its only text is the time
-scale and a caption for each stop. The next slide, the Changed The World
+The Whole Watch slide follows the Hour Hand slide. It is a tour of the train,
+one touch at a time, from the motion works to the balance. Its only text is the
+time scale and a caption for each stop. The next slide, the Changed The World
 section, goes back to the cover's picture. The watch fills the slide, so the
 left 60% rule and the picture band do not apply. The options and the evidence
 are in [`2026-10-12-victory-lap`](../tasks/2026-10-12-victory-lap/PLAN.md).
@@ -1147,12 +1147,12 @@ are in [`2026-10-12-victory-lap`](../tasks/2026-10-12-victory-lap/PLAN.md).
   `second`, the flash's line colour, rather than `secondWash`. The last stop
   flashes the balance wheel, staff, hairspring, collet, stud, roller and impulse
   jewel. The flash timing is in `webgl/timeline.ts`.
-- **A stop's view is made from its touch** (`recapViews` in `watch/recap.ts`):
-  the touch's place comes from the design, at the middle of the height of the
-  wheel whose teeth make it, and it shows at the middle of the slide. So a stop
-  follows its touch when the design changes. The zoom of each stop is in
-  `watch/recap.ts`; the tilt and the turn are in the frontmatter. The user chose
-  them in the [explorer](#the-explorer).
+- **A stop's view is made from its touch** (`wholeWatchViews` in
+  `watch/whole-watch.ts`): the touch's place comes from the design, at the
+  middle of the height of the wheel whose teeth make it, and it shows at the
+  middle of the slide. So a stop follows its touch when the design changes. The
+  zoom of each stop is in `watch/whole-watch.ts`; the tilt and the turn are in
+  the frontmatter. The user chose them in the [explorer](#the-explorer).
 - **The camera moves, zooms, tilts and turns at the same time**
   (`artMove: together`, `mixCamera` in `webgl/timeline.ts`), in 2.5 s. The scale
   changes by the same factor at each step, and the touch crosses the screen at
@@ -1358,7 +1358,7 @@ flattened, and a piece that is there twice shows once. So
 `[*gears, pallet fork]` is the gears and the fork. An anchor holds only within
 one slide's frontmatter. A list can hold `all`: every piece that `art: all`
 shows. So `[all, hour wheel]` is the whole watch and a mark that `all` leaves
-out (the Recap slide).
+out (the Whole Watch slide).
 
 ```yaml
 art: &gears [fourth wheel, fourth arbor, escape pinion, escape arbor]
@@ -1420,9 +1420,10 @@ The named views (`cover`, `hairspring`, `crown`, `centred cover`; `views()` in
 `watch/generate.ts`) are for pictures that must match other art: the cover's
 title, the cover in the article's first figure (`centred cover`), and the diving
 board, whose numbers are copied from the hairspring view
-(`art/diving_board.py`). The Recap slide's views (`recap motion works`,
-`recap barrel`, and the rest: `recapViews` in `watch/recap.ts`) each frame one
-touch ([The Recap slide](#the-recap-slide)). Only a named view can turn
+(`art/diving_board.py`). The Whole Watch slide's views
+(`whole watch motion works`, `whole watch barrel`, and the rest:
+`wholeWatchViews` in `watch/whole-watch.ts`) each frame one touch
+([The Whole Watch slide](#the-whole-watch-slide)). Only a named view can turn
 (`artTurn`).
 
 ### The one rule
@@ -1436,10 +1437,11 @@ pieces on the screen while the camera moves:
 2. The camera moves (1.8 s) and changes its angles, its tilt and its turn at the
    same time (1.5 s): zooming in, it moves and then changes its angles;
    otherwise the reverse. With `artMove: together`, it does all at the same time
-   (2.5 s; the Recap slide). The later click of the step says which, in either
-   direction (`stepMove`), so a step back is the step forward, reversed. If D is
-   empty, nothing is on the screen, so the camera jumps. The order is a choice
-   of look, not a limit ([webgl.md](../../docs/webgl.md), "Motion and slides").
+   (2.5 s; the Whole Watch slide). The later click of the step says which, in
+   either direction (`stepMove`), so a step back is the step forward, reversed.
+   If D is empty, nothing is on the screen, so the camera jumps. The order is a
+   choice of look, not a limit ([webgl.md](../../docs/webgl.md), "Motion and
+   slides").
 3. D becomes B, as in 1. Of the pieces that fade in, those that the click names
    in `artLater` fade in after the others.
 
@@ -1460,12 +1462,12 @@ D is the pieces that A and B both show (the default), all the pieces of either
 screen), or none (`artMoveWith: none`: the Gears slide). `artMoveAlso` adds
 pieces of either slide to D: on the step forward they come before the camera
 moves, and on the step back they go after it (the hands, on the step from the
-Recap slide to the cover's picture). `artMoveWith` and `artMoveAlso` are on the
-later of two slides and apply to the step between them in either direction.
-Without a camera move, A becomes B directly. So the Balance Wheel slide's
-balance fades in alone; on the way to the Escapement slide, the camera zooms out
-with the Balance Wheel slide's picture, and then the escapement fades in; going
-back runs it in reverse.
+Whole Watch slide to the cover's picture). `artMoveWith` and `artMoveAlso` are
+on the later of two slides and apply to the step between them in either
+direction. Without a camera move, A becomes B directly. So the Balance Wheel
+slide's balance fades in alone; on the way to the Escapement slide, the camera
+zooms out with the Balance Wheel slide's picture, and then the escapement fades
+in; going back runs it in reverse.
 
 A fade fades its pieces as one picture over the pieces that stay (`Frame.fade`
 in `webgl/scene.ts`). A change during a fade (a fast click) first finishes it:
@@ -1476,9 +1478,9 @@ not cut a fade short: `webgl/timeline.test.ts` tests this.
 **Flashing and zooming must not happen together: the combined motion is too
 visually busy and confusing.** A flash of pieces that are on the screen plays
 first, and the change starts when it ends (the Hairspring slide). With
-`artFlashAfterMove: true`, it plays after the camera and fades finish (the Recap
-slide). A flash of pieces that fade in plays when they are in (the Balance Wheel
-slide). `webgl/timeline.ts` holds the flash count and all durations.
+`artFlashAfterMove: true`, it plays after the camera and fades finish (the Whole
+Watch slide). A flash of pieces that fade in plays when they are in (the Balance
+Wheel slide). `webgl/timeline.ts` holds the flash count and all durations.
 
 ### The free spin
 
@@ -1559,17 +1561,17 @@ the watch model's own (its motion). Any other key that starts with `art` or
 | `watchMainspring: wound`                                  | the Mainspring slide's stage: `free`, `wound`, `released`, `barrel` or `run down` ([The Mainspring slide](#the-mainspring-slide)); it says when the watch runs, so not with `watchAtRest`                                                                                                                                                       |
 | `watchUnwind: true`                                       | Unwind the spring with the barrel. Start wound on entry or a jump. At zero wind, keep the mechanism moving. Default false; incompatible with the story, a free spin or a rest.                                                                                                                                                                  |
 | `watchWind: true`                                         | Wind the running spring instantly at the declared click, before the camera moves. Requires `watchUnwind: true`. This setting does not carry to later clicks.                                                                                                                                                                                    |
-| `watchLapse: 1440`                                        | the time-lapse's speed-up, 1 (default) or more; a change eases while the camera moves ([The Recap slide](#the-recap-slide)). Not with `watchSpin`, `watchMainspring` or `watchAtRest: true`                                                                                                                                                     |
+| `watchLapse: 1440`                                        | the time-lapse's speed-up, 1 (default) or more; a change eases while the camera moves ([The Whole Watch slide](#the-whole-watch-slide)). Not with `watchSpin`, `watchMainspring` or `watchAtRest: true`                                                                                                                                         |
 | `artDim: [barrel]`                                        | the pieces drawn dimmed, as at opacity 0.35 over the paper (`WATCH_DIM`), from that click on; `false` (default): none ([Dimmed pieces](#dimmed-pieces))                                                                                                                                                                                         |
-| `artHide: [hour hand]`                                    | pieces that `art` holds but that do not show, nor count in a fitted view, from that click on; `false` (default): none. Each must be in `art` ([The Recap slide](#the-recap-slide))                                                                                                                                                              |
+| `artHide: [hour hand]`                                    | pieces that `art` holds but that do not show, nor count in a fitted view, from that click on; `false` (default): none. Each must be in `art` ([The Whole Watch slide](#the-whole-watch-slide))                                                                                                                                                  |
 | `globeLeg: east`                                          | on a story map's view: the last leg of its voyage that shows, with the ship at its end, from that click on; `false` (default): none ([`globe.md`](globe.md), "The marks")                                                                                                                                                                       |
 | `globeMarks: [scale, wind]`                               | on a story map's view: its marks that show, from that click on; `false` (default): none ([`globe.md`](globe.md), "The marks")                                                                                                                                                                                                                   |
 | `watchTickTock: true`                                     | the words "tick" and "tock" show each time a tooth lands on a pallet stone ([Tick and tock](#tick-and-tock)); `false` (default): they do not                                                                                                                                                                                                    |
 | `watchEscapeHand: true`                                   | the `escape hand` and the `escape ghost` point at 12 when the click shows, and the ghost turns at half the hand's speed ([The hand on the escape wheel](#the-hand-on-the-escape-wheel)); `false` (default): they turn with the escape wheel                                                                                                     |
-| `watchTimeScale: true`                                    | the time scale shows the speed-up, live, in the lower right corner ([The Recap slide](#the-recap-slide)); `false` (default): it does not                                                                                                                                                                                                        |
+| `watchTimeScale: true`                                    | the time scale shows the speed-up, live, in the lower right corner ([The Whole Watch slide](#the-whole-watch-slide)); `false` (default): it does not                                                                                                                                                                                            |
 | `artFlash: [balance wheel]`                               | pieces that flash, on the step forward into the slide (on the slide) or into the block's click (in `artClicks`) only; it does not carry on to later clicks ([`stem/docs/illustrations.md`](../../docs/illustrations.md), "Flash")                                                                                                               |
 | `globeFlash: [crash]`                                     | on a story map's view: of `globeMarks`, the marks that flash, on the step forward into the slide or the block's click only; it does not carry on to later clicks ([`globe.md`](globe.md), "The marks")                                                                                                                                          |
-| `artFlashAfterMove: true`                                 | flash after the camera and fades finish; false (default): use the ordinary flash order. This setting carries to later clicks. The Recap slide uses it.                                                                                                                                                                                          |
+| `artFlashAfterMove: true`                                 | flash after the camera and fades finish; false (default): use the ordinary flash order. This setting carries to later clicks. The Whole Watch slide uses it.                                                                                                                                                                                    |
 | `artMoveWith: all`                                        | on the slide only: what is on the screen while the camera moves, on the step between this slide and the previous one: `common` (default), `all` or `none`                                                                                                                                                                                       |
 | `artMoveAlso: [hour hand]`                                | on the slide only: pieces of either slide that are also on the screen while the camera moves, on the step between this slide and the previous one: they come before the camera moves into this slide, and go after it moves back. Not with `artMoveWith: all`                                                                                   |
 | `artCut: [mainspring stud]`                               | of the pieces that go or come on a step into the slide (on the slide) or into the block's click (in `artClicks`), those that do so at once, with no fade, before the others fade; it does not carry on to later clicks                                                                                                                          |

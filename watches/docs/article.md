@@ -486,19 +486,19 @@ asks for reduced motion, a press is a jump, as a step is. The button is a
 speed, the center wheel's rim moves about 0.17 px a second, and the hour hand's
 about 0.015. The Gear Train slide's figures of the center wheel and the minute
 hand run an hour in 30 s (120×); the Hour Hand slide's run 12 hours in 30 s
-(1440×). That is the Recap slide's rule: the slowest part that the figure is
-about turns once in 30 s. The whole mechanism runs at the speed-up, in step, as
-at the Recap's stops (what moves faster than a frame blurs), and it eases up and
-back down. The figure starts at real speed, so the reader sees the true tick
-first. The button says the speed in words, as the talk's "6 hours in 6 seconds"
-does: "Speed up: an hour in 30 seconds", then "Back to real time"
-(`speedUpWords`). Not the Recap's "120×" in the slide's corner: these figures
-are cropped to the watch, and the corner is outside the crop. The whole-watch
-figures (the cover and its kin) have no speed-up: they are scenery, and a button
-under each would be clutter.
+(1440×). That is the Whole Watch slide's rule: the slowest part that the figure
+is about turns once in 30 s. The whole mechanism runs at the speed-up, in step,
+as at the Whole Watch slide's stops (what moves faster than a frame blurs), and
+it eases up and back down. The figure starts at real speed, so the reader sees
+the true tick first. The button says the speed in words, as the talk's "6 hours
+in 6 seconds" does: "Speed up: an hour in 30 seconds", then "Back to real time"
+(`speedUpWords`). Not the Whole Watch slide's "120×" in the slide's corner:
+these figures are cropped to the watch, and the corner is outside the crop. The
+whole-watch figures (the cover and its kin) have no speed-up: they are scenery,
+and a button under each would be clutter.
 
-**The Recap slide is a playing figure**: a short film, where the animation is
-the point and the words are captions. It steps by itself while it is on the
+**The Whole Watch slide is a playing figure**: a short film, where the animation
+is the point and the words are captions. It steps by itself while it is on the
 screen: each step waits for the change at its click to end, then for 4.5 s
 (`DWELL_MS` in `ArticleFigure.vue`). After the last stop it starts again. The
 flash after each move stays: the reader is watching the figure. A reader who
@@ -532,23 +532,24 @@ stays near the top.
   browser sends a few moves before it starts to scroll. A sideways drag tips the
   watch a little too, by its vertical part.
 - **"Reset view"** shows over the figure's upper right corner once the figure is
-  turned (not the lower right: the Recap's time scale is there). It eases the
-  picture back in 0.6 s (`RESET_MS` in `FigureLayer.vue`), on the page's clock,
-  so also in a paused figure; for a reader who asks for reduced motion, at once.
-  When a step ends the turn (in the Recap), the turn eases back with the
-  camera's move to the step, on its clock and its curve: one motion from the
-  turned picture to the step's view. A drag turns nothing until the picture is
-  back: when the camera arrives. It does not wait for the rest of the step (a
-  fade, a flash), which does not move the view.
+  turned (not the lower right: the Whole Watch slide's time scale is there). It
+  eases the picture back in 0.6 s (`RESET_MS` in `FigureLayer.vue`), on the
+  page's clock, so also in a paused figure; for a reader who asks for reduced
+  motion, at once. When a step ends the turn (on the Whole Watch slide), the
+  turn eases back with the camera's move to the step, on its clock and its
+  curve: one motion from the turned picture to the step's view. A drag turns
+  nothing until the picture is back: when the camera arrives. It does not wait
+  for the rest of the step (a fade, a flash), which does not move the view.
 - **A step keeps the turn**, as do a slider and the Mainspring slide's button.
   They change what the watch does, not where the reader looks from, and the turn
   follows the step's own camera, so a step that moves the camera still moves it.
   A step to a picture that cannot turn ends the turn.
-- **The Recap's playing figure turns too.** A turn holds its tour at the step:
-  the watch runs, but the tour does not go on. A press of a step's button or of
-  "Reset view" ends the turn: the picture eases back with the camera's move to
-  the step, as one motion, a drag turns nothing until the camera arrives, and
-  then the tour goes on, with its dwell after the step's change.
+- **The Whole Watch slide's playing figure turns too.** A turn holds its tour at
+  the step: the watch runs, but the tour does not go on. A press of a step's
+  button or of "Reset view" ends the turn: the picture eases back with the
+  camera's move to the step, as one motion, a drag turns nothing until the
+  camera arrives, and then the tour goes on, with its dwell after the step's
+  change.
 - **The labels fade out while the figure is turned**: their leaders are drawn
   for the step's view, and would point at nothing. So does what the diving board
   draws over the watch. What rides the camera turns with the watch: the drive

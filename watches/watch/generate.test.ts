@@ -74,7 +74,7 @@ test("each wheel is one mesh distance from the pinion it drives", () => {
 
 test("each wheel's tips stay out of the arbor of the pinion that it meshes with", () => {
   // The hour wheel's tips reach 0.013 px into the minute arbor. Up to 0.05 px
-  // does not show: at scale 15 (for example, the Recap slide's closest view)
+  // does not show: at scale 15 (for example, the Whole Watch slide's closest view)
   // it is 0.75 px, inside the arbor's outline, which reaches 1 px out
   const allowed = 0.05;
   const { minute, hour } = design.motionWorks;

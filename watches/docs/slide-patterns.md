@@ -74,11 +74,11 @@ Use `layout: section`, an `eyebrow` frontmatter label, and a Markdown title. The
 theme sets the type and placement in `themes/house/styles/house.css` at the repo
 root. For a section with the cover's picture, use `art: all` and
 `artView: cover`. Mechanical Marvels uses this state, so the watch stays in
-place when the cover text changes. Changed The World uses it too: the Recap
-slide's tour ends there. So does Look Good on Your Wrist (Part 3): the Radium
-Girls slide before it shows no watch, so the watch fades in at the cover's view.
-Each section slide starts a page of the article ([article.md](article.md), "The
-pages").
+place when the cover text changes. Changed The World uses it too: the Whole
+Watch slide's tour ends there. So does Look Good on Your Wrist (Part 3): the
+Radium Girls slide before it shows no watch, so the watch fades in at the
+cover's view. Each section slide starts a page of the article
+([article.md](article.md), "The pages").
 
 ## The history line
 
@@ -183,7 +183,7 @@ reason next to it.
 - **A slide's text at click 0 that reads what the watch shows** has no `v-click`
   to wait with. Give the slide the class `after-watch`: as the slide comes in,
   its text waits for the change and its flash, not only for the camera (the
-  Recap slide's first caption).
+  Whole Watch slide's first caption).
 - **Text that points at the balance at rest, at the click that settles it**,
   waits for the rest: give the `v-click` element the class `after-balance-rest`
   (`style.css`). It fades in when the balance is at rest (`--watch-rest-delay`),
@@ -303,13 +303,13 @@ watch fade in, still, and the key winds the spring, which starts the watch;
 "Unwinding drives barrel" fades in. At click 4, a time-lapse, "6 hours in 6
 seconds", lets the spring down, and the watch stops. Each click that adds text
 dims the text before it ([Text dims](#text-dims)). Going back cuts to the
-earlier click's state: no key unwinds the spring. The Recap slide comes after
-the Hour Hand slide. Its only text is the time scale in the lower right corner
-and a caption at the bottom, so the watch fills the slide, and the rule that the
-focus is on the left does not apply. Each click moves, zooms, tilts and turns
-the camera at the same time to the next touch of the train, at that touch's
-time-lapse speed. The next slide, the Changed The World section, goes back to
-the cover's picture. They are described in [watch.md](watch.md).
+earlier click's state: no key unwinds the spring. The Whole Watch slide comes
+after the Hour Hand slide. Its only text is the time scale in the lower right
+corner and a caption at the bottom, so the watch fills the slide, and the rule
+that the focus is on the left does not apply. Each click moves, zooms, tilts and
+turns the camera at the same time to the next touch of the train, at that
+touch's time-lapse speed. The next slide, the Changed The World section, goes
+back to the cover's picture. They are described in [watch.md](watch.md).
 
 ## Punchlines
 

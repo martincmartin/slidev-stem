@@ -42,7 +42,7 @@ import {
 } from "./model.ts";
 import type { Spring } from "./model.ts";
 import { FLATNESS, Path, circlePath } from "./path.ts";
-import { recapViews } from "./recap.ts";
+import { wholeWatchViews } from "./whole-watch.ts";
 import type { Contour } from "./path.ts";
 import {
   clock,
@@ -2982,7 +2982,7 @@ export function generate(design: Design = DESIGN): Watch {
         middle,
         crownCentreX,
       ),
-      ...recapViews(design, {
+      ...wholeWatchViews(design, {
         wheel: (wheel) => bodyLayer(partOf(wheel)),
         hourWheel: bodyLayer(parts.hourWheel),
         jewel: bodyLayer(parts.jewel),

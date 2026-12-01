@@ -12,7 +12,7 @@ import { modelState, watchState } from "./state.ts";
 const watch = generate();
 const barrel =
   watch.groups.wheels.get(watch.design.train.barrel) ?? assert.fail();
-const recap = await slideFrontmatter("Recap");
+const wholeWatch = await slideFrontmatter("The Whole Watch");
 
 test("the running spring lets down one turn, with a fixed arbor and no key", () => {
   const start = -173;
@@ -24,9 +24,9 @@ test("the running spring lets down one turn, with a fixed arbor and no key", () 
   }
 });
 
-test("Recap winds on entry and at the barrel stop only", () => {
-  for (let click = 0; click <= Number(recap["clicks"]); click++) {
-    const state = watchState(recap, click) ?? assert.fail();
+test("the Whole Watch slide winds on entry and at the barrel stop only", () => {
+  for (let click = 0; click <= Number(wholeWatch["clicks"]); click++) {
+    const state = watchState(wholeWatch, click) ?? assert.fail();
     assert.equal(state.unwind, true);
     assert.equal(state.wind, click <= 1);
     assert.equal(modelState(state).wind, click <= 1);
@@ -68,7 +68,7 @@ function radii(geometry: MeshGeometry): number[] {
   return result;
 }
 
-test("a long Recap pause empties the spring; winding leaves the train moving and later stops keep the wind", () => {
+test("a long pause on the Whole Watch slide empties the spring; winding leaves the train moving and later stops keep the wind", () => {
   const model = new WatchModel(watch, 0);
   const motion = new Motion(watch);
   let drawn: MeshGeometry | undefined;
@@ -79,7 +79,7 @@ test("a long Recap pause empties the spring; winding leaves the train moving and
   } as unknown as Renderer;
   const show = (click: number, now: number, instantly = false): void => {
     model.show(
-      modelState(watchState(recap, click) ?? assert.fail()),
+      modelState(watchState(wholeWatch, click) ?? assert.fail()),
       now,
       instantly,
     );

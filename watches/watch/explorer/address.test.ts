@@ -15,17 +15,17 @@ function pose(title: string, click: number, lapse: number): DeckPose {
 
 const CASE = piece("case");
 const BALANCE = piece("balance wheel");
-const RECAP = pose("Recap", 3, 120);
+const WHOLE_WATCH = pose("The Whole Watch", 3, 120);
 const HOUR_HAND = pose("Hour Hand", 3, 1);
 const CHOICES: AddressChoices = {
   pieces: [CASE, BALANCE],
-  poses: [RECAP, HOUR_HAND],
+  poses: [WHOLE_WATCH, HOUR_HAND],
   speedUps: [1440, 120, 1],
   scaleRange: { least: 0.05, most: 100 },
 };
 const STATE: ExplorerState = {
   camera: { target: [1.5, -2, 0.25], scale: 3.25, tilt: 30, turn: -10 },
-  motion: { kind: "pose", pose: RECAP },
+  motion: { kind: "pose", pose: WHOLE_WATCH },
   dimmedBy: HOUR_HAND,
   guides: false,
   shown: new Set([BALANCE]),
@@ -34,7 +34,7 @@ const STATE: ExplorerState = {
 test("an address decodes to the state that it encodes", () => {
   const address = decodeAddress(`#${encodeAddress(STATE)}`, CHOICES);
   assert.deepEqual(address.camera, STATE.camera);
-  assert.deepEqual(address.motion, { kind: "pose", pose: RECAP });
+  assert.deepEqual(address.motion, { kind: "pose", pose: WHOLE_WATCH });
   assert.equal(address.dimmedBy, HOUR_HAND);
   assert.equal(address.guides, false);
   assert.deepEqual([...(address.shown ?? [])], [BALANCE]);
@@ -58,7 +58,10 @@ test("an empty address holds nothing, and shows the guides", () => {
 });
 
 test("a pose's motion runs at its own speed-up, whatever the address's speed", () => {
-  const address = decodeAddress("speed=1440&pose=Recap+%403", CHOICES);
+  const address = decodeAddress(
+    "speed=1440&pose=The+Whole+Watch+%403",
+    CHOICES,
+  );
   assert.ok(address.motion);
   assert.equal(speedUpOf(address.motion), 120);
 });

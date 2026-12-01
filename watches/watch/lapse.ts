@@ -1,4 +1,4 @@
-// The time-lapse of the Recap slide (`watchLapse`): the whole mechanism runs
+// The time-lapse of the Whole Watch slide (`watchLapse`): the whole mechanism runs
 // at a speed-up, in step, as in the Mainspring slide's time-lapse
 // (docs/watch.md, "The Mainspring slide"). The mechanism's time is ahead of
 // the balance's clock by the time that the speed-up adds, so the balance,

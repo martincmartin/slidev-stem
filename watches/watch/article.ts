@@ -84,8 +84,8 @@ export const ACTION_WORDS: Readonly<Record<ActionKind, { label: string }>> = {
 };
 
 /** s: the time over which a figure's speed-up button says what it does:
- *  "an hour in 30 seconds". The Recap slide's stops run their slowest part
- *  once in 30 s too (docs/watch.md, "The Recap slide"). */
+ *  "an hour in 30 seconds". The Whole Watch slide's stops run their slowest part
+ *  once in 30 s too (docs/watch.md, "The Whole Watch slide"). */
 const SPEED_UP_SECONDS = 30;
 
 /** What a figure's speed-up button says, at `speedUp` (`watchLapse`'s
