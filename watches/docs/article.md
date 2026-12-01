@@ -641,7 +641,7 @@ support".
 | `setup/main.ts`                                                 | makes the page's art before the app mounts, with the globe only where the page shows it ("What a page loads"), and gives the article the talk's rules (`ARTICLE_HOOKS`)                                   |
 | `watch/article.ts`                                              | the talk's rules: default figures, a picture's key and box, the camera's key, marks, the `article` settings, the controls' words                                                                          |
 | `addons/narration/text.ts`                                      | the page plan as Markdown, for the text export                                                                                                                                                            |
-| `watch/article-text.ts`                                         | the text export (`pnpm article:text`) and the word count (`--count`), and the page that the talk's tests check, from `slides.md`                                                                          |
+| `watch/article-text.ts`                                         | the text export (`pnpm article:text`, of a part with `--part`, of a section with `--section`) and its word count (`--count`), and the page that the talk's tests check, from `slides.md`                  |
 | `global-bottom.vue`, `components/FigureLayer.vue`               | in a figure, the layer is the figure's: the watch at the figure's click, the board, "tick" and "tock", the time scale                                                                                     |
 | `webgl/shared.ts`, `watch/instance.ts`                          | one renderer, one WebGL context, for all the figures (`sharedStage`)                                                                                                                                      |
 
@@ -748,7 +748,9 @@ Chromium, Firefox, Firefox with private browsing, and WebKit.
 ```bash
 pnpm article:text > article.md            # the whole article, as one page, in under a second
 pnpm article:text --part 2 > part-2.md    # one page, as the reader gets it
+pnpm article:text --section "hour hand"   # one slide's section, from its heading
 pnpm article:text --count                 # each part's words, and the time to read and to say them
+pnpm article:text --part 2 --count        # the same, for one part; or for one section, with --section
 ```
 
 For a reader that takes text, such as a chatbot asked for feedback on the
@@ -764,25 +766,29 @@ It reads `slides.md` as the tests do, with no build and no browser, and plans
 the page with the page's own code (`slideInput`, `articlePages` and `pagePlan`
 in `addons/narration/plan.ts`), so it has the page's figures. The whole article
 is one page with every part, and the slides for every page once, at their place
-in the talk. A copy of the page is not the same: it has no figures, because alt
-text is not copied, and it loses the headings' levels, the italics and the
-asides' marks. A print of the live page has blank figures (below).
+in the talk. A section (`--section`) is one slide: its heading and what follows
+it, up to the next slide's heading. It finds the slide by its title in the
+article (`articleTitle`) or on the slide, in any case, and fails with the
+article's titles if no slide has it, or more than one. A copy of the page is not
+the same: it has no figures, because alt text is not copied, and it loses the
+headings' levels, the italics and the asides' marks. A print of the live page
+has blank figures (below).
 
-**The word count** (`--count`) gives each part's words and the time to read
-them, without and with the asides: a reader who skips the asides reads the
-first; and the time to say them in the talk. It counts what a reader reads: the
-titles, headings, history lines, prose, pull quotes and a playing figure's
-captions (`pageWords` in `addons/narration/text.ts`). It leaves out the figures'
-alt text, which only a screen reader reads, their controls' words and the photo
-credits. The time is at 238 words a minute (`READING_WORDS_PER_MINUTE`): the
-mean of adults' silent reading of English non-fiction (Brysbaert, 2019). It
-leaves out the time that a reader spends on the figures. The speaking time is an
-estimate of the talk's: the words without the asides, which the talk does not
-say, at 130 to 160 words a minute (`SPEAKING_WORDS_PER_MINUTE`), the usual range
-of a speaker who explains from slides. The narration is close to what the talk
-says, not the same: it has the article's own lines ("Drag the slider"), and the
-talk has pauses for its animations. A rehearsal with a clock gives the real
-time.
+**The word count** (`--count`) gives each part's words, or with `--part` or
+`--section` that one's, and the time to read them, without and with the asides:
+a reader who skips the asides reads the first; and the time to say them in the
+talk. It counts what a reader reads: the titles, headings, history lines, prose,
+pull quotes and a playing figure's captions (`pageWords` in
+`addons/narration/text.ts`). It leaves out the figures' alt text, which only a
+screen reader reads, their controls' words and the photo credits. The time is at
+238 words a minute (`READING_WORDS_PER_MINUTE`): the mean of adults' silent
+reading of English non-fiction (Brysbaert, 2019). It leaves out the time that a
+reader spends on the figures. The speaking time is an estimate of the talk's:
+the words without the asides, which the talk does not say, at 130 to 160 words a
+minute (`SPEAKING_WORDS_PER_MINUTE`), the usual range of a speaker who explains
+from slides. The narration is close to what the talk says, not the same: it has
+the article's own lines ("Drag the slider"), and the talk has pauses for its
+animations. A rehearsal with a clock gives the real time.
 
 ## Not done yet
 

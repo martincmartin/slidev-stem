@@ -1,9 +1,10 @@
 // The article as Markdown, on standard output: `pnpm article:text`, all of
-// it, or `pnpm article:text --part 2`, one of its pages. For a reader that
-// takes text, such as a chatbot asked for feedback (docs/article.md, "Export
-// the text"). `pnpm article:text --count`: the words of each part, and the
-// time to read them, with and without the asides. It reads slides.md as the
-// tests do: no build and no browser.
+// it; `pnpm article:text --part 2`, one of its pages; or
+// `pnpm article:text --section "hour hand"`, one slide's section. For a
+// reader that takes text, such as a chatbot asked for feedback
+// (docs/article.md, "Export the text"). `pnpm article:text --count`: the
+// words of each part, and the time to read them, with and without the
+// asides. It reads slides.md as the tests do: no build and no browser.
 
 import { parseArgs } from "node:util";
 import {
@@ -49,21 +50,69 @@ function shownSlides(slides: readonly DeckSlide[]): DeckSlide[] {
   return slides.filter((slide) => slide.frontmatter["hide"] !== true);
 }
 
-/** The article's page for part `part` (from 1), as the page plans it, with
- *  its text in Markdown; `null`: the whole article, as one page. A figure's
- *  `slide` is its slide's place in `shownSlides`, from 1. Throws if the
- *  article has no such part. */
+/** What to export: the whole article, as one page; a part's page (`number`,
+ *  from 1); or one slide's section, found by its title in the article or on
+ *  the slide (`title`, in any case). */
+export type ArticleExtract =
+  | { readonly kind: "all" }
+  | { readonly kind: "part"; readonly number: number }
+  | { readonly kind: "section"; readonly title: string };
+
+const WHOLE_ARTICLE: ArticleExtract = { kind: "all" };
+
+/** The article's page for `extract`, as the page plans it, with its text in
+ *  Markdown. A figure's `slide` is its slide's place in `shownSlides`, from
+ *  1. Throws if the article has no such part, or if not exactly one of its
+ *  slides has the section's title. */
 export function markdownPage(
   slides: readonly DeckSlide[],
   watch: Watch,
-  part: number | null = null,
+  extract: ArticleExtract = WHOLE_ARTICLE,
 ): PageBlock[] {
   const inputs = slideInputs(slides, watch);
-  if (part === null) return pagePlan(inputs);
-  const page = articlePages(inputs)[part - 1];
-  if (!page) throw new Error(`the article has no part ${String(part)}`);
-  return pagePlan(
-    page.slides.map(({ slide, titleOnly }) => pageInput(slide, titleOnly)),
+  switch (extract.kind) {
+    case "all":
+      return pagePlan(inputs);
+    case "part": {
+      const page = articlePages(inputs)[extract.number - 1];
+      if (!page) {
+        throw new Error(`the article has no part ${String(extract.number)}`);
+      }
+      return pagePlan(
+        page.slides.map(({ slide, titleOnly }) => pageInput(slide, titleOnly)),
+      );
+    }
+    case "section":
+      return pagePlan([sectionSlide(slides, inputs, extract.title)]);
+  }
+}
+
+/** The one slide in the article whose title in the article or on the slide
+ *  is `title`, in any case. `inputs` are `slideInputs(slides)`. Throws, with
+ *  the article's titles, if none is, or more than one. */
+function sectionSlide(
+  slides: readonly DeckSlide[],
+  inputs: readonly SlideInput[],
+  title: string,
+): SlideInput {
+  const key = (text: string): string => text.trim().toLowerCase();
+  const shown = shownSlides(slides);
+  const inArticle = inputs.filter((input) => !input.hidden);
+  const matches = inArticle.filter((input) =>
+    [input.title, shown[input.no - 1]?.title].some(
+      (text) => text && key(text) === key(title),
+    ),
+  );
+  const [match] = matches;
+  if (match && matches.length === 1) return match;
+  const titles = (list: readonly SlideInput[]): string =>
+    list
+      .map((input) => `  ${input.title ?? `(slide ${String(input.no)})`}`)
+      .join("\n");
+  throw new Error(
+    matches.length === 0
+      ? `no slide in the article has the title "${title}"; its titles:\n${titles(inArticle)}`
+      : `more than one slide has the title "${title}":\n${titles(matches)}`,
   );
 }
 
@@ -98,13 +147,13 @@ function slideInputs(slides: readonly DeckSlide[], watch: Watch): SlideInput[] {
   });
 }
 
-/** The article as Markdown: part `part`'s page, or all of it (`null`). A
+/** The article as Markdown: the page for `extract` (`markdownPage`). A
  *  figure's controls are its slider and its buttons, at any of its steps, in
  *  their own words. */
 export function articleText(
   slides: readonly DeckSlide[],
   watch: Watch,
-  part: number | null = null,
+  extract: ArticleExtract = WHOLE_ARTICLE,
 ): string {
   const shown = shownSlides(slides);
   const controlsOf = (figure: FigureBlock): string[] => {
@@ -133,32 +182,63 @@ export function articleText(
     }
     return [...phrases];
   };
-  return articleMarkdown(markdownPage(slides, watch, part), controlsOf);
+  return articleMarkdown(markdownPage(slides, watch, extract), controlsOf);
 }
 
-/** The words of each part's page that a reader reads (`pageWords`), in
- *  order, with the part's title. */
+/** The words that a reader reads (`pageWords`) of each page that
+ *  `extract` covers, in order, each with a row name and its title: every
+ *  part's page for the whole article; else the one part or section. */
 export function articleWords(
   slides: readonly DeckSlide[],
   watch: Watch,
-): { readonly title: string; readonly words: PageWords }[] {
-  const parts = articlePages(slideInputs(slides, watch)).length;
-  return Array.from({ length: parts }, (_, index) => {
-    const page = markdownPage(slides, watch, index + 1);
-    const title = page.find((block) => block.kind === "title");
+  extract: ArticleExtract = WHOLE_ARTICLE,
+): CountedPage[] {
+  const counted = (name: string, page: readonly PageBlock[]): CountedPage => {
+    const heading = page.find(
+      (block) =>
+        block.kind === "title" ||
+        block.kind === "part" ||
+        block.kind === "heading",
+    );
     return {
-      title: title?.kind === "title" ? title.text : "",
+      name,
+      title:
+        heading?.kind === "title" ||
+        heading?.kind === "part" ||
+        heading?.kind === "heading"
+          ? heading.text
+          : "",
       words: pageWords(page),
     };
-  });
+  };
+  const part = (number: number): CountedPage =>
+    counted(
+      `Part ${String(number)}`,
+      markdownPage(slides, watch, { kind: "part", number }),
+    );
+  switch (extract.kind) {
+    case "all": {
+      const parts = articlePages(slideInputs(slides, watch)).length;
+      return Array.from({ length: parts }, (_, index) => part(index + 1));
+    }
+    case "part":
+      return [part(extract.number)];
+    case "section":
+      return [counted("Section", markdownPage(slides, watch, extract))];
+  }
+}
+
+/** A row of the word table: a page's words, with its name and title. */
+interface CountedPage {
+  readonly name: string;
+  readonly title: string;
+  readonly words: PageWords;
 }
 
 /** `articleWords` as a table: words and minutes to read them, without and
  *  with the asides, and minutes to say them without the asides, a row for
- *  each part and one for all. */
-function wordTable(
-  parts: readonly { readonly title: string; readonly words: PageWords }[],
-): string {
+ *  each page, and one for all if there is more than one. */
+function wordTable(pages: readonly CountedPage[]): string {
   const number = new Intl.NumberFormat("en-US");
   const minutes = (words: number): string =>
     `${String(Math.round(words / READING_WORDS_PER_MINUTE))} min`;
@@ -177,7 +257,7 @@ function wordTable(
       title,
     ];
   };
-  const total = parts.reduce(
+  const total = pages.reduce(
     (sum, { words }) => ({
       body: sum.body + words.body,
       asides: sum.asides + words.asides,
@@ -186,10 +266,8 @@ function wordTable(
   );
   const rows = [
     ["", "Words", "Reading", "With asides", "Reading", "Speaking", ""],
-    ...parts.map(({ title, words }, index) =>
-      row(`Part ${String(index + 1)}`, words, title),
-    ),
-    row("All", total, ""),
+    ...pages.map(({ name, title, words }) => row(name, words, title)),
+    ...(pages.length > 1 ? [row("All", total, "")] : []),
   ];
   const widths = rows[0]?.map((_, column) =>
     Math.max(...rows.map((cells) => (cells[column] ?? "").length)),
@@ -215,28 +293,58 @@ function wordTable(
   ].join("\n");
 }
 
-const USAGE = "usage: node watch/article-text.ts [--part N | --count]";
+const USAGE =
+  "usage: node watch/article-text.ts [--part N | --section TITLE] [--count]";
 
-if (import.meta.main) {
+/** What the command line asks for: an extract of the article, and whether
+ *  to count its words; `null` if the arguments are wrong. */
+function request(
+  argv: readonly string[],
+): { readonly extract: ArticleExtract; readonly count: boolean } | null {
   const { values, positionals } = parseArgs({
-    options: { part: { type: "string" }, count: { type: "boolean" } },
+    args: [...argv],
+    options: {
+      part: { type: "string" },
+      section: { type: "string" },
+      count: { type: "boolean" },
+    },
     allowPositionals: true,
   });
-  const part = values.part === undefined ? null : Number(values.part);
-  if (
-    positionals.length > 0 ||
-    (part !== null && !(part >= 1)) ||
-    (part !== null && values.count === true)
-  ) {
+  if (positionals.length > 0) return null;
+  if (values.part !== undefined && values.section !== undefined) return null;
+  const count = values.count === true;
+  if (values.section !== undefined) {
+    return values.section.trim() === ""
+      ? null
+      : { extract: { kind: "section", title: values.section }, count };
+  }
+  if (values.part !== undefined) {
+    const number = Number(values.part);
+    return Number.isInteger(number) && number >= 1
+      ? { extract: { kind: "part", number }, count }
+      : null;
+  }
+  return { extract: WHOLE_ARTICLE, count };
+}
+
+if (import.meta.main) {
+  const asked = request(process.argv.slice(2));
+  if (asked === null) {
     console.error(USAGE);
     process.exitCode = 2;
-  } else if (values.count === true) {
-    process.stdout.write(
-      wordTable(articleWords(await deckSlides(), makeArt(makeGlobe).art)),
-    );
   } else {
-    process.stdout.write(
-      articleText(await deckSlides(), makeArt(makeGlobe).art, part),
-    );
+    const slides = await deckSlides();
+    const watch = makeArt(makeGlobe).art;
+    try {
+      process.stdout.write(
+        asked.count
+          ? wordTable(articleWords(slides, watch, asked.extract))
+          : articleText(slides, watch, asked.extract),
+      );
+    } catch (error) {
+      // a part or a section that the article does not have
+      console.error(error instanceof Error ? error.message : error);
+      process.exitCode = 1;
+    }
   }
 }

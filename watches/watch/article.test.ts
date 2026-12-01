@@ -22,7 +22,7 @@ import {
   SLIDER_WORDS,
   speedUpWords,
 } from "./article.ts";
-import { articleText, markdownPage } from "./article-text.ts";
+import { articleText, articleWords, markdownPage } from "./article-text.ts";
 import { historyOf } from "../addons/narration/history.ts";
 import { deckSlides, slideFrontmatter } from "./deck.ts";
 import { voyageState } from "./state.ts";
@@ -297,6 +297,31 @@ test("the text export names each figure's controls in their own words", () => {
   ]) {
     assert.ok(text.includes(`"${words.label}"`), words.label);
   }
+});
+
+test("the text export finds one slide's section by its title, in any case", () => {
+  const page = markdownPage(slides, watch, {
+    kind: "section",
+    title: "  hour HAND ",
+  });
+  assert.deepEqual(
+    page.flatMap((block) => (block.kind === "heading" ? [block.text] : [])),
+    ["Hour Hand"],
+  );
+  assert.equal(page[0]?.kind, "heading", "the section starts at its heading");
+  assert.ok(page.some((block) => block.kind === "prose"));
+  const [counted, ...more] = articleWords(slides, watch, {
+    kind: "section",
+    title: "hour hand",
+  });
+  assert.ok(counted, "a section's word count has a row");
+  assert.equal(more.length, 0, "a section's word count has one row");
+  assert.equal(counted.title, "Hour Hand");
+  assert.ok(counted.words.body > 0, "the section has words");
+  assert.throws(
+    () => markdownPage(slides, watch, { kind: "section", title: "No Such" }),
+    /no slide in the article has the title "No Such"; its titles:\n.*Hour Hand/s,
+  );
 });
 
 test("a reader can step to each leg of a voyage, and no voyage plays by itself", () => {
