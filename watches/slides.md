@@ -360,7 +360,7 @@ article:
 
 # Escapement
 
-From back-and-forth to turning in one direction
+From back-and-forth to turning one-way
 
 <script setup>
 import { useSlideContext } from "@slidev/client";
@@ -421,80 +421,82 @@ The wheel's and the pallet's leaders end LEADER_GAP px outside their parts
 
 <!-- narration
 
-The balance wheel swings back and forth, but we need the watch hands to turn one
-way. The _escapement_ lets the balance wheel's steady beat pace the one-way
-turning of the _escape wheel_.
+Our next goal is to drive the second hand. The balance wheel swings back and
+forth, but the hands need to turn one way. The _escapement_ uses the balance
+wheel's steady beat to pace the one-way turning of the _escape wheel_.
 
-A hidden mechanism (which we'll explain soon) constantly pushes on the escape
-wheel, trying to turn it. Without something to stop it, the wheel would just
-spin and spin.
+The escape wheel has a force trying to turn it. It comes from a mechanism that
+we'll explain soon, but for now we've hidden it. On its own, the wheel would
+just spin and spin.
 
 [nofigure]
 
 [click]
 
-[figure: The escape wheel alone, spinning freely. A curved arrow shows the force
-on it.]
+[figure: The escape wheel all by itself, spinning freely. A curved arrow shows
+the direction of the turning force.]
 
-[click] The _pallet fork_ stops it.
+[click] The _pallet fork_ is what stops it. Click the button under the next
+figure to rock the pallet fork.
 
-[figure: The pallet fork in the middle, and the escape wheel on the right. A
-stone at the end of the fork holds a tooth of the wheel. Labels: "Wheel driven
-by hidden mechanism" and "Pallet blocks wheel".]
+[figure: pallet fork in the center and escape wheel on the right. A stone holds
+a tooth of the wheel, and a button "Rock the fork" rocks the pallet fork,
+causing a single tooth to escape.]
 
-The _pallet stones_ at the tips of its two prongs catch the wheel's teeth. A
-tooth lands on a stone, and the wheel stops. Each time the fork rocks, one stone
-lets a tooth go, and the other stone catches another tooth. The tooth _escapes_,
-and that's where the escapement gets its name.
+Each of the fork's two prongs holds a _pallet stone_. One of them catches a
+tooth, stopping the escape wheel from turning. When the pallet fork rocks, it
+moves the stone out of the way so the wheel can turn. The tooth _escapes_, and
+that's where the escapement gets its name. At the same time, the other stone
+moves in to catch another tooth.
 
-[click:4] The balance wheel rocks the pallet fork back and forth. Attached to
-the balance wheel is a small _impulse jewel_, which sits in the notch at the end
-of the fork. Watchmakers use a synthetic ruby or sapphire because it's harder
-than any steel and slides against the steel fork with very little friction and
-wear.
+[click:4] We attach a tiny peg, called an _impulse jewel_, to the balance wheel.
+It's made of synthetic ruby or sapphire, so it really is a jewel.
 
-[figure: The escapement at rest, labeled: the escape wheel, the pallet fork, and
-the impulse jewel in the fork's notch.]
+[figure: The full escapement at rest. It shows the impulse jewel in a notch at
+the end of the pallet fork.]
 
-As the balance wheel swings through the middle, the jewel strikes the fork and
-flips it one way. On the return swing, it flips the fork the other way.
+When the balance wheel swings, the jewel strikes one side of the notch at the
+end of the pallet fork and rocks it. On the return swing, it rocks the fork back
+the other way. The jewel is harder than any steel, so it rubs against the steel
+fork with very little friction or wear.
 
 [click]
 
-[figure: The escapement at work. The balance swings, its jewel strikes the fork,
-the fork rocks, and the escape wheel moves on one tooth. "Tick" and "tock" show
-each time a tooth lands on a stone. Labels: "Jewel strikes pallet", "Wheel
-driven by hidden mechanism" and "Pallet blocks wheel".]
+[figure: The full escapement in motion. "tick" and "tock" appear and float away
+whenever a stone lands on a tooth.]
 
-So on each swing, the balance wheel lets the escape wheel take one small step.
-The step ends when the next tooth lands on a stone, hard enough to make a sound.
-This is the tick and the tock of a watch.
+When a stone catches a tooth, it makes a sound. This is the tick and tock of a
+watch.
 
-Without a boost, friction would soon bring the balance wheel to a stop. Instead,
-as the escape wheel moves, it pushes the pallet fork, which gives the balance
-wheel a small nudge to replace the lost momentum. The balance wheel paces the
-escape wheel, and the escape wheel keeps the balance wheel swinging.
+With each strike of the impulse jewel on the pallet fork, the balance wheel
+loses a little momentum, and it's always losing more to friction. So the
+escapement also gives a push on every swing. Once the escape wheel starts
+moving, it pushes on the pallet fork, which pushes on the impulse jewel,
+speeding up the balance wheel. Watchmakers call this push an _impulse_, which is
+where the _impulse jewel_ gets its name.
 
-> [!aside] What keeps the balance wheel swinging?
+> [!aside] How does the pallet fork push the jewel?
 >
-> When the impulse jewel strikes the pallet fork, the balance wheel loses a
-> little momentum. To replace that momentum and what's lost to friction, the
-> escaping tooth pushes against the pallet stone as it slides free. The fork
-> swings faster than the jewel, so the other side of its notch catches up and
-> pushes the jewel along. First, the balance wheel pushes the pallet fork, and
-> then the pallet fork pushes the balance wheel! All of this happens in a
-> hundredth of a second.
-> [Bartosz](https://ciechanow.ski/mechanical-watch/#balance) covers it well.
+> Once the escape wheel starts moving, the escaping tooth actually pushes on the
+> pallet stone, accelerating the pallet fork. The pallet fork swings faster than
+> the jewel, so the other side of its notch catches up and pushes the jewel.
+> First, the balance wheel strikes the pallet fork, and then the pallet fork
+> pushes the balance wheel. All of this happens in one hundredth of a second.
+> [Bartosz](https://ciechanow.ski/mechanical-watch/#balance) has more details.
+
+The balance wheel paces the escape wheel, while energy flows the other way, from
+the escape wheel to the balance wheel. This is another place where the balance
+wheel's _inertia_ comes in handy, smoothing out each sudden impulse.
 
 [click]
 
-[figure: A second hand on the escape wheel moves too fast. The same escapement,
-but with a second hand attached to the escape wheel's axle turning twice as
-fast, and a ghost second hand rendered with a dashed outline.]
+[figure: The full escapement in motion with a second hand on the escape wheel.
+It turns twice as fast as a second hand should, and a ghost second hand with
+dashed outline turns at the correct speed.]
 
 The second hand should make one full 360° turn every minute. But if we put the
-second hand on the escape wheel, it turns once every 30 seconds, twice as fast
-as we need.
+second hand on the escape wheel, it turns twice as fast. To fix that, we add
+another wheel that turns at exactly half the escape wheel's speed.
 
 -->
 
