@@ -486,7 +486,7 @@ where the _impulse jewel_ gets its name.
 
 The balance wheel paces the escape wheel, while energy flows the other way, from
 the escape wheel to the balance wheel. This is another place where the balance
-wheel's _inertia_ comes in handy, smoothing out each sudden impulse.
+wheel's inertia comes in handy, smoothing out each sudden impulse.
 
 [click]
 
@@ -668,22 +668,23 @@ second would merge with the span (docs/watch.md, "The Gears slide"). -->
 
 <!-- narration
 
-To cut the escape wheel's speed in half, a watch meshes a small gear with a big
+To get half the escape wheel's speed, a watch meshes a small gear with a big
 one.
 
 [nofigure]
 
 [click]
 
-[figure 4: Two gears, turning: a small gear with eight teeth drives a big gear
-with sixteen. Four teeth on each gear are colored.]
+[figure 4: Two gears, turning: a small gear with eight teeth meshes with a big
+gear with sixteen. Four teeth on each gear are highlighted.]
 
-The teeth on the two gears must have the same spacing, so they mesh neatly. Each
-tooth fits into a gap on the other gear, so the gears advance tooth for tooth,
-and both rims move at the same speed. Four teeth on each gear are colored. Those
-four teeth are half of the small gear, but only a quarter of the big one. So the
+The teeth on the two gears must have the same spacing to mesh neatly. Each tooth
+fits into a gap on the other gear, so the gears advance tooth for tooth. Four
+teeth on each gear are highlighted. Those four teeth are half of the small gear,
+but only a quarter of the big one. So while those four teeth pass, the small
+gear makes half a turn, but the big one makes only a quarter of a turn. The
 small gear turns twice for each turn of the big one. Twice the circumference
-means half the rotational speed.
+means exactly half the rotational speed.
 
 > [!aside] Must the teeth be the same size?
 >
@@ -691,7 +692,8 @@ means half the rotational speed.
 > must match. A tooth on one gear must fit in a gap on the other, and vice
 > versa. That means one gear can have narrower teeth if its gaps are wider.
 > Watchmakers use this. The small gears are steel, which is stronger than the
-> brass of the big gears, so their teeth are narrower and their gaps wider.
+> brass of the big gears. So the steel gears get narrower teeth and wider gaps,
+> leaving room for wider, stronger teeth on the brass gears.
 
 [click:5]
 
@@ -699,23 +701,22 @@ means half the rotational speed.
 the pallet fork is beside the escape wheel. The second hand is on the big gear's
 axle, and steps around clockwise, once a minute.]
 
-We mount the small gear (called a _pinion_) on the escape wheel's axle so they
-turn together. Watchmakers call axles _arbors_. The gears advance one tick at a
-time, with the escape wheel. The escapement controls the speed of the whole
-train of gears.
+We mount the small gear, called a _pinion_, on the escape wheel's axle (_arbor_)
+so they turn together. The gears advance one tick at a time, with the escape
+wheel. The escapement controls the speed of both gears.
 
 The driving force, though, flows the other way. The big gear (called the _fourth
-wheel_) pushes the pinion, driving the escape wheel. The same hidden mechanism
-that we'll explain soon turns the fourth wheel.
+wheel_) pushes the pinion, driving the escape wheel. The fourth wheel is turned
+by the same hidden mechanism that we'll explain soon.
 
 > [!aside] Why "fourth"?
 >
 > Watchmakers number the wheels starting from the hidden mechanism that powers
 > the watch. We're building the watch from the other end, so the wheel numbers
-> count down.
+> will count down from here.
 
 At half the escape wheel's speed, the fourth wheel turns exactly once a minute,
-just what the second hand needs! So the second hand goes on its axle. It's the
+just what the second hand needs. So the second hand goes on its axle. It's the
 first part of the watch that we can read.
 
 -->
