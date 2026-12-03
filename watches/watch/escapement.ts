@@ -139,3 +139,46 @@ function readEscapement(json: unknown): EscapementMotion {
 
 /** The watch's escapement, from escapement.json. */
 export const ESCAPEMENT: EscapementMotion = readEscapement(motionFile);
+
+/** A moment of the first tick window that a slide can stop the mechanism
+ *  at, in slow motion (`watchSlow`; docs/watch.md, "The Energy slide"):
+ *  locked, before the jewel comes; in the unlock; in the impulse; in the
+ *  drop; and locked on the other stone, at its bank. */
+export const SLOW_STOPS = [
+  "locked",
+  "unlock",
+  "impulse",
+  "drop",
+  "landed",
+] as const;
+export type SlowStop = (typeof SLOW_STOPS)[number];
+
+/** s of mechanism time: the stop `locked` is this long before the tick
+ *  window starts, and `landed` this long after it ends. */
+const STOP_MARGINS = { locked: 0.015, landed: 0.005 } as const;
+
+/** The mechanism's time (s) of `stop`, in the first period: in tick window
+ *  0. The stops inside a phase are at its middle, so that each contact of
+ *  the phase holds there. */
+export function stopTime(
+  motion: EscapementMotion,
+  period: number,
+  stop: SlowStop,
+): number {
+  const [tick] = motion.ticks;
+  const fraction = ((): number => {
+    switch (stop) {
+      case "locked":
+        return tick.start - STOP_MARGINS.locked / period;
+      case "unlock":
+        return (tick.start + tick.impulse) / 2;
+      case "impulse":
+        return (tick.impulse + tick.drop) / 2;
+      case "drop":
+        return (tick.drop + tick.strike) / 2;
+      case "landed":
+        return tick.end + STOP_MARGINS.landed / period;
+    }
+  })();
+  return fraction * period;
+}

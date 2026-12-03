@@ -106,3 +106,13 @@ test("the clock takes only times and speed-ups that it can run", () => {
     clock.jump(2, Infinity);
   }, /time Infinity/);
 });
+
+test("a time before a change's start gives the speed-up before it, also for a change at once", () => {
+  const clock = new LapseClock(0);
+  clock.show(4, 1000, 0);
+  assert.equal(clock.speedUp(999), 1);
+  assert.equal(clock.speedUp(1000), 4);
+  clock.show(16, 2000, 1);
+  assert.equal(clock.speedUp(1990), 4);
+  assert.ok(Number.isFinite(clock.speedUp(2500)));
+});

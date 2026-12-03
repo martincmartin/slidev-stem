@@ -12,7 +12,8 @@ does not follow the rules.
 navigation and offline walk).
 
 **Read before** you add a click, a slide transition, anything that moves or
-fades between clicks or slides, or a control on a slide.
+fades between clicks or slides, a change of speed (a time-lapse, slow motion),
+or a control on a slide.
 
 Why, and the options that were compared:
 [`watches/tasks/2026-10-04-backward-navigation`](../watches/tasks/2026-10-04-backward-navigation/PLAN.md).
@@ -64,6 +65,21 @@ play the story backward. A key that unwinds the spring runs time backward, which
 a step back should not do
 ([`watch.md`](../watches/docs/watch.md#the-mainspring-slide)). Text that is part
 of a story animation runs on that animation's clock, not on a `v-click`.
+
+**A change of speed eases evenly in its logarithm, over seconds of the screen.**
+The eye sees a speed as a ratio: 2× to 1× halves it, but 50× to 49× is barely
+seen, and 50× to 40× little more. So a change from speed $a$ to speed $b$ goes
+through $\exp(\log a + (\log b - \log a)\,e)$, where $e$ is the eased share of
+the change's time on the screen: 50× to 25× then takes as long as 2× to 1×. A
+slow motion's speed is below 1 ("50× slower" is 1/50), and the rule is the same.
+Take the share from the screen's time, not from the mechanism's: a ramp over the
+mechanism's time spends most of its time on the screen at the slow end, and the
+change then seems to happen all at once at the fast end. A zoom is not a change
+of speed but a change of scale; it eases evenly in its logarithm for the same
+reason ([webgl.md](webgl.md), "Motion and slides"). In the watch talk: the Whole
+Watch slide's time-lapse (`speedUpAt` in `watches/watch/lapse.ts`), and the
+Energy slide's run (`RunTable` in `watches/watch/model.ts`), which uses it
+([watch.md](../watches/docs/watch.md#the-energy-slide)).
 
 ## Mouse clicks
 

@@ -44,6 +44,7 @@ import {
 import type { Spring } from "./model.ts";
 import { FLATNESS, Path, circlePath } from "./path.ts";
 import { wholeWatchViews } from "./whole-watch.ts";
+import { energyView } from "./energy-view.ts";
 import {
   escapeWheelPath,
   forkShapes,
@@ -3020,6 +3021,7 @@ export function generate(design: Design = DESIGN): Watch {
         hourWheel: bodyLayer(parts.hourWheel),
         jewel: bodyLayer(parts.jewel),
       }),
+      energyView(design, bodyLayer(parts.fork)),
     ],
     pieces,
   };

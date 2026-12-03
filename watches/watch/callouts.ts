@@ -162,14 +162,14 @@ function palletAim(design: Design): Point2 {
 const AIM_INSIDE = 1;
 
 /** A point of the design (from the watch centre) in the world. */
-function worldOf(design: Design, [x, y]: Point2): Point2 {
+export function worldOf(design: Design, [x, y]: Point2): Point2 {
   return [design.watchCentre[0] + x, design.watchCentre[1] + y];
 }
 
 /** Where the slide whose frontmatter is `frontmatter` shows a point of the
  *  world's plan at height `z`, with its view and its angles. Throws if the
  *  slide shows no watch. */
-function slideProjection(
+export function slideProjection(
   watch: Watch,
   frontmatter: Record<string, unknown>,
   orbit: Orbit = NO_ORBIT,

@@ -34,6 +34,7 @@ function slide(overrides: Partial<SlideInput>): SlideInput {
     linked: true,
     description: null,
     subtitle: null,
+    appendix: null,
     ...overrides,
   };
 }
@@ -574,6 +575,41 @@ test("a hidden slide is on no page; an unlinked part has its page", () => {
   );
 });
 
+test("an appendix is at the end of its part's page, headed as one, and not where it is", () => {
+  const slides = [
+    slide({ no: 1, title: "Part One", layout: "section" }),
+    slide({ no: 2, title: "Hairspring" }),
+    slide({ no: 3, title: "Part Two", layout: "section" }),
+    slide({ no: 4, title: "Longitude" }),
+    slide({ no: 5, title: "Questions?", hidden: true }),
+    slide({ no: 6, title: "Energy", appendix: 1 }),
+    slide({ no: 7, title: "Gears", appendix: 1 }),
+  ];
+  assert.deepEqual(pageTitles(slides), [
+    ["Part One", "Hairspring", "Energy", "Gears"],
+    ["Part Two", "Longitude"],
+  ]);
+  const [first] = articlePages(slides);
+  const plan = pagePlan(
+    (first?.slides ?? []).map(({ slide, titleOnly }) =>
+      pageInput(slide, titleOnly),
+    ),
+  );
+  assert.deepEqual(outline(plan).slice(-2), [
+    "heading Appendix: Energy",
+    "heading Appendix: Gears",
+  ]);
+  assert.ok(
+    plan.some(
+      (block) => block.kind === "heading" && block.id === "appendix-energy",
+    ),
+  );
+  assert.throws(
+    () => articlePages([...slides, slide({ no: 8, appendix: 3 })]),
+    /slide 8: articleAppendix: the talk has no part 3/,
+  );
+});
+
 test("a talk with no section is one page", () => {
   assert.deepEqual(
     pageTitles([slide({ title: "Hairspring" }), slide({ title: "Gears" })]),
@@ -596,6 +632,11 @@ test("slideInput reads the keys for hidden slides and for links", () => {
     "How it ticks.",
   );
   assert.throws(() => read({ articleDescription: 1675 }), /articleDescription/);
+  assert.equal(read({}).appendix, null);
+  assert.equal(read({ articleAppendix: 1 }).appendix, 1);
+  for (const bad of [0, 1.5, "1", true]) {
+    assert.throws(() => read({ articleAppendix: bad }), /articleAppendix/);
+  }
 });
 
 test("a credit goes where the narration puts it, and takes no aside", () => {

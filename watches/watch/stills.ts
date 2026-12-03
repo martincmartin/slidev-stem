@@ -59,6 +59,7 @@ export class WatchStills {
       state.settled,
       state.mainspring,
       state.rocks,
+      state.slow,
       state.unwind,
       state.escapeHand,
       state.dim,
@@ -71,6 +72,7 @@ export class WatchStills {
         state.settled,
         STILL_TIME,
         state.rocks,
+        state.slow,
       );
       const stage = stageState(this.watch, state);
       const beats = this.motion.beats(time);

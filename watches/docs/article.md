@@ -58,6 +58,12 @@ for the whole talk was too long, and each page loads only what its figures need
   Questions slide. The article has no list of credits: each photo's credit is
   under its figure ("A photo's credit", below), so each page has the credits of
   its own photos.
+- **A slide with `articleAppendix: 1`** is at the end of Part 1's page, as an
+  appendix, and not where it is in the talk: a backup slide for questions that
+  belongs with that part (the Energy Through the Escapement slide). Its heading
+  is "Appendix: " and its title, in the page, its contents and the text export.
+  Several appendices keep the talk's order. A part's number that the talk does
+  not have stops the page with an error.
 - **A section's `articleDescription`** is its page's description: what a link's
   preview (Slack, Mastodon, a chat) and a search engine show under the title.
   One or two sentences, in quotes; the spell check reads it. The preview's image

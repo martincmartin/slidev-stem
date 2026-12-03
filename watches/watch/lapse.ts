@@ -11,7 +11,8 @@
 // At 15x the train steps at each beat, 15 times a second, each step shorter
 // than a frame: that is what the escapement does, and the user keeps it.
 // In slow motion (the explorer's, under 1x) the frame is at `now`: no
-// shutter. A change of speed-up eases over its seconds, evenly in the logarithm. The
+// shutter. A change of speed-up eases over its seconds, evenly in the logarithm
+// (../../docs/navigation.md, "A change of speed"). The
 // time ahead is an integral from the clock's start, so `now` may go back: a
 // frame's instant in its shutter is before the last frame's `now`. The clock
 // holds only the change that runs, or ran last, and the time ahead at its
@@ -56,7 +57,7 @@ function checkInputs(speedUp: number, now: number): void {
 }
 
 /** The speed-up at `fraction` (0 to 1) of a change, eased. */
-function speedUpAt(from: number, to: number, fraction: number): number {
+export function speedUpAt(from: number, to: number, fraction: number): number {
   const eased = ease(fraction);
   if (eased <= 0) return from;
   if (eased >= 1) return to;
@@ -92,11 +93,15 @@ export class LapseClock {
     this.change = changeOf(now, 0, 1, 1, 0);
   }
 
-  /** The speed-up at `now`. */
+  /** The speed-up at `now`. A frame's time can be a little before the
+   *  change's start; then it is the speed-up before the change. */
   speedUp(now: number): number {
     const { start, duration, from, to } = this.change;
     if (now >= start + duration) return to;
-    return speedUpAt(from, to, Math.max(0, now - start) / duration);
+    // also a change at once (duration 0), where (now - start) / duration
+    // would be 0 / 0
+    if (now <= start) return from;
+    return speedUpAt(from, to, (now - start) / duration);
   }
 
   /** Change to `speedUp` from `now`, over `seconds` (or at once). Throws

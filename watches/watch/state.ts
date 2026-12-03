@@ -32,6 +32,13 @@
 //     (`BalanceClock.rock`); false (default): the balance drives it. Not
 //     with watchAtRest: true, watchSpin, watchMainspring, watchLapse or
 //     watchUnwind
+//   watchSlow: slow motion of a tick (`SLOW_STOPS` in escapement.ts): a
+//     stop (locked, unlock, impulse, drop, landed), which a step plays to at
+//     1/50 of the mechanism's speed and holds, the balance standing with
+//     it; or run: ticks at 1/50, the free swing between them at full speed
+//     (`BalanceClock.slow`); false (default): the balance drives it at its
+//     own speed. Not with watchAtRest: true, watchSpin, watchRocks,
+//     watchMainspring, watchLapse or watchUnwind
 //   watchTickTock: true: the words "tick" and "tock" show at each strike of
 //     a tooth on a pallet stone; false (default): they do not (`tickTockState`)
 //   watchEscapeHand: true: the hand on the escape wheel (the piece `escape
@@ -94,7 +101,9 @@ import type { FitBand, Watch } from "./generate.ts";
 import { MAINSPRING_STAGES } from "./mainspring.ts";
 import type { Move } from "./navigation.ts";
 import type { MainspringStage } from "./mainspring.ts";
-import type { WatchModelState } from "./model.ts";
+import { SLOW_MOTION } from "./model.ts";
+import type { SlowMotion, WatchModelState } from "./model.ts";
+import { SLOW_STOPS } from "./escapement.ts";
 
 const MOVES_WITH: readonly MoveWith[] = ["common", "all", "none"];
 
@@ -155,6 +164,8 @@ export interface WatchState {
   /** The rocks of the fork by hand (`watchRocks`), or `null`: the balance
    *  drives the fork. */
   rocks: number | null;
+  /** Slow motion of a tick (`watchSlow`), or `null`: none. */
+  slow: SlowMotion | null;
   /** The names of the pieces drawn dimmed, or `null`: none. */
   dim: readonly string[] | null;
   /** The names of the pieces that `show` holds but that do not show, or
@@ -284,6 +295,17 @@ function rocksOf(name: string, value: unknown): number | null {
   return value;
 }
 
+/** Slow motion: a stop of a tick, or `run`; `null` for `false`. */
+function slowOf(name: string, value: unknown): SlowMotion | null {
+  if (value === false) return null;
+  if (value === "run") return value;
+  const stop = SLOW_STOPS.find((each) => each === value);
+  if (stop === undefined) {
+    return wrong(name, value, `${SLOW_STOPS.join(", ")}, run, or false`);
+  }
+  return stop;
+}
+
 /** A list of pieces, or `null` for `false`: none. */
 function piecesOrNoneOf(
   name: string,
@@ -360,6 +382,7 @@ const CLICK_KEYS = {
   watchAtRest: booleanOf,
   watchSpin: spinOf,
   watchRocks: rocksOf,
+  watchSlow: slowOf,
   watchTickTock: booleanOf,
   watchEscapeHand: booleanOf,
   watchTimeScale: booleanOf,
@@ -624,6 +647,23 @@ export function watchState(
       "false where watchAtRest: true, watchSpin, watchMainspring, watchLapse or watchUnwind is set",
     );
   }
+  // slow motion moves the mechanism's time itself, with the balance
+  const slow = now.watchSlow ?? null;
+  if (
+    slow !== null &&
+    (now.watchAtRest === true ||
+      (now.watchSpin ?? null) !== null ||
+      rocks !== null ||
+      mainspring !== null ||
+      lapse !== 1 ||
+      unwind)
+  ) {
+    return wrong(
+      "watchSlow",
+      slow,
+      "false where watchAtRest: true, watchSpin, watchRocks, watchMainspring, watchLapse or watchUnwind is set",
+    );
+  }
   return {
     view: "view" in framed ? framed.view : null,
     tilt: now.artTilt ?? null,
@@ -647,6 +687,7 @@ export function watchState(
     spin: now.watchSpin ?? null,
     mainspring,
     rocks,
+    slow,
     dim: now.artDim ?? null,
     hide: now.artHide ?? null,
     lapse,
@@ -723,16 +764,19 @@ export function voyageStepTo(
 }
 
 /** The time scale's speed-up at `clicks`, while the slide shows it
- *  (`watchTimeScale`) and the watch shows (`shown`); else `undefined`. */
+ *  (`watchTimeScale`) and the watch shows (`shown`); else `undefined`. In
+ *  slow motion it is the slow motion's: also at a stop, and in the run,
+ *  whose ticks are at that speed. */
 export function timeScaleAt(
   frontmatter: Record<string, unknown>,
   clicks: number,
   state: WatchState | undefined,
   shown: boolean,
 ): number | undefined {
-  return state && timeScaleState(frontmatter, clicks) && shown
-    ? state.lapse
-    : undefined;
+  if (!state || !timeScaleState(frontmatter, clicks) || !shown) {
+    return undefined;
+  }
+  return state.slow === null ? state.lapse : 1 / SLOW_MOTION.factor;
 }
 
 /** Whether the time scale shows, at `clicks` (`watchTimeScale`). Throws as
@@ -868,5 +912,6 @@ export function modelState(state: WatchState): WatchModelState {
     wind: state.wind,
     escapeHand: state.escapeHand,
     ...(state.rocks === null ? {} : { rocks: state.rocks }),
+    ...(state.slow === null ? {} : { slow: state.slow }),
   };
 }

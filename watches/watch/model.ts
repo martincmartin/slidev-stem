@@ -11,9 +11,10 @@ import { FADE_SECONDS, TOGETHER_SECONDS } from "../webgl/timeline.ts";
 import type { Group, MeshGeometry } from "../webgl/scene.ts";
 import { balanceAngle, startBank, windowMiddle } from "./design.ts";
 import type { Timing, Wheel } from "./design.ts";
-import { ESCAPEMENT } from "./escapement.ts";
+import { ESCAPEMENT, stopTime } from "./escapement.ts";
+import type { SlowStop } from "./escapement.ts";
 import type { Watch, WatchGroups } from "./generate.ts";
-import { LapseClock } from "./lapse.ts";
+import { LapseClock, speedUpAt } from "./lapse.ts";
 import { MainspringClock, runningSpringPose, WOUND } from "./mainspring.ts";
 import type { MainspringPose, MainspringStage } from "./mainspring.ts";
 import { polar } from "./shapes.ts";
@@ -556,6 +557,170 @@ function wheelGroup(groups: WatchGroups, wheel: Wheel): Group {
  *  speed a window takes about 0.12 s: a snap, too fast to follow. */
 export const ROCK_SECONDS = 0.6;
 
+// SLOW MOTION. A slide can play a tick slowly, to show which part pushes
+// which (`watchSlow`; docs/watch.md, "The Energy slide"). A stop is a moment
+// of the first tick window (`stopTime`); a step plays the mechanism's time
+// on to the next time that the stop comes, at 1/SLOW_MOTION.factor, and
+// holds it there, with the balance where the running watch has it. If that
+// is farther than `reach` (a step back, or a jump), the time cuts to it: the
+// fork and the balance stand as they did a period earlier, and the wheel a
+// tooth on, so the time still only goes forward. The run plays every tick
+// at 1/factor and the free swing between them at `fast`, with eased changes of
+// speed (`RunTable`).
+
+/** The slow motion's numbers. Times in s of mechanism time; `factor` and
+ *  `fast` in s of the screen for a second of mechanism time. */
+export interface SlowSettings {
+  /** In a tick: 50 times slower than the watch. */
+  readonly factor: number;
+  /** In the run's free swing between two ticks. */
+  readonly fast: number;
+  /** The run is slow this far outside each tick window. */
+  readonly margin: number;
+  /** s of the screen: the run's speed eases from slow to fast over this,
+   *  evenly in the logarithm, and back. */
+  readonly ramp: number;
+  /** A step plays at most this far ahead; farther, it cuts. */
+  readonly reach: number;
+}
+
+export const SLOW_MOTION: SlowSettings = Object.freeze({
+  factor: 50,
+  fast: 1,
+  margin: 0.02,
+  ramp: 1,
+  reach: 0.25,
+});
+
+/** Slow motion of a tick: a stop, or the run. */
+export type SlowMotion = SlowStop | "run";
+
+/** The run's clock: the screen's time against the mechanism's, over one
+ *  period, as a table, so that a frame finds its mechanism time by a search,
+ *  and any start time gives the same motion. Each slow span (a tick window
+ *  and `margin` on each side) plays at 1/`factor`. Between two, the speed
+ *  eases up to 1/`fast` over `ramp` s of the screen, evenly in the logarithm
+ *  as the time-lapse's changes do (`speedUpAt` in watch/lapse.ts), holds,
+ *  and eases down the same way to the next span. A gap too short for two
+ *  whole ramps gets two shorter ones. */
+class RunTable {
+  private readonly period: number;
+  /** Mechanism time (s) where the table starts: the first slow span's. */
+  private readonly origin: number;
+  /** At each sample, s of the mechanism and of the screen from the start:
+   *  both rise. Between two samples the speed is constant. */
+  private readonly times: number[] = [0];
+  private readonly screens: number[] = [0];
+
+  constructor(period: number, settings: SlowSettings, steps = 64) {
+    this.period = period;
+    const spans = ESCAPEMENT.ticks
+      .map((tick): [number, number] => [
+        tick.start * period - settings.margin,
+        tick.end * period + settings.margin,
+      ])
+      .sort(([one], [other]) => one - other);
+    const [first] = spans;
+    if (first === undefined) throw new Error("the run needs a tick window");
+    this.origin = first[0];
+    const add = (mechanism: number, screen: number): void => {
+      this.times.push((this.times.at(-1) ?? 0) + mechanism);
+      this.screens.push((this.screens.at(-1) ?? 0) + screen);
+    };
+    /** Mechanism s in each step of a ramp of `seconds` of the screen. */
+    const ramp = (seconds: number): number[] =>
+      Array.from(
+        { length: steps },
+        (_, index) =>
+          (speedUpAt(
+            1 / settings.factor,
+            1 / settings.fast,
+            (index + 0.5) / steps,
+          ) *
+            seconds) /
+          steps,
+      );
+    const sum = (values: readonly number[]): number =>
+      values.reduce((total, value) => total + value, 0);
+    const whole = sum(ramp(settings.ramp));
+    spans.forEach(([start, end], index) => {
+      add(end - start, (end - start) * settings.factor);
+      const next = spans[index + 1]?.[0] ?? first[0] + period;
+      const gap = next - end;
+      check(gap > 0, "the run's slow spans overlap");
+      const seconds = settings.ramp * Math.min(1, gap / (2 * whole));
+      const up = ramp(seconds);
+      for (const mechanism of up) add(mechanism, seconds / steps);
+      const held = gap - 2 * sum(up);
+      if (held > 0) add(held, held * settings.fast);
+      for (const mechanism of up.toReversed()) add(mechanism, seconds / steps);
+    });
+  }
+
+  /** s of the screen for a period. */
+  private get periodShown(): number {
+    return this.screens.at(-1) ?? 0;
+  }
+
+  /** The sample before `value` in `values` (rising), and the share of the
+   *  way to the next. */
+  private static place(
+    values: readonly number[],
+    value: number,
+  ): { index: number; share: number } {
+    let low = 0;
+    let high = values.length - 1;
+    while (high - low > 1) {
+      const middle = (low + high) >> 1;
+      if ((values[middle] ?? 0) <= value) low = middle;
+      else high = middle;
+    }
+    const before = values[low] ?? 0;
+    const after = values[high] ?? before;
+    return {
+      index: low,
+      share: after > before ? (value - before) / (after - before) : 0,
+    };
+  }
+
+  /** Mechanism time `time` as whole periods from the origin, and the rest. */
+  private inPeriod(time: number): { periods: number; rest: number } {
+    const since = time - this.origin;
+    const periods = Math.floor(since / this.period);
+    return { periods, rest: since - periods * this.period };
+  }
+
+  /** s of the screen for a second of the mechanism, at mechanism time
+   *  `time`. */
+  rateAt(time: number): number {
+    const { index } = RunTable.place(this.times, this.inPeriod(time).rest);
+    const screen = (this.screens[index + 1] ?? 0) - (this.screens[index] ?? 0);
+    const mechanism = (this.times[index + 1] ?? 0) - (this.times[index] ?? 0);
+    return screen / mechanism;
+  }
+
+  /** s of the screen from the origin to mechanism time `time`. */
+  shownAt(time: number): number {
+    const { periods, rest } = this.inPeriod(time);
+    const { index, share } = RunTable.place(this.times, rest);
+    const before = this.screens[index] ?? 0;
+    const after = this.screens[index + 1] ?? before;
+    return periods * this.periodShown + before + (after - before) * share;
+  }
+
+  /** The mechanism's time (s) that `shown` s of the screen reach. */
+  timeAt(shown: number): number {
+    const periods = Math.floor(shown / this.periodShown);
+    const rest = shown - periods * this.periodShown;
+    const { index, share } = RunTable.place(this.screens, rest);
+    const before = this.times[index] ?? 0;
+    const after = this.times[index + 1] ?? before;
+    return (
+      this.origin + periods * this.period + before + (after - before) * share
+    );
+  }
+}
+
 /** A tick window in mechanism time (s): the fork leaves one bank at
  *  `start`, and reaches the other at `end`. At `middle` the balance passes
  *  its centre: a balance at rest shows as it does then. */
@@ -633,7 +798,38 @@ interface Rocking {
    *  at each frame. It moves on, unseen, when the rock ends. */
   away: boolean;
 }
-type Mode = Free | Waiting | Settling | Rest | Resuming | Held | Rocking;
+/** Slow motion that plays the mechanism's time from `from` at `start` (ms)
+ *  to `to`, at 1/SLOW_MOTION.factor, then stands there. The balance shows,
+ *  where the running watch has it. */
+interface Slowing {
+  kind: "slowing";
+  start: number;
+  from: number;
+  to: number;
+}
+/** Slow motion that stands at mechanism time `time`, the balance with it. */
+interface Paused {
+  kind: "paused";
+  time: number;
+}
+/** The run: from mechanism time `from` at `anchor` (ms), on the run's clock
+ *  (`RunTable`). */
+interface Running {
+  kind: "running";
+  anchor: number;
+  from: number;
+}
+type Mode =
+  | Free
+  | Waiting
+  | Settling
+  | Rest
+  | Resuming
+  | Held
+  | Rocking
+  | Slowing
+  | Paused
+  | Running;
 
 export class BalanceClock {
   private readonly timing: Timing;
@@ -641,12 +837,19 @@ export class BalanceClock {
   /** D: how long a settle or a resume takes. */
   readonly settleSeconds: number;
   mode: Mode;
+  /** The run's clock, made the first time that a run needs it. */
+  private runTable: RunTable | null = null;
 
   constructor(timing: Timing, now: number) {
     this.timing = timing;
     this.period = timing.period;
     this.settleSeconds = Math.sqrt(6) / ((2 * Math.PI) / timing.period);
     this.mode = { kind: "free", anchor: now, from: 0 };
+  }
+
+  private get run(): RunTable {
+    this.runTable ??= new RunTable(this.period, SLOW_MOTION);
+    return this.runTable;
   }
 
   /** The first tick window that ends after mechanism time `time` (s). Its
@@ -734,6 +937,9 @@ export class BalanceClock {
         : { kind: "free", anchor: start + milliseconds, from: opposite };
       this.advance(now);
     }
+    if (this.mode.kind === "slowing" && now >= this.slowEnd(this.mode)) {
+      this.mode = { kind: "paused", time: this.mode.to };
+    }
     if (
       this.mode.kind === "rocking" &&
       now >= this.mode.start + ROCK_SECONDS * 1000
@@ -753,7 +959,15 @@ export class BalanceClock {
     if (mode.kind === "free" || mode.kind === "waiting") {
       return mode.from + (now - mode.anchor) / 1000;
     }
-    if (mode.kind === "held") return mode.time;
+    if (mode.kind === "held" || mode.kind === "paused") return mode.time;
+    if (mode.kind === "slowing") {
+      const played = (now - mode.start) / 1000 / SLOW_MOTION.factor;
+      return Math.min(mode.to, mode.from + played);
+    }
+    if (mode.kind === "running") {
+      const run = this.run;
+      return run.timeAt(run.shownAt(mode.from) + (now - mode.anchor) / 1000);
+    }
     if (mode.kind === "rocking") {
       const share = Math.min(1, (now - mode.start) / (ROCK_SECONDS * 1000));
       return mode.from + (mode.to - mode.from) * smoothstep(share);
@@ -784,6 +998,11 @@ export class BalanceClock {
       // jewel in the notch, never in the fork
       case "held":
         return this.swingAt(mode.time);
+      // slow motion shows the balance where the running watch has it
+      case "slowing":
+      case "paused":
+      case "running":
+        return this.swingAt(this.time(now));
       case "rocking":
         return this.swingAt(mode.away ? mode.from : this.time(now));
       case "resuming":
@@ -818,6 +1037,13 @@ export class BalanceClock {
    *  where it is at rest as the balance starts to fade in at rest. */
   settle(now: number): void {
     this.advance(now);
+    if (
+      this.mode.kind === "slowing" ||
+      this.mode.kind === "paused" ||
+      this.mode.kind === "running"
+    ) {
+      this.resume(now);
+    }
     const mode = this.mode;
     if (mode.kind === "free") {
       const extreme = this.nextExtreme(this.time(now));
@@ -871,18 +1097,80 @@ export class BalanceClock {
     this.mode = atOnce ? { kind: "held", time: rock.to } : rock;
   }
 
-  /** When a move by hand ends (ms), or `now` if none runs. */
-  handEnd(now: number): number {
+  /** s of the mechanism for a second of the screen, at `now`: below 1 in
+   *  slow motion, also at a stop, which is a moment of the slow motion; else
+   *  1. */
+  speed(now: number): number {
     this.advance(now);
     const mode = this.mode;
-    return mode.kind === "rocking" ? mode.start + ROCK_SECONDS * 1000 : now;
+    if (mode.kind === "slowing" || mode.kind === "paused") {
+      return 1 / SLOW_MOTION.factor;
+    }
+    if (mode.kind === "running") return 1 / this.run.rateAt(this.time(now));
+    return 1;
+  }
+
+  /** When a move by hand, or in slow motion to a stop, ends (ms), or `now`
+   *  if none runs. */
+  moveEnd(now: number): number {
+    this.advance(now);
+    const mode = this.mode;
+    if (mode.kind === "rocking") return mode.start + ROCK_SECONDS * 1000;
+    if (mode.kind === "slowing") return this.slowEnd(mode);
+    return now;
+  }
+
+  /** When slow motion to a stop ends (ms). */
+  private slowEnd(mode: Slowing): number {
+    return mode.start + (mode.to - mode.from) * SLOW_MOTION.factor * 1000;
+  }
+
+  /** Slow motion: on to the next time that `stop` comes, at
+   *  1/SLOW_MOTION.factor, then held there; or the run. If the stop is
+   *  more than SLOW_MOTION.reach ahead, the time cuts to it. */
+  slow(motion: SlowMotion, now: number): void {
+    this.advance(now);
+    const time = this.time(now);
+    if (motion === "run") {
+      if (this.mode.kind !== "running") {
+        this.mode = { kind: "running", anchor: now, from: time };
+      }
+      return;
+    }
+    const at = stopTime(ESCAPEMENT, this.period, motion);
+    const next = at + Math.ceil((time - at) / this.period) * this.period;
+    this.mode =
+      next - time > SLOW_MOTION.reach || next === time
+        ? { kind: "paused", time: next }
+        : { kind: "slowing", start: now, from: time, to: next };
+  }
+
+  /** Slow motion at once: at the stop, in the first period; the run from
+   *  the stop `impulse`, in the middle of a tick. */
+  placeSlow(motion: SlowMotion, now: number): void {
+    const time = stopTime(
+      ESCAPEMENT,
+      this.period,
+      motion === "run" ? "impulse" : motion,
+    );
+    this.mode =
+      motion === "run"
+        ? { kind: "running", anchor: now, from: time }
+        : { kind: "paused", time };
   }
 
   resume(now: number): void {
     this.advance(now);
     const mode = this.mode;
-    if (mode.kind === "held" || mode.kind === "rocking") {
-      // the balance is away: it swings on from where the time stands
+    if (
+      mode.kind === "held" ||
+      mode.kind === "rocking" ||
+      mode.kind === "slowing" ||
+      mode.kind === "paused" ||
+      mode.kind === "running"
+    ) {
+      // away, or in slow motion: the balance swings on from where the time
+      // stands
       this.mode = { kind: "free", anchor: now, from: this.time(now) };
     } else if (mode.kind === "waiting") {
       this.mode = { kind: "free", anchor: mode.anchor, from: mode.from };
@@ -938,6 +1226,9 @@ export class BalanceClock {
         // on to the opposite extreme, then a settle from there
         return mode.settleAfter ? restAt(mode.start + milliseconds) : null;
       case "held":
+      case "slowing":
+      case "paused":
+      case "running":
         return null;
       case "rocking":
         return mode.then === "rest"
@@ -976,9 +1267,12 @@ export function stillPose(
   settled: boolean,
   seconds: number,
   rocks: number | null = null,
+  slow: SlowMotion | null = null,
 ): { time: number; swing: number } {
   const clock = new BalanceClock(timing, 0);
-  if (rocks === null) clock.place(settled, 0);
+  if (slow === "run") clock.placeSlow("impulse", 0);
+  else if (slow !== null) clock.placeSlow(slow, 0);
+  else if (rocks === null) clock.place(settled, 0);
   else clock.placeHeld(rocks);
   return {
     time: clock.time(seconds * 1000),
@@ -1183,6 +1477,8 @@ export interface WatchModelState {
    *  many times on the slide: a change rocks it once. Absent: the balance
    *  drives it. */
   rocks?: number;
+  /** Slow motion of a tick: a stop, or the run. Absent: none. */
+  slow?: SlowMotion;
 }
 
 /** The escape wheel's hand and its ghost, from when a state shows them.
@@ -1312,13 +1608,16 @@ export class WatchModel implements Model<WatchModelState> {
     }
     this.endLapse(now);
     const rocks = state.rocks ?? null;
+    const slow = state.slow ?? null;
     if (instantly) {
-      if (rocks === null) this.clock.place(state.settled, now);
+      if (slow !== null) this.clock.placeSlow(slow, now);
+      else if (rocks === null) this.clock.place(state.settled, now);
       else this.clock.placeHeld(rocks);
       this.settleAfterLapse = false;
       this.runs = state.mainspring === null ? null : !state.settled;
     } else if (state.mainspring === null) {
-      if (rocks !== null) {
+      if (slow !== null) this.clock.slow(slow, now);
+      else if (rocks !== null) {
         if (this.rocks === null) this.clock.hold(now);
         else if (rocks !== this.rocks) this.clock.rock(now);
       } else if (state.settled) this.settle(now);
@@ -1450,19 +1749,21 @@ export class WatchModel implements Model<WatchModelState> {
     if (this.rocks !== null) this.clock.rock(now, atOnce);
   }
 
-  /** When the story's last move, or a move by hand, ends (ms), or `now`. */
+  /** When the story's last move, a move by hand, or slow motion to a stop,
+   *  ends (ms), or `now`. */
   endAt(now: number): number {
-    return Math.max(this.story.endAt(now), this.clock.handEnd(now));
+    return Math.max(this.story.endAt(now), this.clock.moveEnd(now));
   }
 
   moving(now: number): boolean {
-    return this.story.moving(now) || this.clock.handEnd(now) > now;
+    return this.story.moving(now) || this.clock.moveEnd(now) > now;
   }
 
-  /** The time-lapse's speed-up at `now`: while it changes, between the two
-   *  (watch/lapse.ts). */
+  /** s of the mechanism for a second of the screen, at `now`: the
+   *  time-lapse's speed-up (while it changes, between the two;
+   *  watch/lapse.ts), times the slow motion's (`BalanceClock.speed`). */
   speedUp(now: number): number {
-    return this.lapse.speedUp(now);
+    return this.lapse.speedUp(now) * this.clock.speed(now);
   }
 
   /** How long (ms) from `now` until the balance is at rest: 0 at rest, and

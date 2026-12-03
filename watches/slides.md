@@ -3361,3 +3361,140 @@ The Windmills of Your Mind (Legrand and the Bergmans), Time (Pink Floyd), Clocks
 (Linkin Park), 4 Minutes (Madonna, with Justin Timberlake and Timbaland), and
 Lose Yourself (Eminem).
 -->
+
+---
+# A backup slide, after the closing slide, for questions about how the
+# escape wheel's energy reaches the balance. A close-up of the pallet fork
+# with both its ends. Each click plays one phase of a tick, 50 times slower,
+# and stops (watchSlow); then arrows show which part pushes which
+# (PushArrows). The last click runs the ticks slowly and the free swing
+# between them at full speed. In the article, an appendix at the end of Part
+# 1, where the escapement is (docs/watch.md, "The Energy slide"; docs/article.md,
+# "The pages")
+title: Energy Through the Escapement
+class: energy after-watch
+articleAppendix: 1
+art:
+  [
+    escape wheel,
+    escape arbor,
+    pallet fork,
+    banking pins,
+    roller,
+    impulse jewel,
+    balance wheel,
+    balance staff,
+  ]
+artView: energy
+watchSlow: locked
+watchTimeScale: true
+# at each stop: which part pushes which, "<part> on <part>" (watch/pushes.ts)
+pushes:
+  locked: [stone on tooth, pin on fork]
+  unlock: [jewel on fork, stone on tooth]
+  impulse: [tooth on stone, fork on jewel]
+  drop: []
+  landed: [stone on tooth, pin on fork]
+artClicks:
+  1:
+    watchSlow: unlock
+  2:
+    watchSlow: impulse
+  3:
+    watchSlow: drop
+  4:
+    watchSlow: landed
+  5:
+    watchSlow: run
+clicks: 5
+---
+
+# Energy Through the Escapement
+
+<script setup>
+import { useSlideContext } from "@slidev/client";
+import { loadedArt } from "./watch/instance.ts";
+import { pushMarks } from "./watch/pushes.ts";
+// the arrows at each stop: where the parts that `pushes` names touch, in this
+// slide's view (watch/pushes.ts)
+const marks = pushMarks(loadedArt(), useSlideContext().$frontmatter);
+// a caption at each stop, in the order of the clicks
+const steps = [
+  {
+    stop: "locked",
+    caption: "Locked: the stone holds the tooth back, and a pin holds the fork.",
+  },
+  {
+    stop: "unlock",
+    caption: "The jewel pushes the fork; the stone pushes the wheel back.",
+  },
+  {
+    stop: "impulse",
+    caption: "The tooth pushes the stone, and the fork pushes the jewel.",
+  },
+  {
+    stop: "drop",
+    caption: "Nothing touches: the wheel turns free to the other stone.",
+  },
+  {
+    stop: "landed",
+    caption: "Locked again: the other stone holds the next tooth.",
+  },
+];
+</script>
+
+<!-- Each step's arrows and caption show at its stop only, when the slow
+motion has stopped there (after-watch). The first is apart, because Slidev
+reads a range that starts at click 0 as one that starts at click 1. The run
+(the last click) has no caption: the time scale shows its speed. -->
+
+<div v-click.hide="1" class="energy-step after-watch">
+  <PushArrows :marks="marks[steps[0].stop]" />
+  <p class="energy-caption">{{ steps[0].caption }}</p>
+</div>
+<div
+  v-for="index in steps.length - 1"
+  :key="index"
+  v-click="[index, index + 1]"
+  class="energy-step after-watch"
+>
+  <PushArrows :marks="marks[steps[index].stop]" />
+  <p class="energy-caption">{{ steps[index].caption }}</p>
+</div>
+<style>
+/* The balance's rim runs behind the title: the paper's outline keeps it
+   legible, as on the Gear Train slide. */
+.slidev-layout.energy h1 {
+  -webkit-text-stroke: 6px var(--palette-background);
+  paint-order: stroke fill;
+}
+/* At the bottom, in ink with the paper's outline, as the Whole Watch slide's
+   captions: the picture is the whole slide. Between the left edge and the
+   time scale in the lower right corner, as there. */
+.slidev-layout.energy .energy-step {
+  transition-property: opacity;
+  transition-duration: var(--text-fade);
+}
+.slidev-layout.energy .energy-caption {
+  position: absolute;
+  left: 150px;
+  right: 150px;
+  bottom: 20px;
+  margin: 0;
+  text-align: center;
+  font-size: 22px;
+  line-height: 1.25;
+  -webkit-text-stroke: 6px var(--palette-background);
+  paint-order: stroke fill;
+}
+</style>
+
+<!-- narration
+
+[figure 5: placeholder]
+
+-->
+
+<!--
+placeholder
+-->

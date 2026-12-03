@@ -44,6 +44,9 @@ const SUBTITLE_KEY = "articleSubtitle";
  *  pages"). */
 const HIDDEN_KEY = "articleHidden";
 const LINKED_KEY = "articleLinked";
+/** The frontmatter key that puts a slide at the end of a part's page, as an
+ *  appendix (../../docs/article.md, "The pages"). */
+const APPENDIX_KEY = "articleAppendix";
 
 /** A part of a slide's narration, rendered for the plan's output: as
  *  `NarrationPart`, with each block's `text` in the output's format. The plan
@@ -108,6 +111,10 @@ export interface PagedSlide {
   readonly linked: boolean;
   /** A section's page's description (`articleDescription`), or `null`. */
   readonly description: string | null;
+  /** The part whose page has this slide at its end, as an appendix
+   *  (`articleAppendix`), and not where the slide is in the talk; or
+   *  `null`. */
+  readonly appendix: number | null;
 }
 
 export interface SlideInput extends PagedSlide {
@@ -142,7 +149,21 @@ function pagedSlide(slide: {
     hidden: frontmatter[HIDDEN_KEY] === true,
     linked: frontmatter[LINKED_KEY] !== false,
     description: frontmatterText(frontmatter, DESCRIPTION_KEY),
+    appendix: appendixOf(frontmatter),
   };
+}
+
+/** A slide's `articleAppendix`: a part's number, from 1; `null` if it has
+ *  none. Throws if it is not a whole number of 1 or more. */
+function appendixOf(frontmatter: Record<string, unknown>): number | null {
+  const value = frontmatter[APPENDIX_KEY];
+  if (value === undefined) return null;
+  if (typeof value !== "number" || !Number.isInteger(value) || value < 1) {
+    throw new Error(
+      `${APPENDIX_KEY}: ${JSON.stringify(value)} should be a part's number, from 1`,
+    );
+  }
+  return value;
 }
 
 /** A slide as the page reads it, from its number, its title, its
@@ -196,7 +217,9 @@ export interface PageSlide<S extends PagedSlide = PagedSlide> {
 /** The article's pages: one for each section slide, which starts a part,
  *  from the section up to the next one. The slides before the first section
  *  (the cover) are on page 1. A page after the first starts with the cover's
- *  title only. A slide with `articleHidden` is on no page. */
+ *  title only. A slide with `articleHidden` is on no page. A slide with
+ *  `articleAppendix` is at the end of that part's page, in the talk's order;
+ *  throws if the talk has no such part. */
 export function articlePages<S extends PagedSlide>(
   all: readonly S[],
 ): ArticlePage<S>[] {
@@ -212,6 +235,7 @@ export function articlePages<S extends PagedSlide>(
   const pages: Building[] = [];
   let current: Building = { section: null, slides: [] };
   for (const slide of slides) {
+    if (slide.appendix !== null) continue;
     if (slide.layout === "section" && current.section !== null) {
       pages.push(current);
       current = { section: slide, slides: [...titleOnly, whole(slide)] };
@@ -221,6 +245,16 @@ export function articlePages<S extends PagedSlide>(
     }
   }
   pages.push(current);
+  for (const slide of slides) {
+    if (slide.appendix === null) continue;
+    const page = pages[slide.appendix - 1];
+    if (page === undefined) {
+      throw new Error(
+        `slide ${String(slide.no)}: ${APPENDIX_KEY}: the talk has no part ${String(slide.appendix)}`,
+      );
+    }
+    page.slides.push(whole(slide));
+  }
   return pages.map((page, index) => ({
     number: index + 1,
     section: page.section,
@@ -564,10 +598,11 @@ export function pagePlan(slides: readonly SlideInput[]): PageBlock[] {
         text: title,
       });
     } else if (title) {
+      const text = slide.appendix === null ? title : `Appendix: ${title}`;
       page.push({
         kind: "heading",
-        id: idOf(slug(title)),
-        text: title,
+        id: idOf(slug(text)),
+        text,
         history: slide.history,
       });
     }

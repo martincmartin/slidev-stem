@@ -8,8 +8,9 @@ talk's own docs are in `docs/`.
 Before you…
 
 - add or change a slide: `docs/slide-patterns.md`.
-- change the watch (`watch/`, `art/`, its frontmatter, `global-bottom.vue`) or
-  the diving board: `docs/watch.md`, and `../docs/webgl.md` for `webgl/`.
+- change the watch (`watch/`, `art/`, its frontmatter, `global-bottom.vue`), the
+  Energy slide's arrows (`components/PushArrows.vue`) or the diving board:
+  `docs/watch.md`, and `../docs/webgl.md` for `webgl/`.
 - add a layer that `global-bottom.vue` draws, or a kind of state to one:
   `docs/watch.md`, "A new layer".
 - change the globe, a story map or its marks (`globe/`, `watch/art.ts`,
@@ -18,10 +19,11 @@ Before you…
   `docs/globe.md`, and `../docs/webgl.md`.
 - write or change a slide's narration, its `articleTitle`, a page's
   `articleSubtitle`, `articleDocumentTitle` or `articleDescription`, or a
-  photo's credit, add a part, hide a slide from the article (`articleHidden`,
-  `articleLinked`), or change the article (`addons/narration/`,
-  `components/FigureLayer.vue`, `watch/article.ts`), build it, export its text
-  or count its words: `docs/article.md`, and `../docs/export.md`.
+  photo's credit, add a part, hide a slide from the article or make it an
+  appendix (`articleHidden`, `articleLinked`, `articleAppendix`), or change the
+  article (`addons/narration/`, `components/FigureLayer.vue`,
+  `watch/article.ts`), build it, export its text or count its words:
+  `docs/article.md`, and `../docs/export.md`.
 - change a drawing, or claim that one is legible: `docs/measurements.md`,
   `../docs/legibility.md`.
 - choose what the next slide says: `docs/rough-slides.md`.

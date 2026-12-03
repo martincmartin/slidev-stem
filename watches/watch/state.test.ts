@@ -39,6 +39,7 @@ test("the fields and their defaults", () => {
     spin: null,
     mainspring: null,
     rocks: null,
+    slow: null,
     dim: null,
     hide: null,
     lapse: 1,
@@ -73,6 +74,7 @@ test("the fields and their defaults", () => {
     spin: null,
     mainspring: null,
     rocks: null,
+    slow: null,
     dim: null,
     hide: null,
     lapse: 1,
@@ -791,6 +793,40 @@ test("watchRocks: a hand holds the fork, in place of the balance; the model gets
     assert.throws(
       () => watchState({ art: "all", watchRocks: 1, ...other }, 0),
       /^Error: watchRocks/,
+      JSON.stringify(other),
+    );
+  }
+});
+
+test("watchSlow: slow motion to a stop, or the run; the model gets it only then", () => {
+  const frontmatter = {
+    art: ["pallet fork", "escape wheel"],
+    watchSlow: "locked",
+    artClicks: { 1: { watchSlow: "run" }, 2: { watchSlow: false } },
+  };
+  const first = watchState(frontmatter, 0) ?? assert.fail();
+  assert.equal(first.slow, "locked");
+  assert.equal(modelState(first).slow, "locked");
+  assert.equal(watchState(frontmatter, 1)?.slow, "run");
+  const last = watchState(frontmatter, 2) ?? assert.fail();
+  assert.equal(last.slow, null);
+  assert.ok(!("slow" in modelState(last)));
+  assert.throws(
+    () => watchState({ art: "all", watchSlow: "tick" }, 0),
+    /^Error: watchSlow/,
+  );
+  // the balance's other ways to move the train do not go with slow motion
+  for (const other of [
+    { watchAtRest: true },
+    { watchSpin: 135 },
+    { watchRocks: 1 },
+    { watchMainspring: "barrel" },
+    { watchLapse: 2 },
+    { watchUnwind: true },
+  ]) {
+    assert.throws(
+      () => watchState({ art: "all", watchSlow: "unlock", ...other }, 0),
+      /^Error: watch(Slow|Rocks)/,
       JSON.stringify(other),
     );
   }

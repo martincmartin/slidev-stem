@@ -1,14 +1,16 @@
 <script setup lang="ts">
-// The time scale: the words "time scale", and under them the time-lapse's
-// speed-up (`watchLapse`, and see watch/lapse.ts), as "1440×", in the slide's
-// lower right corner: docs/watch.md, "The Whole Watch slide". The slide says whether
-// it shows, at each click (`watchTimeScale`); `shown` is then the click's
+// The time scale: the words "time scale", and under them the mechanism's
+// speed-up: the time-lapse's (`watchLapse`, and see watch/lapse.ts), as
+// "1440×", or slow motion's (`watchSlow`), as "50× slower"
+// (watch/time-scale.ts), in the slide's lower right corner: docs/watch.md,
+// "The Whole Watch slide" and "The Energy slide". The slide says whether it
+// shows, at each click (`watchTimeScale`); `shown` is then the click's
 // speed-up, or `undefined` if it does not.
 //
 // With a model (the watch's layer, global-bottom.vue), the number is the
-// model's speed-up at each animation frame, to the nearest whole number: while
-// it eases from one click's to the next, the number goes through the speed-ups
-// between. Without one (a printed page, slide-bottom.vue), it is the click's.
+// model's speed-up at each animation frame, rounded (`gaugeSpeedUp`): while
+// it eases from one click's to the next, or the slow motion's run goes from a
+// tick to the free swing, the number goes through the speed-ups between. Without one (a printed page, slide-bottom.vue), it is the click's.
 // In a figure, `now` gives the figure's time, which stands while the figure is
 // paused; without it, the frame's time. While `paused` (a figure that is
 // paused or far from the screen), no frame runs, and the number stays.
@@ -21,6 +23,7 @@
 // `data-busy` is true until it is the click's.
 import { onBeforeUnmount, ref, watch as onChange } from "vue";
 import type { WatchModel } from "../watch/model.ts";
+import { gaugeSpeedUp, speedUpText } from "../watch/time-scale.ts";
 
 const props = defineProps<{
   model: WatchModel | undefined;
@@ -31,14 +34,14 @@ const props = defineProps<{
   paused?: boolean;
 }>();
 
-const speedUp = ref(props.shown ?? 1);
+const speedUp = ref(gaugeSpeedUp(props.shown ?? 1));
 let request: number | undefined;
 
 function frame(stamp: number): void {
   request = undefined;
   const { model, shown } = props;
   if (!model || shown === undefined || props.paused) return;
-  speedUp.value = Math.round(model.speedUp(props.now?.() ?? stamp));
+  speedUp.value = gaugeSpeedUp(model.speedUp(props.now?.() ?? stamp));
   request = requestAnimationFrame(frame);
 }
 
@@ -46,7 +49,7 @@ onChange(
   () => [props.model, props.shown, props.paused] as const,
   ([model, shown, paused]) => {
     if (shown === undefined) return;
-    if (!model) speedUp.value = shown;
+    if (!model) speedUp.value = gaugeSpeedUp(shown);
     else if (!paused) request ??= requestAnimationFrame(frame);
   },
   { immediate: true },
@@ -63,10 +66,10 @@ onBeforeUnmount(() => {
       v-if="shown !== undefined"
       class="time-scale"
       :data-speed-up="speedUp"
-      :data-busy="String(speedUp !== shown)"
+      :data-busy="String(speedUp !== gaugeSpeedUp(shown))"
     >
       <div class="time-scale-label">time scale</div>
-      <div class="time-scale-value">{{ speedUp }}×</div>
+      <div class="time-scale-value">{{ speedUpText(speedUp) }}</div>
     </div>
   </Transition>
 </template>
