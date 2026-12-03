@@ -21,3 +21,10 @@ allowBuilds:
   playwright-chromium: true
   playwright-firefox: true
   playwright-webkit: true
+
+# `@slidev/cli` ships an agent skill (`skills/slidev/`). With this approval,
+# `pnpm install` links it at `.claude/skills/slidev`; pnpm's own `.gitignore`
+# there keeps the link out of git.
+permissions:
+  "@slidev/cli":
+    skills: true
