@@ -74,6 +74,17 @@ test("the narration shows, but not its markers; a figure's alt text shows", () =
   ]);
 });
 
+test("the narration's word and its markers are found in any case", () => {
+  const source = [
+    "<!-- Narration",
+    "Start here. [NoFigure]",
+    "",
+    "[Click] [Figure 4: The barrel.]",
+    "-->",
+  ].join("\n");
+  assert.deepEqual(shownWords(source, 0), ["Start", "here.", "The", "barrel."]);
+});
+
 test("a comment that is neither the narration nor the note does not show", () => {
   const source =
     "<!-- a colour for the code -->\n# Title\n<!-- The note. -->\nText\n";

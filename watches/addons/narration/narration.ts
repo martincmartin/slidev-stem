@@ -19,6 +19,9 @@
 // the quote. `> [!quote script-1714]` gives the quote the talk's classes too.
 // One whose first line is `> [!credit]` is a photo's credit: the page shows
 // it small, under the figure before it.
+// Case does not matter, in a marker or in the comment's first word:
+// `[Figure 4]` is `[figure 4]`. A bracket that starts with a marker's word
+// but is not a marker, such as `[click 2]`, is an error, not prose.
 // The rest is prose: a block for each paragraph, table or list, so that an
 // aside can sit beside one paragraph (plan.ts).
 //
@@ -90,10 +93,13 @@ export interface NarrationPart {
   readonly noFigure: boolean;
 }
 
-const NARRATION = /<!--\s*narration\s*\n([\s\S]*?)-->/;
+const NARRATION = /<!--\s*narration\s*\n([\s\S]*?)-->/i;
 const CLICK = /\[click(?::(\d+))?\]/gi;
 const FIGURE =
-  /\[figure(?:\s+(\d+)(?:-(\d+))?)?(?:\s+(play))?(?::\s*([^\]]*?))?\s*\]|\[nofigure\]|\[endcaptions\]/g;
+  /\[figure(?:\s+(\d+)(?:-(\d+))?)?(?:\s+(play))?(?::\s*([^\]]*?))?\s*\]|\[nofigure\]|\[endcaptions\]/gi;
+/** A bracket that starts with a marker's word: after the markers are taken
+ *  out, one is a marker written wrong, such as `[click 2]` or `[figure two]`. */
+const MARKER_WORD = /\[\s*(?:figure|nofigure|endcaptions|click)\b[^\]\n]*\]?/i;
 const ASIDE = /^>\s*\[!aside\]\s*(.*)$/i;
 const QUOTE = /^>\s*\[!quote((?:\s+[\w-]+)*)\]\s*$/i;
 const CREDIT = /^>\s*\[!credit\]\s*$/i;
@@ -107,7 +113,7 @@ export function narrationText(content: string): string | null {
  *  slide's last, so Slidev took it as the note, and the presenter view would
  *  show it. */
 export function noteIsNarration(note: string): boolean {
-  return /^\s*narration\s*\n/.test(note);
+  return /^\s*narration\s*\n/i.test(note);
 }
 
 /** The top-level blocks of `markdown`: each paragraph, table or list, as
@@ -186,19 +192,26 @@ function clickNumber(text: string | undefined): number | null {
 }
 
 /** One part's blocks (with its markers) and its `[nofigure]`. Throws on a
- *  figure whose range runs backward. */
+ *  figure whose range runs backward, and on a marker written wrong
+ *  (`MARKER_WORD`). */
 function partOf(clicks: number, text: string): NarrationPart {
+  const wrong = MARKER_WORD.exec(text.replace(FIGURE, ""));
+  if (wrong) {
+    throw new Error(
+      `narration: not a marker: ${wrong[0]}; the markers are [click], [click:N], [figure], [figure N], [figure N-M], [figure N-M play], each with an optional ": alt text", [nofigure] and [endcaptions]`,
+    );
+  }
   const blocks: NarrationBlock[] = [];
   let noFigure = false;
   let start = 0;
   for (const match of text.matchAll(FIGURE)) {
     blocks.push(...textBlocks(text.slice(start, match.index)));
     start = match.index + match[0].length;
-    if (match[0] === "[nofigure]") {
+    if (match[0].toLowerCase() === "[nofigure]") {
       noFigure = true;
       continue;
     }
-    if (match[0] === "[endcaptions]") {
+    if (match[0].toLowerCase() === "[endcaptions]") {
       blocks.push({ kind: "endcaptions" });
       continue;
     }

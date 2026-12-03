@@ -24,13 +24,14 @@ import { format } from "prettier";
 import slidevPlugin from "prettier-plugin-slidev";
 import { refusingStarsInMath } from "./prettier-math.ts";
 
-/** The first word of a narration comment. */
+/** The first word of a narration comment, as the plugin writes it. The
+ *  article takes it in any case, so `<!-- Narration` becomes this. */
 const NARRATION_WORD = "narration";
 /** A narration comment in a slide's content, and its body after the word,
  *  as the article reads them (watches/addons/narration/narration.ts). */
-const NARRATION = /<!--\s*narration\s*\n([\s\S]*?)-->/g;
+const NARRATION = /<!--\s*narration\s*\n([\s\S]*?)-->/gi;
 /** A note that is a narration: the comment that ends its slide. */
-const NARRATION_NOTE = /^narration\s*\n/;
+const NARRATION_NOTE = /^narration\s*\n/i;
 
 /** A quote block whose first line is a marker, `> [!kind …]`, and the lines
  *  that quote after it. The marker line is syntax: the article reads an

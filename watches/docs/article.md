@@ -169,6 +169,15 @@ The speaker's cues, as before.
 | `> [!credit]`        | a quote block that starts so is a photo's credit: small, under the figure before it                                                                                                                                              |
 | `> [!quote classes]` | a quote block that starts so is a pull quote, a line for each line; the classes are the talk's, and optional                                                                                                                     |
 
+Case does not matter, in a marker or in the comment's first word: `[Figure 4]`
+is `[figure 4]`, and `<!-- Narration` is `<!-- narration`, because a reader sees
+them as the same. The article, the spelling check and Prettier all take any
+case. Write them in lower case, as above; Prettier writes the comment's first
+word so. A bracket that starts with a marker's word but is not a marker, such as
+`[click 2]` or `[figure two]`, is an error (`MARKER_WORD` in
+`addons/narration/narration.ts`): as prose, it would lose its figure with no
+error.
+
 **Every figure has alt text.** A screen reader gets only that, and so does a
 chatbot that reads the article as text. It says what the picture shows that the
 prose beside it does not: the most important thing that a reader sees in it. It

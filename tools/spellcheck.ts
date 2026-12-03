@@ -138,7 +138,7 @@ export function visibleText(
     for (const comment of comments) {
       const from = contentStart + comment.index;
       const to = from + comment[0].length;
-      const narration = /^<!--\s*narration\s*\n/.exec(comment[0]);
+      const narration = /^<!--\s*narration\s*\n/i.exec(comment[0]);
       // Slidev's speaker note: the slide's last comment, with only space after
       const isNote =
         comment === last &&
@@ -153,10 +153,11 @@ export function visibleText(
       blankMatches(
         from,
         to,
-        /\[click(?::\d+)?\]|\[nofigure\]|\[endcaptions\]|\[!aside\]/g,
+        /\[click(?::\d+)?\]|\[nofigure\]|\[endcaptions\]|\[!aside\]/gi,
       );
-      // a figure's marker, but not its alt text
-      blankMatches(from, to, /\[figure[^\]:]*(?::\s*([^\]]*?))?\s*\]/g);
+      // a figure's marker, but not its alt text; markers, and the comment's
+      // first word, in any case, as the article reads them
+      blankMatches(from, to, /\[figure[^\]:]*(?::\s*([^\]]*?))?\s*\]/gi);
     }
     blankMatches(contentStart, end, /<(style|script)\b[\s\S]*?<\/\1>/g);
     blankMatches(contentStart, end, /^```[\s\S]*?^```/gm);

@@ -52,6 +52,18 @@ test("a narration that ends its slide stays a narration", async () => {
   assert.match(once, /<!--\s*narration\s*\n\nThis sentence/);
 });
 
+test("a narration's first word, in any case, becomes lower case", async () => {
+  const once = await format(
+    deck(`<!-- Narration\n${LONG}\n-->\n\n<!--\nNotes.\n-->`),
+    OPTIONS,
+  );
+  assert.ok(fits(once), once);
+  assert.match(once, /<!-- narration\n\nThis sentence/);
+  const note = await format(deck(`<!-- NARRATION\n${LONG}\n-->`), OPTIONS);
+  assert.ok(fits(note), note);
+  assert.match(note, /<!--\s*narration\s*\n\nThis sentence/);
+});
+
 test("another comment is left as it is", async () => {
   const kept = `<!-- A note for the editor:\n${LONG}\n  - a list\n  - as it was\n-->`;
   const once = await format(

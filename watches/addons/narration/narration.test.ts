@@ -9,11 +9,13 @@ test("the comment's text is found, and other comments are not it", () => {
   const content = "# Title\n\n<!--\na note\n-->\n<!-- narration\nSaid.\n-->\n";
   assert.equal(narrationText(content), "Said.\n");
   assert.equal(narrationText("# Title\n<!--\nnote\n-->"), null);
+  assert.equal(narrationText("<!-- Narration\nSaid.\n-->"), "Said.\n");
 });
 
 test("a note that is the narration is found: the comment was the last", () => {
   assert.equal(noteIsNarration("narration\nSaid.\n"), true);
   assert.equal(noteIsNarration(" narration\nSaid."), true);
+  assert.equal(noteIsNarration("NARRATION\nSaid."), true);
   assert.equal(noteIsNarration("A cue about the narration.\n"), false);
 });
 
@@ -74,6 +76,42 @@ test("[endcaptions] stays in its place, as a marker", () => {
     { kind: "prose", markdown: "Last stop." },
     { kind: "endcaptions" },
     { kind: "prose", markdown: "After the tour." },
+  ]);
+});
+
+test("a marker's case does not matter", () => {
+  const [first, second] = parseNarration(
+    "[Figure 4: The barrel.] Last stop. [ENDCAPTIONS]\n[Click][NoFigure]",
+  );
+  assert.ok(first && second);
+  assert.deepEqual(first.blocks, [
+    { kind: "figure", from: 4, to: 4, play: false, alt: "The barrel." },
+    { kind: "prose", markdown: "Last stop." },
+    { kind: "endcaptions" },
+  ]);
+  assert.equal(second.clicks, 1);
+  assert.equal(second.noFigure, true);
+  const [plays] = parseNarration("[FIGURE 0-8 Play]");
+  assert.deepEqual(plays?.blocks, [
+    { kind: "figure", from: 0, to: 8, play: true, alt: null },
+  ]);
+});
+
+test("a bracket that starts with a marker's word but is not a marker is an error", () => {
+  for (const text of [
+    "[click 2] Said.",
+    "Said. [figure two]",
+    "[ figure: The wheel.]",
+    "[figure 2-3 plays]",
+    "Said. [NoFigure here]",
+    "[figure: The wheel.",
+  ]) {
+    assert.throws(() => parseNarration(text), /not a marker/, text);
+  }
+  // a word that only starts like a marker's is prose
+  const [part] = parseNarration("The [figures] and [clicks] stay.");
+  assert.deepEqual(part?.blocks, [
+    { kind: "prose", markdown: "The [figures] and [clicks] stay." },
   ]);
 });
 
