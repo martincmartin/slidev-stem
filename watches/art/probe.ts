@@ -13,8 +13,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright-chromium";
 import type { Page } from "playwright-chromium";
 import { build } from "vite";
-import { DESIGN } from "../watch/design.ts";
-import { balanceAngle } from "../watch/model.ts";
+import { DESIGN, balanceAngle } from "../watch/design.ts";
 import type { ProbeOptions } from "../webgl/probe/probe.ts";
 import { ORIGIN, openPage } from "./browser.ts";
 
@@ -24,11 +23,11 @@ const DEVICE_SCALE = 2;
 /** ms: the longest wait. Each frame is drawn in software. */
 const TIMEOUT_MS = 120_000;
 
-/** A frame of `view`, tilted `tilt` degrees, at mechanism time `time` (s),
+/** A frame of `view` (a view's name, or a view), tilted `tilt` degrees, at mechanism time `time` (s),
  *  with the balance where its swing has it then, at the slide's size
  *  (the design's canvas) in device px. `extra` adds the options that pick and fade pieces. */
 export function frame(
-  view: string,
+  view: ProbeOptions["view"],
   tilt: number,
   time: number,
   extra: Pick<ProbeOptions, "only" | "rest" | "flash"> = {},

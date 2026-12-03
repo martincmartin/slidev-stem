@@ -135,7 +135,7 @@ function paced(
 }
 
 /** `degrees` moved by whole turns into the half-open turn about `about`. */
-function near(degrees: number, about: number): number {
+export function near(degrees: number, about: number): number {
   return about + ((((degrees - about + 180) % 360) + 360) % 360) - 180;
 }
 

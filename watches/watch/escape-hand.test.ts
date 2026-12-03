@@ -89,8 +89,9 @@ test("the hand and the ghost point at 12 when they show, wherever the escape whe
     fromTwelve(shows, false);
     for (const pose of later) fromTwelve(pose, true);
   }
-  // ten seconds, ten beats: the hand 120 degrees, the ghost 60
-  const [tenSeconds] = poses(shownAt(10_000), [20_500]);
+  // ten seconds, ten beats: the hand 120 degrees, the ghost 60 (at 20.2 s,
+  // before the next tick starts to turn the wheel)
+  const [tenSeconds] = poses(shownAt(10_000), [20_200]);
   assert.ok(tenSeconds);
   assert.ok(Math.abs(Math.abs(tenSeconds.hand) - 120) < TOLERANCE);
 });

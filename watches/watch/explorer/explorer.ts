@@ -367,8 +367,15 @@ let clockNow = 0;
 let playing = true;
 let model = new WatchModel(watch, clockNow);
 
-// the deck's speed-ups, each with the poses that use it
-const speeds = new Map<number, string[]>([[1, []]]);
+/** The explorer's own slow motion, to follow the escapement's contacts
+ *  (docs/watch.md, "The escapement's contacts"). The deck has none. */
+const SLOW_SPEED_UPS = [0.1, 0.01];
+
+// the deck's speed-ups, each with the poses that use it, and slow motion
+const speeds = new Map<number, string[]>([
+  [1, []],
+  ...SLOW_SPEED_UPS.map((speedUp): [number, string[]] => [speedUp, []]),
+]);
 for (const pose of poses) {
   const named = speeds.get(pose.state.lapse) ?? [];
   named.push(poseName(pose));
@@ -382,7 +389,9 @@ for (const [speedUp, named] of [...speeds].sort(
   choice.textContent =
     speedUp === 1
       ? "1× (the mechanism's own speed)"
-      : `${String(speedUp)}× (${named.join(", ")})`;
+      : speedUp < 1
+        ? `1/${String(Math.round(1 / speedUp))}× (slow motion)`
+        : `${String(speedUp)}× (${named.join(", ")})`;
   speedChoice.append(choice);
 }
 /** What runs: at first, freely at the menu's first speed-up. */

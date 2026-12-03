@@ -80,6 +80,13 @@ test("between the table's steps, the time ahead is off by less than a quarter of
   }
 });
 
+test("in slow motion the mechanism falls behind: a second at 1/10 runs a tenth of a second", () => {
+  const clock = new LapseClock(0);
+  clock.jump(0.1, 1000);
+  assert.equal(clock.ahead(1000), 0);
+  assert.ok(Math.abs(clock.ahead(2000) - -0.9) < 1e-12);
+});
+
 test("the clock takes only times and speed-ups that it can run", () => {
   assert.throws(() => new LapseClock(Number.NaN), /not finite/);
   const clock = new LapseClock(0);

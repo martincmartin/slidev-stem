@@ -25,6 +25,7 @@ import type {
   LineStyle,
   Mesh,
   Scene,
+  InkName,
   Piece,
   Vec3,
   View,
@@ -43,20 +44,25 @@ import {
 import type { Spring } from "./model.ts";
 import { FLATNESS, Path, circlePath } from "./path.ts";
 import { wholeWatchViews } from "./whole-watch.ts";
+import {
+  escapeWheelPath,
+  forkShapes,
+  JEWEL_RADIUS,
+  jewelPath,
+} from "./escapement-shapes.ts";
 import type { Contour } from "./path.ts";
 import {
   clock,
   dagger,
   daggerPoints,
   disc,
-  dShape,
-  escapeOutline,
   openings,
   polar,
   polygon,
   scaledDagger,
 } from "./shapes.ts";
 import { degrees, radians } from "../webgl/math.ts";
+import { turned } from "../webgl/polygon.ts";
 import type { DaggerOptions } from "./shapes.ts";
 import {
   drivenWheelTeeth,
@@ -66,7 +72,6 @@ import {
   pinionLeafShapes,
   pinionLeaves,
   pinionSeam,
-  turned,
   wheelTeeth,
   wheelToothShapes,
 } from "./teeth.ts";
@@ -125,10 +130,9 @@ const GEAR_SPAN: GearSpan = Object.freeze({ teeth: 4 });
 /** Clearance between moving oscillator layers and beneath the balance. */
 const OSCILLATOR_CLEARANCE = 2;
 const ROLLER_THICKNESS = 2;
-export const JEWEL_RADIUS = 6;
-/** The impulse jewel is a D, as in a Swiss lever: its flat faces the fork,
- *  this far from its centre. */
-export const JEWEL_FLAT_OFFSET = JEWEL_RADIUS / 3;
+/** The ink of the jewels: the impulse jewel and the pallet stones. Any ink
+ *  of `INKS` (docs/watch.md, "The escapement's contacts"). */
+const JEWEL_INK: InkName = "subject";
 /** The circle on the pallet fork's pivot. */
 const FORK_PIVOT_RADIUS = 4;
 /** The stud: a block around the spring's outer end. */
@@ -394,9 +398,11 @@ export interface Watch {
 interface Paint {
   /** The subject's faces. */
   subjectWash: Colour;
-  /** A small dark part of the subject, solid: the jewel. Or a substance
-   *  that is a slide's subject: the lume. */
+  /** A substance that is a slide's subject, solid: the lume. */
   subjectFill: Colour;
+  /** The jewels, solid: the impulse jewel and the pallet stones
+   *  (`JEWEL_INK`). */
+  jewel: Colour;
   /** Muted, solid: the hands. */
   mutedFill: Colour;
   /** The faces of what holds the subject: the case, the strap. */
@@ -416,6 +422,7 @@ function paintOf(): Paint {
   return {
     subjectWash: { ink: INKS.subjectWash, opacity: 1 },
     subjectFill: { ink: INKS.subject, opacity: 1 },
+    jewel: { ink: INKS[JEWEL_INK], opacity: 1 },
     mutedFill: { ink: INKS.muted, opacity: 1 },
     mutedWash: { ink: INKS.mutedWash, opacity: 1 },
     line: (width) => ({ ink: INKS.subject, opacity: 1, width }),
@@ -1794,14 +1801,7 @@ function trainSolids(kit: Kit): void {
       `group for the ${wheel.name} wheel`,
     );
     const outline =
-      wheel === escape
-        ? escapeOutline(
-            wheel.teeth,
-            wheel.inner,
-            wheel.outer,
-            design.escapePhase,
-          )
-        : wheelTeeth(wheel);
+      wheel === escape ? escapeWheelPath(design) : wheelTeeth(wheel);
     const gaps =
       wheel === escape && design.escapeSolid
         ? null
@@ -2072,7 +2072,7 @@ interface BalanceSolids {
 /** The balance, its hairspring and collet, and the impulse jewel. */
 function balanceSolids(kit: Kit): BalanceSolids {
   const { design, paint, parts, groups, solids, seams } = kit;
-  const { subjectWash, subjectFill, line } = paint;
+  const { subjectWash, jewel, line } = paint;
   const { balance: balancePart, spring: springPart, jewel: jewelPart } = parts;
   const { balance: balanceGroup, springBase } = groups;
   const balanceDesign = design.balance;
@@ -2158,25 +2158,13 @@ function balanceSolids(kit: Kit): BalanceSolids {
   );
 
   // the impulse jewel, on the roller: it turns with the balance
-  const jewelCentre = polar(
-    balanceDesign.impulsePinRadius,
-    balanceDesign.pinDirection,
-  );
   solids.add(
     kit.pieces.make("impulse jewel"),
     jewelPart,
     "body",
     balanceGroup,
-    ringsOf([
-      dShape(
-        jewelCentre,
-        JEWEL_RADIUS,
-        JEWEL_FLAT_OFFSET,
-        balanceDesign.pinDirection,
-      ),
-      null,
-    ]),
-    subjectFill,
+    ringsOf([jewelPath(design), null]),
+    jewel,
   );
   return { wheel, spring: springSolid, restSpring, springShape };
 }
@@ -2250,25 +2238,20 @@ function balanceScrewMeshes(
   return meshes;
 }
 
-/** The pallet fork. */
+/** The pallet fork, and its stones in their slots. */
 function forkSolids(kit: Kit): void {
   const { design, paint, parts, groups, solids } = kit;
-  const { subjectWash, line } = paint;
+  const { subjectWash, jewel, line } = paint;
   const { fork: forkPart } = parts;
   const { fork: forkGroup } = groups;
-  const forkDesign = design.fork;
+  const fork = forkShapes(design);
   const forkPiece = kit.pieces.make("pallet fork");
   solids.add(
     forkPiece,
     forkPart,
     "body",
     forkGroup,
-    [
-      polygonRing(
-        forkOutlineLocal(forkDesign.outline, forkDesign.heading),
-        line(2.5),
-      ),
-    ],
+    [polygonRing(fork.outline, line(2.5))],
     subjectWash,
   );
   solids.add(
@@ -2279,6 +2262,16 @@ function forkSolids(kit: Kit): void {
     ringsOf([circlePath(0, 0, FORK_PIVOT_RADIUS), line(2)]),
     subjectWash,
   );
+  for (const stone of fork.stones) {
+    solids.add(
+      forkPiece,
+      forkPart,
+      "other",
+      forkGroup,
+      [polygonRing(stone, line(2.5))],
+      jewel,
+    );
+  }
 }
 
 /** The seconds hand, the chapter ring, the hands and their pivot.
@@ -3012,20 +3005,6 @@ export function generate(design: Design = DESIGN): Watch {
   };
 }
 
-/** The fork's outline in its group's frame: the design's (along, across)
- *  turned to the fork's heading. */
-export function forkOutlineLocal(
-  outline: readonly Point2[],
-  heading: number,
-): Point2[] {
-  const cosine = Math.cos(radians(heading));
-  const sine = Math.sin(radians(heading));
-  return outline.map(([along, across]) => [
-    along * cosine - across * sine,
-    along * sine + across * cosine,
-  ]);
-}
-
 function views(
   design: Design,
   coverMiddle: number,
@@ -3305,13 +3284,24 @@ function assignHeights(
   const ofPart = (owner: Part): Solid[] =>
     placed.filter((each) => each.part === owner);
   const teeth = at(ofPart(partsOf.escape), 0);
-  const [forkBody, forkArbor] = ofPart(partsOf.fork) as [Solid, Solid];
+  const forkParts = ofPart(partsOf.fork);
+  const forkRole = (role: Role): Solid[] =>
+    forkParts.filter((each) => each.role === role);
+  const [forkBody] = forkRole("body");
+  const [forkArbor] = forkRole("circle");
+  if (forkBody === undefined || forkArbor === undefined) {
+    throw new Error("the pallet fork has no body or no arbor");
+  }
   const forkBottom = heightOf(teeth).bottom + PALLET_STEP;
   const forkTop =
     forkBottom + (heightOf(forkBody).top - heightOf(forkBody).bottom);
   const arborHeight = heightOf(forkArbor).top - heightOf(forkArbor).bottom;
   const moves = new Map<Solid, Heights>();
   moves.set(forkBody, { bottom: forkBottom, top: forkTop });
+  // the stones: level with the fork, and so with the teeth
+  for (const stone of forkRole("other")) {
+    moves.set(stone, { bottom: forkBottom, top: forkTop });
+  }
   moves.set(forkArbor, { bottom: forkTop, top: forkTop + arborHeight });
   // Stack down from the fork, preserving train heights. The spring is
   // between the lower balance and the upper roller (task: raised-escapement).

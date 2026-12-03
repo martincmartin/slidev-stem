@@ -3,6 +3,10 @@
 Started and done 2026-09-29. The problems are in `instructions.md`. The code
 before this task is commit `a7444d9`.
 
+2026-12-02: [`2026-12-02-escapement-contacts`](../2026-12-02-escapement-contacts/PLAN.md)
+replaced the stones in the fork's outline with stones of their own, and
+`timing.unlock` with a tick solved from the shapes (`watch/escapement.json`).
+
 ## 1. The pallet stones
 
 **What was wrong.** The fork's two hooks were drawn by hand, and did not follow

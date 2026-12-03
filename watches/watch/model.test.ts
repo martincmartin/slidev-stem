@@ -9,10 +9,10 @@ import { test } from "node:test";
 import { at } from "../webgl/checked.ts";
 import type { Renderer } from "../webgl/renderer.ts";
 import type { Group, Mesh, MeshGeometry } from "../webgl/scene.ts";
-import { DESIGN } from "./design.ts";
+import { DESIGN, balanceAngle } from "./design.ts";
+import { ESCAPEMENT } from "./escapement.ts";
 import { generate } from "./generate.ts";
 import {
-  balanceAngle,
   BalanceClock,
   mechanismAt,
   SHUTTER_LIMIT_MS,
@@ -20,7 +20,6 @@ import {
   stillPose,
   twistAngle,
   strikesBetween,
-  tickWindows,
   WatchModel,
 } from "./model.ts";
 
@@ -239,9 +238,8 @@ test("untilRest is when a settle reaches rest, and null for a free swing", () =>
   assert.equal(clock.untilRest(300), null);
 });
 
-test("a strike is the end of each tick window, after `from` and up to `to`", () => {
-  const [[, first], [, second]] = tickWindows(TIMING);
-  const ends = [first * TIMING.period, second * TIMING.period];
+test("a strike is when a tooth lands in each tick window, after `from` and up to `to`", () => {
+  const ends = ESCAPEMENT.ticks.map((tick) => tick.strike * TIMING.period);
   const period = TIMING.period;
   assert.deepEqual(strikesBetween(TIMING, 0, period), [
     { time: at(ends, 0), window: 0 },
@@ -263,8 +261,7 @@ test("a strike is the end of each tick window, after `from` and up to `to`", () 
 
 test("the model gives each strike the moment it happened, between two frames", () => {
   const model = new WatchModel(generate(), 0);
-  const [[, first]] = tickWindows(TIMING);
-  const strikeMs = first * TIMING.period * 1000;
+  const strikeMs = ESCAPEMENT.ticks[0].strike * TIMING.period * 1000;
   const start = model.strikes(undefined, 0);
   assert.deepEqual(start.strikes, []);
   const before = model.strikes({ now: 0, time: start.time }, strikeMs - 10);
@@ -330,6 +327,48 @@ test("at the time-lapse's full speed, the shutter shows the balance across its s
   for (let frame = 0; frame < 100; frame++) {
     const instant = shutterInstant(1000, frameMs, frame);
     assert.ok(instant <= 1000 && instant > 1000 - frameMs);
+  }
+});
+
+test("in slow motion the escape wheel only turns forward, frame by frame, at 60 and 120 Hz", () => {
+  const watch = generate();
+  const renderer = { updateMesh: () => undefined } as unknown as Renderer;
+  const escape =
+    watch.groups.wheels.get(watch.design.train.escape) ?? assert.fail();
+  const [tick] = ESCAPEMENT.ticks;
+  const { period } = TIMING;
+  const strike = tick.strike * period;
+  // [speed-up, from, to]: mechanism s. At 1/10, the whole tick; at 1/100,
+  // which takes 14 s of frames a tick, the drop and the landing
+  const spans: [number, number, number][] = [
+    [0.1, tick.start * period - 0.01, tick.end * period + 0.01],
+    [0.01, strike - 0.006, strike + 0.001],
+  ];
+  for (const [speedUp, start, end] of spans) {
+    for (const hz of [60, 120]) {
+      const model = new WatchModel(watch, 0);
+      model.show(
+        { settled: false, spin: null, mainspring: null, lapse: speedUp },
+        0,
+        true,
+      );
+      // display ms
+      const from = (start * 1000) / speedUp;
+      const to = (end * 1000) / speedUp;
+      let last = -Infinity;
+      for (let now = from; now <= to; now += 1000 / hz) {
+        const matrix = model.frame(now, renderer).get(escape) ?? assert.fail();
+        // the wheel turns less than a beat here: no wrap
+        const angle =
+          (Math.atan2(at(matrix, 1), at(matrix, 0)) * 180) / Math.PI;
+        const forward = angle * Math.sign(watch.design.train.escape.step);
+        assert.ok(
+          forward >= last - 1e-4,
+          `${String(speedUp)}x at ${String(hz)} Hz: back at ${now.toFixed(1)} ms`,
+        );
+        last = forward;
+      }
+    }
   }
 });
 

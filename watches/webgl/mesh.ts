@@ -20,6 +20,7 @@ import {
   transformPoint,
 } from "./math.ts";
 import type { Matrix4 } from "./math.ts";
+import { contains } from "./polygon.ts";
 import type {
   Colour,
   Group,
@@ -120,17 +121,6 @@ function signedArea(points: Point2[]): number {
     sum += x0 * y1 - x1 * y0;
   }
   return sum / 2;
-}
-
-function contains(outline: Point2[], [x, y]: Point2): boolean {
-  let inside = false;
-  for (const [index, [x0, y0]] of outline.entries()) {
-    const [x1, y1] = at(outline, (index + 1) % outline.length);
-    if (y0 > y !== y1 > y && x < x0 + ((y - y0) * (x1 - x0)) / (y1 - y0)) {
-      inside = !inside;
-    }
-  }
-  return inside;
 }
 
 /** An outer outline and the holes in it. */

@@ -28,11 +28,11 @@ import {
   pinionSeam,
   pinionTip,
   TOOTH_FORM,
-  turned,
   wheelTeeth,
   wheelToothShapes,
   type ToothForm,
 } from "./teeth.ts";
+import { turned } from "../webgl/polygon.ts";
 
 const design = readDesign(designFile);
 

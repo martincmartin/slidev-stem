@@ -333,7 +333,7 @@ artClicks:
     watchRocks: 2
   5:
     watchRocks: 3
-  # the balance fades in at rest while the fork turns to its centre line,
+  # the balance fades in as its jewel turns the fork to where it is at rest,
   # with the jewel under its leader
   6:
     art: [*escapement, escape wheel drive]

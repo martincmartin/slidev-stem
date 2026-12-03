@@ -9,12 +9,12 @@ import { Motion } from "../../watch/model.ts";
 import { Renderer } from "../renderer.ts";
 import "./checks.ts";
 import { FLASH_INKS } from "../scene.ts";
-import type { Mesh, Palette, Scene } from "../scene.ts";
+import type { Mesh, Palette, Scene, View } from "../scene.ts";
 
 /** What one frame asks for. */
 export interface ProbeOptions {
-  /** A view's name. */
-  view: string;
+  /** A view's name, or a view of its own (art/escapement-frames.ts). */
+  view: string | View;
   /** Degrees. */
   tilt: number;
   /** Degrees (`CameraAngles`); default 0. */
@@ -84,10 +84,16 @@ window.watchProbe = {
   info: () => renderer.info(),
   scene: () => watch.scene,
   render(options) {
-    const view = watch.scene.views.find(
-      (candidate) => candidate.name === options.view,
-    );
-    if (!view) throw new Error(`no view called ${options.view}`);
+    const named = options.view;
+    const view =
+      typeof named === "string"
+        ? watch.scene.views.find((candidate) => candidate.name === named)
+        : named;
+    if (!view) {
+      throw new Error(
+        `no view called ${typeof named === "string" ? named : named.name}`,
+      );
+    }
     const kept = meshesOf(options.only);
     const flash = meshesOf(options.flash);
     renderer.updateMesh(watch.spring, motion.springGeometry(options.swing));

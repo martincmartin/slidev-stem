@@ -8,13 +8,15 @@ import {
   escapementMarks,
   firstCrossing,
   gearsMarks,
-  forkAtBanks,
   stoneStrikes,
   toothDrops,
+  forkAtBanks,
 } from "./callouts.ts";
 import { slideFrontmatter } from "./deck.ts";
+import { landingStone } from "./design.ts";
 import { generate } from "./generate.ts";
-import { Motion, tickWindows } from "./model.ts";
+import { ESCAPEMENT } from "./escapement.ts";
+import { Motion } from "./model.ts";
 import { stageState, watchState } from "./state.ts";
 
 const watch = generate();
@@ -56,8 +58,9 @@ test("the callouts' marks are on the slide, in the escapement's order from left 
 
 test("a leader from below to the pallet's aim meets the fork at both ends of its swing", () => {
   const below: Point2 = [marks.pallet[0], at(scene.slide, 1)];
-  assert.equal(marks.forkOutlines.length, 2);
-  for (const outline of marks.forkOutlines) {
+  // the fork at either bank, then its two stones at either bank
+  assert.equal(marks.forkOutlines.length, 6);
+  for (const outline of marks.forkOutlines.slice(0, 2)) {
     assert.notEqual(firstCrossing(below, marks.pallet, [outline]), undefined);
   }
 });
@@ -135,18 +138,22 @@ test("the two strikes are on either side of the escape wheel's arbor, and their 
 test("each window's strike is where a tooth lands on the stone that the window swung in", () => {
   const { timing } = design;
   const motion = new Motion(watch);
-  const banks = forkAtBanks(design);
+  const atBanks = forkAtBanks(design);
   const drops = toothDrops(design);
-  tickWindows(timing).forEach(([, end], window) => {
+  for (const window of [0, 1] as const) {
+    const tick = ESCAPEMENT.ticks[window];
     const name = `window ${String(window)}`;
-    // the train has stepped one beat at the window's end
-    assert.equal(motion.beats(end * timing.period), window + 1, name);
+    // the train has stepped one beat when the tooth lands
+    assert.equal(motion.beats(tick.strike * timing.period), window + 1, name);
+    assert.ok(motion.beats(tick.strike * timing.period - 1e-4) < window + 1);
     const drop = at(drops, window);
     // the tooth touches the stone that the window swung in, and was clear
     // of it before the swing
-    assert.ok(distanceToOutline(drop, at(banks, window)) < 0.01, name);
-    assert.ok(distanceToOutline(drop, at(banks, 1 - window)) > 0.5, name);
-  });
+    const landed = landingStone(window);
+    const other = atBanks[window === 0 ? 1 : 0];
+    assert.ok(distanceToOutline(drop, atBanks[window].stones[landed]) < 0.01);
+    assert.ok(distanceToOutline(drop, other.stones[landed]) > 0.5, name);
+  }
 });
 
 test("with a reader's turn, the strikes are where the turned camera draws them", () => {

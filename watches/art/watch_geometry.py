@@ -274,7 +274,9 @@ def measure(placement: Placement, spacing: float = 1.0) -> Clearances:
         if frozenset((first, second)) not in meshing
     }
     # the fork works on the escape wheel and the balance, and clears the rest
-    forks = [placement.fork_polygon(bank) for bank in (-BANK, BANK)]
+    forks = [
+        polygon for bank in (-BANK, BANK) for polygon in placement.fork_polygons(bank)
+    ]
     fork_gaps: dict[Round, float] = {
         part: min(polygon_gap(fork, visible[part], spacing) for fork in forks)
         for part in visible

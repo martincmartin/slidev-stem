@@ -13,12 +13,11 @@ import {
   driveArrowShape,
   fittedView,
   generate,
-  JEWEL_FLAT_OFFSET,
-  JEWEL_RADIUS,
   oneStepHourWheel,
   oneStepWheel,
   PICTURE_BAND,
 } from "./generate.ts";
+import { JEWEL_FLAT_OFFSET, JEWEL_RADIUS } from "./escapement-shapes.ts";
 
 const watch = generate();
 const { design, scene } = watch;

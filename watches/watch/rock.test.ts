@@ -8,7 +8,7 @@ import { at } from "../webgl/checked.ts";
 import type { Renderer } from "../webgl/renderer.ts";
 import type { Group } from "../webgl/scene.ts";
 import { generate } from "./generate.ts";
-import { ROCK_SECONDS, stillPose, WatchModel } from "./model.ts";
+import { Motion, ROCK_SECONDS, stillPose, WatchModel } from "./model.ts";
 import type { WatchModelState } from "./model.ts";
 
 const watch = generate();
@@ -75,7 +75,8 @@ test("held by hand, the fork stands at a bank, and the wheel stands", () => {
     const later = pose(model, now);
     assert.ok(Math.abs(later.fork - first.fork) < TOLERANCE);
     assert.ok(Math.abs(later.wheel - first.wheel) < TOLERANCE);
-    assert.equal(later.balance, 0); // away, at rest
+    // away, and still: where the running watch had it
+    assert.ok(Math.abs(later.balance - first.balance) < TOLERANCE);
   }
   assert.equal(model.endAt(150), 150);
 });
@@ -116,7 +117,7 @@ test("each rock turns the fork to its other bank in ROCK_SECONDS, and the wheel 
   }
 });
 
-test("to rest, the fork turns to its centre line as the balance fades in at rest; back, it turns on to a bank", () => {
+test("to rest, the fork turns to where it is as the running balance passes its centre, as the balance fades in and comes to rest; back, it turns on to a bank", () => {
   const model = heldModel();
   model.show(held(1), 1000, false);
   const rocked = pose(model, 3000);
@@ -126,12 +127,24 @@ test("to rest, the fork turns to its centre line as the balance fades in at rest
   assert.equal(model.endAt(4000), 4000 + ROCK_MS);
   // the model's time only goes forward: sample in order
   const middle = pose(model, 4000 + ROCK_MS / 2);
-  assert.equal(middle.balance, 0);
+  // the balance swings in as the running watch's does, to its centre
+  assert.ok(Math.abs(middle.balance) > TOLERANCE);
   assert.ok(Math.abs(middle.fork) > TOLERANCE);
   assert.ok(Math.abs(middle.fork) < timing.bank - TOLERANCE);
   const rest = pose(model, 4000 + ROCK_MS + 1);
   assert.equal(rest.balance, 0);
-  assert.ok(Math.abs(rest.fork) < TOLERANCE, String(rest.fork));
+  // the running fork as the balance passes its centre, in one of the
+  // period's two ticks (the stones differ, so the two are not mirrored)
+  const centred = [1, 3].map((quarter) =>
+    turned(
+      new Motion(watch).matrices((quarter * timing.period) / 4, 0),
+      watch.groups.fork,
+    ),
+  );
+  assert.ok(
+    centred.some((fork) => Math.abs(rest.fork - fork) < TOLERANCE),
+    `${String(rest.fork)} at rest, ${centred.join(" or ")} running`,
+  );
   assert.equal(model.untilRest(4000 + ROCK_MS + 1), 0);
   // back to click 5: on to the other bank, while the balance fades out
   model.show(held(3), 7000, false);
@@ -152,7 +165,7 @@ test("a jump to a held click puts the fork at a bank that alternates with the ro
   assert.ok(Math.abs(at(forks, 0) - at(forks, 2)) < TOLERANCE);
   assert.deepEqual(stillPose(timing, false, 0.37, 1), {
     time: timing.period / 2,
-    swing: 0,
+    swing: -timing.amplitude,
   });
 });
 

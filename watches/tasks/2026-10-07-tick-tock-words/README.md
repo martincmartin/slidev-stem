@@ -18,3 +18,9 @@ window, at the stone, and drifts straight out from the escape wheel's arbor
 words start 68 px from the strike and drift 22 px, so that "tock" clears the
 leader by 4 px and "tick" ends 8 px below the jewel's label. See
 `docs/watch.md`, "Tick and tock".
+
+2026-12-02: [`2026-12-02-escapement-contacts`](../2026-12-02-escapement-contacts/PLAN.md)
+solved the tick. A word now appears when a tooth lands on a stone
+(`Tick.strike`), before the tick window ends, and its strike point is the
+tooth's locking corner, not its tip. The distances above were measured before
+this change.

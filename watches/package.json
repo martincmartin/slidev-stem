@@ -30,7 +30,7 @@
     "test": "node --test \"webgl/**/*.test.ts\" \"watch/**/*.test.ts\" \"globe/**/*.test.ts\" \"addons/**/*.test.ts\" \"art/**/*.test.ts\" && uv run art/test_leader_path.py && uv run art/test_favicon.py",
     "explore": "vite watch/explorer",
     "art:scene": "node watch/dump.ts",
-    "art:generated": "uv run art/diving_board.py --check && uv run art/watch_design.py --check && uv run art/favicon.py --check",
+    "art:generated": "uv run art/diving_board.py --check && uv run art/watch_design.py --check && node art/escapement-motion.ts --check && uv run art/favicon.py --check",
     "art:stills": "node art/watch-stills.ts",
     "art:print": "node art/print-check.ts",
     "art:privacy": "node art/privacy-check.ts",

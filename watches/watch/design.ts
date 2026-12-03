@@ -11,15 +11,35 @@ export interface Timing {
   readonly period: number;
   /** Degrees each way from centre. */
   readonly amplitude: number;
-  /** The fork moves while the balance is within this of centre (degrees). */
-  readonly pinArc: number;
   /** Degrees: the fork's swing each side of its centre line. */
   readonly bank: number;
-  /** The fraction of each tick window in which the fork turns and the train
-   *  holds: the locked pallet stone clears its tooth first. */
-  readonly unlock: number;
   /** s: one turn of the fourth wheel. */
   readonly fourthLoop: number;
+}
+
+/** The balance's angle at mechanism time `time` (degrees, clockwise). At the
+ *  end of its swing at time 0. */
+export function balanceAngle(timing: Timing, time: number): number {
+  return timing.amplitude * Math.cos((2 * Math.PI * time) / timing.period);
+}
+
+/** The bank (degrees) that tick window `window` turns the fork from: the
+ *  first turns it from -bank to +bank, the second back. */
+export function startBank(window: 0 | 1, bank: number): number {
+  return window === 0 ? -bank : bank;
+}
+
+/** The middle of tick window `window`, as a fraction of the period: where
+ *  the balance passes its centre, a quarter period after an extreme. */
+export function windowMiddle(window: 0 | 1): number {
+  return window === 0 ? 0.25 : 0.75;
+}
+
+/** The stone, 0 (exit) or 1 (entry), that a tooth lands on in tick window
+ *  `window`: the first unlocks the exit stone, and a tooth lands on the
+ *  entry. */
+export function landingStone(window: 0 | 1): 0 | 1 {
+  return window === 0 ? 1 : 0;
 }
 
 /** A wheel and the pinion on its arbor. */
@@ -113,6 +133,28 @@ export interface ForkDesign {
   readonly heading: number;
   /** (along, across) from the pivot. */
   readonly outline: readonly Point2[];
+  /** The exit stone and the entry stone, each as (along, across) from the
+   *  pivot: its locking corner, its let-off corner, its back to its far end,
+   *  and its locking face, an arc about the pivot, back to the locking
+   *  corner. */
+  readonly stones: readonly [readonly Point2[], readonly Point2[]];
+}
+
+/** An escape tooth's shape (`ClubTooth` in art/watch_design.py). Angles are
+ *  in tooth pitches behind the locking corner. */
+export interface EscapeTooth {
+  /** px: the heel, on the tip circle, is this much farther out than the
+   *  locking corner. */
+  readonly rise: number;
+  /** The heel. */
+  readonly heel: number;
+  /** Where the locking face meets the root circle. */
+  readonly foot: number;
+  /** Where the back of the tooth meets the root circle. */
+  readonly back: number;
+  /** The control point of the back's curve: px out from the root circle,
+   *  and pitches. */
+  readonly backControl: Point2;
 }
 
 /** The going train's wheels, by their place in it. */
@@ -136,7 +178,9 @@ export interface Design {
   /** The same wheels, by name. */
   readonly train: Train;
   readonly escapeSolid: boolean;
+  /** Degrees: the screen angle of tooth 0's locking corner. */
   readonly escapePhase: number;
+  readonly escapeTooth: EscapeTooth;
   readonly balance: BalanceDesign;
   readonly fork: ForkDesign;
   /** The round parts a part is hidden inside, back to front: wheels, then
@@ -221,14 +265,17 @@ function point(value: Json, where: string): Point2 {
   return [value[0], value[1]];
 }
 
+function array(value: Json, where: string): Json[] {
+  if (!Array.isArray(value)) return fail(where, "a list");
+  return value as Json[];
+}
+
 function list(
   parent: Record<string, Json>,
   name: string,
   where: string,
 ): Json[] {
-  const value = field(parent, name, where);
-  if (!Array.isArray(value)) return fail(`${where}.${name}`, "a list");
-  return value as Json[];
+  return array(field(parent, name, where), `${where}.${name}`);
 }
 
 function nullableNumber(
@@ -240,19 +287,12 @@ function nullableNumber(
 }
 
 /** Throw unless the timing is in the ranges that watch/model.ts needs:
- *  `tickWindows` takes the arccosine of `pinArc / amplitude`, and `stepper`
- *  runs a whole number of periods. */
+ *  `stepper` runs a whole number of periods. */
 function checkTiming(timing: Timing): void {
   const ranges: [keyof Timing, boolean, string][] = [
     ["period", timing.period > 0, "more than 0"],
     ["amplitude", timing.amplitude > 0, "more than 0"],
-    [
-      "pinArc",
-      timing.pinArc > 0 && timing.pinArc < timing.amplitude,
-      "more than 0 and less than the amplitude",
-    ],
     ["bank", timing.bank > 0, "more than 0"],
-    ["unlock", timing.unlock >= 0 && timing.unlock < 1, "in 0 to 1, not 1"],
     [
       "fourthLoop",
       Number.isInteger(timing.fourthLoop / timing.period) &&
@@ -269,13 +309,69 @@ function readTiming(timing: Record<string, Json>): Timing {
   const read: Timing = {
     period: num(timing, "period", "timing"),
     amplitude: num(timing, "amplitude", "timing"),
-    pinArc: num(timing, "pinArc", "timing"),
     bank: num(timing, "bank", "timing"),
-    unlock: num(timing, "unlock", "timing"),
     fourthLoop: num(timing, "fourthLoop", "timing"),
   };
   checkTiming(read);
   return read;
+}
+
+/** The escape wheel's tooth, on `wheel`: a shape whose outline does not
+ *  cross itself (`escapeOutline` in shapes.ts). */
+function readEscapeTooth(json: Json, wheel: Wheel): EscapeTooth {
+  const value = record(json, "escapeTooth");
+  const read: EscapeTooth = {
+    rise: num(value, "rise", "escapeTooth"),
+    heel: num(value, "heel", "escapeTooth"),
+    foot: num(value, "foot", "escapeTooth"),
+    back: num(value, "back", "escapeTooth"),
+    backControl: point(
+      field(value, "backControl", "escapeTooth"),
+      "escapeTooth.backControl",
+    ),
+  };
+  const depth = wheel.outer - wheel.inner;
+  if (!(read.rise >= 0 && read.rise < depth)) {
+    fail("escapeTooth.rise", "0 or more, and less than the teeth's depth");
+  }
+  if (!(read.foot >= 0 && read.heel > read.foot && read.back > read.heel)) {
+    fail(
+      "escapeTooth",
+      "the foot behind the locking corner, the heel behind the foot, the back behind the heel",
+    );
+  }
+  const [controlOut, controlBehind] = read.backControl;
+  if (
+    !(controlOut >= 0 && controlOut <= depth) ||
+    !(controlBehind >= read.heel && controlBehind <= read.back)
+  ) {
+    fail(
+      "escapeTooth.backControl",
+      "within the teeth's depth, from the heel to the back",
+    );
+  }
+  if (!(read.back < 1 + read.foot)) {
+    fail("escapeTooth.back", "less than a pitch behind the next tooth's foot");
+  }
+  return read;
+}
+
+function readStones(
+  fork: Record<string, Json>,
+): readonly [readonly Point2[], readonly Point2[]] {
+  const stones = list(fork, "stones", "fork").map((stone, index) => {
+    const where = `fork.stones[${String(index)}]`;
+    const corners = array(stone, where);
+    if (corners.length < 4) return fail(where, "4 or more points");
+    return corners.map((corner, number) =>
+      point(corner, `${where}[${String(number)}]`),
+    );
+  });
+  const [exit, entry] = stones;
+  if (stones.length !== 2 || exit === undefined || entry === undefined) {
+    return fail("fork.stones", "the exit stone and the entry stone");
+  }
+  return [exit, entry];
 }
 
 function readPinion(entry: Record<string, Json>, where: string): DrivingPinion {
@@ -432,6 +528,10 @@ export function readDesign(json: Json): Design {
     },
     escapeSolid: flag(root, "escapeSolid", "the file"),
     escapePhase: num(root, "escapePhase", "the file"),
+    escapeTooth: readEscapeTooth(
+      field(root, "escapeTooth", "the file"),
+      at(wheels, 4),
+    ),
     balance: {
       radius: num(balance, "radius", "balance"),
       arbor: point(field(balance, "arbor", "balance"), "balance.arbor"),
@@ -445,6 +545,7 @@ export function readDesign(json: Json): Design {
       outline: list(fork, "outline", "fork").map((entry, index) =>
         point(entry, `fork.outline[${String(index)}]`),
       ),
+      stones: readStones(fork),
     },
     stack,
     case: {

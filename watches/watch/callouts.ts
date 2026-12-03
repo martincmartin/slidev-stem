@@ -6,19 +6,22 @@
 import { at } from "../webgl/checked.ts";
 import type { Point2 } from "../webgl/mesh.ts";
 import { limitedOrbit, NO_ORBIT } from "../webgl/orbit.ts";
+import { distanceToSegment, edgesOf } from "../webgl/polygon.ts";
 import type { Orbit } from "../webgl/orbit.ts";
 import { slidePoint } from "../webgl/renderer.ts";
+import { landingStone, startBank } from "./design.ts";
 import type { Design } from "./design.ts";
 import {
-  forkOutlineLocal,
+  forkShapes,
   JEWEL_FLAT_OFFSET,
   JEWEL_RADIUS,
-} from "./generate.ts";
+} from "./escapement-shapes.ts";
+import type { ForkShapes } from "./escapement-shapes.ts";
 import type { Watch } from "./generate.ts";
-import { clamp, degrees, radians } from "../webgl/math.ts";
+import { degrees } from "../webgl/math.ts";
 import { polar } from "./shapes.ts";
 import { stageState, tickTockState, watchState } from "./state.ts";
-import { pinionTip, turned } from "./teeth.ts";
+import { pinionTip } from "./teeth.ts";
 
 /** Points on a tip circle (the escape wheel's, or a gear's on the Gears
  *  slide), for a leader that ends outside. */
@@ -74,27 +77,11 @@ export interface EscapementMarks {
    *  (in the fork's mouth): the centre of the largest circle inside the D,
    *  midway between its flat and the far side of its arc. */
   readonly jewel: Point2;
-  /** The outlines that the pallet's and the wheel's leaders end outside: the
-   *  fork at either bank, and the escape wheel's tip circle. */
+  /** The outlines that the pallet's leader ends outside: the fork at
+   *  either bank, then its stones at either bank. */
   readonly forkOutlines: readonly (readonly Point2[])[];
+  /** The escape wheel's tip circle, which the wheel's leader ends outside. */
   readonly escapeTips: readonly Point2[];
-}
-
-/** A point turned by `degrees` about `pivot`, as the model turns a group. */
-function turnedAbout(point: Point2, degrees: number, pivot: Point2): Point2 {
-  const [x, y] = turned(
-    [point[0] - pivot[0], point[1] - pivot[1]],
-    radians(degrees),
-  );
-  return [pivot[0] + x, pivot[1] + y];
-}
-
-/** The edges of a closed polygon. */
-function edgesOf(polygon: readonly Point2[]): [Point2, Point2][] {
-  return polygon.map((start, index) => [
-    start,
-    at(polygon, (index + 1) % polygon.length),
-  ]);
 }
 
 /** Where the segment a-b crosses the segment c-d, as the fraction of the way
@@ -133,32 +120,33 @@ export function firstCrossing(
   return found.length > 0 ? Math.min(...found) : undefined;
 }
 
-/** The fork's pivot, and its outline at rest, in the world's plan. */
-function forkInWorld(design: Design): { pivot: Point2; outline: Point2[] } {
-  const pivot = worldOf(design, design.fork.pivot);
-  const outline = forkOutlineLocal(
-    design.fork.outline,
-    design.fork.heading,
-  ).map(([x, y]): Point2 => [pivot[0] + x, pivot[1] + y]);
-  return { pivot, outline };
+/** The fork's outline and stones in the world's plan, turned `bank` degrees
+ *  from its centre line. */
+function forkInWorld(design: Design, bank: number): ForkShapes {
+  return forkShapes(design, bank, worldOf(design, design.fork.pivot));
 }
 
-/** The fork's outline in the world at each end of its swing. */
-export function forkAtBanks(design: Design): [Point2[], Point2[]] {
-  const { pivot, outline } = forkInWorld(design);
-  const turned = (bank: number): Point2[] =>
-    outline.map((corner) => turnedAbout(corner, bank, pivot));
-  return [turned(design.timing.bank), turned(-design.timing.bank)];
+/** The fork in the world at each end of its swing: where the first tick
+ *  window turns it to, and where the second does. */
+export function forkAtBanks(design: Design): [ForkShapes, ForkShapes] {
+  const { bank } = design.timing;
+  return [
+    forkInWorld(design, -startBank(0, bank)),
+    forkInWorld(design, -startBank(1, bank)),
+  ];
 }
 
 /** Where the pallet's leader aims, in the world's plan; it ends outside the
- *  fork, on the way there. On the fork's outline, B is the corner before its
- *  lowest, where the back of the arm turns gently up. A is the first corner
- *  after the lowest where the outline turns inward, sharply: where the lower
- *  stone meets the arm. The aim is halfway between A at its leftmost and B
- *  at its rightmost, over the fork's swing. */
+ *  fork, on the way there. On the fork's outline, the lowest corner is the
+ *  far corner of the lower stone's cup, and B is the corner before it: the
+ *  arm's outer corner, where its back turns toward the cup. A is the first
+ *  corner after the lowest where the outline turns inward, sharply: where
+ *  the lower stone meets the cup. The aim is halfway between A at its
+ *  leftmost and B at its rightmost, over the fork's swing, and at least
+ *  AIM_INSIDE above the arm's bottom at both banks. */
 function palletAim(design: Design): Point2 {
-  const { pivot, outline } = forkInWorld(design);
+  const { outline } = forkInWorld(design, 0);
+  const atBanks = forkAtBanks(design);
   const count = outline.length;
   const corner = (index: number): Point2 =>
     at(outline, (index + count) % count);
@@ -185,24 +173,38 @@ function palletAim(design: Design): Point2 {
   // the lowest corner turns outward: its sign is the sign of an outward turn
   const outward = Math.sign(turnAt(lowest));
   const bIndex = lowest - 1;
-  if (Math.abs(turnAt(bIndex)) > 45) throw new Error("B is not a gentle turn");
+  if (Math.sign(turnAt(bIndex)) !== outward) {
+    throw new Error("B is not an outward turn");
+  }
   let aIndex = lowest + 1;
   while (!(-outward * turnAt(aIndex) > 45)) {
     aIndex++;
     if (aIndex > lowest + count)
       throw new Error("no inward turn after the bottom");
   }
-  const banks = [design.timing.bank, -design.timing.bank];
   const swung = (index: number): Point2[] =>
-    banks.map((bank) => turnedAbout(corner(index), bank, pivot));
+    atBanks.map((fork) => at(fork.outline, (index + count) % count));
   const leftmost = swung(aIndex).reduce((best, point) =>
     point[0] < best[0] ? point : best,
   );
   const rightmost = swung(bIndex).reduce((best, point) =>
     point[0] > best[0] ? point : best,
   );
-  return [(leftmost[0] + rightmost[0]) / 2, (leftmost[1] + rightmost[1]) / 2];
+  const x = (leftmost[0] + rightmost[0]) / 2;
+  const y = (leftmost[1] + rightmost[1]) / 2;
+  // the arm swings further than it is wide: keep the aim above its bottom
+  // at both banks
+  const reach = 1000;
+  const bottoms = atBanks.map((fork) => {
+    const along = firstCrossing([x, y + reach], [x, y - reach], [fork.outline]);
+    if (along === undefined) throw new Error("the aim misses the fork");
+    return y + reach - 2 * reach * along;
+  });
+  return [x, Math.min(y, ...bottoms.map((bottom) => bottom - AIM_INSIDE))];
 }
+
+/** px: how far the pallet's aim is inside the arm's bottom, at least. */
+const AIM_INSIDE = 1;
 
 /** A point of the design (from the watch centre) in the world. */
 function worldOf(design: Design, [x, y]: Point2): Point2 {
@@ -250,44 +252,40 @@ export function distanceToOutline(
   outline: readonly Point2[],
 ): number {
   return Math.min(
-    ...edgesOf(outline).map(([start, end]) => {
-      const [dx, dy] = [end[0] - start[0], end[1] - start[1]];
-      const along = clamp(
-        ((point[0] - start[0]) * dx + (point[1] - start[1]) * dy) /
-          (dx * dx + dy * dy),
-      );
-      return Math.hypot(
-        point[0] - (start[0] + along * dx),
-        point[1] - (start[1] + along * dy),
-      );
-    }),
+    ...edgesOf(outline).map(([start, end]) =>
+      distanceToSegment(point, start, end),
+    ),
   );
 }
 
 /** In the world's plan: where a tooth of the escape wheel lands on a pallet
- *  stone at the end of each tick window (`tickWindows` in model.ts), one for
- *  each window. Then the fork is at the bank that the window turned it to
- *  (`forkAtBanks`), and the train has stepped one beat in each window: the
- *  tooth tip on the fork's outline is the one that has landed. */
+ *  stone in each tick window (`Tick.strike` in escapement.ts), one for each
+ *  window: the locking corner of the tooth that lands, with the train one
+ *  beat on. The first window turns the fork to the bank where the entry
+ *  stone locks; the second, to where the exit stone does. The fork is still
+ *  short of its bank when the tooth lands, but a stone's locking face is an
+ *  arc about the pivot through that corner, so the corner is on it at
+ *  either. */
 export function toothDrops(design: Design): [Point2, Point2] {
   const { escape } = design.train;
   const arbor = worldOf(design, escape.arbor);
-  const banks = forkAtBanks(design);
-  const drop = (window: number): Point2 => {
-    // as escapeOutline places the tips, turned as the model turns the wheel
-    const tips = Array.from({ length: escape.teeth }, (_, index) =>
+  const atBanks = forkAtBanks(design);
+  const drop = (window: 0 | 1): Point2 => {
+    // as escapeOutline places the corners, turned as the model turns the
+    // wheel
+    const corners = Array.from({ length: escape.teeth }, (_, index) =>
       polar(
-        escape.outer,
+        escape.outer - design.escapeTooth.rise,
         design.escapePhase -
           (index * 360) / escape.teeth +
           escape.step * (window + 1),
         arbor,
       ),
     );
-    const outline = at(banks, window);
-    return tips.reduce((best, tip) =>
-      distanceToOutline(tip, outline) < distanceToOutline(best, outline)
-        ? tip
+    const stone = atBanks[window].stones[landingStone(window)];
+    return corners.reduce((best, corner) =>
+      distanceToOutline(corner, stone) < distanceToOutline(best, stone)
+        ? corner
         : best,
     );
   };
@@ -347,14 +345,16 @@ export function escapementMarks(
   const world = (point: Point2): Point2 => worldOf(design, point);
   const { escape } = design.train;
   const escapeArbor = world(escape.arbor);
+  const atBanks = forkAtBanks(design);
 
   return {
     escape: shown(escapeArbor, tops.escape),
     pallet: shown(palletAim(design), tops.fork),
     jewel: shown(jewelPoint(design, 0), tops.jewel),
-    forkOutlines: forkAtBanks(design).map((outline) =>
-      outline.map((point) => shown(point, tops.fork)),
-    ),
+    forkOutlines: [
+      ...atBanks.map((fork) => fork.outline),
+      ...atBanks.flatMap((fork) => fork.stones),
+    ].map((outline) => outline.map((point) => shown(point, tops.fork))),
     escapeTips: tipCircle(shown, escape.outer, escapeArbor, tops.escape),
   };
 }

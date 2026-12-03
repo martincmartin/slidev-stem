@@ -47,6 +47,28 @@ function middle(layer: Layer): number {
   return (layer.bottom + layer.top) / 2;
 }
 
+/** A view named `name`, at `scale` slide px a world unit, centred on
+ *  `point` (from the watch's centre) at `height`: its pivot is there. */
+export function viewAt(
+  design: Design,
+  name: string,
+  point: Point2,
+  height: number,
+  scale: number,
+): View {
+  const x = design.watchCentre[0] + point[0];
+  const y = design.watchCentre[1] + point[1];
+  return {
+    name,
+    scale,
+    shift: [
+      design.canvas.width / 2 - scale * x,
+      design.canvas.height / 2 - scale * y,
+    ],
+    pivot: [x, y, height],
+  };
+}
+
 /** The Whole Watch slide's views, in the order of its stops. */
 export function wholeWatchViews(
   design: Design,
@@ -64,19 +86,7 @@ export function wholeWatchViews(
     name: string,
     [point, height]: [Point2, number],
     scale: number,
-  ): View => {
-    const x = design.watchCentre[0] + point[0];
-    const y = design.watchCentre[1] + point[1];
-    return {
-      name,
-      scale,
-      shift: [
-        design.canvas.width / 2 - scale * x,
-        design.canvas.height / 2 - scale * y,
-      ],
-      pivot: [x, y, height],
-    };
-  };
+  ): View => viewAt(design, name, point, height, scale);
   return [
     view(
       "whole watch motion works",

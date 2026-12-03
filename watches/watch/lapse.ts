@@ -10,7 +10,8 @@
 // while the train ran at 120x (tasks/2026-10-12-victory-lap/PLAN.md).
 // At 15x the train steps at each beat, 15 times a second, each step shorter
 // than a frame: that is what the escapement does, and the user keeps it.
-// A change of speed-up eases over its seconds, evenly in the logarithm. The
+// In slow motion (the explorer's, under 1x) the frame is at `now`: no
+// shutter. A change of speed-up eases over its seconds, evenly in the logarithm. The
 // time ahead is an integral from the clock's start, so `now` may go back: a
 // frame's instant in its shutter is before the last frame's `now`. The clock
 // holds only the change that runs, or ran last, and the time ahead at its
@@ -43,12 +44,14 @@ interface Change {
 }
 
 /** Throws unless `now` is a time (ms) and `speedUp` is a speed-up: finite,
- *  and at least 1, as `watchLapse` is. */
+ *  and more than 0. The deck's are at least 1 (`watchLapse`); the explorer
+ *  also runs slow motion, under 1, where the time ahead is negative: the
+ *  mechanism falls behind the balance's clock. */
 function checkInputs(speedUp: number, now: number): void {
   check(Number.isFinite(now), `the time ${String(now)} is not finite`);
   check(
-    Number.isFinite(speedUp) && speedUp >= 1,
-    `the speed-up ${String(speedUp)} is not finite and at least 1`,
+    Number.isFinite(speedUp) && speedUp > 0,
+    `the speed-up ${String(speedUp)} is not finite and more than 0`,
   );
 }
 

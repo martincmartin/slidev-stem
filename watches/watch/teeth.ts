@@ -7,6 +7,7 @@
 
 import type { Point2 } from "../webgl/mesh.ts";
 import { at } from "../webgl/checked.ts";
+import { turned } from "../webgl/polygon.ts";
 import type { DrivenWheel, DrivingPinion, Wheel } from "./design.ts";
 import { circlePath, Path } from "./path.ts";
 import { degrees, radians } from "../webgl/math.ts";
@@ -55,14 +56,6 @@ function checkToothForm(form: ToothForm): void {
   if (!(Number.isFinite(form.contactSlack) && form.contactSlack >= 0)) {
     throw new Error("Tooth form contactSlack must be finite and nonnegative.");
   }
-}
-
-/** `point` turned by `radians` about the origin: clockwise on the screen,
- *  as `polar` and the model's matrices turn. */
-export function turned([x, y]: Point2, radians: number): Point2 {
-  const cosine = Math.cos(radians);
-  const sine = Math.sin(radians);
-  return [x * cosine - y * sine, x * sine + y * cosine];
 }
 
 function mirrored([x, y]: Point2): Point2 {

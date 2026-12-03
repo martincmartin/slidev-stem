@@ -1,5 +1,17 @@
 # The pallet fork, rocked by hand, on the Escapement slide
 
+2026-12-02: [`2026-12-02-escapement-contacts`](../2026-12-02-escapement-contacts/PLAN.md)
+moved the rest pose from the fork's centre line to where the running fork is
+as the balance passes its centre (`BalanceClock.windowAfter`): with the solved
+tick, that is about 1.5° from the centre line.
+
+2026-12-02: the same task changed what the balance does while the hand
+holds the fork. Its angle was 0, so at click 6 its jewel showed inside the
+fork while the fork turned from its bank. Now its angle is the running
+watch's at the mechanism's time: it fades in as it swings to its centre, its
+jewel pushing the fork to rest. `watch/deck.test.ts` still keeps the balance
+away at a held click.
+
 ## The request
 
 On the Escapement slide, after the escape wheel spins alone, show the pallet

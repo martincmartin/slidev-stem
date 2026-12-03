@@ -21,9 +21,7 @@ test("a timing out of range throws, with its name", () => {
   const bad: [RegExp, (design: typeof designFile) => void][] = [
     [/timing.period/, (design) => (design.timing.period = 0)],
     [/timing.amplitude/, (design) => (design.timing.amplitude = -1)],
-    [/timing.pinArc/, (design) => (design.timing.pinArc = 200)],
     [/timing.bank/, (design) => (design.timing.bank = 0)],
-    [/timing.unlock/, (design) => (design.timing.unlock = 1)],
     [/timing.fourthLoop/, (design) => (design.timing.fourthLoop = 61)],
   ];
   for (const [message, edit] of bad) {
@@ -41,6 +39,36 @@ test("a motion works whose gears are off their arbors throws", () => {
       /motionWorks.hour.arbor/,
       (design) => (design.motionWorks.hour.arbor = [1, 0]),
     ],
+  ];
+  for (const [message, edit] of bad) {
+    assert.throws(() => readDesign(changed(edit)), message);
+  }
+});
+
+test("an escape tooth whose outline would cross itself throws", () => {
+  const bad: [RegExp, (design: typeof designFile) => void][] = [
+    // the locking face would cross the back
+    [/escapeTooth should/, (design) => (design.escapeTooth.foot = 0.3)],
+    [/escapeTooth should/, (design) => (design.escapeTooth.back = 0.1)],
+    [/escapeTooth.rise/, (design) => (design.escapeTooth.rise = 100)],
+    [
+      /escapeTooth.backControl/,
+      (design) => (design.escapeTooth.backControl = [6, 0.9]),
+    ],
+    [
+      /escapeTooth.backControl/,
+      (design) => (design.escapeTooth.backControl = [-1, 0.3]),
+    ],
+  ];
+  for (const [message, edit] of bad) {
+    assert.throws(() => readDesign(changed(edit)), message);
+  }
+});
+
+test("a fork without its two stones throws", () => {
+  const bad: [RegExp, (design: typeof designFile) => void][] = [
+    [/fork.stones/, (design) => design.fork.stones.pop()],
+    [/fork.stones\[0\]/, (design) => (design.fork.stones[0] = [[0, 0]])],
   ];
   for (const [message, edit] of bad) {
     assert.throws(() => readDesign(changed(edit)), message);

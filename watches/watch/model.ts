@@ -2,14 +2,16 @@
 // the springs. The springs' formula exists once, here.
 
 import { at, check } from "../webgl/checked.ts";
-import { clamp, radians, smoothstep } from "../webgl/math.ts";
+import { clamp, mix, radians, smoothstep } from "../webgl/math.ts";
 import { ribbonGeometry, smoothRing } from "../webgl/mesh.ts";
 import type { Point2 } from "../webgl/mesh.ts";
 import type { Renderer } from "../webgl/renderer.ts";
 import type { Extra, Model } from "../webgl/stage.ts";
 import { FADE_SECONDS, TOGETHER_SECONDS } from "../webgl/timeline.ts";
 import type { Group, MeshGeometry } from "../webgl/scene.ts";
+import { balanceAngle, startBank, windowMiddle } from "./design.ts";
 import type { Timing, Wheel } from "./design.ts";
+import { ESCAPEMENT } from "./escapement.ts";
 import type { Watch, WatchGroups } from "./generate.ts";
 import { LapseClock } from "./lapse.ts";
 import { MainspringClock, runningSpringPose, WOUND } from "./mainspring.ts";
@@ -172,21 +174,8 @@ export interface Keyframes {
   accumulate: boolean;
 }
 
-/** The two parts of a period, as fractions, when the impulse pin drives the
- *  fork: the balance is within `pinArc` of centre. */
-export function tickWindows(
-  timing: Timing,
-): [[number, number], [number, number]] {
-  const start = Math.acos(timing.pinArc / timing.amplitude) / (2 * Math.PI);
-  const end = Math.acos(-timing.pinArc / timing.amplitude) / (2 * Math.PI);
-  return [
-    [start, end],
-    [1 - end, 1 - start],
-  ];
-}
-
-/** A strike of a tooth of the escape wheel on a pallet stone: the end of a
- *  tick window, when the wheel stops. This drop makes the tick and the tock. */
+/** A strike of a tooth of the escape wheel on a pallet stone: when the wheel
+ *  lands, after its drop. This makes the tick and the tock. */
 export interface StrikeTime {
   /** Mechanism time, s. */
   time: number;
@@ -201,15 +190,15 @@ export function strikesBetween(
   from: number,
   to: number,
 ): StrikeTime[] {
-  const ends = tickWindows(timing).map(([, end]) => end * timing.period);
+  const strikes = ESCAPEMENT.ticks.map((tick) => tick.strike * timing.period);
   const found: StrikeTime[] = [];
   for (
     let period = Math.floor(from / timing.period);
     period * timing.period <= to;
     period++
   ) {
-    ends.forEach((end, window) => {
-      const time = period * timing.period + end;
+    strikes.forEach((strike, window) => {
+      const time = period * timing.period + strike;
       if (time > from && time <= to) found.push({ time, window });
     });
   }
@@ -218,8 +207,8 @@ export function strikesBetween(
 
 /** A part of the train, which turns `step` degrees at each beat and holds
  *  still between beats, over `duration` seconds: a whole number of periods.
- *  In each tick window it waits for the fork to unlock the escape wheel, then
- *  turns. */
+ *  In each tick it turns as the escape wheel does (`Tick.beats`): still while
+ *  the fork unlocks it, with the stone in the impulse, then free in the drop. */
 export function stepper(
   timing: Timing,
   duration: number,
@@ -235,10 +224,11 @@ export function stepper(
   const values = [0];
   let angle = 0;
   for (let period = 0; period < periods; period++) {
-    for (const [start, end] of tickWindows(timing)) {
-      const unlocked = start + timing.unlock * (end - start);
-      keyTimes.push((period + unlocked) / periods, (period + end) / periods);
-      values.push(angle, angle + step);
+    for (const tick of ESCAPEMENT.ticks) {
+      for (const [time, turned] of tick.beats) {
+        keyTimes.push((period + time) / periods);
+        values.push(angle + step * turned);
+      }
       angle += step;
     }
   }
@@ -250,13 +240,22 @@ export function stepper(
   };
 }
 
-/** The fork flips at each beat, between the two ends of its bank. */
-function forkFlips(timing: Timing): Keyframes {
-  const [[firstStart, firstEnd], [secondStart, secondEnd]] =
-    tickWindows(timing);
+/** The fork turns from one bank to the other in each tick (`Tick.fork`):
+ *  in the first from -bank to +bank, in the second back. */
+function forkTurns(timing: Timing): Keyframes {
+  const { bank } = timing;
+  const keyTimes = [0];
+  const values = [startBank(0, bank)];
+  ESCAPEMENT.ticks.forEach((tick, window) => {
+    const from = startBank(window === 0 ? 0 : 1, bank);
+    for (const [time, turned] of tick.fork) {
+      keyTimes.push(time);
+      values.push(mix(from, -from, turned));
+    }
+  });
   return {
-    values: [-1, -1, 1, 1, -1, -1].map((side) => side * timing.bank),
-    keyTimes: [0, firstStart, firstEnd, secondStart, secondEnd, 1],
+    values: [...values, startBank(0, bank)],
+    keyTimes: [...keyTimes, 1],
     duration: timing.period,
     accumulate: false,
   };
@@ -283,12 +282,6 @@ export function angleAt(keyframes: Keyframes, time: number): number {
   return keyframes.accumulate
     ? repeat * at(keyframes.values, keyframes.values.length - 1) + value
     : value;
-}
-
-/** The balance's angle at mechanism time `time` (degrees, clockwise). At the
- *  end of its swing at time 0. */
-export function balanceAngle(timing: Timing, time: number): number {
-  return timing.amplitude * Math.cos((2 * Math.PI * time) / timing.period);
 }
 
 // ---- the matrices -----------------------------------------------------------
@@ -372,13 +365,18 @@ export class Motion {
     this.steps.set(groups.minuteWheel, design.motionWorks.minute.step);
     this.steps.set(groups.oneStepHour, watch.oneStepHour.step);
     this.steps.set(groups.minute, centre.step);
-    this.forkTurning = forkFlips(timing);
+    this.forkTurning = forkTurns(timing);
   }
 
   /** The train's position at mechanism time `time`, in beats: a whole number
    *  while the escape wheel is locked, and between two while it steps. */
   beats(time: number): number {
     return angleAt(this.beat, time);
+  }
+
+  /** The pallet fork's angle at mechanism time `time`, in degrees. */
+  forkAngle(time: number): number {
+    return angleAt(this.forkTurning, time);
   }
 
   /** The world matrix of every group at mechanism time `time`, with the
@@ -415,7 +413,7 @@ export class Motion {
     place(groups.mainspring, barrel.arbor, 0);
     place(groups.balance, design.balance.arbor, swing);
     place(groups.springBase, design.balance.arbor, 0);
-    place(groups.fork, design.fork.pivot, angleAt(this.forkTurning, time));
+    place(groups.fork, design.fork.pivot, this.forkAngle(time));
     const { centre, fourth, escape } = design.train;
     place(groups.escapeHand, escape.arbor, escape.step * escapeHand.hand);
     place(groups.escapeGhost, escape.arbor, escape.step * escapeHand.ghost);
@@ -533,8 +531,8 @@ function wheelGroup(groups: WatchGroups, wheel: Wheel): Group {
 //
 // The rest of the mechanism follows the balance, by the mechanism time at
 // which the free swing has the balance's angle: tau = t_e + arccos(q / q_e) /
-// omega. So the train stops when the balance stops, with the fork on its centre
-// line, and it only runs forward.
+// omega. So the train stops when the balance stops, where the running
+// escapement is as the balance passes its centre, and it only runs forward.
 //
 // BY HAND. With the balance away, a hand holds the fork and rocks it
 // (docs/watch.md, "The fork, rocked by hand"). Held, the mechanism's time
@@ -544,21 +542,23 @@ function wheelGroup(groups: WatchGroups, wheel: Wheel): Group {
 // ROCK_SECONDS.
 // The time between two windows moves nothing that shows, so a move by hand
 // starts at the next window's start. To rest, the time moves on to the middle
-// of the next window, where the fork is on its centre line, while the balance
-// fades in at rest; from rest, it moves on to that window's end, while the
-// balance fades out. The balance's angle is 0 while the hand holds the fork:
-// it is away, and comes back at rest.
+// of the next window, where the running balance passes its centre, while the
+// balance fades in; from rest, it moves on to that window's end, while the
+// balance fades out. While the hand holds the fork, the balance is away, but
+// its angle is the running watch's at the mechanism's time: so it fades in
+// as it comes to rest, its jewel pushing the fork, and never shows inside the
+// fork.
 //
 // Times: `now` in ms (performance.now()); mechanism time in s.
 
 /** s: a move of the fork by hand: a rock, from a tick window's start to its
- *  end, or a turn to or from its centre line. At the mechanism's own speed a
- *  window takes about 0.11 s: a snap, too fast to follow. */
+ *  end, or a turn to or from where it is at rest. At the mechanism's own
+ *  speed a window takes about 0.12 s: a snap, too fast to follow. */
 export const ROCK_SECONDS = 0.6;
 
 /** A tick window in mechanism time (s): the fork leaves one bank at
- *  `start`, is on its centre line at `middle`, and reaches the other at
- *  `end`. */
+ *  `start`, and reaches the other at `end`. At `middle` the balance passes
+ *  its centre: a balance at rest shows as it does then. */
 interface TickWindow {
   start: number;
   middle: number;
@@ -621,30 +621,31 @@ interface Held {
 }
 /** Moved by hand: the mechanism's time eases from `from` to `to`, from
  *  `start` (ms), in ROCK_SECONDS. Then it is held there, or at rest (`rest`:
- *  `to` is the middle of a tick window, with the fork on its centre line). */
+ *  `to` is the middle of a tick window, where the balance passes its centre). */
 interface Rocking {
   kind: "rocking";
   start: number;
   from: number;
   to: number;
   then: "held" | "rest";
+  /** A rock from one held click to the next: the balance is away and does
+   *  not show, so its angle stands, and the hairspring is not drawn again
+   *  at each frame. It moves on, unseen, when the rock ends. */
+  away: boolean;
 }
 type Mode = Free | Waiting | Settling | Rest | Resuming | Held | Rocking;
 
 export class BalanceClock {
-  readonly amplitude: number;
+  private readonly timing: Timing;
   readonly period: number;
   /** D: how long a settle or a resume takes. */
   readonly settleSeconds: number;
-  /** The period's two tick windows, as fractions (`tickWindows`). */
-  private readonly windows: [[number, number], [number, number]];
   mode: Mode;
 
   constructor(timing: Timing, now: number) {
-    this.amplitude = timing.amplitude;
+    this.timing = timing;
     this.period = timing.period;
     this.settleSeconds = Math.sqrt(6) / ((2 * Math.PI) / timing.period);
-    this.windows = tickWindows(timing);
     this.mode = { kind: "free", anchor: now, from: 0 };
   }
 
@@ -653,10 +654,10 @@ export class BalanceClock {
   windowAfter(time: number): TickWindow {
     const first = Math.floor(time / this.period);
     for (const period of [first, first + 1]) {
-      for (const [start, end] of this.windows) {
+      for (const [index, { start, end }] of ESCAPEMENT.ticks.entries()) {
         const window = {
           start: (period + start) * this.period,
-          middle: (period + (start + end) / 2) * this.period,
+          middle: (period + windowMiddle(index === 0 ? 0 : 1)) * this.period,
           end: (period + end) * this.period,
         };
         if (window.end > time) return window;
@@ -669,7 +670,12 @@ export class BalanceClock {
    *  the next tick window (`then: "held"`), or to its middle (`"rest"`). It
    *  starts at the window's start: the time between two
    *  windows moves nothing that shows while the balance is away. */
-  private byHand(now: number, time: number, then: Rocking["then"]): Rocking {
+  private byHand(
+    now: number,
+    time: number,
+    then: Rocking["then"],
+    away = false,
+  ): Rocking {
     const window = this.windowAfter(time);
     const target =
       then === "rest" && time >= window.middle
@@ -681,11 +687,12 @@ export class BalanceClock {
       from: Math.max(time, target.start),
       to: then === "rest" ? target.middle : target.end,
       then,
+      away,
     };
   }
 
   swingAt(time: number): number {
-    return this.amplitude * Math.cos((2 * Math.PI * time) / this.period);
+    return balanceAngle(this.timing, time);
   }
 
   /** Move the mode on to `now`: a wait that reached its extreme, a settle or a
@@ -771,9 +778,14 @@ export class BalanceClock {
       case "settling":
         return mode.from * (1 - smoothstep(fraction(mode.start)));
       case "rest":
-      case "held":
-      case "rocking":
         return 0;
+      // held by hand, the balance is away: it is where the running watch
+      // has it at the mechanism's time, so it fades in, and out, with the
+      // jewel in the notch, never in the fork
+      case "held":
+        return this.swingAt(mode.time);
+      case "rocking":
+        return this.swingAt(mode.away ? mode.from : this.time(now));
       case "resuming":
         return hermite(
           mode.from,
@@ -803,7 +815,7 @@ export class BalanceClock {
   }
 
   /** Wait for the next extreme, then settle. Held by hand: the fork turns to
-   *  its centre line as the balance starts to fade in at rest. */
+   *  where it is at rest as the balance starts to fade in at rest. */
   settle(now: number): void {
     this.advance(now);
     const mode = this.mode;
@@ -855,7 +867,7 @@ export class BalanceClock {
       this.hold(now);
       return;
     }
-    const rock = this.byHand(now, this.mode.time, "held");
+    const rock = this.byHand(now, this.mode.time, "held", true);
     this.mode = atOnce ? { kind: "held", time: rock.to } : rock;
   }
 
@@ -1373,7 +1385,13 @@ export class WatchModel implements Model<WatchModelState> {
     this.lastFrame = now;
     this.frames += 1;
     this.endLapse(now);
-    const instant = shutterInstant(now, shutter, this.frames);
+    // in slow motion nothing moves too fast to show, and the time ahead,
+    // negative, sampled before `now` but added to the clock at `now`, would
+    // put the mechanism up to (1 - speed-up) of a frame back and forth
+    const instant =
+      this.lapse.speedUp(now) < 1
+        ? now
+        : shutterInstant(now, shutter, this.frames);
     const lapse = this.story.trainBeats(instant) + this.lapseBeats(instant);
     const runs = this.story.runs(now);
     if (runs !== null && runs !== this.runs) {

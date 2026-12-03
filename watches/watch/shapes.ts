@@ -5,6 +5,7 @@
 
 import type { Point2 } from "../webgl/mesh.ts";
 import { mixPoint, radians } from "../webgl/math.ts";
+import type { EscapeTooth } from "./design.ts";
 import { Path, circlePath } from "./path.ts";
 
 /** The point `distance` along the line from `from` to `to`. */
@@ -65,34 +66,37 @@ export function dShape(
     .close();
 }
 
-/** A lever escape wheel: club teeth whose locking face leads anticlockwise,
- *  the way this one turns. */
+/** A lever escape wheel that turns anticlockwise, with club teeth (`tooth`):
+ *  each leans forward, the way the wheel turns, and ends in a club whose top
+ *  rises from the locking corner, in front, to the heel, on the tip circle.
+ *  Tooth 0's locking corner is at `phase` degrees. */
 export function escapeOutline(
   teeth: number,
   rootRadius: number,
   tipRadius: number,
-  phase = 0,
+  phase: number,
+  tooth: EscapeTooth,
 ): Path {
-  const toothAngle = -360 / teeth;
-  const path = new Path();
+  const pitch = 360 / teeth;
+  const corner = (index: number): number => phase - index * pitch;
+  const behind = (index: number, pitches: number): number =>
+    corner(index) + pitches * pitch;
+  const [controlOut, controlBehind] = tooth.backControl;
+  const path = new Path().moveTo(...polar(rootRadius, behind(0, tooth.back)));
   for (let index = 0; index < teeth; index++) {
-    const tip = phase + index * toothAngle;
-    if (index === 0) path.moveTo(...polar(rootRadius, tip - 0.9 * toothAngle));
-    // the back of the tooth curves up to the club; the club's flat top is the
-    // impulse face; the locking face drops almost radially
-    const [controlX, controlY] = polar(rootRadius + 2, tip - 0.55 * toothAngle);
+    // the back of the tooth curves up to the heel; the club's top falls to
+    // the locking corner; the locking face runs back down to the root
     path.quadTo(
-      controlX,
-      controlY,
-      ...polar(tipRadius - 2, tip - 0.22 * toothAngle),
+      ...polar(rootRadius + controlOut, behind(index, controlBehind)),
+      ...polar(tipRadius, behind(index, tooth.heel)),
     );
-    path.lineTo(...polar(tipRadius, tip));
-    path.lineTo(...polar(rootRadius, tip + 0.04 * toothAngle));
+    path.lineTo(...polar(tipRadius - tooth.rise, corner(index)));
+    path.lineTo(...polar(rootRadius, behind(index, tooth.foot)));
     path.arcTo(
       rootRadius,
       false,
       false,
-      ...polar(rootRadius, tip + 0.1 * toothAngle),
+      ...polar(rootRadius, behind(index + 1, tooth.back)),
     );
   }
   return path.close();
