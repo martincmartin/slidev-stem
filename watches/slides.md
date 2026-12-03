@@ -1142,54 +1142,55 @@ One spring to power them all
 [figure: The bare mainspring: a long ribbon of steel, coiled around its axle, at
 rest.]
 
-The "hidden mechanism" that turns all these wheels is the _mainspring_. It's a
-spiral spring, like the hairspring. But inside a watch, it unwinds slowly over a
-day or two instead of swinging back and forth. In the figure above, it's at
-rest.
+The "hidden mechanism" that turns all these wheels is the _mainspring_. In the
+figure above, it's at rest. It's a spiral spring, like the hairspring. But
+inside a watch, it unwinds slowly over a day or two instead of swinging back and
+forth.
 
-If we hold the outer end still, turning the axle winds the spring. Try it with
-the slider below. The mainspring stays the same length, so each extra turn
-around the axle pulls the coils in toward the center.
-
-[click]
-
-[figure: The mainspring on its axle. A stud holds its outer end, and a key turns
-the axle. A dashed line shows the spring's rest shape.]
-
-Wound away from its rest shape (the dashed line), the mainspring pushes back
-just as the hairspring does. A tiny one-way ratchet keeps the axle from spinning
-backward. With the inner end of the spring locked, the only way it can unwind is
-to move its outer end. Press the button below to free the outer end.
+Its inner end is attached to an axle (_arbor_). If you hold the outer end still
+and turn the axle, you wind the spring, which pulls the coils toward the axle.
+Drag the slider under the next figure to try it.
 
 [click]
 
-[figure: The wound mainspring, its outer end held by the stud.]
+[figure: The mainspring on an axle with a stud holding the outer end. It starts
+at its rest shape, which is also drawn with a dashed line. A winding key lets
+you wind it up.]
 
-With the outer end freed, the mainspring whips around until it settles back into
-its rest shape. All the energy you put in by winding comes out at once.
+When wound away from its rest shape (the dashed line), the mainspring pushes
+back, like the hairspring. A one-way ratchet stops the axle from spinning
+backwards, so the spring can only unwind from its outer end. Press the button
+under the next figure to remove the stud and release the outer end.
 
-A watch harnesses that energy by placing the spring inside a toothed drum called
-the _barrel_, with the spring's outer end attached to the inside wall. So as the
-spring unwinds, its outer end has to turn the barrel. The toothed barrel,
-invented by Jean-Antoine Lépine around 1760, is the watch's _first wheel_.
+[click]
 
-[click] Press the button under the next figure, and six hours pass in six
-seconds.
+[figure: The mainspring wound up, with its outer end held by a stud. When you
+remove the stud, it whips around.]
+
+Once you let go, the mainspring whips around and settles back into its rest
+shape. All the energy you put in by winding comes out at once.
+
+To harness that energy, we place the spring inside a toothed drum called the
+_barrel_, with its outer end attached to the inside wall. So as the spring
+unwinds, it has to turn the barrel. The toothed barrel, invented by Jean-Antoine
+Lépine around 1760, is the watch's _first wheel_.
+
+[click] Now we add the barrel to the watch. Press the button under the next
+figure to see six hours pass in six seconds.
 
 [figure 4: The mainspring in its barrel, driving the whole movement. Then six
 hours pass in six seconds.]
 
 As the mainspring pushes the barrel, the barrel's teeth drive the center wheel
-and the rest of the gear train we just built. Held back by the escapement, the
-spring releases its energy slowly instead of all at once.
+and the rest of the gear train. The escapement paces the mechanism so everything
+runs with precise timing, like clockwork. When the mainspring is fully unwound,
+the watch stops.
 
-[click] In those six hours, the barrel turns once, the minute hand six times,
-and the coils expand back out against the barrel wall. When the spring is
-completely unwound, the watch stops.
-
-Our model's mainspring has only a few coils, so you can see the spiral clearly.
-That gives it six hours of power. A real mainspring is much longer and packed
-tightly. It turns the barrel six or seven times, enough to run for a day or two.
+[click] In our model, the mainspring has only a few coils with lots of room
+around them, so you can see the spiral clearly. But that means the barrel only
+turns once, so the watch only runs for six hours. A real watch has a much
+longer, tightly packed spring, so its barrel turns six or seven times over a day
+or two before it runs down.
 
 -->
 
