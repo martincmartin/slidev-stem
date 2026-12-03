@@ -617,6 +617,28 @@ def fork_stones(pivot_distance: float) -> tuple[PalletStone, PalletStone]:
     )
 
 
+# The exit arm's outer corner, where its back turns toward its cup: (along,
+# across) from the pivot. The exit arm is the lower one on the screen.
+EXIT_ARM_CORNER: Point = (6.0, -26.0)
+# px: how far toward the pivot the pallet's aim is from the middle of the
+# arm's bottom edge, so that it is inside the arm at both banks
+AIM_RAISE = 3.0
+
+
+def pallet_aim(pivot_distance: float) -> Point:
+    """Where the pallet's leader aims, as (along, across) from the pivot: in
+    the exit arm, above the middle of its bottom edge, which runs from its
+    outer corner (EXIT_ARM_CORNER) to its cup's far corner. AIM_RAISE toward
+    the pivot (across is negative in this arm). watch/callouts.ts checks
+    that it is inside the arm at both banks."""
+    exit_stone, _ = fork_stones(pivot_distance)
+    far = exit_stone.cup[0]
+    return (
+        (EXIT_ARM_CORNER[0] + far[0]) / 2,
+        (EXIT_ARM_CORNER[1] + far[1]) / 2 + AIM_RAISE,
+    )
+
+
 def fork_outline(mouth: float, pivot_distance: float) -> list[Point]:
     """The pallet fork, as (along the lever, across it) from its pivot, with
     the lever pointing at the balance: the fork's mouth at `mouth`, its two
@@ -641,7 +663,7 @@ def fork_outline(mouth: float, pivot_distance: float) -> list[Point]:
         # Each arm is solid up to its cup's mouth: on the arm's inner side,
         # its edge runs straight to the mouth, not round the cup's far
         # corner, which left a thin neck behind the cup.
-        (6, -26),
+        EXIT_ARM_CORNER,
         *exit_stone.cup[:-1],
         (-4, -18),
         (-2, -6),
@@ -733,6 +755,7 @@ def design(layout: Layout = LAYOUT) -> dict[str, object]:
                 [list(point) for point in stone.corners]
                 for stone in fork_stones(layout.fork_pivot_distance)
             ],
+            "aim": list(pallet_aim(layout.fork_pivot_distance)),
         },
         "stack": [part.name for part in STACK],
         "case": {

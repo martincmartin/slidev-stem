@@ -316,7 +316,15 @@ Option B, as planned, with no draw. The project's doc is `docs/watch.md`,
   (`forkShapes`); the rules for each tick window (its start bank, its
   middle, its landing stone) are in `watch/design.ts`. The solver keeps the
   wheel's tries at one fork angle: its time went from 4.7 s (it had grown
-  with the review's fixes) to 3.3 s, with the same file.
+  with the review's fixes) to 3.3 s, with the same file. Then its
+  bisections stop at 0.0001° in place of 0.000001°: 2.5 s. The tables
+  changed by one step of the solve at most (0.1 ms; the fork 0.0065°, the
+  wheel 0.05°); they are simplified to 0.01° anyway.
+- **The pallet's aim** is now a point that the design gives (`pallet_aim`:
+  3 px above the middle of the lower arm's bottom edge), not one found from
+  the outline's corners, which needed a fix each time the outline changed.
+  The leader's end moved 0.2 slide px; the aim is 1.1 and 1.4 px inside the
+  arm at the two banks.
 - **The frame time on a phone** (headless Chromium as a Pixel 7, the CPU
   slowed 4 times; JS per frame on the Escapement slide, median / 95th
   percentile / most, ms, two runs each). The swing at click 7: 5.8 / 6.5 /

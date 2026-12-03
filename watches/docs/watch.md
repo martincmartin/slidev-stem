@@ -510,13 +510,15 @@ arrow on the escape wheel is part of the watch's drawing
   of its part and stops short of the first outline that it meets: the escape
   wheel's tip circle, or the fork at either bank. The jewel's leader ends inside
   the jewel: outside it are only the fork and the roller.
-- **The pallet's leader aims between corners A and B of the fork's lower arm**
-  (`palletAim`). The fork's lowest corner is the far corner of the lower stone's
-  cup. B is the corner before it, where the back of the arm turns toward the
-  cup. A is the first sharp inward corner after it, where the lower stone meets
-  the cup. The aim is halfway between A at its leftmost and B at its rightmost
-  over the fork's swing, and above the arm's bottom at both banks, so the leader
-  comes up to the bottom of the arm, not to a stone or the pivot.
+- **The pallet's leader aims at a point of the fork's lower arm** that the
+  design gives (`pallet_aim` in `art/watch_design.py`, `fork.aim` in
+  `design.json`): above the middle of the arm's bottom edge, which runs from the
+  arm's outer corner to its cup's far corner. The aim is halfway between where
+  the fork's swing puts that point at its two banks. `palletAim` in
+  `watch/callouts.ts` throws unless it is 1 px or more inside the arm at both
+  banks, so the leader comes up to the bottom of the arm, not to a stone or the
+  pivot. Not an oversight: the aim is written by the shape's author, not found
+  from the outline's corners, which broke when the outline changed.
 
 ### Tick and tock
 

@@ -5,6 +5,7 @@
 // This module loads no motion: the solver writes the motion that the model
 // reads (docs/watch.md, "The escapement's contacts").
 
+import { at } from "../webgl/checked.ts";
 import type { Point2 } from "../webgl/mesh.ts";
 import { placed } from "../webgl/polygon.ts";
 import type { Design } from "./design.ts";
@@ -16,10 +17,12 @@ export const JEWEL_RADIUS = 6;
  *  this far from its centre. */
 export const JEWEL_FLAT_OFFSET = JEWEL_RADIUS / 3;
 
-/** The pallet fork's outline, and its stones: exit, then entry. */
+/** The pallet fork's outline, its stones (exit, then entry), and where the
+ *  pallet's leader aims. */
 export interface ForkShapes {
   readonly outline: Point2[];
   readonly stones: [Point2[], Point2[]];
+  readonly aim: Point2;
 }
 
 /** The fork's outline and stones: the design's (along, across) turned to
@@ -35,6 +38,7 @@ export function forkShapes(
   return {
     outline: placed(design.fork.outline, turn, by),
     stones: [placed(exit, turn, by), placed(entry, turn, by)],
+    aim: at(placed([design.fork.aim], turn, by), 0),
   };
 }
 

@@ -3,10 +3,9 @@
 // each callout's label; its leader ends here, so the leaders follow the design
 // and the view (docs/watch.md, "The Escapement slide" and "The Gears slide").
 
-import { at } from "../webgl/checked.ts";
 import type { Point2 } from "../webgl/mesh.ts";
 import { limitedOrbit, NO_ORBIT } from "../webgl/orbit.ts";
-import { distanceToSegment, edgesOf } from "../webgl/polygon.ts";
+import { contains, distanceToSegment, edgesOf } from "../webgl/polygon.ts";
 import type { Orbit } from "../webgl/orbit.ts";
 import { slidePoint } from "../webgl/renderer.ts";
 import { landingStone, startBank } from "./design.ts";
@@ -18,7 +17,6 @@ import {
 } from "./escapement-shapes.ts";
 import type { ForkShapes } from "./escapement-shapes.ts";
 import type { Watch } from "./generate.ts";
-import { degrees } from "../webgl/math.ts";
 import { polar } from "./shapes.ts";
 import { stageState, tickTockState, watchState } from "./state.ts";
 import { pinionTip } from "./teeth.ts";
@@ -137,70 +135,27 @@ export function forkAtBanks(design: Design): [ForkShapes, ForkShapes] {
 }
 
 /** Where the pallet's leader aims, in the world's plan; it ends outside the
- *  fork, on the way there. On the fork's outline, the lowest corner is the
- *  far corner of the lower stone's cup, and B is the corner before it: the
- *  arm's outer corner, where its back turns toward the cup. A is the first
- *  corner after the lowest where the outline turns inward, sharply: where
- *  the lower stone meets the cup. The aim is halfway between A at its
- *  leftmost and B at its rightmost, over the fork's swing, and at least
- *  AIM_INSIDE above the arm's bottom at both banks. */
+ *  fork, on the way there. The design's aim (`pallet_aim` in
+ *  art/watch_design.py) is in the lower arm: this is halfway between where
+ *  the fork's swing puts it at the two banks. Throws unless it is
+ *  AIM_INSIDE or more inside the arm at both banks, so that the leader comes
+ *  up to the arm's bottom, not to a stone or the pivot. */
 function palletAim(design: Design): Point2 {
-  const { outline } = forkInWorld(design, 0);
   const atBanks = forkAtBanks(design);
-  const count = outline.length;
-  const corner = (index: number): Point2 =>
-    at(outline, (index + count) % count);
-  /** Degrees; the sign says which way the outline turns. */
-  const turnAt = (index: number): number => {
-    const [before, here, after] = [
-      corner(index - 1),
-      corner(index),
-      corner(index + 1),
-    ];
-    const into = [here[0] - before[0], here[1] - before[1]];
-    const out = [after[0] - here[0], after[1] - here[1]];
-    return degrees(
-      Math.atan2(
-        at(into, 0) * at(out, 1) - at(into, 1) * at(out, 0),
-        at(into, 0) * at(out, 0) + at(into, 1) * at(out, 1),
-      ),
-    );
-  };
-  const lowest = outline.reduce(
-    (best, point, index) => (point[1] > at(outline, best)[1] ? index : best),
-    0,
-  );
-  // the lowest corner turns outward: its sign is the sign of an outward turn
-  const outward = Math.sign(turnAt(lowest));
-  const bIndex = lowest - 1;
-  if (Math.sign(turnAt(bIndex)) !== outward) {
-    throw new Error("B is not an outward turn");
+  const [first, second] = atBanks;
+  const aim: Point2 = [
+    (first.aim[0] + second.aim[0]) / 2,
+    (first.aim[1] + second.aim[1]) / 2,
+  ];
+  for (const { outline } of atBanks) {
+    if (
+      !contains(outline, aim) ||
+      distanceToOutline(aim, outline) < AIM_INSIDE
+    ) {
+      throw new Error("the pallet's aim is not inside the arm at both banks");
+    }
   }
-  let aIndex = lowest + 1;
-  while (!(-outward * turnAt(aIndex) > 45)) {
-    aIndex++;
-    if (aIndex > lowest + count)
-      throw new Error("no inward turn after the bottom");
-  }
-  const swung = (index: number): Point2[] =>
-    atBanks.map((fork) => at(fork.outline, (index + count) % count));
-  const leftmost = swung(aIndex).reduce((best, point) =>
-    point[0] < best[0] ? point : best,
-  );
-  const rightmost = swung(bIndex).reduce((best, point) =>
-    point[0] > best[0] ? point : best,
-  );
-  const x = (leftmost[0] + rightmost[0]) / 2;
-  const y = (leftmost[1] + rightmost[1]) / 2;
-  // the arm swings further than it is wide: keep the aim above its bottom
-  // at both banks
-  const reach = 1000;
-  const bottoms = atBanks.map((fork) => {
-    const along = firstCrossing([x, y + reach], [x, y - reach], [fork.outline]);
-    if (along === undefined) throw new Error("the aim misses the fork");
-    return y + reach - 2 * reach * along;
-  });
-  return [x, Math.min(y, ...bottoms.map((bottom) => bottom - AIM_INSIDE))];
+  return aim;
 }
 
 /** px: how far the pallet's aim is inside the arm's bottom, at least. */

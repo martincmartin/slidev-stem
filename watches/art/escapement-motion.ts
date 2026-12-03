@@ -81,7 +81,7 @@ const MOTION_SETTINGS: MotionSettings = Object.freeze({
   crossSpeed: 400,
   impulseStart: 0.05,
   tolerance: 0.01,
-  precision: 1e-6,
+  precision: 1e-4,
 });
 
 // ---- geometry -----------------------------------------------------------------
@@ -293,7 +293,10 @@ export class EscapementShapes {
   }
 
   /** The fork's outline and stones in the wheel's frame. */
-  private forkInWheel(fork: number, wheel: number): ForkShapes {
+  private forkInWheel(
+    fork: number,
+    wheel: number,
+  ): Pick<ForkShapes, "outline" | "stones"> {
     const { pivot } = this.design.fork;
     const arbor = this.design.train.escape.arbor;
     const inWheel = (shape: Point2[]): Point2[] =>

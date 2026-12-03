@@ -138,6 +138,9 @@ export interface ForkDesign {
    *  and its locking face, an arc about the pivot, back to the locking
    *  corner. */
   readonly stones: readonly [readonly Point2[], readonly Point2[]];
+  /** Where the pallet's leader aims, (along, across) from the pivot, in the
+   *  lower arm (`pallet_aim` in art/watch_design.py). */
+  readonly aim: Point2;
 }
 
 /** An escape tooth's shape (`ClubTooth` in art/watch_design.py). Angles are
@@ -546,6 +549,7 @@ export function readDesign(json: Json): Design {
         point(entry, `fork.outline[${String(index)}]`),
       ),
       stones: readStones(fork),
+      aim: point(field(fork, "aim", "fork"), "fork.aim"),
     },
     stack,
     case: {
