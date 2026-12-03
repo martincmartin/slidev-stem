@@ -1,0 +1,4 @@
+recoil: 1.17 degrees of the escape wheel, 0.58 of the fourth wheel and the seconds hand
+Escapement slide: 3.19 slide px a watch px
+  a tooth tip (r 33): 2.15 slide px
+  the escape hand's tip (r 40): 2.60 slide px

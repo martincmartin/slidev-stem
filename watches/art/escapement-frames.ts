@@ -31,11 +31,13 @@ import type { ProbeOptions } from "../webgl/probe/probe.ts";
 /** Watch px, from the watch's centre: the box that the view frames. */
 const BOX = { left: -55, right: 85, top: -145, bottom: -70 };
 /** The pieces that the frames show: the Escapement slide's, less the
- *  balance's spring. The rest of the watch is not drawn. */
+ *  balance's spring, and the banking pins. The rest of the watch is not
+ *  drawn. */
 const PIECES = [
   "escape wheel",
   "escape arbor",
   "pallet fork",
+  "banking pins",
   "impulse jewel",
   "roller",
   "balance wheel",

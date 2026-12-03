@@ -68,23 +68,32 @@ function turn(first: number, second: number): number {
 }
 
 /** Positions every frame from `start` to `end` (ms). */
+/** The train's positions at each frame from `start` to `end`; with
+ *  `mechanism`, it also gets the mechanism's position at each. */
 function run(
   train: TrainClock,
   beats: (now: number) => number,
   start: number,
   end: number,
+  mechanism: number[] = [],
 ): number[] {
   const positions: number[] = [];
   for (let now = start; now <= end; now += FRAME) {
-    positions.push(train.position(now, beats(now)));
+    const position = beats(now);
+    mechanism.push(position);
+    positions.push(train.position(now, position));
   }
   return positions;
 }
 
-function nondecreasing(positions: number[]): boolean {
-  return positions.every(
-    (position, index) => index === 0 || position >= at(positions, index - 1),
-  );
+/** Does the train go back only as the mechanism does, in its recoil, and
+ *  never further? `mechanism` is the mechanism's position at each frame. */
+function forwardButRecoil(positions: number[], mechanism: number[]): boolean {
+  return positions.every((position, index) => {
+    if (index === 0) return true;
+    const back = Math.min(0, at(mechanism, index) - at(mechanism, index - 1));
+    return position - at(positions, index - 1) >= back - 1e-9;
+  });
 }
 
 test("the train turns as the mechanism's steppers did: each wheel its step a beat", () => {
@@ -149,8 +158,9 @@ test("a stop spins on until the rest is back, then stops at the next tooth, in s
   run(train, beats, 0, 5000);
   train.show(null, 5000, false);
   const blocked = 5000 + FADE_SECONDS * 1000;
-  const positions = run(train, beats, 5000, 20_000);
-  assert.ok(nondecreasing(positions));
+  const mechanismPositions: number[] = [];
+  const positions = run(train, beats, 5000, 20_000, mechanismPositions);
+  assert.ok(forwardButRecoil(positions, mechanismPositions));
   assert.equal(train.mode.kind, "locked");
   const lead = train.mode.lead;
   assert.equal(lead % 2, 0); // whole teeth: two beats a tooth
@@ -181,22 +191,23 @@ test("a stop before the spin has started leaves the train where it was", () => {
   }
 });
 
-test("fast clicks back and forth never move the train back, and it ends in step", () => {
+test("fast clicks back and forth move the train back only in the mechanism's recoil, and it ends in step", () => {
   const beats = mechanism();
   const train = new TrainClock();
   train.show(null, 0, true);
   const positions: number[] = [];
+  const mechanismPositions: number[] = [];
   let now = 0;
   // deterministic 'random' gaps between clicks: 0.1 s to 2.4 s
   const gaps = [300, 2400, 100, 900, 1700, 200, 150, 2100, 650, 1200, 400];
   gaps.forEach((gap, index) => {
     train.show(index % 2 === 0 ? SPEED : null, now, false);
-    positions.push(...run(train, beats, now, now + gap));
+    positions.push(...run(train, beats, now, now + gap, mechanismPositions));
     now += gap;
   });
   train.show(null, now, false);
-  positions.push(...run(train, beats, now, now + 10_000));
-  assert.ok(nondecreasing(positions));
+  positions.push(...run(train, beats, now, now + 10_000, mechanismPositions));
+  assert.ok(forwardButRecoil(positions, mechanismPositions));
   assert.equal(train.mode.kind, "locked");
   assert.equal(train.mode.lead % 2, 0);
 });

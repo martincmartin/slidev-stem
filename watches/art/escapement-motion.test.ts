@@ -10,6 +10,8 @@ import { balanceAngle, DESIGN, landingStone } from "../watch/design.ts";
 import { ESCAPEMENT } from "../watch/escapement.ts";
 import { generate } from "../watch/generate.ts";
 import { BalanceClock, Motion, ROCK_SECONDS } from "../watch/model.ts";
+import { forkShapes } from "../watch/escapement-shapes.ts";
+import { distanceToSegment, edgesOf, placed } from "../webgl/polygon.ts";
 import { EscapementShapes } from "./escapement-motion.ts";
 
 const shapes = new EscapementShapes(DESIGN);
@@ -60,11 +62,28 @@ test("no part goes into another: the wheel and the fork, the jewel and the fork"
   }
 });
 
-test("the train only goes forward, a beat in each tick", () => {
+/** Beats: the most that the recoil turns the train back, about 1.5 degrees
+ *  of the escape wheel (docs/watch.md, "The escapement's contacts"). */
+const RECOIL = 0.125;
+/** Beats: how far the train may still be from its whole beat at the
+ *  strike: the draw lets it creep on as the fork runs to its bank. */
+const CREEP = 0.05;
+
+test("the train goes back only while the fork unlocks it, by the recoil, and a beat in each tick", () => {
   let last = -Infinity;
   for (const time of samples()) {
     const beats = motion.beats(time);
-    assert.ok(beats >= last, `back at ${(time * 1000).toFixed(1)} ms`);
+    if (beats < last) {
+      const tick = ESCAPEMENT.ticks.find(
+        (each) =>
+          time >= each.start * timing.period &&
+          time <= each.impulse * timing.period + FINE,
+      );
+      const at = `${(time * 1000).toFixed(1)} ms`;
+      assert.ok(tick !== undefined, `back at ${at}, outside an unlock`);
+      const window = ESCAPEMENT.ticks.indexOf(tick);
+      assert.ok(beats >= window - RECOIL, `back too far at ${at}`);
+    }
     last = beats;
   }
   assert.equal(motion.beats(timing.period), 2);
@@ -82,15 +101,22 @@ test("each tick: a tooth stays on its stone while the fork unlocks it, and lands
       const { fork, wheel } = poseAt(time);
       return shapes.stoneGaps(wheel, fork, 1);
     };
-    // locked before the tick, and still locked as the fork starts to turn
-    for (const time of [start - COARSE, start + 2 * FINE]) {
+    // locked before the tick, and still locked as the fork starts to turn,
+    // the wheel still or turned back a little; on its stone until the
+    // let-off
+    const impulse = tick.impulse * timing.period;
+    assert.equal(motion.beats(start - COARSE), window);
+    for (const time of [start - COARSE, start + 2 * FINE, impulse]) {
       assert.ok(gaps(time)[unlocked] < TOUCH, `window ${String(window)}`);
-      assert.equal(motion.beats(time), window);
+      assert.ok(motion.beats(time) <= window);
     }
     assert.ok(poseAt(start + 2 * FINE).fork !== poseAt(start).fork);
-    // the strike: the tooth on the other stone, the train a beat on
+    // the strike: the tooth on the other stone, the train nearly a beat on;
+    // the whole beat when the fork reaches its bank
     assert.ok(gaps(strike)[landed] < TOUCH, `window ${String(window)}`);
-    assert.equal(motion.beats(strike), window + 1);
+    const beats = motion.beats(strike);
+    assert.ok(beats > window + 1 - CREEP && beats <= window + 1);
+    assert.equal(motion.beats(tick.end * timing.period), window + 1);
     // the drop before it: a millisecond earlier, the tooth is still in the
     // air (the wheel falls a couple of degrees in about 3 ms)
     assert.ok(gaps(strike - 0.001)[landed] > 0.1, "a drop, before");
@@ -137,6 +163,29 @@ test("moved by hand, the jewel never goes into the fork where the balance shows:
         !shapes.jewelHitsFork(swing, fork, OVERLAP),
         `${String(now - start)} ms into the move at ${String(start)} ms`,
       );
+    }
+  }
+});
+
+test("the lever rests on a banking pin at each bank, and clears both pins between", () => {
+  const { heading, bankingPins, bankingPinRadius } = DESIGN.fork;
+  const pins = placed(bankingPins, heading);
+  /** px: from each pin's edge to the fork's outline, at fork angle `fork`. */
+  const gaps = (fork: number): number[] => {
+    const edges = edgesOf(forkShapes(DESIGN, fork).outline);
+    return pins.map(
+      (pin) =>
+        Math.min(
+          ...edges.map(([start, end]) => distanceToSegment(pin, start, end)),
+        ) - bankingPinRadius,
+    );
+  };
+  for (const [index, bank] of [-timing.bank, timing.bank].entries()) {
+    assert.ok(Math.abs(gaps(bank)[index] ?? NaN) < 1e-6, `at ${String(bank)}`);
+  }
+  for (let fork = -timing.bank + 0.5; fork < timing.bank; fork += 0.5) {
+    for (const gap of gaps(fork)) {
+      assert.ok(gap > 0.01, `at ${String(fork)}: ${gap.toFixed(3)} px`);
     }
   }
 });

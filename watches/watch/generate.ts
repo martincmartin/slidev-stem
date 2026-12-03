@@ -62,7 +62,7 @@ import {
   scaledDagger,
 } from "./shapes.ts";
 import { degrees, radians } from "../webgl/math.ts";
-import { turned } from "../webgl/polygon.ts";
+import { placed, turned } from "../webgl/polygon.ts";
 import type { DaggerOptions } from "./shapes.ts";
 import {
   drivenWheelTeeth,
@@ -1357,6 +1357,37 @@ function studMesh(
     }),
     top,
   };
+}
+
+/** px: how far a banking pin stands below the fork, and above it. */
+const BANKING_PIN_OVERHANG = 1;
+
+/** The banking pins, that the fork's lever rests on at its banks
+ *  (`ForkDesign.bankingPins`): posts in muted, what holds the subject,
+ *  through the fork's height. They stand still: the root group's. */
+function bankingPinMeshes(
+  design: Design,
+  forkHeights: Heights,
+  paint: Paint,
+  root: Group,
+): Mesh[] {
+  const { pivot, heading, bankingPins, bankingPinRadius } = design.fork;
+  const bottom = forkHeights.bottom - BANKING_PIN_OVERHANG;
+  const top = forkHeights.top + BANKING_PIN_OVERHANG;
+  return placed(bankingPins, heading, pivot).map(([x, y], index) =>
+    extrude(
+      ringsOf([circlePath(x, y, bankingPinRadius), paint.mutedLine(2.5)]),
+      bottom,
+      top,
+      {
+        name: `banking pin ${String(index)} (added)`,
+        part: "banking pins",
+        group: root,
+        fill: paint.mutedWash,
+        lineOrder: top,
+      },
+    ),
+  );
 }
 
 // ---- the Mainspring slide's props -------------------------------------------
@@ -2826,6 +2857,13 @@ export function generate(design: Design = DESIGN): Watch {
     root,
   );
   meshes.push(stud.mesh);
+  const bankingPins = bankingPinMeshes(
+    design,
+    heightOf(solidAt(parts.fork, "body")),
+    paint,
+    root,
+  );
+  meshes.push(...bankingPins);
 
   const decals = decalMeshes(paint, root, ringTop);
   meshes.push(...decals);
@@ -2895,6 +2933,8 @@ export function generate(design: Design = DESIGN): Watch {
   // the screws turn with the balance wheel: they are part of it
   for (const mesh of balanceScrews) balanceSolid.piece.meshes.add(mesh);
   kit.pieces.make("stud").meshes.add(stud.mesh);
+  const bankingPiece = kit.pieces.make("banking pins", { inAll: false });
+  for (const mesh of bankingPins) bankingPiece.meshes.add(mesh);
   barrelArborSolid.piece.meshes.add(arborSquare);
   kit.pieces
     .make("mainspring stud", { inAll: false })

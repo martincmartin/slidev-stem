@@ -135,12 +135,17 @@ export interface ForkDesign {
   readonly outline: readonly Point2[];
   /** The exit stone and the entry stone, each as (along, across) from the
    *  pivot: its locking corner, its let-off corner, its back to its far end,
-   *  and its locking face, an arc about the pivot, back to the locking
+   *  and its locking face, straight, with draw, back to the locking
    *  corner. */
   readonly stones: readonly [readonly Point2[], readonly Point2[]];
   /** Where the pallet's leader aims, (along, across) from the pivot, in the
    *  lower arm (`pallet_aim` in art/watch_design.py). */
   readonly aim: Point2;
+  /** The banking pins' centres, (along, across) from the pivot with the
+   *  fork at its centre line: the one that the lever rests on at -bank,
+   *  then at +bank. They do not turn with the fork. */
+  readonly bankingPins: readonly [Point2, Point2];
+  readonly bankingPinRadius: number;
 }
 
 /** An escape tooth's shape (`ClubTooth` in art/watch_design.py). Angles are
@@ -151,7 +156,10 @@ export interface EscapeTooth {
   readonly rise: number;
   /** The heel. */
   readonly heel: number;
-  /** Where the locking face meets the root circle. */
+  /** The foot of the club's short front face, the locking face, which leans
+   *  further than the stem: px out from the root circle, and pitches. */
+  readonly chin: Point2;
+  /** Where the stem's front meets the root circle. */
   readonly foot: number;
   /** Where the back of the tooth meets the root circle. */
   readonly back: number;
@@ -326,6 +334,7 @@ function readEscapeTooth(json: Json, wheel: Wheel): EscapeTooth {
   const read: EscapeTooth = {
     rise: num(value, "rise", "escapeTooth"),
     heel: num(value, "heel", "escapeTooth"),
+    chin: point(field(value, "chin", "escapeTooth"), "escapeTooth.chin"),
     foot: num(value, "foot", "escapeTooth"),
     back: num(value, "back", "escapeTooth"),
     backControl: point(
@@ -343,6 +352,16 @@ function readEscapeTooth(json: Json, wheel: Wheel): EscapeTooth {
       "the foot behind the locking corner, the heel behind the foot, the back behind the heel",
     );
   }
+  const [chinOut, chinBehind] = read.chin;
+  if (
+    !(chinOut > 0 && chinOut < depth - read.rise) ||
+    !(chinBehind >= 0 && chinBehind < read.back)
+  ) {
+    fail(
+      "escapeTooth.chin",
+      "below the locking corner and above the root, ahead of the back",
+    );
+  }
   const [controlOut, controlBehind] = read.backControl;
   if (
     !(controlOut >= 0 && controlOut <= depth) ||
@@ -357,6 +376,17 @@ function readEscapeTooth(json: Json, wheel: Wheel): EscapeTooth {
     fail("escapeTooth.back", "less than a pitch behind the next tooth's foot");
   }
   return read;
+}
+
+function readBankingPins(fork: Record<string, Json>): [Point2, Point2] {
+  const pins = list(fork, "bankingPins", "fork").map((entry, index) =>
+    point(entry, `fork.bankingPins[${String(index)}]`),
+  );
+  const [first, second] = pins;
+  if (pins.length !== 2 || first === undefined || second === undefined) {
+    return fail("fork.bankingPins", "two pins");
+  }
+  return [first, second];
 }
 
 function readStones(
@@ -550,6 +580,8 @@ export function readDesign(json: Json): Design {
       ),
       stones: readStones(fork),
       aim: point(field(fork, "aim", "fork"), "fork.aim"),
+      bankingPins: readBankingPins(fork),
+      bankingPinRadius: num(fork, "bankingPinRadius", "fork"),
     },
     stack,
     case: {

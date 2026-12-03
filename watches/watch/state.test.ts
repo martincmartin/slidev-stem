@@ -390,10 +390,12 @@ test("a slide shows the meshes of its pieces, or all but the marks, in its named
   // shows: the drive arrows, the Gears slide's spans, the Gear Train slide's
   // one-step wheel and raised strap, the Mainspring slide's props, the
   // motion works with the Hour Hand slide's one-step hour wheel, the
-  // Escapement slide's hand and its ghost, and the Reading a Watch in the
-  // Dark, World War I slide's lume
+  // Escapement slide's hand and its ghost, the Reading a Watch in the Dark,
+  // World War I slide's lume, and the banking pins of the backup slide on
+  // the escapement's energy
   const marks = watch.scene.pieces.filter((piece) => !piece.inAll);
   assert.deepEqual(marks.map((piece) => piece.name).sort(), [
+    "banking pins",
     "cannon pinion",
     "centre wheel drive",
     "escape ghost",

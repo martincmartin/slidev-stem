@@ -1,0 +1,6 @@
+exit: fork radius 24.9 px; draw 10 deg: push misses pivot by 4.3 px, recoil 0.44 px = 0.83 deg escape, 0.41 deg fourth
+exit: fork radius 24.9 px; draw 12 deg: push misses pivot by 5.2 px, recoil 0.53 px = 1.00 deg escape, 0.50 deg fourth
+exit: fork radius 24.9 px; draw 15 deg: push misses pivot by 6.4 px, recoil 0.67 px = 1.26 deg escape, 0.63 deg fourth
+entry: fork radius 28.6 px; draw 10 deg: push misses pivot by 5.0 px, recoil 0.44 px = 0.83 deg escape, 0.42 deg fourth
+entry: fork radius 28.6 px; draw 12 deg: push misses pivot by 6.0 px, recoil 0.53 px = 1.00 deg escape, 0.50 deg fourth
+entry: fork radius 28.6 px; draw 15 deg: push misses pivot by 7.4 px, recoil 0.67 px = 1.26 deg escape, 0.63 deg fourth

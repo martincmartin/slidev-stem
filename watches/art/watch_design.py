@@ -343,51 +343,86 @@ ESCAPE_PHASE = 9.5
 @dataclass(frozen=True)
 class ClubTooth:
     """An escape tooth's shape, as watch/shapes.ts escapeOutline draws it. The
-    tooth leans forward, the way the wheel turns, and ends in a club. Its
-    front corner is the locking corner: it locks on a stone's locking face.
-    The club's top is the tooth's impulse face: it rises from the locking
-    corner back to the heel, on the tip circle, so that it lifts a stone as
-    it slides under the stone's let-off corner. Angles are in tooth pitches
-    behind the locking corner (the way the wheel turns from)."""
+    tooth's stem leans forward, the way the wheel turns, and ends in a club.
+    The club's front corner is the locking corner: it locks on a stone's
+    locking face. The club's front face is short, and leans further than the
+    stem (`club_lean`), so the club overhangs the stem, as on a real club
+    tooth: a locked tooth touches its stone with its corner only, and opens
+    from it in a clear V. The club's top is the tooth's impulse face: it
+    rises from the locking corner back to the heel, on the tip circle, so
+    that it lifts a stone as it slides under the stone's let-off corner.
+    Angles are in tooth pitches behind the locking corner (the way the wheel
+    turns from)."""
 
     rise: float  # px: the heel is this much farther out than the locking corner
     heel: float  # pitches: the heel
-    foot: float  # pitches: where the locking face meets the root circle
+    club_lean: float  # degrees from the radius: the club's front face
+    club_face: float  # px: the club's front face, from the locking corner
+    foot: float  # pitches: where the stem's front meets the root circle
     back: float  # pitches: where the back of the tooth meets the root circle
     # the back of the tooth is a curve from its foot to the heel, through this
     # control point: (px out from the root circle, pitches)
     back_control: tuple[float, float]
 
-    def entry(self) -> dict[str, object]:
-        """In design.json (EscapeTooth in watch/design.ts)."""
+    def chin(self, wheel: Wheel) -> tuple[float, float]:
+        """The foot of the club's front face, on `wheel`: (px out from the
+        root circle, pitches behind the locking corner)."""
+        corner = wheel.outer - self.rise
+        lean = math.radians(self.club_lean)
+        # from the corner: in toward the arbor, and back
+        inward, behind = (
+            self.club_face * math.cos(lean),
+            self.club_face * math.sin(lean),
+        )
+        radius = math.hypot(corner - inward, behind)
+        pitches = math.degrees(math.atan2(behind, corner - inward)) / (
+            360 / wheel.teeth
+        )
+        return radius - wheel.inner, pitches
+
+    def entry(self, wheel: Wheel) -> dict[str, object]:
+        """In design.json (EscapeTooth in watch/design.ts), on `wheel`."""
         return {
             "rise": self.rise,
             "heel": self.heel,
+            "chin": list(self.chin(wheel)),
             "foot": self.foot,
             "back": self.back,
             "backControl": list(self.back_control),
         }
 
 
+# The club's front leans more than a textbook tooth's (24 degrees), so that
+# with the stones' draw a locked tooth still opens from its stone in a clear V
+# (tasks/2026-12-03-energy-flow-slide).
 CLUB_TOOTH = ClubTooth(
-    rise=2.5, heel=0.2, foot=0.16, back=0.62, back_control=(6.0, 0.28)
+    rise=2.5,
+    heel=0.2,
+    club_lean=30.0,
+    club_face=3.0,
+    foot=0.16,
+    back=0.62,
+    back_control=(6.0, 0.28),
 )
 
 
 @dataclass(frozen=True)
 class Stone:
-    """The pallet stones' shape, in px. A stone's locking face has no draw: it
-    lies on the circle that its locking corner turns on, about the fork's
-    pivot. So a locked tooth's locking corner slides along it as the fork
-    unlocks, and the escape wheel stands still. When a stone locks, at its
-    bank, its locking corner is `lock` deeper than the tooth's. Its impulse
-    face runs from the locking corner, ahead (the way the wheel turns), to
-    the let-off corner, `lift` deeper: the tooth's corner, sliding across it,
-    pushes the stone out by `lift`. Then the stone's let-off corner slides
-    across the club, which lifts it by the club's rise. The arm holds the
-    stone's far part; `shown` of its `length` stands out of the arm."""
+    """The pallet stones' shape, in px. A stone's locking face is straight. At
+    the bank where the stone locks, it runs through the locked tooth's
+    locking corner, `lock` from the stone's own locking corner, and it is
+    turned `draw` degrees from the circle about the fork's pivot. So the
+    tooth's push misses the pivot, on the side that holds the fork on its
+    bank; to unlock, the jewel pulls the stone out against it, and the wheel
+    turns back a little (docs/watch.md, "The escapement's contacts"). Its
+    impulse face runs from the locking corner, ahead (the way the wheel
+    turns), to the let-off corner, `lift` deeper: the tooth's corner, sliding
+    across it, pushes the stone out by `lift`. Then the stone's let-off corner
+    slides across the club, which lifts it by the club's rise. The arm holds
+    the stone's far part; `shown` of its `length` stands out of the arm."""
 
     lock: float
+    draw: float  # degrees
     width: float
     lift: float
     length: float
@@ -395,12 +430,9 @@ class Stone:
     wall: float  # the arm's wall round the part that it holds
 
 
-# px: the most between two points of a stone's locking face, where the
-# tooth's corner slides on it. The motion's solver (art/escapement-motion.ts)
-# takes two parts as touching within 0.002 px; a chord this long is 0.0003 px
-# inside its arc. Elsewhere, a px.
-ARC_STEP = 0.25
-STONE = Stone(lock=2.5, width=3.0, lift=2.3, length=12.0, shown=7.0, wall=2.5)
+STONE = Stone(
+    lock=2.5, draw=12.0, width=3.0, lift=2.3, length=12.0, shown=7.0, wall=2.5
+)
 # The tooth that each stone locks: its locking corner's angle from the line of
 # centres, and the bank at which it locks. The teeth's locking corners are at
 # ESCAPE_PHASE - 24 k at the bank -BANK and ESCAPE_PHASE - 12 - 24 k at +BANK.
@@ -495,19 +527,18 @@ def pallet_stone(
     corner_angle: float, bank: float, pivot_distance: float
 ) -> PalletStone:
     """The stone that locks the tooth whose locking corner is at `corner_angle`
-    (degrees from the line of centres) when the fork is at `bank`. Where the
-    tooth's corner slides on its locking face, the face is an arc about the
-    pivot, through that corner: as the fork turns, the corner slides along it,
-    and the wheel stands still (no draw). Past that, the face is straight,
-    on the arc's tangent; the back is straight, from the let-off corner to
-    `width` from the face's far end. The cup's sides are on the face's line
-    and the back's, so the stone fits its cup."""
+    (degrees from the line of centres) when the fork is at `bank`. Its locking
+    face is straight, through that corner, turned `STONE.draw` from the circle
+    about the pivot, the way that turns the fork toward `bank` when the tooth
+    pushes the face. The back is straight, from the let-off corner to `width`
+    from the face's far end. The cup's sides are on the face's line and the
+    back's, so the stone fits its cup."""
     escape: Point = (-pivot_distance, 0.0)  # the escape arbor, from the pivot
     corner = polar(ESCAPE.outer - CLUB_TOOTH.rise, corner_angle, escape)
     radius = math.hypot(*corner)
-    corner_at = direction(ORIGIN, corner)
-    # `outward`: the way along the arc, away from the escape arbor
-    tangent = (-corner[1] / radius, corner[0] / radius)  # toward a larger angle
+    radial = (corner[0] / radius, corner[1] / radius)
+    tangent = (-radial[1], radial[0])  # toward a larger angle about the pivot
+    # `outward`: along the face, away from the escape arbor
     away = (corner[0] - escape[0], corner[1] - escape[1])
     outward = 1.0 if tangent[0] * away[0] + tangent[1] * away[1] > 0 else -1.0
     # `inward`: the stone lies ahead of the tooth, the side the wheel turns
@@ -517,48 +548,46 @@ def pallet_stone(
         -math.cos(math.radians(corner_angle)),
     )
     inward = 1.0 if ahead[0] * corner[0] + ahead[1] * corner[1] < 0 else -1.0
-    lock_at = corner_at - outward * math.degrees(STONE.lock / radius)
+    # Without draw: `along` the face is the arc's tangent, and `across` into
+    # the stone is toward the pivot or away from it.
+    plain_along = (outward * tangent[0], outward * tangent[1])
+    plain_across = (-inward * radial[0], -inward * radial[1])
 
-    slide = STONE.lock + 1.0  # the corner slides on the face from `lock` to 0
-
-    def on_arc(along: float, across: float) -> Point:
-        # `along` the face's arc from the locking corner, `across` into the
-        # stone; in the fork's frame at the bank where the stone locks
-        return polar(
-            radius - inward * across,
-            lock_at + outward * math.degrees(along / radius),
+    def turned(vector: Point, degrees: float) -> Point:
+        angle = math.radians(degrees)
+        return (
+            vector[0] * math.cos(angle) - vector[1] * math.sin(angle),
+            vector[0] * math.sin(angle) + vector[1] * math.cos(angle),
         )
 
-    # past `slide` the stone is straight: on, along the arc's unit tangent
-    # there, the way `along` grows
-    slide_at = math.radians(lock_at + outward * math.degrees(slide / radius))
-    slide_tangent = (
-        -outward * math.sin(slide_at),
-        outward * math.cos(slide_at),
+    def push_turn(draw: float) -> float:
+        # the tooth pushes the face into the stone: the turn that this push
+        # gives the fork, as a cross product about the pivot (positive turns
+        # the fork toward a larger angle)
+        push = turned(plain_across, draw)
+        return corner[0] * push[1] - corner[1] * push[0]
+
+    # the draw turns the face the way that pushes the fork toward its bank
+    draw = STONE.draw if push_turn(STONE.draw) * bank > 0 else -STONE.draw
+    along_way = turned(plain_along, draw)
+    across_way = turned(plain_across, draw)
+    # the stone's locking corner: `lock` along the face from the tooth's
+    # corner, toward the escape arbor
+    locking = (
+        corner[0] - STONE.lock * along_way[0],
+        corner[1] - STONE.lock * along_way[1],
     )
 
     def at(along: float, across: float) -> Point:
-        # the point, in the fork's frame at rest: undo the bank
-        if along <= slide:
-            x, y = on_arc(along, across)
-        else:
-            base = on_arc(slide, across)
-            x = base[0] + (along - slide) * slide_tangent[0]
-            y = base[1] + (along - slide) * slide_tangent[1]
+        # `along` the face from the locking corner, `across` into the stone;
+        # in the fork's frame at rest: the bank undone
+        x = locking[0] + along * along_way[0] + across * across_way[0]
+        y = locking[1] + along * along_way[1] + across * across_way[1]
         turn = math.radians(-bank)
         return (
             x * math.cos(turn) - y * math.sin(turn),
             x * math.sin(turn) + y * math.cos(turn),
         )
-
-    def arc(start: float, end: float, across: float, step: float) -> list[Point]:
-        # points on the arc about the pivot, `step` or less apart, after
-        # `start` and before `end`
-        count = math.ceil(abs(end - start) / step)
-        return [
-            at(start + (end - start) * index / count, across)
-            for index in range(1, count)
-        ]
 
     width, length, shown, wall = STONE.width, STONE.length, STONE.shown, STONE.wall
     back_start, back_end = at(-STONE.lift, width), at(length, width)
@@ -592,9 +621,6 @@ def pallet_stone(
             back_start,
             back_end,
             at(length, 0.0),
-            at(slide, 0.0),
-            # the locking face, fine where the tooth's corner slides on it
-            *arc(slide, 0.0, 0.0, ARC_STEP),
         ],
         cup=[
             on_back(length + wall, wall),
@@ -616,6 +642,41 @@ def fork_stones(pivot_distance: float) -> tuple[PalletStone, PalletStone]:
         pallet_stone(*LOCKS["entry"], pivot_distance),
     )
 
+
+# px: half the lever's width, from the pivot to the fork's mouth
+LEVER_HALF_WIDTH = 4.5
+
+
+@dataclass(frozen=True)
+class BankingPins:
+    """The two pins that the lever's sides rest on at its banks, ±BANK: each
+    `along` the lever from the pivot, beside it. They stand in the plate, so
+    they do not turn with the fork. The draw holds the lever on a pin while
+    a tooth is locked (docs/watch.md, "The escapement's contacts")."""
+
+    along: float  # px from the pivot
+    radius: float  # px
+
+    def centres(self) -> list[Point]:
+        """Each pin's centre, as (along the lever, across it) from the pivot,
+        with the fork at its centre line: the pin that the lever touches at
+        -BANK, then at +BANK."""
+        centres = []
+        for bank in (-BANK, BANK):
+            side = math.copysign(LEVER_HALF_WIDTH + self.radius, bank)
+            turn = math.radians(bank)
+            centres.append(
+                (
+                    self.along * math.cos(turn) - side * math.sin(turn),
+                    self.along * math.sin(turn) + side * math.cos(turn),
+                )
+            )
+        return centres
+
+
+# Near the pivot: farther along the lever, the balance's screws sweep under
+# the pins.
+BANKING_PINS = BankingPins(along=11.0, radius=1.5)
 
 # The exit arm's outer corner, where its back turns toward its cup: (along,
 # across) from the pivot. The exit arm is the lower one on the screen.
@@ -647,7 +708,7 @@ def fork_outline(mouth: float, pivot_distance: float) -> list[Point]:
     end: the stones are separate shapes (`fork_stones`)."""
     exit_stone, entry_stone = fork_stones(pivot_distance)
     return [
-        (mouth - 17, 4.5),
+        (mouth - 17, LEVER_HALF_WIDTH),
         (mouth - 10, 11),
         (mouth + 3, 12.5),
         (mouth + 6.5, 8.5),
@@ -656,8 +717,8 @@ def fork_outline(mouth: float, pivot_distance: float) -> list[Point]:
         (mouth + 6.5, -8.5),
         (mouth + 3, -12.5),
         (mouth - 10, -11),
-        (mouth - 17, -4.5),
-        (6, -4.5),
+        (mouth - 17, -LEVER_HALF_WIDTH),
+        (6, -LEVER_HALF_WIDTH),
         # the exit pallet's arm: its stone locks a tooth inside the pallets'
         # span, on its inside face
         # Each arm is solid up to its cup's mouth: on the arm's inner side,
@@ -674,7 +735,7 @@ def fork_outline(mouth: float, pivot_distance: float) -> list[Point]:
         (-4, 16),
         *entry_stone.cup[1:],
         (6, 18),
-        (6, 4.5),
+        (6, LEVER_HALF_WIDTH),
     ]
 
 
@@ -737,7 +798,7 @@ def design(layout: Layout = LAYOUT) -> dict[str, object]:
         "wheels": [wheel_entry(wheel) for wheel in TRAIN],
         "escapeSolid": ESCAPE_SOLID,
         "escapePhase": layout.lever_angle + ESCAPE_PHASE,
-        "escapeTooth": CLUB_TOOTH.entry(),
+        "escapeTooth": CLUB_TOOTH.entry(ESCAPE),
         "balance": {
             "radius": BALANCE.radius,
             "arbor": list(arbor[BALANCE]),
@@ -756,6 +817,8 @@ def design(layout: Layout = LAYOUT) -> dict[str, object]:
                 for stone in fork_stones(layout.fork_pivot_distance)
             ],
             "aim": list(pallet_aim(layout.fork_pivot_distance)),
+            "bankingPins": [list(centre) for centre in BANKING_PINS.centres()],
+            "bankingPinRadius": BANKING_PINS.radius,
         },
         "stack": [part.name for part in STACK],
         "case": {

@@ -330,7 +330,7 @@ test("at the time-lapse's full speed, the shutter shows the balance across its s
   }
 });
 
-test("in slow motion the escape wheel only turns forward, frame by frame, at 60 and 120 Hz", () => {
+test("in slow motion the escape wheel turns back only while the fork unlocks it, frame by frame, at 60 and 120 Hz", () => {
   const watch = generate();
   const renderer = { updateMesh: () => undefined } as unknown as Renderer;
   const escape =
@@ -362,8 +362,12 @@ test("in slow motion the escape wheel only turns forward, frame by frame, at 60 
         const angle =
           (Math.atan2(at(matrix, 1), at(matrix, 0)) * 180) / Math.PI;
         const forward = angle * Math.sign(watch.design.train.escape.step);
+        // the recoil: the stone pushes the tooth back until the let-off
+        const time = (now * speedUp) / 1000;
+        const unlocking =
+          time >= tick.start * period && time <= tick.impulse * period;
         assert.ok(
-          forward >= last - 1e-4,
+          unlocking || forward >= last - 1e-4,
           `${String(speedUp)}x at ${String(hz)} Hz: back at ${now.toFixed(1)} ms`,
         );
         last = forward;
@@ -439,12 +443,14 @@ test("at 15x the train steps at each beat, as the escapement lets it: the whole 
   let last = angle(0);
   const steps = Array.from({ length: 120 }, (_, index) => {
     const now = angle(((index + 1) * 1000) / 60);
-    const step = Math.abs(((((now - last) % 360) + 540) % 360) - 180);
+    const step = ((((now - last) % 360) + 540) % 360) - 180;
     last = now;
     return step;
   });
-  // it ticks: most frames stand still. A frame's instant in its shutter
-  // can fall inside a tick, which then shows over two frames
+  // it ticks: most frames do not step forward. They stand still, or show
+  // the recoil, which turns the hand back a little as the fork unlocks the
+  // escape wheel. A frame's instant in its shutter can fall inside a tick,
+  // which then shows over two frames
   assert.ok(steps.filter((step) => step < 1e-3).length >= 80);
   // 2 s at 15x: 30 beats, 180 degrees, within a beat
   const turned = steps.reduce((sum, step) => sum + step, 0);

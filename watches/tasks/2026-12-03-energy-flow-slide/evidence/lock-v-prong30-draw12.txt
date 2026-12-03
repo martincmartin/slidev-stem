@@ -1,0 +1,2 @@
+exit: V 16.1 deg; the push misses the pivot by 5.18 px
+entry: V 13.1 deg; the push misses the pivot by 5.95 px

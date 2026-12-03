@@ -143,9 +143,12 @@ test("each window's strike is where a tooth lands on the stone that the window s
   for (const window of [0, 1] as const) {
     const tick = ESCAPEMENT.ticks[window];
     const name = `window ${String(window)}`;
-    // the train has stepped one beat when the tooth lands
-    assert.equal(motion.beats(tick.strike * timing.period), window + 1, name);
-    assert.ok(motion.beats(tick.strike * timing.period - 1e-4) < window + 1);
+    // the train has nearly stepped one beat when the tooth lands, and
+    // creeps on to it as the fork runs to its bank (the draw)
+    const landedBeats = motion.beats(tick.strike * timing.period);
+    assert.ok(landedBeats > window + 0.95 && landedBeats <= window + 1, name);
+    assert.ok(motion.beats(tick.strike * timing.period - 1e-4) < landedBeats);
+    assert.equal(motion.beats(tick.end * timing.period), window + 1, name);
     const drop = at(drops, window);
     // the tooth touches the stone that the window swung in, and was clear
     // of it before the swing

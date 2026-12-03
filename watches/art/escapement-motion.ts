@@ -19,9 +19,13 @@
 //     notch's other wall meets the jewel; then the fork pushes the jewel:
 //     the impulse. It goes on with the jewel to its bank.
 //   - The mainspring turns the wheel forward as far as the fork lets it, at
-//     most at `dropSpeed`: still while it is locked, with the stone during
-//     the impulse, free in the drop, until a tooth lands on the other stone.
-//     The wheel never turns back (there is no draw).
+//     most at `dropSpeed`: with the stone during the impulse, free in the
+//     drop, until a tooth lands on the other stone.
+//   - Where the fork pushes into the wheel, the wheel turns back until it
+//     only touches it: the stones' locking faces have draw, so a stone that
+//     the jewel pulls out of its lock pushes the tooth back (the recoil).
+//     As the fork runs on to its bank after a lock, the draw lets the wheel
+//     creep forward to its whole beat.
 
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -38,6 +42,7 @@ import {
 import {
   DESIGN,
   balanceAngle,
+  landingStone,
   startBank,
   windowMiddle,
 } from "../watch/design.ts";
@@ -66,8 +71,12 @@ interface MotionSettings {
    *  the notch, once the tooth pushes it. */
   readonly crossSpeed: number;
   /** Degrees of the wheel: the impulse has begun once the wheel has turned
-   *  this far from its lock. */
+   *  this far forward from the end of its recoil. */
   readonly impulseStart: number;
+  /** Degrees of the wheel: how far back the recoil may turn it. */
+  readonly recoilReach: number;
+  /** px: the landing stone touches a tooth, the strike, within this. */
+  readonly touch: number;
   /** Degrees: the tables keep a moment only where the motion leaves a
    *  straight line by more than this (`simplify`). */
   readonly tolerance: number;
@@ -80,6 +89,8 @@ const MOTION_SETTINGS: MotionSettings = Object.freeze({
   dropSpeed: 600,
   crossSpeed: 400,
   impulseStart: 0.05,
+  recoilReach: 3,
+  touch: 0.01,
   tolerance: 0.01,
   precision: 1e-4,
 });
@@ -395,6 +406,10 @@ export class EscapementShapes {
   }
 }
 
+/** Degrees of the wheel: the step back by which the recoil looks for a
+ *  place where the fork lets the wheel be. */
+const RECOIL_STEP = 0.01;
+
 /** Degrees: how far either way from the notch's middle `jewelBounds`
  *  looks for the jewel. */
 const JEWEL_REACH = 15;
@@ -431,6 +446,10 @@ interface Moment {
  *  in fractions of the period. Both tables run from the tick's start to its
  *  end. */
 interface SolvedTick {
+  /** The tooth leaves the locking face, and begins to push: the let-off. */
+  readonly impulse: number;
+  /** The tooth leaves the stone, and the wheel turns free. */
+  readonly drop: number;
   readonly strike: number;
   /** (fraction, the fork's turn from its start bank, 0, to its end bank,
    *  1). */
@@ -475,6 +494,13 @@ function solveTick(
   };
   let wheel = locked;
   let impulse = false;
+  // until the impulse: the recoil's lowest angle, and when the wheel was
+  // last there (the let-off)
+  let lowest = locked;
+  let lowestTime = NaN;
+  let impulseTime = NaN;
+  let strikeTime = NaN;
+  const landing = landingStone(window);
   const moments: Moment[] = [];
   for (
     let time = middle - timing.period / 8;
@@ -501,25 +527,60 @@ function solveTick(
       );
     }
     fork = way * Math.min(next, timing.bank);
+    if (wheelHits(wheel)) {
+      // the stone pushes the tooth back: the recoil, only while the fork
+      // unlocks the wheel
+      if (impulse) {
+        throw new Error(
+          `the fork cuts into the wheel at ${time.toFixed(5)} s: fork ${fork.toFixed(3)}, wheel ${wheel.toFixed(3)}`,
+        );
+      }
+      let free = wheel;
+      do {
+        free -= turn * RECOIL_STEP;
+        if (turn * (locked - free) > settings.recoilReach) {
+          throw new Error(
+            `the fork pushes the wheel back more than ${String(settings.recoilReach)} degrees at ${time.toFixed(5)} s`,
+          );
+        }
+      } while (wheelHits(free));
+      wheel = bisect(free, wheel, wheelHits, settings.precision);
+    } else {
+      // the wheel: as far forward as the fork lets it
+      let tried = wheel + turn * settings.dropSpeed * dt;
+      if (turn * tried > turn * landed) tried = landed;
+      if (tried !== wheel) {
+        wheel = wheelHits(tried)
+          ? bisect(wheel, tried, wheelHits, settings.precision)
+          : tried;
+      }
+    }
+    // Until the let-off, the stone holds the wheel at its lock or behind it:
+    // what the wheel moves forward inside the contact's tolerance is not
+    // shown.
+    if (!impulse && turn * wheel > turn * locked) wheel = locked;
     if (shapes.wheelHitsFork(wheel, fork, CUT_TOLERANCE)) {
       throw new Error(
         `the fork cuts into the wheel at ${time.toFixed(5)} s: fork ${fork.toFixed(3)}, wheel ${wheel.toFixed(3)}`,
       );
     }
-    // the wheel: as far forward as the fork lets it
-    let tried = wheel + turn * settings.dropSpeed * dt;
-    if (turn * tried > turn * landed) tried = landed;
-    if (tried !== wheel) {
-      wheel = wheelHits(tried)
-        ? bisect(wheel, tried, wheelHits, settings.precision)
-        : tried;
+    if (!impulse) {
+      if (turn * wheel <= turn * lowest) {
+        lowest = wheel;
+        lowestTime = time;
+      }
+      if (turn * (wheel - lowest) > settings.impulseStart) {
+        impulse = true;
+        impulseTime = lowestTime;
+      }
+    } else if (
+      Number.isNaN(strikeTime) &&
+      shapes.stoneGaps(wheel, fork, 2 * settings.touch)[landing] <=
+        settings.touch
+    ) {
+      strikeTime = time;
     }
-    if (!impulse && turn * (wheel - locked) > settings.impulseStart) {
-      impulse = true;
-    }
-    // Until the impulse, the wheel is locked: what it moves inside the
-    // contact's tolerance is not shown.
-    moments.push({ time, fork, wheel: impulse ? wheel : locked });
+    moments.push({ time, fork, wheel });
   }
   const moved = moments.filter(
     (moment) => moment.fork !== fromBank || moment.wheel !== locked,
@@ -528,12 +589,36 @@ function solveTick(
   const last = moments.find(
     (moment) => moment.fork === toBank && moment.wheel === landed,
   );
-  const strike = moments.find((moment) => moment.wheel === landed);
-  if (first === undefined || last === undefined || strike === undefined) {
+  const strikeAt = moments.findIndex((moment) => moment.time === strikeTime);
+  const strike = moments[strikeAt];
+  const letOff = moments.find((moment) => moment.time === impulseTime);
+  if (
+    first === undefined ||
+    last === undefined ||
+    strike === undefined ||
+    letOff === undefined
+  ) {
     const final = moments.at(-1);
     throw new Error(
       `tick window ${String(window)} does not end at its bank: at the end, fork ${String(final?.fork)}, wheel ${String(final?.wheel)}`,
     );
+  }
+  // the drop: the first moment, before the strike, at which no tooth
+  // touches the stone that let it off
+  const letGo = 1 - landing;
+  let dropAt = strikeAt;
+  while (dropAt > 0) {
+    const before = moments[dropAt - 1];
+    if (before === undefined) break;
+    const gap =
+      shapes.stoneGaps(before.wheel, before.fork, 2 * settings.touch)[letGo] ??
+      Infinity;
+    if (gap <= settings.touch) break;
+    dropAt--;
+  }
+  const drop = moments[dropAt];
+  if (drop === undefined || drop === strike) {
+    throw new Error(`tick window ${String(window)} has no drop`);
   }
   const startTime = first.time - dt;
   const span = moments.filter(
@@ -545,9 +630,11 @@ function solveTick(
     { time: startTime, fork: fromBank, wheel: locked },
     ...span,
   ];
-  // each table keeps the strike, and the fork's arrival at its bank,
-  // whatever `simplify` would drop
+  // each table keeps the phases' moments, and the fork's arrival at its
+  // bank, whatever `simplify` would drop
   const pinned = [
+    kept.indexOf(letOff),
+    kept.indexOf(drop),
     kept.indexOf(strike),
     kept.findIndex((moment) => moment.fork === toBank),
   ];
@@ -555,6 +642,8 @@ function solveTick(
     kept.map((moment) => [moment.time / period, value(moment)]);
   const forkTurn = toBank - fromBank;
   return {
+    impulse: letOff.time / period,
+    drop: drop.time / period,
     strike: strike.time / period,
     fork: simplify(
       table((moment) => (moment.fork - fromBank) / forkTurn),
@@ -623,8 +712,10 @@ function escapementFile(ticks: readonly SolvedTick[]): object {
   const pairs = (points: Point2[]): number[][] =>
     points.map(([time, value]) => [round(time, 7), round(value, 5)]);
   return {
-    format: 2,
+    format: 3,
     ticks: ticks.map((tick) => ({
+      impulse: round(tick.impulse, 7),
+      drop: round(tick.drop, 7),
       strike: round(tick.strike, 7),
       fork: pairs(tick.fork),
       beats: pairs(tick.beats),

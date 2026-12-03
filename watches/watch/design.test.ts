@@ -59,6 +59,9 @@ test("an escape tooth whose outline would cross itself throws", () => {
       /escapeTooth.backControl/,
       (design) => (design.escapeTooth.backControl = [-1, 0.3]),
     ],
+    // the club's chin above its locking corner, or behind the tooth's back
+    [/escapeTooth.chin/, (design) => (design.escapeTooth.chin = [9, 0.1])],
+    [/escapeTooth.chin/, (design) => (design.escapeTooth.chin = [4, 0.7])],
   ];
   for (const [message, edit] of bad) {
     assert.throws(() => readDesign(changed(edit)), message);

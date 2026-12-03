@@ -82,15 +82,18 @@ export function escapeOutline(
   const behind = (index: number, pitches: number): number =>
     corner(index) + pitches * pitch;
   const [controlOut, controlBehind] = tooth.backControl;
+  const [chinOut, chinBehind] = tooth.chin;
   const path = new Path().moveTo(...polar(rootRadius, behind(0, tooth.back)));
   for (let index = 0; index < teeth; index++) {
     // the back of the tooth curves up to the heel; the club's top falls to
-    // the locking corner; the locking face runs back down to the root
+    // the locking corner; the club's short front, the locking face, runs
+    // down to its chin; the stem's front runs on down to the root
     path.quadTo(
       ...polar(rootRadius + controlOut, behind(index, controlBehind)),
       ...polar(tipRadius, behind(index, tooth.heel)),
     );
     path.lineTo(...polar(tipRadius - tooth.rise, corner(index)));
+    path.lineTo(...polar(rootRadius + chinOut, behind(index, chinBehind)));
     path.lineTo(...polar(rootRadius, behind(index, tooth.foot)));
     path.arcTo(
       rootRadius,

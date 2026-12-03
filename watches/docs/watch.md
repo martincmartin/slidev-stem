@@ -12,6 +12,9 @@ show them. The rules for WebGL art in any talk are in
 **Tasks:**
 [`2026-12-02-escapement-contacts`](../tasks/2026-12-02-escapement-contacts/PLAN.md)
 (club teeth, pallet stones of their own, and a solved tick),
+[`2026-12-03-energy-flow-slide`](../tasks/2026-12-03-energy-flow-slide/PLAN.md)
+(the club's lean, the draw and its recoil, the banking pins, and the backup
+slide on the escapement's energy),
 [`2026-11-30-hand-rocked-fork`](../tasks/2026-11-30-hand-rocked-fork/PLAN.md)
 (the pallet fork, rocked by hand, with the balance away),
 [`2026-11-27-escape-hand`](../tasks/2026-11-27-escape-hand/PLAN.md) (the hand on
@@ -342,52 +345,78 @@ cover the coils. The slide's `art` and `artFlash` lists control this.
 The narration says that the escape wheel pushes the fork, and the fork pushes
 the balance. So in each tick the parts touch in the order of a Swiss lever
 escapement, and no part goes into another, also in slow motion. Read this before
-you change a tooth, a stone, the fork's outline, the jewel, the bank or the
-timing. The options and the evidence are in
-[`2026-12-02-escapement-contacts`](../tasks/2026-12-02-escapement-contacts/PLAN.md).
+you change a tooth, a stone, the fork's outline, the jewel, the bank, the
+banking pins or the timing. The options and the evidence are in
+[`2026-12-02-escapement-contacts`](../tasks/2026-12-02-escapement-contacts/PLAN.md),
+and for the club's lean, the draw and the banking pins in
+[`2026-12-03-energy-flow-slide`](../tasks/2026-12-03-energy-flow-slide/PLAN.md).
 
 - **The phases of a tick.** The jewel comes into the fork's notch and turns the
   fork. The corner of the locked tooth slides along the stone's locking face,
-  and the wheel stands still (unlocking). At the stone's let-off corner, the
-  tooth starts to push: its club slides along the stone's impulse face, and the
-  fork moves ahead of the jewel, crosses the notch's play and pushes the jewel
-  (impulse). The tooth leaves the stone, and the wheel turns free, about 2°,
-  until a tooth lands on the other stone (the drop, and the tick). The fork then
-  runs on to its bank.
+  and the stone pushes the wheel back a little (unlocking, and the recoil). At
+  the stone's let-off corner, the tooth starts to push: its club slides along
+  the stone's impulse face, and the fork moves ahead of the jewel, crosses the
+  notch's play and pushes the jewel (impulse). The tooth leaves the stone, and
+  the wheel turns free, about 3° to 4°, until a tooth lands on the other stone
+  (the drop, and the tick). The fork then runs on to its bank, and the wheel
+  creeps on to its whole beat.
 - **The club tooth** (`escapeOutline`; `CLUB_TOOTH` in `art/watch_design.py`)
   has its locking corner `rise` below the tip circle and its heel on it. Its
-  back is undercut, so that the entry stone clears the tooth behind it.
+  short front face, the locking face, runs from the locking corner down to its
+  chin, `club_lean` from the radius: the club overhangs the straight stem, as on
+  a real club tooth. So a locked tooth touches its stone with its corner only,
+  and opens from it in a clear V, 13° to 16°. The club leans more than a
+  textbook tooth's 24°: the draw tilts the stone the same way, and a V of 7° to
+  10° looked like a mistake. Its back is undercut, so that the entry stone
+  clears the tooth behind it.
 - **The stones are solids of their own** (`pallet_stone`), in the "pallet fork"
-  piece, each in a cup at the end of its arm. Where the tooth's corner slides,
-  the locking face is an arc about the fork's pivot: so the wheel stands still
-  while the fork unlocks it.
-- **Not an oversight: there is no draw.** A real stone's locking face pulls the
-  tooth in, so the wheel turns back a little as the fork unlocks it. Draw holds
-  the fork on its bank when the watch is knocked. The drawing does not need it,
-  and every wheel of the train would turn back with the escape wheel.
+  piece, each in a cup at the end of its arm. The locking face is straight. At
+  the bank where the stone locks, it runs through the locked tooth's corner,
+  turned `STONE.draw` (12°) from the circle about the fork's pivot.
+- **Draw, and the recoil.** The tooth's push on a locking face is at right
+  angles to the face. With draw, it misses the fork's pivot by 5 to 6 px, on the
+  side that holds the fork on its bank, against a banking pin. To unlock, the
+  jewel pulls the stone out against the push, and the wheel turns back, about
+  0.7° to 1.2° (`tasks/2026-12-03-energy-flow-slide/tools/lock_v.py`). Draw
+  needs this recoil: with rigid parts, a push that holds the fork on its bank
+  must push the tooth back when the fork leaves the bank.
+- **Not an oversight: the whole train recoils.** The mainspring keeps each
+  driving tooth against its leaf, so a mesh's play is on the tooth's other side,
+  and a pinion that turns back pushes the wheel that drives it. The fourth wheel
+  and the seconds hand turn back by half the escape wheel's recoil. On the
+  Escapement slide the escape wheel's tooth tips move back about 2 slide px, and
+  the escape hand's tip about 2.6.
+- **The banking pins** (`BANKING_PINS` in `art/watch_design.py`; the piece
+  `banking pins`) stand beside the lever, near the pivot, in muted: what holds
+  the subject. The lever rests on one at each bank
+  (`art/escapement-motion.test.ts`). Farther along the lever, the balance's
+  screws would sweep under them. Only a slide that names the piece shows them
+  (`inAll: false`).
 - **Not an oversight: the bank stays ±9°**, about twice a real lever's, so that
   the audience sees the rock.
 - **The motion is solved once, not in the browser.** `art/escapement-motion.ts`
   steps each tick at 0.05 ms: the jewel pushes the fork, and the wheel turns
-  until a tooth touches a stone. It writes how far the fork has turned from one
-  bank to the other, and the train's turn, as small tables in
-  `watch/escapement.json`; the banks stay in `design.json` alone, and each
-  tick's start and end are its tables' first and last times. The tables always
-  keep the strike, and the fork's arrival at its bank. `watch/escapement.ts`
-  reads and checks them, and `watch/model.ts` interpolates them
-  (`BalanceClock.windowAfter`, `stepper`, `strikesBetween`). A phone does no
-  more work than before.
+  until a tooth touches a stone, or back where the stone pushes it. It writes
+  how far the fork has turned from one bank to the other, and the train's turn,
+  as small tables in `watch/escapement.json`; the banks stay in `design.json`
+  alone, and each tick's start and end are its tables' first and last times.
+  Each tick also gives the times of its phases: the let-off (`impulse`), the
+  `drop` and the `strike`. The tables always keep these, and the fork's arrival
+  at its bank. `watch/escapement.ts` reads and checks them, and `watch/model.ts`
+  interpolates them (`BalanceClock.windowAfter`, `stepper`, `strikesBetween`). A
+  phone does no more work than before.
 - **After a change to a shape, write the file again:** `art/watch_design.py`,
   then `node art/escapement-motion.ts`. `pnpm art:generated` runs it with
   `--check`, which compares what the file means. The solve fails if the fork
   cuts into the wheel, or if the jewel pushes the fork off its bank between
   ticks.
 - **The tests play the model's motion** (`art/escapement-motion.test.ts`): no
-  part goes into another by more than 0.05 px, the train only goes forward, a
-  tooth stays on its stone while the fork unlocks it, a tooth lands on the other
-  stone after a drop, only the jewel or a tooth moves the fork, and a jewel
-  moved by hand ([The fork, rocked by hand](#the-fork-rocked-by-hand)) never
-  goes into the fork.
+  part goes into another by more than 0.05 px, the train goes back only while
+  the fork unlocks it, by the recoil, a tooth stays on its stone while the fork
+  unlocks it, a tooth lands on the other stone after a drop, only the jewel or a
+  tooth moves the fork, a jewel moved by hand
+  ([The fork, rocked by hand](#the-fork-rocked-by-hand)) never goes into the
+  fork, and the lever rests on a banking pin at each bank.
 - **Each stone fits its cup.** The cup's sides are on the lines of the stone's
   face and back (`on_back` in `pallet_stone`): no gap and no overlap at the
   cup's mouth, at any zoom. The layout's clearances (`fork_polygons`) measure
@@ -630,9 +659,10 @@ what rocks the fork in a watch. The options are in
   `watchMainspring`, `watchLapse` or `watchUnwind`.
 - **A step back rocks the fork forward.** The model rocks once at any change of
   `watchRocks`: the mechanism's time only goes forward, and the escape wheel
-  cannot turn back. From rest (click 6 back to 5), the time moves on to the end
-  of its window while the balance fades out. So after a step, which bank the
-  fork is at is the phase of a physical process, as the balance's swing is
+  cannot turn back a tooth (only by the recoil, in an unlock). From rest (click
+  6 back to 5), the time moves on to the end of its window while the balance
+  fades out. So after a step, which bank the fork is at is the phase of a
+  physical process, as the balance's swing is
   ([`navigation.md`](../../docs/navigation.md)). A jump puts it at an extreme of
   the swing, `watchRocks` half periods: the bank alternates with the click, and
   a still shows the same.
@@ -1384,7 +1414,8 @@ Each mesh of the watch belongs to one piece, with a name that a slide uses
 `art: all` shows every piece but the marks that only a slide that names them
 shows: the Gears slide's spans, the Gear Train slide's one-step wheel and raised
 strap, the Mainspring slide's props, the motion works with the Hour Hand slide's
-one-step hour wheel, and the lume (`inAll: false`, `webgl/scene.ts`).
+one-step hour wheel, the lume, and the banking pins (`inAll: false`,
+`webgl/scene.ts`).
 
 | Pieces                                                                                | What they are                                                                                                                                        |
 | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1393,6 +1424,7 @@ one-step hour wheel, and the lume (`inAll: false`, `webgl/scene.ts`).
 | `barrel`, `mainspring`, `barrel arbor`                                                | the barrel; the arbor has the key's square                                                                                                           |
 | `balance wheel`, `balance staff`, `hairspring`, `collet`, `stud`                      | the balance wheel with its screws, and the spring                                                                                                    |
 | `roller`, `impulse jewel`, `pallet fork`                                              | the rest of the escapement                                                                                                                           |
+| `banking pins`                                                                        | the two pins that the fork's lever rests on at its banks ([The escapement's contacts](#the-escapements-contacts))                                    |
 | `fourth wheel span`, `escape pinion span`; `… span plain`                             | the Gears slide's span, in the flash's colours; in the gear's own inks, to flash                                                                     |
 | `escape wheel drive`, `fourth wheel drive`, `third wheel drive`, `centre wheel drive` | the [drive arrow](#the-drive-arrow) on that wheel                                                                                                    |
 | `escape hand`, `escape ghost`                                                         | the Escapement slide's [hand on the escape wheel](#the-hand-on-the-escape-wheel), and its dashed ghost                                               |
@@ -1596,10 +1628,11 @@ alone; the Gears slide spins the fourth wheel and the escape pinion.
   The stop takes at most the fade, the time of one tooth and one tick. So a spin
   must be faster than the mechanism (`spinBeats`): a slower wheel's next tooth
   would never reach the pallet.
-- **The train only goes forward**, as the mechanism's time does: a fast click
-  back during a stop spins on; a stop before the spin has started leaves the
-  wheel where it was. A jump shows a spin at full speed, or the train in step
-  with the mechanism (`watch/train.test.ts`).
+- **The train only goes forward**, as the mechanism's time does, but for the
+  mechanism's recoil ([The escapement's contacts](#the-escapements-contacts)): a
+  fast click back during a stop spins on; a stop before the spin has started
+  leaves the wheel where it was. A jump shows a spin at full speed, or the train
+  in step with the mechanism (`watch/train.test.ts`).
 - **Not an oversight: one model, not a second wheel.** A second wheel that
   always spins would need every view to hide it, and a cross-fade between two
   wheels at one place, which the timeline does not have and which flickers in

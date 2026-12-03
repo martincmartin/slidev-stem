@@ -12,8 +12,14 @@ import motionFile from "./escapement.json" with { type: "json" };
 
 /** One tick window, in fractions of the period. */
 export interface Tick {
-  /** The fork leaves its bank: the tables' first time. */
+  /** The fork leaves its bank: the tables' first time. The jewel pulls the
+   *  stone out of its lock, and the wheel recoils. */
   readonly start: number;
+  /** The let-off: the tooth leaves the locking face and pushes the stone's
+   *  impulse face. */
+  readonly impulse: number;
+  /** The tooth leaves the stone, and the wheel turns free. */
+  readonly drop: number;
   /** A tooth lands on the other stone: the tick, or the tock. */
   readonly strike: number;
   /** The fork reaches its other bank: the tables' last time. */
@@ -22,7 +28,8 @@ export interface Tick {
    *  starts, 0, to the other, 1, from `start` to `end`. */
   readonly fork: readonly Point2[];
   /** (fraction, beats): how far the train has turned in the window, from 0
-   *  at `start` to 1 at `strike` and after. */
+   *  at `start` to 1 at `end`. Before `impulse` it turns back (the recoil),
+   *  and after `strike` it creeps on to 1 as the fork runs to its bank. */
   readonly beats: readonly Point2[];
 }
 
@@ -43,9 +50,12 @@ function fraction(value: unknown, where: string): number {
   return value;
 }
 
-/** A table of (fraction, value) in time order, its values from 0 to 1, 0
- *  first, 1 last. */
-function table(value: unknown, where: string): Point2[] {
+/** Beats: how far back the recoil may turn the train, at most. */
+const RECOIL_LIMIT = 0.25;
+
+/** A table of (fraction, value) in time order, its values from `lowest` to
+ *  1, 0 first, 1 last. */
+function table(value: unknown, where: string, lowest = 0): Point2[] {
   if (!Array.isArray(value) || value.length < 2) {
     return fail(where, "a list of 2 or more (fraction, value) pairs");
   }
@@ -55,11 +65,14 @@ function table(value: unknown, where: string): Point2[] {
       !Array.isArray(pair) ||
       pair.length !== 2 ||
       typeof pair[1] !== "number" ||
-      !Number.isFinite(pair[1])
+      !(pair[1] >= lowest && pair[1] <= 1)
     ) {
-      return fail(at, "a (fraction, value) pair");
+      return fail(
+        at,
+        `a (fraction, value) pair, its value from ${String(lowest)} to 1`,
+      );
     }
-    return [fraction(pair[0], `${at}[0]`), fraction(pair[1], `${at}[1]`)];
+    return [fraction(pair[0], `${at}[0]`), pair[1]];
   });
   points.forEach(([time], index) => {
     const before = points[index - 1];
@@ -75,36 +88,44 @@ function table(value: unknown, where: string): Point2[] {
 
 function readTick(value: unknown, where: string): Tick {
   if (!isRecord(value)) return fail(where, "an object");
+  const impulse = fraction(value["impulse"], `${where}.impulse`);
+  const drop = fraction(value["drop"], `${where}.drop`);
   const strike = fraction(value["strike"], `${where}.strike`);
   const fork = table(value["fork"], `${where}.fork`);
-  const beats = table(value["beats"], `${where}.beats`);
+  const beats = table(value["beats"], `${where}.beats`, -RECOIL_LIMIT);
   const start = fork[0]?.[0] ?? 0;
   const end = fork.at(-1)?.[0] ?? 0;
   if (beats[0]?.[0] !== start || beats.at(-1)?.[0] !== end) {
     fail(`${where}.beats`, "from the fork's first time to its last");
   }
-  if (!(start < strike && strike <= end)) {
-    fail(`${where}.strike`, "after the start, and not after the end");
+  if (!(start < impulse && impulse < drop && drop < strike && strike <= end)) {
+    fail(where, "start, impulse, drop, strike and end in that order");
   }
   beats.forEach(([time, turned], index) => {
     const before = beats[index - 1];
-    if (before && turned < before[1]) {
-      fail(`${where}.beats`, "never back");
+    if (before && time > impulse && turned < before[1]) {
+      fail(`${where}.beats`, "never back after the impulse begins");
     }
-    if (time >= strike && turned !== 1) {
-      fail(`${where}.beats`, "1 from the strike on");
+    if (time <= impulse && turned > 0) {
+      fail(`${where}.beats`, "0 or less until the impulse: still, or back");
     }
   });
-  if (!beats.some(([time]) => time === strike)) {
-    fail(`${where}.beats`, "a keyframe at the strike");
+  for (const [name, time] of [
+    ["impulse", impulse],
+    ["drop", drop],
+    ["strike", strike],
+  ] as const) {
+    if (!beats.some(([at]) => at === time)) {
+      fail(`${where}.beats`, `a keyframe at the ${name}`);
+    }
   }
-  return { start, strike, end, fork, beats };
+  return { start, impulse, drop, strike, end, fork, beats };
 }
 
 /** The motion in escapement.json, checked. */
 function readEscapement(json: unknown): EscapementMotion {
-  if (!isRecord(json) || json["format"] !== 2) {
-    return fail("the file", "an object of format 2");
+  if (!isRecord(json) || json["format"] !== 3) {
+    return fail("the file", "an object of format 3");
   }
   const ticks = json["ticks"];
   if (!Array.isArray(ticks) || ticks.length !== 2) {

@@ -1,0 +1,2 @@
+exit: tooth face vs stone face -9.7 deg; tooth lean from radial -11.5 deg; face from wheel radial -1.9
+entry: tooth face vs stone face -6.6 deg; tooth lean from radial -11.5 deg; face from wheel radial -4.9

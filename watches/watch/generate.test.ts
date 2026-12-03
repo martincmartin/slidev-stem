@@ -103,15 +103,17 @@ test("each wheel's tips stay out of the arbor of the pinion that it meshes with"
   }
 });
 
-test("each wheel has four corners for each tooth", () => {
+test("each wheel has four corners for each tooth, and the escape wheel five", () => {
   for (const wheel of design.wheels) {
     const body = at(partMeshes(partNameOf(wheel)), 0);
     // the outline's vertical lines are its corners: 4 a tooth, and none from
-    // the other rings' walls, which are smooth or (the spokes) counted apart
+    // the other rings' walls, which are smooth or (the spokes) counted apart;
+    // an escape tooth's club has a chin under its locking corner
     const outline = body.lines.filter(
       (line) => line.points.length === 2 && line.style.width === 2.5,
     );
-    assert.equal(outline.length, 4 * wheel.teeth, wheel.name);
+    const corners = wheel === design.train.escape ? 5 : 4;
+    assert.equal(outline.length, corners * wheel.teeth, wheel.name);
   }
 });
 

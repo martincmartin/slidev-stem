@@ -1,0 +1,10 @@
+import { DESIGN } from "/Users/martin/Develop/slidev/stem/work1/watches/watch/design.ts";
+import { BalanceClock } from "/Users/martin/Develop/slidev/stem/work1/watches/watch/model.ts";
+import { ESCAPEMENT } from "/Users/martin/Develop/slidev/stem/work1/watches/watch/escapement.ts";
+const clock = new BalanceClock(DESIGN.timing, 0);
+clock.placeSlow("impulse", 0); clock.slow("run", 0);
+const t0 = clock.time(0); let now = 0;
+while (clock.time(now) < t0 + DESIGN.timing.period) now += 10;
+console.log("period", DESIGN.timing.period, "s; on screen", now / 1000, "s");
+console.log("ticks", ESCAPEMENT.ticks.map((t) => ((t.end - t.start) * DESIGN.timing.period).toFixed(3)));
+console.log("teeth", DESIGN.train.escape.teeth, "step", DESIGN.train.escape.step);
