@@ -929,55 +929,52 @@ recap for anyone who missed clicks 2 and 3. -->
 
 <!-- narration
 
-Our second hand turns once a minute, now we need a gear to attach the minute
-hand to, turning once an hour, 60 times slower. We could try the same trick, a
-small gear (_pinion_) on the fourth wheel meshing with one 60 times bigger.
+Our second hand turns once a minute. Now we need a gear for the minute hand that
+turns once an hour, 60 times slower. We could try the same trick, meshing a
+small gear (_pinion_) on the fourth wheel with one 60 times bigger.
 
 [nofigure]
 
 [click]
 
-[figure: Our watch with a tiny small gear on the fourth wheel and a new giant
-gear, 60 times bigger, sticking out of the case.]
+[figure: Our watch with a small gear that's tiny on the fourth wheel and a new
+giant gear, 60 times bigger, sticking out of the case.]
 
-However, there's a limit to how small you can make the small gear before the
-teeth would be fragile and you'd need advanced, expensive manufacturing
-techniques. So the big gear would be so big it would stick out of the case.
-Also, it would have to have hundreds of teeth and so be expensive to
-manufacture. Plus, it would turn the wrong way, counterclockwise, because two
-gears that mesh turn opposite directions.
+However, there's a limit to how small you can make the small gear before its
+teeth get too fragile and hard to manufacture. At 60 times that size, the big
+gear would stick right out of the case. It would also need hundreds of teeth,
+which costs a lot to make. And it would turn the wrong way, counterclockwise,
+because when two gears mesh they turn in opposite directions.
 
 [click] Instead, we can reduce the speed in two stages, with two pairs of gears.
-First the _third wheel_ runs 7½ times slower, then the _center wheel_ runs 8
-times slower. 7½ times 8 is 60, so the center wheel will run 60 times slower
-than the fourth wheel, once an hour. The center wheel is also called the _second
-wheel_.
+First, the _third wheel_ runs 7½ times slower than the fourth wheel. Then the
+_center wheel_ runs 8 times slower than that. Since 7½ times 8 is 60, the center
+wheel runs 60 times slower than the fourth wheel, once an hour. The center wheel
+is also called the _second wheel_.
 
 [figure 2-3: Initially, the watch so far (balance, escapement, fourth wheel) and
 the first stage, namely the small gear on fourth wheel plus the big gear, the
 third wheel. The two gears of the first stage are highlighted. After a click,
-the two gears of the second stage fade in, the highlight moves to them. They
-move too slowly to be easily seen, so a speed toggle lets you speed them up.]
+the two gears of the second stage fade in, the highlight moves to them.]
 
-[click:2] Also, because there are two gears, the direction of rotation is
-reversed twice and the center wheel turns clockwise. So we can stick a minute
-hand on its axle and put it in the center of the watch, hence the name.
+[click:2] Because there are two pairs of gears, the direction reverses twice and
+the center wheel turns clockwise. So we can stick the minute hand on its axle.
+This wheel goes in the center of the watch, hence the name.
 
 > [!aside] Why is this second hand off-center?
 >
 > In most modern watches the second hand is also in the center, but that takes
-> more parts, so I opted for the simpler mechanism in this explainer. Many older
-> watches have it off center, including the ETA 6497 that this model is loosely
-> based on. Watchmakers call this "small seconds."
+> more parts, so I chose the simpler mechanism here. Many older watches have it
+> off-center, as do ones using the ETA 6497 mechanism that this model is loosely
+> based on. Watchmakers call this _small seconds_.
 
 [figure: Our watch now with a minute hand attached to the center wheel's axle,
-in the middle of the watch case. A toggle can speed up the animation, making the
-motion of the hand visible.]
+in the middle of the watch case.]
 
-[click] So the hidden mechanism driving the fourth wheel is the third wheel,
-which is driven by the center wheel. The driving force still flows in the
-opposite direction of the pacing and timing control. The hidden mechanism
-driving the center wheel is the topic of the next section.
+[click] Now we see the hidden mechanism that turns the fourth wheel. The third
+wheel turns the fourth wheel, and the center wheel turns the third. The driving
+force still flows in the opposite direction of the pacing. What actually drives
+the center wheel is still hidden. That comes next.
 
 [nofigure]
 
