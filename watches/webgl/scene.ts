@@ -26,6 +26,8 @@ export type InkName =
   | "second"
   | "secondWash"
   | "waterWash"
+  | "jewel"
+  | "jewelWash"
   | "paper";
 
 /** A colour by its job, not its value. A scene's fills and lines point to one
@@ -53,6 +55,10 @@ export const INKS = {
   secondWash: { name: "secondWash" },
   /** The water itself: a pool's water, a globe's sea. */
   waterWash: { name: "waterWash" },
+  /** A jewel's lines: a ruby, beside steel. */
+  jewel: { name: "jewel" },
+  /** A jewel itself: its fill, darker than a face. */
+  jewelWash: { name: "jewelWash" },
   /** The paper: what the scene is drawn on, and what a fill's opacity is
    *  over. As a fill, a face that is the page itself: a globe's land on its
    *  sea (docs/webgl.md, "A face in the paper"). No line is in it. */
@@ -70,6 +76,8 @@ export const FLASH_INKS: ReadonlyMap<Ink, Ink> = new Map<Ink, Ink>([
   [INKS.subjectWash, INKS.secondWash],
   [INKS.mutedWash, INKS.secondWash],
   [INKS.waterWash, INKS.secondWash],
+  [INKS.jewel, INKS.second],
+  [INKS.jewelWash, INKS.secondWash],
 ]);
 
 /** `#rrggbb` for each ink, the paper among them. */

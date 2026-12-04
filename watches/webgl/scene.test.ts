@@ -57,6 +57,8 @@ const PALETTE: Palette = {
   second: "#9A6238",
   secondWash: "#E6D8CA",
   waterWash: "#7087A0",
+  jewel: "#5D1429",
+  jewelWash: "#D5BBBE",
 };
 
 test("checkPalette wants a #rrggbb colour for the paper and for each ink", () => {

@@ -1,0 +1,17 @@
+Ledger's pair: line #5D1429 (L 20.0, C 34.7, h 10), fill #D5BBBE (L 78.1, C 9.9, h 11)
+  fill on the background 1.68:1, line on the fill 7.31:1
+
+palette               paper  line     fill     fill/bg line/fill line/subj-wash dE(line,subject) cvd(line,subject) cvd(line,ink) second/fill fill vs subj-wash
+ledger               light  #5D1329  #D4BBBE    1.68     7.32           9.50               48                31             7        2.50             1.30
+after-hours          dark   #FED6DB  #543F41    1.70     7.33           8.87               36                37             7        4.40             1.21
+beacon               dark   #FED0D6  #523C3F    1.68     7.32           8.50               44                44            13        5.16             1.16
+campfire             dark   #FFD3D9  #543E41    1.68     7.27           8.70               35                35             6        4.45             1.20
+electric-terracotta  light  #520720  #C9B0B2    1.68     7.33           9.23               25                23             3        3.34             1.26
+field-notes          light  #5C1228  #D3B9BC    1.68     7.27           9.30               51                25             7        2.41             1.28
+kraft-ink            light  #4B011B  #C4AAAD    1.68     7.35           9.05               52                22             7        2.44             1.23
+
+Electric Terracotta, the hue toward purple (the house at this task's change):
+  h  10: line #530720 fill #C9B0B3  dE to subject 25
+  h   0: line #510628 fill #C8AFB6  dE to subject 31
+  h 350: line #4F0931 fill #C7B0B9  dE to subject 37
+  h 340: line #4A0D39 fill #C5B0BC  dE to subject 43

@@ -132,6 +132,11 @@ export function slideState(
   const tickTock = document.querySelector<HTMLElement>(".tick-tock");
   const words = tickTock?.dataset["shown"];
   if (words !== undefined) settled["tick-tock"] = words;
+  // what the click shows of the pushes' arrows (components/PushArrows.vue);
+  // the arrows themselves are the mechanism's phase, as the words are
+  const pushes = document.querySelector<SVGElement>(".push-arrows");
+  const pushesShown = pushes?.dataset["shown"];
+  if (pushesShown !== undefined) settled["pushes"] = pushesShown;
   // the time scale (components/TimeScale.vue): its number is a gauge, which
   // changes at once, not a fade, so it is `settled`; it waits for the
   // number to reach the click's speed-up. The time scale itself fades

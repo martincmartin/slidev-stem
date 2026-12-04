@@ -18,6 +18,8 @@ export const INK_VARIABLES: Readonly<Record<InkName, string>> = {
   second: "--palette-second",
   secondWash: "--palette-second-wash",
   waterWash: "--palette-water-wash",
+  jewel: "--palette-jewel",
+  jewelWash: "--palette-jewel-wash",
   paper: "--palette-background",
 };
 

@@ -39,4 +39,6 @@
     var(--palette-background)
   );
   --palette-ground: var(--palette-muted);
+  --palette-jewel: #fecfd5; /* a pale rose: the jewel's line */
+  --palette-jewel-wash: #513c3f; /* a dark wine: the jewel itself */
 }

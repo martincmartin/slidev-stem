@@ -86,6 +86,7 @@ import DivingBoard from "./DivingBoard.vue";
 import StoryMaps from "./StoryMaps.vue";
 import { movesByItself, settled, voyageEndAt } from "../globe/voyage.ts";
 import type { VoyageStep } from "../globe/voyage.ts";
+import PushArrows from "./PushArrows.vue";
 import TickTock from "./TickTock.vue";
 import TimeScale from "./TimeScale.vue";
 import { isNoOrbit, movedOrbit, NO_ORBIT } from "../webgl/orbit.ts";
@@ -107,6 +108,7 @@ import type { ActionKind, SliderKind } from "../watch/article.ts";
 import { boardState } from "../watch/board.ts";
 import type { BoardTarget } from "../watch/board.ts";
 import { tickTockAt } from "../watch/callouts.ts";
+import { pushesLayerAt } from "../watch/pushes.ts";
 import {
   figureModel,
   loadedArt,
@@ -290,16 +292,23 @@ const orbit = shallowRef<Orbit>(NO_ORBIT);
 const tickTock = computed(() =>
   tickTockAt(art, frontmatter.value, clicks.value, !hidden.value, orbit.value),
 );
-const timeScale = computed(() =>
-  timeScaleAt(frontmatter.value, clicks.value, state.value, !hidden.value),
+const pushes = computed(() =>
+  pushesLayerAt(
+    art,
+    frontmatter.value,
+    clicks.value,
+    !hidden.value,
+    orbit.value,
+  ),
 );
 
 /** Whether nothing moves by itself at the figure's click, so that the
  *  figure needs no pause button: the watch does not show (the globe's
- *  slides), or a hand holds its fork, or its balance is at rest, the train
- *  neither spins nor unwinds, and the mainspring story is before the watch
- *  runs (a step's change, such as the release or a rock, plays once and
- *  ends); no wind blows on a story map; the
+ *  slides), or a hand holds its fork, or a slow-motion stop holds it (the
+ *  Energy slide's stops, not its run), or its balance is at rest, the
+ *  train neither spins nor unwinds, and the mainspring story is before the
+ *  watch runs (a step's change, such as the release, a rock or a step to a
+ *  stop, plays once and ends); no wind blows on a story map; the
  *  board does not swing; and there is no `twist` slider (a let-go swings
  *  for ever). */
 const still = computed(() => {
@@ -308,6 +317,7 @@ const still = computed(() => {
     !now ||
     !showsWatch(now) ||
     now.rocks !== null ||
+    (now.slow !== null && now.slow !== "run") ||
     (now.settled &&
       now.spin === null &&
       (now.mainspring === null || !storyRuns(now.mainspring)) &&
@@ -321,6 +331,27 @@ const still = computed(() => {
     settings.value.slider !== "twist"
   );
 });
+
+/** Whether the figure's `button`, or a step of the figure, changes the
+ *  watch: the change then moves it, as the talk's step does. Steps that
+ *  only add the slide's marks change nothing (the Energy slide's lock). */
+const changes = computed(
+  () =>
+    settings.value.button !== null ||
+    new Set(
+      figure.steps.map((step) =>
+        JSON.stringify(figureState(frontmatter.value, step)),
+      ),
+    ).size > 1,
+);
+
+/** The time scale, but none in a figure where nothing moves (still, and
+ *  nothing changes the watch): a speed with no motion says nothing. */
+const timeScale = computed(() =>
+  still.value && !changes.value
+    ? undefined
+    : timeScaleAt(frontmatter.value, clicks.value, state.value, !hidden.value),
+);
 
 /** Whether the watch shows: not only the globe, and not under the diving
  *  board's picture (`hidden`). */
@@ -462,6 +493,7 @@ onChange(clicks, (to) => {
   board.value = { state: boardState(frontmatter.value, to), atOnce };
   show(to, atOnce);
 });
+
 // at once, so that the thumb's own way back (`letGo`) is told from the
 // reader's move: the reader's move catches the hairspring and holds it
 onChange(
@@ -586,6 +618,12 @@ onChange(
       :class="{ 'diving-board-turned': turned }"
       @cover="(covers: boolean) => (covered = covers)"
       @ends="(at: number) => setEnd('board', at)"
+    />
+    <PushArrows
+      :model="model"
+      :shown="pushes"
+      :now="figure.now"
+      :paused="layersStill"
     />
     <TickTock
       :model="model"

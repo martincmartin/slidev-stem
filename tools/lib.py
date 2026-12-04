@@ -164,6 +164,8 @@ ROLES = (
     "water-wash",
     "ground",
     "ground-wash",
+    "jewel",
+    "jewel-wash",
 )
 # The palette of the art's fallback colours, and of the tools that measure the
 # art (docs/theme.md, "The reference palette"). A choice, not the structure:
@@ -429,7 +431,8 @@ class Gate:
 class HueGate:
     """A material's colour must read as that material: a hue in `low`-`high`
     degrees with at least `min_chroma`, or (if `grey_below` is set) a near
-    grey, with less chroma than that."""
+    grey, with less chroma than that. A range whose `low` is more than its
+    `high` goes through 0: 330-30 is 330 to 360, then 0 to 30."""
 
     role: str
     low: float
@@ -442,7 +445,11 @@ class HueGate:
         _, chroma, hue = lch(palette[self.role])
         if self.grey_below is not None and chroma < self.grey_below:
             return True
-        return self.low <= hue <= self.high and chroma >= self.min_chroma
+        if self.low <= self.high:
+            in_range = self.low <= hue <= self.high
+        else:
+            in_range = hue >= self.low or hue <= self.high
+        return in_range and chroma >= self.min_chroma
 
 
 # The gates, all measured against the surface the mark actually sits on --
@@ -551,11 +558,27 @@ GATES = [
         "the water reads as water: stronger than any face",
         1.5,
     ),
+    # The jewel: a ruby on steel, its line and its fill, each a material
+    # (docs/theme.md, "The pairs"; tasks/2026-12-04-jewel-colours). The fill
+    # is not a face: it is darker than one, on purpose.
+    Gate("jewel", "jewel-wash", Measure.CONTRAST, "a line on its own fill", 3.0),
+    Gate(
+        "jewel-wash",
+        "subject-wash",
+        Measure.CONTRAST,
+        "the jewel is another material than the steel that it sits on",
+        1.15,
+    ),
+    Gate(
+        "jewel", "subject", Measure.DE, "the jewel must not look like the subject", 30
+    ),
 ]
 HUE_GATES = [
     HueGate("water", 190, 300, 15, "water's edge reads as water: cyan to blue-violet"),
     HueGate("water-wash", 190, 300, 15, "water reads as water: cyan to blue-violet"),
     HueGate("ground", 20, 110, 0, "ground reads as earth, or as stone", grey_below=10),
+    HueGate("jewel", 330, 30, 12, "the jewel's line reads as a ruby: wine to crimson"),
+    HueGate("jewel-wash", 330, 30, 6, "the jewel reads as a ruby: wine to crimson"),
 ]
 _unknown_roles = (
     {role for gate in GATES for role in (gate.role, gate.against)}
@@ -630,6 +653,8 @@ ART_ROLES = {
     "water-wash": "the water itself (the pool's water): stronger than a face",
     "ground": "ground and stone, where they meet another material",
     "ground-wash": "the ground's faces",
+    "jewel": "a jewel's line: a ruby beside steel",
+    "jewel-wash": "a jewel itself: its fill, darker than a face",
 }
 ART_INK = {REFERENCE[role]: job for role, job in ART_ROLES.items()}
 DETAIL_ROLE = "ink"  # the role whose lines are at DETAIL_LINE_OPACITY

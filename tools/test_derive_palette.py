@@ -73,3 +73,30 @@ def test_a_missing_text_role_is_an_error() -> None:
     del partial["ink"]
     with pytest.raises(ValueError, match="ink"):
         derive_palette.derive("campfire", "Campfire", partial)
+
+
+def test_the_jewel_passes_its_gates_and_turns_purple_beside_a_red_subject() -> None:
+    rule = derive_palette.derive("campfire", "Campfire", text_roles(CAMPFIRE))
+    palette = lib.resolve(rule.recipes)
+    for gate in lib.GATES:
+        if "jewel" in (gate.role, gate.against):
+            assert gate.passes(palette), gate
+    for hue_gate in lib.HUE_GATES:
+        if hue_gate.role.startswith("jewel"):
+            assert hue_gate.passes(palette), hue_gate.role
+    # Electric Terracotta's red-brown subject turns its jewel toward purple
+    terracotta = lib.resolve(lib.palette_recipes("electric-terracotta"))
+    line, wash = derive_palette.jewel_pair(
+        terracotta["background"], terracotta["subject"]
+    )
+    assert (line, wash) == (terracotta["jewel"], terracotta["jewel-wash"])
+    assert lib.lch(line)[2] < derive_palette.JEWEL_HUE - 5
+
+
+def test_a_subject_that_no_jewel_hue_clears_is_an_error() -> None:
+    background = Colour.from_hex("#FAF7F0")
+    subject = derive_palette.at_contrast(
+        background, derive_palette.JEWEL_CHROMA, derive_palette.JEWEL_HUE, 12
+    )
+    with pytest.raises(ValueError, match="no jewel hue"):
+        derive_palette.jewel_pair(background, subject)

@@ -1784,6 +1784,13 @@ export class WatchModel implements Model<WatchModelState> {
     );
   }
 
+  /** s: the mechanism's time at `now` (ms), as a frame shows it: what
+   *  follows the mechanism, as the pushes' arrows do, asks for it at each
+   *  frame. */
+  mechanismTime(now: number): number {
+    return this.mechanismAt(now).time;
+  }
+
   /** The teeth's strikes on the pallet stones from `from` to `now` (ms), and
    *  the mechanism's time at `now`, to pass as `from` next time. The strikes
    *  are in order, each with the moment it happened (ms), found from the

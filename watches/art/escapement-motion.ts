@@ -16,8 +16,8 @@
 //   - The jewel pushes the fork from behind, on the notch's wall: unlocking.
 //   - Once the tooth slides onto the stone's impulse face, the tooth pushes
 //     the stone. The fork runs ahead of the jewel, at `crossSpeed`, until the
-//     notch's other wall meets the jewel; then the fork pushes the jewel:
-//     the impulse. It goes on with the jewel to its bank.
+//     notch's other wall meets the jewel (the kick); then the fork pushes
+//     the jewel: the impulse. It goes on with the jewel to its bank.
 //   - The mainspring turns the wheel forward as far as the fork lets it, at
 //     most at `dropSpeed`: with the stone during the impulse, free in the
 //     drop, until a tooth lands on the other stone.
@@ -448,6 +448,9 @@ interface Moment {
 interface SolvedTick {
   /** The tooth leaves the locking face, and begins to push: the let-off. */
   readonly impulse: number;
+  /** The fork, run ahead of the jewel across the notch's play, meets it:
+   *  the kick. From here the fork pushes the jewel. */
+  readonly kick: number;
   /** The tooth leaves the stone, and the wheel turns free. */
   readonly drop: number;
   readonly strike: number;
@@ -499,6 +502,7 @@ function solveTick(
   let lowest = locked;
   let lowestTime = NaN;
   let impulseTime = NaN;
+  let kickTime = NaN;
   let strikeTime = NaN;
   const landing = landingStone(window);
   const moments: Moment[] = [];
@@ -516,10 +520,10 @@ function solveTick(
     const progress = way * fork;
     let next = Math.max(progress, way * behind);
     if (impulse) {
-      next = Math.max(
-        next,
-        Math.min(way * ahead, progress + settings.crossSpeed * dt),
-      );
+      const run = progress + settings.crossSpeed * dt;
+      // the notch's other wall meets the jewel: the kick
+      if (Number.isNaN(kickTime) && run >= way * ahead) kickTime = time;
+      next = Math.max(next, Math.min(way * ahead, run));
     }
     if (way * behind > timing.bank + 1e-6) {
       throw new Error(
@@ -592,6 +596,7 @@ function solveTick(
   const strikeAt = moments.findIndex((moment) => moment.time === strikeTime);
   const strike = moments[strikeAt];
   const letOff = moments.find((moment) => moment.time === impulseTime);
+  const kick = moments.find((moment) => moment.time === kickTime);
   if (
     first === undefined ||
     last === undefined ||
@@ -601,6 +606,11 @@ function solveTick(
     const final = moments.at(-1);
     throw new Error(
       `tick window ${String(window)} does not end at its bank: at the end, fork ${String(final?.fork)}, wheel ${String(final?.wheel)}`,
+    );
+  }
+  if (kick === undefined) {
+    throw new Error(
+      `tick window ${String(window)}: the fork never meets the jewel after the let-off`,
     );
   }
   // the drop: the first moment, before the strike, at which no tooth
@@ -634,6 +644,7 @@ function solveTick(
   // bank, whatever `simplify` would drop
   const pinned = [
     kept.indexOf(letOff),
+    kept.indexOf(kick),
     kept.indexOf(drop),
     kept.indexOf(strike),
     kept.findIndex((moment) => moment.fork === toBank),
@@ -643,6 +654,7 @@ function solveTick(
   const forkTurn = toBank - fromBank;
   return {
     impulse: letOff.time / period,
+    kick: kick.time / period,
     drop: drop.time / period,
     strike: strike.time / period,
     fork: simplify(
@@ -712,9 +724,10 @@ function escapementFile(ticks: readonly SolvedTick[]): object {
   const pairs = (points: Point2[]): number[][] =>
     points.map(([time, value]) => [round(time, 7), round(value, 5)]);
   return {
-    format: 3,
+    format: 4,
     ticks: ticks.map((tick) => ({
       impulse: round(tick.impulse, 7),
+      kick: round(tick.kick, 7),
       drop: round(tick.drop, 7),
       strike: round(tick.strike, 7),
       fork: pairs(tick.fork),

@@ -8,6 +8,7 @@ import { deckSlides } from "./deck.ts";
 import { makeGlobe } from "../globe/model.ts";
 import { makeArt, showsGlobe } from "./art.ts";
 import { AtRest, discOutline } from "./at-rest.ts";
+import { pushesLayerAt } from "./pushes.ts";
 import {
   MOVE_WITH_COMMON,
   moveWithBefore,
@@ -60,6 +61,22 @@ test("every slide's pieces and view exist, at every click", () => {
     }
   }
   assert.ok(shown > 0, "no slide shows the watch");
+});
+
+test("every slide's pushes name pushes, at every click", () => {
+  let named = 0;
+  for (const { title, frontmatter } of slides) {
+    const clicks = Number(frontmatter["clicks"] ?? 0);
+    for (let click = 0; click <= clicks; click++) {
+      if (!watchState(frontmatter, click)) continue;
+      assert.doesNotThrow(
+        () => pushesLayerAt(watch, frontmatter, click, true),
+        `${title} @${String(click)}`,
+      );
+      if (pushesLayerAt(watch, frontmatter, click, true)) named++;
+    }
+  }
+  assert.ok(named > 0, "no slide shows the pushes");
 });
 
 /** A map label's `:on`, `[lon, lat]` in degrees. */

@@ -123,6 +123,8 @@ export interface FigureTurner {
 export interface FigureContext {
   /** The click that the figure shows now. */
   readonly clicks: Readonly<Ref<number>>;
+  /** The clicks of the figure's steps, in order: one, or more. */
+  readonly steps: readonly number[];
   /** Whether the figure is on or near the screen. */
   readonly near: Readonly<Ref<boolean>>;
   /** The part of the slide that the figure shows, in slide px: a layer

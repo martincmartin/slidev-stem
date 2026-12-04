@@ -3365,12 +3365,15 @@ Lose Yourself (Eminem).
 ---
 # A backup slide, after the closing slide, for questions about how the
 # escape wheel's energy reaches the balance. A close-up of the pallet fork
-# with both its ends. Each click plays one phase of a tick, 50 times slower,
-# and stops (watchSlow); then arrows show which part pushes which
-# (PushArrows). The last click runs the ticks slowly and the free swing
-# between them at full speed. In the article, an appendix at the end of Part
-# 1, where the escapement is (docs/watch.md, "The Energy slide"; docs/article.md,
-# "The pages")
+# with both its ends. Arrows show which part pushes which, live, as the
+# parts touch (watchPushes, components/PushArrows.vue). Clicks 0 to 2 build
+# the lock up: the tooth's push; its line and the way that it turns the fork;
+# and the pin that holds the fork. Each later click plays one phase of a tick, 50 times
+# slower, and stops (watchSlow). The last click runs the ticks slowly and
+# the free swing between them at full speed. In the article, an appendix at
+# the end of Part 1, where the escapement is (docs/watch.md, "The Energy
+# slide"; docs/article.md, "The pages"); the figures of clicks 3 to 6 start at
+# the stop before, with a button that plays the step
 title: Energy Through the Escapement
 class: energy after-watch
 articleAppendix: 1
@@ -3384,82 +3387,80 @@ art:
     impulse jewel,
     balance wheel,
     balance staff,
+    hairspring,
+    collet,
+    stud,
   ]
 artView: energy
+artTilt: 20
 watchSlow: locked
-watchTimeScale: true
-# at each stop: which part pushes which, "<part> on <part>" (watch/pushes.ts)
-pushes:
-  locked: [stone on tooth, pin on fork]
-  unlock: [jewel on fork, stone on tooth]
-  impulse: [tooth on stone, fork on jewel]
-  drop: []
-  landed: [stone on tooth, pin on fork]
+watchPushes: [tooth on stone]
 artClicks:
   1:
-    watchSlow: unlock
+    watchPushes: [tooth on stone, line, turn]
   2:
-    watchSlow: impulse
+    watchPushes: true
   3:
-    watchSlow: drop
+    watchSlow: unlock
+    watchTimeScale: true
   4:
-    watchSlow: landed
+    watchSlow: cross
   5:
+    watchSlow: impulse
+  6:
+    watchSlow: drop
+  7:
+    watchSlow: landed
+  8:
     watchSlow: run
-clicks: 5
+clicks: 8
+article:
+  3:
+    button: slow motion
+  4:
+    button: slow motion
+  5:
+    button: slow motion
+  6:
+    button: slow motion
 ---
 
 # Energy Through the Escapement
 
 <script setup>
-import { useSlideContext } from "@slidev/client";
-import { loadedArt } from "./watch/instance.ts";
-import { pushMarks } from "./watch/pushes.ts";
-// the arrows at each stop: where the parts that `pushes` names touch, in this
-// slide's view (watch/pushes.ts)
-const marks = pushMarks(loadedArt(), useSlideContext().$frontmatter);
-// a caption at each stop, in the order of the clicks
-const steps = [
-  {
-    stop: "locked",
-    caption: "Locked: the stone holds the tooth back, and a pin holds the fork.",
-  },
-  {
-    stop: "unlock",
-    caption: "The jewel pushes the fork; the stone pushes the wheel back.",
-  },
-  {
-    stop: "impulse",
-    caption: "The tooth pushes the stone, and the fork pushes the jewel.",
-  },
-  {
-    stop: "drop",
-    caption: "Nothing touches: the wheel turns free to the other stone.",
-  },
-  {
-    stop: "landed",
-    caption: "Locked again: the other stone holds the next tooth.",
-  },
+// the caption at each click, in order, as HTML: `<em>` for italics (the
+// strings are shown with v-html, so Markdown's `_` does not work here)
+const captions = [
+  "The tooth presses the stone.",
+  "Its push would turn the fork counterclockwise.",
+  "A pin stops it. The fork stays locked.",
+  "Jewel pushes fork. Escape wheel actually turns backwards.",
+  "Tables turned, wheel turns fork <em>clockwise</em>.",
+  "The tooth pushes the stone, and the fork pushes the jewel.",
+  "Nothing touches: the wheel turns free to the other stone.",
+  "Locked again: the next tooth presses the other stone.",
 ];
 </script>
 
-<!-- Each step's arrows and caption show at its stop only, when the slow
-motion has stopped there (after-watch). The first is apart, because Slidev
-reads a range that starts at click 0 as one that starts at click 1. The run
-(the last click) has no caption: the time scale shows its speed. -->
+<!-- Each caption shows at its click only, when the slow motion has stopped
+there (after-watch). The first is apart, because Slidev reads a range that
+starts at click 0 as one that starts at click 1. The run (the last click) has
+no caption: the time scale shows its speed. The captions are in a <div>: a
+<p> right after the title is the theme's subtitle (`h1 + p`), in muted. -->
 
-<div v-click.hide="1" class="energy-step after-watch">
-  <PushArrows :marks="marks[steps[0].stop]" />
-  <p class="energy-caption">{{ steps[0].caption }}</p>
-</div>
-<div
-  v-for="index in steps.length - 1"
-  :key="index"
-  v-click="[index, index + 1]"
-  class="energy-step after-watch"
->
-  <PushArrows :marks="marks[steps[index].stop]" />
-  <p class="energy-caption">{{ steps[index].caption }}</p>
+<div>
+  <p
+    v-click.hide="1"
+    class="energy-step energy-caption after-watch"
+    v-html="captions[0]"
+  />
+  <p
+    v-for="index in captions.length - 1"
+    :key="index"
+    v-click="[index, index + 1]"
+    class="energy-step energy-caption after-watch"
+    v-html="captions[index]"
+  />
 </div>
 <style>
 /* The balance's rim runs behind the title: the paper's outline keeps it
@@ -3491,7 +3492,37 @@ reads a range that starts at click 0 as one that starts at click 1. The run
 
 <!-- narration
 
-[figure 5: placeholder]
+The details of how the pallet fork catches the escape wheel, how the jewel
+knocks it loose, and then how the escape wheel turns the tables and accelerates
+the pallet fork into the jewel, is a lot more complicated than anything else in
+this page. That's why I relegated it to an appendix. Ready to dig in?
+
+[figure 0-2: Locked]
+
+The _pallet stone_ is another jewel, made of the same synthetic ruby or sapphire
+as the _impulse jewel_. It's angled so that, when the bottom stone catches the
+escape wheel, the line of force is to the left of the pivot point, meaning the
+force is trying to turn the pallet fork counterclockwise. So we add _banking
+pins_ to stop it.
+
+[click:3]
+
+[figure: The jewel strikes]
+
+[click]
+
+[figure: placeholder]
+
+[click]
+
+[figure: The escape wheel strikes back!]
+
+[click]
+
+[figure: free and clear, the pallet fork is rotating clockwise, free of the
+escape wheel for now.]
+
+[figure 8: placeholder]
 
 -->
 

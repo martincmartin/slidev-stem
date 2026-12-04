@@ -16,13 +16,20 @@ export interface Tick {
    *  stone out of its lock, and the wheel recoils. */
   readonly start: number;
   /** The let-off: the tooth leaves the locking face and pushes the stone's
-   *  impulse face. */
+   *  impulse face. The fork runs ahead of the jewel, across the notch's
+   *  play. */
   readonly impulse: number;
+  /** The kick: the fork meets the jewel, and pushes it from here. */
+  readonly kick: number;
   /** The tooth leaves the stone, and the wheel turns free. */
   readonly drop: number;
   /** A tooth lands on the other stone: the tick, or the tock. */
   readonly strike: number;
-  /** The fork reaches its other bank: the tables' last time. */
+  /** The fork reaches its other bank, on a banking pin: the fork's table's
+   *  first time at 1. */
+  readonly bank: number;
+  /** The fork is at its bank and the wheel at its whole beat: the tables'
+   *  last time. */
   readonly end: number;
   /** (fraction, turned): how far the fork has turned from the bank where it
    *  starts, 0, to the other, 1, from `start` to `end`. */
@@ -89,6 +96,7 @@ function table(value: unknown, where: string, lowest = 0): Point2[] {
 function readTick(value: unknown, where: string): Tick {
   if (!isRecord(value)) return fail(where, "an object");
   const impulse = fraction(value["impulse"], `${where}.impulse`);
+  const kick = fraction(value["kick"], `${where}.kick`);
   const drop = fraction(value["drop"], `${where}.drop`);
   const strike = fraction(value["strike"], `${where}.strike`);
   const fork = table(value["fork"], `${where}.fork`);
@@ -98,8 +106,19 @@ function readTick(value: unknown, where: string): Tick {
   if (beats[0]?.[0] !== start || beats.at(-1)?.[0] !== end) {
     fail(`${where}.beats`, "from the fork's first time to its last");
   }
-  if (!(start < impulse && impulse < drop && drop < strike && strike <= end)) {
-    fail(where, "start, impulse, drop, strike and end in that order");
+  const bank = fork.find(([, turned]) => turned === 1)?.[0] ?? end;
+  if (!(
+    start < impulse &&
+    impulse < kick &&
+    kick < drop &&
+    drop < strike &&
+    strike <= bank &&
+    bank <= end
+  )) {
+    fail(
+      where,
+      "start, impulse, kick, drop, strike, bank and end in that order",
+    );
   }
   beats.forEach(([time, turned], index) => {
     const before = beats[index - 1];
@@ -119,13 +138,13 @@ function readTick(value: unknown, where: string): Tick {
       fail(`${where}.beats`, `a keyframe at the ${name}`);
     }
   }
-  return { start, impulse, drop, strike, end, fork, beats };
+  return { start, impulse, kick, drop, strike, bank, end, fork, beats };
 }
 
 /** The motion in escapement.json, checked. */
 function readEscapement(json: unknown): EscapementMotion {
-  if (!isRecord(json) || json["format"] !== 3) {
-    return fail("the file", "an object of format 3");
+  if (!isRecord(json) || json["format"] !== 4) {
+    return fail("the file", "an object of format 4");
   }
   const ticks = json["ticks"];
   if (!Array.isArray(ticks) || ticks.length !== 2) {
@@ -142,11 +161,13 @@ export const ESCAPEMENT: EscapementMotion = readEscapement(motionFile);
 
 /** A moment of the first tick window that a slide can stop the mechanism
  *  at, in slow motion (`watchSlow`; docs/watch.md, "The Energy slide"):
- *  locked, before the jewel comes; in the unlock; in the impulse; in the
- *  drop; and locked on the other stone, at its bank. */
+ *  locked, before the jewel comes; in the unlock; in the cross, where the
+ *  fork runs ahead of the jewel; in the impulse; in the drop; and locked on
+ *  the other stone, at its bank. */
 export const SLOW_STOPS = [
   "locked",
   "unlock",
+  "cross",
   "impulse",
   "drop",
   "landed",
@@ -172,8 +193,10 @@ export function stopTime(
         return tick.start - STOP_MARGINS.locked / period;
       case "unlock":
         return (tick.start + tick.impulse) / 2;
+      case "cross":
+        return (tick.impulse + tick.kick) / 2;
       case "impulse":
-        return (tick.impulse + tick.drop) / 2;
+        return (tick.kick + tick.drop) / 2;
       case "drop":
         return (tick.drop + tick.strike) / 2;
       case "landed":
@@ -181,4 +204,32 @@ export function stopTime(
     }
   })();
   return fraction * period;
+}
+
+/** What the escapement does at a moment, as its parts touch
+ *  (docs/watch.md, "The escapement's contacts"): `locked`, a tooth on a
+ *  stone and the fork on a banking pin; `unlock`, the jewel pulls the
+ *  stone out; `cross`, after the let-off, the tooth pushes the fork ahead
+ *  of the jewel; `impulse`, from the kick, the fork pushes the jewel;
+ *  `drop`, the wheel turns free; `banking`, from the strike, the fork runs
+ *  on to its bank. */
+export type EscapementPhase =
+  "locked" | "unlock" | "cross" | "impulse" | "drop" | "banking";
+
+/** The phase at mechanism time `time` (s), with the period `period`. */
+export function phaseAt(
+  motion: EscapementMotion,
+  period: number,
+  time: number,
+): EscapementPhase {
+  const fraction = time / period - Math.floor(time / period);
+  for (const tick of motion.ticks) {
+    if (fraction < tick.start || fraction >= tick.bank) continue;
+    if (fraction < tick.impulse) return "unlock";
+    if (fraction < tick.kick) return "cross";
+    if (fraction < tick.drop) return "impulse";
+    if (fraction < tick.strike) return "drop";
+    return "banking";
+  }
+  return "locked";
 }

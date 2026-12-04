@@ -486,6 +486,14 @@ buttons below say their speed. It is not a `speedUp`: the time-lapse lets the
 spring down and stops the watch, so it plays once, as the talk's step does, and
 a second press winds the spring again ("Start again").
 
+**The Energy slide's steps of slow motion are buttons** (`slow motion`): "Play,
+50× slower". The figures of the unlock, the cross, the impulse and the drop each
+start at the stop before, and a press plays the talk's step, so the reader sees
+which push wins and which way the parts go
+([watch.md](watch.md#the-energy-slide)). The arrows are a layer of the watch,
+and follow its time: before the press they are the stop before's, and they
+change as the parts touch and part.
+
 **An action is a button that does the same at each press** (`action`). The
 Escapement slide's clicks 3 to 5 rock the fork that a hand holds, one rock at a
 click ([watch.md](watch.md#the-fork-rocked-by-hand)). Three figures of one

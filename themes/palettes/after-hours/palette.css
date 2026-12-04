@@ -34,4 +34,6 @@
     var(--palette-ground) 18%,
     var(--palette-background)
   );
+  --palette-jewel: #ffd4da; /* a pale rose: the jewel's line */
+  --palette-jewel-wash: #543e42; /* a dark wine: the jewel itself */
 }

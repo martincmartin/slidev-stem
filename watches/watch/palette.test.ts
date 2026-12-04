@@ -22,6 +22,8 @@ const THEME = new Map([
   ["--palette-second", "#9a6238"],
   ["--palette-second-wash", "#e6d8ca"],
   ["--palette-water-wash", "#7087a0"],
+  ["--palette-jewel", "#5d1429"],
+  ["--palette-jewel-wash", "#d5bbbe"],
 ]);
 
 const variables = (values: ReadonlyMap<string, string>) => ({
@@ -68,6 +70,8 @@ test("readPalette gives each ink the colour of its variable", () => {
     second: "#9a6238",
     secondWash: "#e6d8ca",
     waterWash: "#7087a0",
+    jewel: "#5d1429",
+    jewelWash: "#d5bbbe",
   });
 });
 

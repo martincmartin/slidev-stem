@@ -25,7 +25,6 @@ import type {
   LineStyle,
   Mesh,
   Scene,
-  InkName,
   Piece,
   Vec3,
   View,
@@ -131,11 +130,6 @@ const GEAR_SPAN: GearSpan = Object.freeze({ teeth: 4 });
 /** Clearance between moving oscillator layers and beneath the balance. */
 const OSCILLATOR_CLEARANCE = 2;
 const ROLLER_THICKNESS = 2;
-/** The ink of the jewels: the impulse jewel and the pallet stones. Any ink
- *  of `INKS` (docs/watch.md, "The escapement's contacts"). */
-const JEWEL_INK: InkName = "subject";
-/** The circle on the pallet fork's pivot. */
-const FORK_PIVOT_RADIUS = 4;
 /** The stud: a block around the spring's outer end. */
 const STUD_REACH: [number, number] = [-2, 5];
 const STUD_WIDTH = 5;
@@ -401,9 +395,11 @@ interface Paint {
   subjectWash: Colour;
   /** A substance that is a slide's subject, solid: the lume. */
   subjectFill: Colour;
-  /** The jewels, solid: the impulse jewel and the pallet stones
-   *  (`JEWEL_INK`). */
-  jewel: Colour;
+  /** The jewels' fill: the impulse jewel and the pallet stones, a ruby
+   *  (docs/watch.md, "The escapement's contacts"). */
+  jewelWash: Colour;
+  /** A jewel's line. */
+  jewelLine: (width: number) => LineStyle;
   /** Muted, solid: the hands. */
   mutedFill: Colour;
   /** The faces of what holds the subject: the case, the strap. */
@@ -423,7 +419,8 @@ function paintOf(): Paint {
   return {
     subjectWash: { ink: INKS.subjectWash, opacity: 1 },
     subjectFill: { ink: INKS.subject, opacity: 1 },
-    jewel: { ink: INKS[JEWEL_INK], opacity: 1 },
+    jewelWash: { ink: INKS.jewelWash, opacity: 1 },
+    jewelLine: (width) => ({ ink: INKS.jewel, opacity: 1, width }),
     mutedFill: { ink: INKS.muted, opacity: 1 },
     mutedWash: { ink: INKS.mutedWash, opacity: 1 },
     line: (width) => ({ ink: INKS.subject, opacity: 1, width }),
@@ -2009,33 +2006,32 @@ const DRIVE_ARROW = {
   rise: 2 * HIDDEN_LINE_TOLERANCE,
 };
 
-/** The drive arrow on `wheel`, in the watch's plan: the shaft, an arc from
- *  its tail, and the head, a triangle from its tip. */
-export function driveArrowShape(
-  wheel: Wheel,
-  driver: Wheel,
+/** A curved arrow in the watch's plan, in the drive arrow's proportions:
+ *  an arc of `sweep` degrees about `centre`, at `radius`, whose middle is at
+ *  `middle` degrees, pointing the way of growing angles if `turn` is 1, and
+ *  of shrinking ones if it is -1. The shaft is the arc from its tail to the
+ *  middle of the head, so that the line's round end does not show past the
+ *  tip; the head is a triangle from the tip. The drive arrow, and the Energy
+ *  slide's turn of the fork (watch/pushes.ts), are such arrows. */
+export function arcArrowShape(
+  centre: Point2,
+  radius: number,
+  middle: number,
+  turn: number,
+  sweep: number,
 ): { shaft: Point2[]; head: [Point2, Point2, Point2] } {
-  const centre = wheel.arbor;
-  const radius = DRIVE_ARROW.radius * wheel.inner;
-  const toDriver = degrees(
-    Math.atan2(driver.arbor[1] - centre[1], driver.arbor[0] - centre[0]),
-  );
-  const turn = Math.sign(wheel.step);
-  if (turn === 0) throw new Error(`the ${wheel.name} wheel does not turn`);
   const headLength = DRIVE_ARROW.headLength * radius;
   const halfWidth = DRIVE_ARROW.headHalfWidth * radius;
-  const tipAngle = toDriver + (turn * DRIVE_ARROW.arc) / 2;
+  const tipAngle = middle + (turn * sweep) / 2;
   const tip = polar(radius, tipAngle, centre);
-  // along the arc's tangent at the tip, the way that the wheel turns
+  // along the arc's tangent at the tip, the way of the turn
   const tangent = polar(1, tipAngle + turn * 90, [0, 0]);
   const base: Point2 = [
     tip[0] - tangent[0] * headLength,
     tip[1] - tangent[1] * headLength,
   ];
   const side: Point2 = [-tangent[1] * halfWidth, tangent[0] * halfWidth];
-  // the shaft runs from the tail to the middle of the head, so that the
-  // line's round end does not show past the tip
-  const tailAngle = tipAngle - turn * DRIVE_ARROW.arc;
+  const tailAngle = tipAngle - turn * sweep;
   const endAngle = tipAngle - turn * degrees(headLength / 2 / radius);
   const shaft = Array.from({ length: DRIVE_ARROW.points + 1 }, (_, index) =>
     polar(
@@ -2052,6 +2048,26 @@ export function driveArrowShape(
       [base[0] - side[0], base[1] - side[1]],
     ],
   };
+}
+
+/** The drive arrow on `wheel`, in the watch's plan (`arcArrowShape`). */
+export function driveArrowShape(
+  wheel: Wheel,
+  driver: Wheel,
+): { shaft: Point2[]; head: [Point2, Point2, Point2] } {
+  const centre = wheel.arbor;
+  const toDriver = degrees(
+    Math.atan2(driver.arbor[1] - centre[1], driver.arbor[0] - centre[0]),
+  );
+  const turn = Math.sign(wheel.step);
+  if (turn === 0) throw new Error(`the ${wheel.name} wheel does not turn`);
+  return arcArrowShape(
+    centre,
+    DRIVE_ARROW.radius * wheel.inner,
+    toDriver,
+    turn,
+    DRIVE_ARROW.arc,
+  );
 }
 
 /** The drive arrow on `wheel` (`driveArrowShape`), on its face at `top`,
@@ -2104,7 +2120,7 @@ interface BalanceSolids {
 /** The balance, its hairspring and collet, and the impulse jewel. */
 function balanceSolids(kit: Kit): BalanceSolids {
   const { design, paint, parts, groups, solids, seams } = kit;
-  const { subjectWash, jewel, line } = paint;
+  const { subjectWash, jewelWash, jewelLine, line } = paint;
   const { balance: balancePart, spring: springPart, jewel: jewelPart } = parts;
   const { balance: balanceGroup, springBase } = groups;
   const balanceDesign = design.balance;
@@ -2195,8 +2211,8 @@ function balanceSolids(kit: Kit): BalanceSolids {
     jewelPart,
     "body",
     balanceGroup,
-    ringsOf([jewelPath(design), null]),
-    jewel,
+    ringsOf([jewelPath(design), jewelLine(2.5)]),
+    jewelWash,
   );
   return { wheel, spring: springSolid, restSpring, springShape };
 }
@@ -2273,7 +2289,7 @@ function balanceScrewMeshes(
 /** The pallet fork, and its stones in their slots. */
 function forkSolids(kit: Kit): void {
   const { design, paint, parts, groups, solids } = kit;
-  const { subjectWash, jewel, line } = paint;
+  const { subjectWash, jewelWash, jewelLine, line } = paint;
   const { fork: forkPart } = parts;
   const { fork: forkGroup } = groups;
   const fork = forkShapes(design);
@@ -2291,7 +2307,9 @@ function forkSolids(kit: Kit): void {
     forkPart,
     "circle",
     forkGroup,
-    ringsOf([circlePath(0, 0, FORK_PIVOT_RADIUS), line(2)]),
+    // the size of every arbor: the Energy slide's turn arrow runs close
+    // round it (docs/watch.md, "The Energy slide")
+    ringsOf([circlePath(0, 0, ARBOR_RADIUS), line(2)]),
     subjectWash,
   );
   for (const stone of fork.stones) {
@@ -2300,8 +2318,8 @@ function forkSolids(kit: Kit): void {
       forkPart,
       "other",
       forkGroup,
-      [polygonRing(stone, line(2.5))],
-      jewel,
+      [polygonRing(stone, jewelLine(2.5))],
+      jewelWash,
     );
   }
 }

@@ -56,6 +56,8 @@ const PROBE_PALETTE: Palette = {
   second: "#B5601E",
   secondWash: "#ECD8C4",
   waterWash: "#7087A0",
+  jewel: "#5D1429",
+  jewelWash: "#D5BBBE",
 };
 
 const canvas = document.getElementById("stage");

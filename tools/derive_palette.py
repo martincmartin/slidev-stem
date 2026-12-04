@@ -24,6 +24,13 @@ The steps are those of docs/theme.md, "Making a palette":
   over the background at WATER_WASH_SHARE, and water (its edge) is the blue
   over the water wash at WATER_LINE_SHARE. The palette keeps each as a value
   of its own, so that it can tune one without the other.
+- jewel-wash and jewel (a ruby: tasks/2026-12-04-jewel-colours) are Ledger's
+  choice, made again on the palette's paper: jewel-wash at JEWEL_HUE and
+  JEWEL_WASH_CHROMA, at JEWEL_WASH_CONTRAST on the background, and jewel at
+  JEWEL_CHROMA, at JEWEL_CONTRAST on jewel-wash, each on the side away from
+  the paper. Where the jewel would look like the subject (lib.GATES), the
+  hue steps toward purple by JEWEL_HUE_STEP until it does not: a red subject
+  (Electric Terracotta).
 - muted-wash, ground and ground-wash are the usual recipes (RECIPES).
 """
 
@@ -44,6 +51,13 @@ WATER_CHROMA = 30.0
 # was the blue at 0.6 over the paper, and its edge the blue at 0.7 over that.
 WATER_WASH_SHARE = 0.6
 WATER_LINE_SHARE = 0.7
+# Ledger's jewel, #5D1429 on #D5BBBE (tasks/2026-12-04-jewel-colours).
+JEWEL_HUE = 10.0
+JEWEL_CHROMA = 35.0
+JEWEL_WASH_CHROMA = 10.0
+JEWEL_WASH_CONTRAST = 1.68  # on the background
+JEWEL_CONTRAST = 7.3  # on the jewel's wash
+JEWEL_HUE_STEP = 10.0
 BISECTION_STEPS = 40
 TEXT_ROLES = ("background", "panel", "border", "ink", "muted", "accent", "second")
 # The roles that follow others by the usual recipe (docs/theme.md, "Making a
@@ -145,6 +159,24 @@ class PaletteRule:
         return "\n".join([*lines, "}"])
 
 
+def jewel_pair(background: Colour, subject: Colour) -> tuple[Colour, Colour]:
+    """The jewel's line and its fill on `background`, at the first hue from
+    JEWEL_HUE toward purple at which the line does not look like `subject`."""
+    apart = next(
+        gate for gate in lib.GATES if (gate.role, gate.against) == ("jewel", "subject")
+    )
+    hue_gate = next(gate for gate in lib.HUE_GATES if gate.role == "jewel")
+    hue = JEWEL_HUE
+    while True:
+        wash = at_contrast(background, JEWEL_WASH_CHROMA, hue, JEWEL_WASH_CONTRAST)
+        line = at_contrast(wash, JEWEL_CHROMA, hue, JEWEL_CONTRAST)
+        if apart.passes({"jewel": line, "subject": subject}):
+            return line, wash
+        hue = (hue - JEWEL_HUE_STEP) % 360
+        if not hue_gate.passes({"jewel": in_gamut(50, JEWEL_CHROMA, hue)}):
+            raise ValueError(f"no jewel hue is far enough from the subject {subject}")
+
+
 def derive(name: str, display_name: str, text: dict[str, Colour]) -> PaletteRule:
     """The palette whose text roles are `text` (each of TEXT_ROLES)."""
     missing = set(TEXT_ROLES) - set(text)
@@ -167,6 +199,7 @@ def derive(name: str, display_name: str, text: dict[str, Colour]) -> PaletteRule
     )
     water_wash = blue.blend(text["background"], WATER_WASH_SHARE)
     water = blue.blend(water_wash, WATER_LINE_SHARE)
+    jewel, jewel_wash = jewel_pair(text["background"], subject)
     recipes = (
         {role: text[role].hex for role in TEXT_ROLES}
         | {
@@ -175,6 +208,8 @@ def derive(name: str, display_name: str, text: dict[str, Colour]) -> PaletteRule
             "second-wash": second_wash.hex,
             "water": water.hex,
             "water-wash": water_wash.hex,
+            "jewel": jewel.hex,
+            "jewel-wash": jewel_wash.hex,
         }
         | RECIPES
     )

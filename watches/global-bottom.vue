@@ -12,7 +12,9 @@
 // globe (components/StoryMaps.vue), which ride the stage's camera after each
 // frame. Above both, the words "tick" and "tock" at each strike of a tooth on a
 // pallet stone (components/TickTock.vue), where a slide's `watchTickTock` shows
-// them: they follow the model's clock. And the time scale
+// them: they follow the model's clock. So do the arrows of the escapement's
+// pushes (components/PushArrows.vue), where a slide's `watchPushes` shows
+// them. And the time scale
 // (components/TimeScale.vue), where a slide's `watchTimeScale` shows it: it
 // reads the model's speed-up.
 //
@@ -64,6 +66,7 @@ import { FIGURE } from "./addons/narration/figure.ts";
 import DivingBoard from "./components/DivingBoard.vue";
 import StoryMaps from "./components/StoryMaps.vue";
 import FigureLayer from "./components/FigureLayer.vue";
+import PushArrows from "./components/PushArrows.vue";
 import TickTock from "./components/TickTock.vue";
 import TimeScale from "./components/TimeScale.vue";
 import { Stage } from "./webgl/stage.ts";
@@ -73,6 +76,7 @@ import { boardState } from "./watch/board.ts";
 import { tickTockAt } from "./watch/callouts.ts";
 import type { BoardTarget } from "./watch/board.ts";
 import { WatchModel } from "./watch/model.ts";
+import { pushesLayerAt } from "./watch/pushes.ts";
 import type { WatchModelState } from "./watch/model.ts";
 import { settled, voyageEndAt } from "./globe/voyage.ts";
 import type { VoyageStep } from "./globe/voyage.ts";
@@ -137,6 +141,10 @@ const model = shallowRef<WatchModel>();
  *  at the strikes. */
 const tickTock = computed(() =>
   tickTockAt(art, frontmatter.value, slidev.nav.clicks, !hidden.value),
+);
+/** The pushes' arrows at the click, while the slide shows them. */
+const pushes = computed(() =>
+  pushesLayerAt(art, frontmatter.value, slidev.nav.clicks, !hidden.value),
 );
 /** The time-lapse's speed-up at the click, while the slide shows the time
  *  scale. */
@@ -428,6 +436,7 @@ onMounted(() => {
       @cover="(covers: boolean) => (covered = covers)"
       @busy="(busy: boolean) => (boardBusy = busy)"
     />
+    <PushArrows :model="model" :shown="pushes" />
     <TickTock :model="model" :shown="tickTock" />
     <TimeScale :model="model" :shown="timeScale" />
   </div>

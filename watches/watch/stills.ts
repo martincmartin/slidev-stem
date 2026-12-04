@@ -5,6 +5,7 @@
 import { Stills } from "../webgl/stills.ts";
 import type { PoseGroups } from "../webgl/stage.ts";
 import type { Palette } from "../webgl/scene.ts";
+import type { Timing } from "./design.ts";
 import type { Watch } from "./generate.ts";
 import { linePose, runningSpringPose, stagePose } from "./mainspring.ts";
 import { Motion, escapeHandBeats, stillPose } from "./model.ts";
@@ -17,6 +18,16 @@ const STILL_TIME = 0.37;
  *  still: a still of that moment would show the hand alone, over the
  *  ghost. */
 const STILL_GHOST_BEATS = 5;
+
+/** The mechanism's time (s) and the balance's swing (degrees) that a still
+ *  of `state` shows: what else a still draws on the watch (the pushes'
+ *  arrows) is at the same moment. */
+export function stillMoment(
+  timing: Timing,
+  state: WatchState,
+): { time: number; swing: number } {
+  return stillPose(timing, state.settled, STILL_TIME, state.rocks, state.slow);
+}
 
 export class WatchStills {
   private readonly watch: Watch;
@@ -67,13 +78,7 @@ export class WatchStills {
       size,
     ]);
     return this.stills.of(key, palette, (renderer) => {
-      const { time, swing } = stillPose(
-        design.timing,
-        state.settled,
-        STILL_TIME,
-        state.rocks,
-        state.slow,
-      );
+      const { time, swing } = stillMoment(design.timing, state);
       const stage = stageState(this.watch, state);
       const beats = this.motion.beats(time);
       const barrelAngle = this.motion.barrelAngle(beats);

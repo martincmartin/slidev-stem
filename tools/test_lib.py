@@ -3,6 +3,7 @@ import math
 import re
 from pathlib import Path
 
+import derive_palette
 import lib
 import pytest
 from lib import Colour
@@ -277,6 +278,24 @@ def test_the_water_wash_must_be_stronger_than_a_face() -> None:
     paper = lib.REFERENCE["background"]
     face = lib.REFERENCE["water-wash"].blend(paper, 0.18)  # a face's wash
     assert not gate.passes(lib.REFERENCE | {"water-wash": face})
+
+
+def test_the_jewel_hue_range_goes_through_zero() -> None:
+    jewel = next(gate for gate in lib.HUE_GATES if gate.role == "jewel")
+    assert jewel.low > jewel.high
+    for hue, inside in [(340, True), (0, True), (10, True), (60, False), (300, False)]:
+        colour = derive_palette.in_gamut(30, 35, hue)
+        assert jewel.passes({"jewel": colour}) == inside, hue
+
+
+def test_the_jewel_must_not_look_like_the_steel_or_the_subject() -> None:
+    steel = lib.REFERENCE | {"jewel-wash": lib.REFERENCE["subject-wash"]}
+    navy = lib.REFERENCE | {"jewel": lib.REFERENCE["subject"]}
+    for gate in lib.GATES:
+        if gate.role.startswith("jewel"):
+            assert gate.passes(lib.REFERENCE), gate
+    assert not all(gate.passes(steel) for gate in lib.GATES if "jewel" in gate.role)
+    assert not all(gate.passes(navy) for gate in lib.GATES if "jewel" in gate.role)
 
 
 # ---- sizes -------------------------------------------------------------------------

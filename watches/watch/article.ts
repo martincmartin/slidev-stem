@@ -17,6 +17,8 @@
 // be everything that shows: that marks nothing.
 
 import { LAPSE_HOURS, LAPSE_SECONDS } from "./mainspring.ts";
+import { SLOW_MOTION } from "./model.ts";
+import { speedUpText } from "./time-scale.ts";
 import { boardCurls, boardState, restShows } from "./board.ts";
 import type { BoardState } from "./board.ts";
 import type { Watch } from "./generate.ts";
@@ -58,8 +60,9 @@ export const SLIDER_WORDS: Readonly<
 
 /** What a figure's button plays. Each shows the click before the figure's,
  *  and plays the step to the figure's click when pressed: `release`, the
- *  mainspring's release; `run down`, its time-lapse. */
-const BUTTONS = ["release", "run down"] as const;
+ *  mainspring's release; `run down`, its time-lapse; `slow motion`, a step
+ *  of the Energy slide's slow motion, from one stop to the next. */
+const BUTTONS = ["release", "run down", "slow motion"] as const;
 export type ButtonKind = (typeof BUTTONS)[number];
 
 /** What a button says: what a press does, and what a second press does. */
@@ -69,6 +72,10 @@ export const BUTTON_WORDS: Readonly<
   release: { label: "Let go of the outer end", undo: "Start again" },
   "run down": {
     label: speedUpLabel(LAPSE_HOURS * 60, LAPSE_SECONDS),
+    undo: "Start again",
+  },
+  "slow motion": {
+    label: `Play, ${speedUpText(1 / SLOW_MOTION.factor)}`,
     undo: "Start again",
   },
 };

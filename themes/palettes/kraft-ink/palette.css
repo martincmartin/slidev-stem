@@ -42,4 +42,6 @@
     var(--palette-background)
   );
   --palette-ground: var(--palette-muted);
+  --palette-jewel: #4d011c; /* a dark crimson: the jewel's line */
+  --palette-jewel-wash: #c4aaad; /* a dusty rose: the jewel itself */
 }

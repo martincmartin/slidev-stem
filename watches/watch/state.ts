@@ -33,7 +33,7 @@
 //     with watchAtRest: true, watchSpin, watchMainspring, watchLapse or
 //     watchUnwind
 //   watchSlow: slow motion of a tick (`SLOW_STOPS` in escapement.ts): a
-//     stop (locked, unlock, impulse, drop, landed), which a step plays to at
+//     stop (locked, unlock, cross, impulse, drop, landed), which a step plays to at
 //     1/50 of the mechanism's speed and holds, the balance standing with
 //     it; or run: ticks at 1/50, the free swing between them at full speed
 //     (`BalanceClock.slow`); false (default): the balance drives it at its
@@ -41,6 +41,10 @@
 //     watchMainspring, watchLapse or watchUnwind
 //   watchTickTock: true: the words "tick" and "tock" show at each strike of
 //     a tooth on a pallet stone; false (default): they do not (`tickTockState`)
+//   watchPushes: true: an arrow at each push between the escapement's parts,
+//     live, as the parts touch (watch/pushes.ts, components/PushArrows.vue); a
+//     list: only the pushes named ("<part> on <part>"), and the turn if it
+//     names `turn`; false (default): none (`pushesState`)
 //   watchEscapeHand: true: the hand on the escape wheel (the piece `escape
 //     hand`) and its ghost (`escape ghost`) point at 12 when the click
 //     shows, and the ghost turns at half the hand's speed; false (default):
@@ -306,6 +310,16 @@ function slowOf(name: string, value: unknown): SlowMotion | null {
   return stop;
 }
 
+/** All (`true`), a list of names, or `null` for `false`: none. */
+function allOrNamesOf(
+  name: string,
+  value: unknown,
+): "all" | readonly string[] | null {
+  if (value === false) return null;
+  if (value === true) return "all";
+  return namesOf(name, value);
+}
+
 /** A list of pieces, or `null` for `false`: none. */
 function piecesOrNoneOf(
   name: string,
@@ -384,6 +398,7 @@ const CLICK_KEYS = {
   watchRocks: rocksOf,
   watchSlow: slowOf,
   watchTickTock: booleanOf,
+  watchPushes: allOrNamesOf,
   watchEscapeHand: booleanOf,
   watchTimeScale: booleanOf,
   watchMainspring: mainspringOf,
@@ -718,6 +733,15 @@ export function tickTockState(
   clicks: number,
 ): boolean {
   return atClick(frontmatter, clicks).watchTickTock ?? false;
+}
+
+/** What shows of the pushes' arrows at `clicks` (`watchPushes`): all, the
+ *  names of some, or `null`: none. Throws as `watchState` does. */
+export function pushesState(
+  frontmatter: Record<string, unknown>,
+  clicks: number,
+): "all" | readonly string[] | null {
+  return atClick(frontmatter, clicks).watchPushes ?? null;
 }
 
 /** The names of the story map's marks at `clicks` (`globeLeg`,

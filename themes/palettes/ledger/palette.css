@@ -54,4 +54,8 @@
     var(--palette-ground) 18%,
     var(--palette-background)
   );
+  /* A ruby on steel: the jewels of a watch. Its fill is a material, darker
+     than a face, as the water's wash is (stem/docs/theme.md, "The pairs"). */
+  --palette-jewel: #5d1429; /* a dark crimson: the jewel's line */
+  --palette-jewel-wash: #d5bbbe; /* a dusty rose: the jewel itself */
 }

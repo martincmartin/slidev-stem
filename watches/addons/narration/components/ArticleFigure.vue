@@ -161,6 +161,7 @@ const crop = computed<Box>(() => {
 });
 provide(FIGURE, {
   clicks,
+  steps: props.steps,
   near,
   crop,
   now,

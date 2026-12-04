@@ -28,7 +28,9 @@ palette as a Slidev theme),
 [`tasks/2026-10-14-palette-addons/`](../tasks/2026-10-14-palette-addons/PLAN.md)
 (the house theme holds no colours; each palette is an addon),
 [`tasks/2026-10-28-water-colours/`](../tasks/2026-10-28-water-colours/PLAN.md)
-(the water's two colours: its edge, and the water itself).
+(the water's two colours: its edge, and the water itself),
+[`tasks/2026-12-04-jewel-colours/`](../tasks/2026-12-04-jewel-colours/PLAN.md)
+(the jewel's two colours: a ruby on steel).
 
 The palette is not final. It will be chosen again when a deck is more complete,
 and a dark palette may be tried. So the method, the roles and the gates below
@@ -131,12 +133,13 @@ and the subject share it), and the second.
     near the paper. On dark paper, the muted recipe can be too faint on the
     panel; then tune it.
 
-11. **The material colours** follow (`--palette-water`, `--palette-ground`, and
-    their washes). The ground is `var()` of a role whose hue suits it, or a
-    value of its own, and its wash is the usual recipe. The water and its wash
-    are two values of their own, not a recipe of one from the other (see "The
-    pairs"). Check that each material's hue is in its range: water a blue,
-    ground an earth colour or a grey.
+11. **The material colours** follow (`--palette-water`, `--palette-ground`,
+    `--palette-jewel`, and their washes). The ground is `var()` of a role whose
+    hue suits it, or a value of its own, and its wash is the usual recipe. The
+    water and its wash are two values of their own, not a recipe of one from the
+    other (see "The pairs"), and so are the jewel and its wash. Check that each
+    material's hue is in its range: water a blue, ground an earth colour or a
+    grey, the jewel a wine to crimson.
 12. **Check the drawings.** In each talk, the full validation runs `artcheck`,
     `barroom` and `motion` on the art with the new colours.
 
@@ -167,6 +170,8 @@ changes what is made from it.
 | `--palette-water-wash`   | not used                               | the water itself: the pool's water, stronger than a face (see "The pairs")                                                                                  |
 | `--palette-ground`       | not used                               | ground and stone, where they meet another material                                                                                                          |
 | `--palette-ground-wash`  | not used                               | the faces of ground and stone                                                                                                                               |
+| `--palette-jewel`        | not used                               | a jewel's line: a ruby beside steel (WebGL ink `jewel`)                                                                                                     |
+| `--palette-jewel-wash`   | not used                               | a jewel itself: its fill, darker than a face (WebGL ink `jewelWash`)                                                                                        |
 
 How a drawing uses these (faces, substances, strokes) is in
 [illustrations.md](illustrations.md).
@@ -202,6 +207,7 @@ a substance (sand, the water clock's water) or a small dark part
 | second      | second-wash  | a flashed part                      |
 | ground      | ground-wash  | the ground, a stand, a pool's walls |
 | water       | water-wash   | the water itself (see below)        |
+| jewel       | jewel-wash   | the jewel itself (see below)        |
 
 Ink and the accent have no wash: ink draws lines and small solids only, and the
 accent is not in the art. Add a wash when a drawing first needs a face for that
@@ -223,11 +229,22 @@ its water's wash, and a gate waits for a decision to tune Beacon (the
 [water's colours task](../tasks/2026-10-28-water-colours/PLAN.md), "A line on
 the water").
 
-**A material colour** (water, ground) is a role only where two materials sit
-side by side and their colours tell them apart: the pool on the Hairspring slide
-of `watches`. Water that is the subject of its drawing (a water clock) is drawn
-in the subject colour. Without material roles, a palette whose subject is brown
-and whose muted is blue would draw the pool's water like mud.
+**The jewel's wash is the jewel itself, as the water's is.** A watch's jewels
+are rubies: a dark crimson line on a dusty rose in Ledger, so that a jewel reads
+as another material than the steel it sits in, and shows its walls at a tilt.
+Its wash is darker than a face (1.68:1 on Ledger's background), on purpose, and
+it is not in `WASH_PAIRS`. Its gates: the jewel at least 3:1 on its wash, the
+wash at least 1.15:1 on the subject's wash (the steel), the jewel at least ΔE76
+30 from the subject, and both a wine to crimson hue. Not gated, by the user's
+choice: the jewel looks like ink to a red-green colour-blind viewer, and the
+second is 2.5:1 on its wash, as on the subject. The choice and its evidence are
+in the [jewel's colours task](../tasks/2026-12-04-jewel-colours/PLAN.md).
+
+**A material colour** (water, ground, jewel) is a role only where two materials
+sit side by side and their colours tell them apart: the pool on the Hairspring
+slide of `watches`. Water that is the subject of its drawing (a water clock) is
+drawn in the subject colour. Without material roles, a palette whose subject is
+brown and whose muted is blue would draw the pool's water like mud.
 
 ## One slide can change a role
 
@@ -334,6 +351,10 @@ each one, and shows how much room light each pair survives.
 | water's wash on panel          | ≥ 1.5:1                                       | the water reads as water: stronger than any face                          |
 | water's and its wash's hue     | h 190–300, C\* ≥ 15                           | water reads as water: cyan to blue-violet                                 |
 | ground's hue                   | h 20–110, or C\* < 10                         | ground reads as earth, or as stone                                        |
+| jewel on its wash              | ≥ 3:1                                         | a line on its own fill                                                    |
+| jewel's wash on subject's wash | ≥ 1.15:1                                      | the jewel is another material than the steel that it sits on              |
+| jewel vs subject               | ≥ ΔE76 30                                     | the jewel must not look like the subject                                  |
+| jewel's and its wash's hue     | h 330–30, C\* ≥ 12 and ≥ 6                    | the jewel reads as a ruby: wine to crimson                                |
 
 Of the 23 candidate palettes, 5 pass every gate and 10 pass the gates for text
 alone. The art's gates fail most often in dark palettes with a warm accent: the
@@ -411,8 +432,8 @@ reference palette (see "Palettes"). As examples, its values on 2026-10-07:
 | muted-wash   | <span style="display:inline-block;width:1.5em;height:1.5em;background:#E2DED6;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#E2DED6` | a pale warm grey      |
 | second-wash  | <span style="display:inline-block;width:1.5em;height:1.5em;background:#ECD8C4;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#ECD8C4` | a pale apricot        |
 
-Ground is muted, and the ground's wash is muted's. The water and its wash are
-values of their own (see "Top picks").
+Ground is muted, and the ground's wash is muted's. The water and its wash, and
+the jewel and its wash, are values of their own (see "Top picks").
 
 **How Ledger made its art colours.** The subject is the accent moved away from
 the paper (darker) along its hue: 5.56:1 on the panel to 9.60:1. Do not "fix"
@@ -544,7 +565,9 @@ derives the art roles by the same steps and prints the rule, with its
 `uv run tools/palette.py` for its gates, and link it in each talk's
 `package.json`. On dark paper the subject is a pale version of the accent, which
 is seldom a water colour, so the tool makes the water and its wash from the
-second or from a blue of its own.
+second or from a blue of its own. It makes the jewel and its wash from Ledger's
+at their contrasts, and turns the jewel's hue toward purple where a red subject
+is too near it (Electric Terracotta).
 
 ### The reference palette
 
@@ -576,12 +599,13 @@ can show it, and each passes every gate. `uv run tools/palette.py` measures each
 one.
 
 The values are in each palette's `themes/palettes/<name>/palette.css`; as
-examples, their values on 2026-10-10 (the water and its wash: 2026-10-28). A
-role that is a recipe is shown as the colour that it gives, and the brackets say
-where it comes from. Water and ground are the pool on the Hairspring slide of
-`watches`. On dark paper the subject is a pale accent, which is not a water
-colour, so the water and its wash come from the second where the second is a
-blue, and from a blue of its own where it is not (`tools/derive_palette.py`).
+examples, their values on 2026-10-10 (the water and its wash: 2026-10-28; the
+jewel and its wash: 2026-12-04). A role that is a recipe is shown as the colour
+that it gives, and the brackets say where it comes from. Water and ground are
+the pool on the Hairspring slide of `watches`. On dark paper the subject is a
+pale accent, which is not a water colour, so the water and its wash come from
+the second where the second is a blue, and from a blue of its own where it is
+not (`tools/derive_palette.py`).
 
 | Role         | Ledger                                                                                                                                                                                | Campfire                                                                                                                                                                               | After-Hours Observatory                                                                                                                                                               | Beacon                                                                                                                                                                                | Kraft & Ink                                                                                                                                                                       |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -600,6 +624,8 @@ blue, and from a blue of its own where it is not (`tools/derive_palette.py`).
 | water-wash   | <span style="display:inline-block;width:1.5em;height:1.5em;background:#7087A0;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#7087A0`, a dusty mid blue                  | <span style="display:inline-block;width:1.5em;height:1.5em;background:#417D8B;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#417D8B`, a deep teal                        | <span style="display:inline-block;width:1.5em;height:1.5em;background:#55789C;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#55789C`, a dusky mid blue                  | <span style="display:inline-block;width:1.5em;height:1.5em;background:#5C7DA1;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#5C7DA1`, a dusky mid blue                  | <span style="display:inline-block;width:1.5em;height:1.5em;background:#739FAE;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#739FAE`, a dusty teal-blue             |
 | ground       | <span style="display:inline-block;width:1.5em;height:1.5em;background:#736A60;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#736A60`, a warm grey-brown (muted)         | <span style="display:inline-block;width:1.5em;height:1.5em;background:#B5A594;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#B5A594`, a warm grey-beige (muted)          | <span style="display:inline-block;width:1.5em;height:1.5em;background:#94948F;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#94948F`, a neutral grey (muted)            | <span style="display:inline-block;width:1.5em;height:1.5em;background:#9197A1;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#9197A1`, a cool grey (muted)               | <span style="display:inline-block;width:1.5em;height:1.5em;background:#695944;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#695944`, a dark brown-grey (muted)     |
 | ground-wash  | <span style="display:inline-block;width:1.5em;height:1.5em;background:#E2DED6;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#E2DED6`, a pale warm grey (the muted wash) | <span style="display:inline-block;width:1.5em;height:1.5em;background:#3E3630;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#3E3630`, a dark brown-grey (the muted wash) | <span style="display:inline-block;width:1.5em;height:1.5em;background:#2E353C;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#2E353C`, a dark blue-grey (the muted wash) | <span style="display:inline-block;width:1.5em;height:1.5em;background:#2C374B;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#2C374B`, a dark blue-grey (the muted wash) | <span style="display:inline-block;width:1.5em;height:1.5em;background:#D4C6AF;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#D4C6AF`, a pale kraft (the muted wash) |
+| jewel        | <span style="display:inline-block;width:1.5em;height:1.5em;background:#5D1429;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#5D1429`, a dark crimson                    | <span style="display:inline-block;width:1.5em;height:1.5em;background:#FED4D9;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#FED4D9`, a pale rose                        | <span style="display:inline-block;width:1.5em;height:1.5em;background:#FFD4DA;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#FFD4DA`, a pale rose                       | <span style="display:inline-block;width:1.5em;height:1.5em;background:#FECFD5;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#FECFD5`, a pale rose                       | <span style="display:inline-block;width:1.5em;height:1.5em;background:#4D011C;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#4D011C`, a dark crimson                |
+| jewel-wash   | <span style="display:inline-block;width:1.5em;height:1.5em;background:#D5BBBE;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#D5BBBE`, a dusty rose                      | <span style="display:inline-block;width:1.5em;height:1.5em;background:#543E41;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#543E41`, a dark wine                        | <span style="display:inline-block;width:1.5em;height:1.5em;background:#543E42;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#543E42`, a dark wine                       | <span style="display:inline-block;width:1.5em;height:1.5em;background:#513C3F;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#513C3F`, a dark wine                       | <span style="display:inline-block;width:1.5em;height:1.5em;background:#C4AAAD;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#C4AAAD`, a dusty rose                  |
 
 | Role         | Field Notes                                                                                                                                                                           | Electric Terracotta                                                                                                                                                                    |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -618,3 +644,5 @@ blue, and from a blue of its own where it is not (`tools/derive_palette.py`).
 | water-wash   | <span style="display:inline-block;width:1.5em;height:1.5em;background:#82AEC3;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#82AEC3`, a soft grey-blue                  | <span style="display:inline-block;width:1.5em;height:1.5em;background:#948EB8;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#948EB8`, a soft lavender                    |
 | ground       | <span style="display:inline-block;width:1.5em;height:1.5em;background:#74644C;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#74644C`, a warm brown-grey (muted)         | <span style="display:inline-block;width:1.5em;height:1.5em;background:#655F62;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#655F62`, a warm grey (muted)                |
 | ground-wash  | <span style="display:inline-block;width:1.5em;height:1.5em;background:#E0DBCF;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#E0DBCF`, a pale warm grey (the muted wash) | <span style="display:inline-block;width:1.5em;height:1.5em;background:#DCCFC3;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#DCCFC3`, a pale warm beige (the muted wash) |
+| jewel        | <span style="display:inline-block;width:1.5em;height:1.5em;background:#5C1228;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#5C1228`, a dark crimson                    | <span style="display:inline-block;width:1.5em;height:1.5em;background:#510628;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#510628`, a dark wine                        |
+| jewel-wash   | <span style="display:inline-block;width:1.5em;height:1.5em;background:#D4B9BD;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#D4B9BD`, a dusty rose                      | <span style="display:inline-block;width:1.5em;height:1.5em;background:#C8AFB6;border:1px solid #888;vertical-align:middle">&nbsp;</span> `#C8AFB6`, a dusty mauve                      |

@@ -15,19 +15,24 @@
 // outside the slide's `.slidev-layout`, so it takes the slide's palette as
 // global-bottom.vue does: the still is drawn in its colours, and the board gets
 // its variables. With the still, the time scale at the page's click
-// (components/ TimeScale.vue), where the slide shows it (`watchTimeScale`). A
+// (components/ TimeScale.vue), where the slide shows it (`watchTimeScale`),
+// and the pushes' arrows (components/PushArrows.vue), where it shows them
+// (`watchPushes`), at the still's moment of the mechanism. A
 // printed page of one slide (`/N?print=clicks`) mounts every slide but shows
 // only its own: the others draw no still. Each page of the PDF has a nav of its
 // own, whose slide is the page's, so every page draws its still.
 import { useNav, useSlideContext } from "@slidev/client";
 import { computed, ref, watch as onChange } from "vue";
 import DivingBoard from "./components/DivingBoard.vue";
+import PushArrows from "./components/PushArrows.vue";
 import StoryMaps from "./components/StoryMaps.vue";
 import TimeScale from "./components/TimeScale.vue";
 import { boardState } from "./watch/board.ts";
 import { slidePalette } from "./watch/palette.ts";
 import { settled } from "./globe/voyage.ts";
 import { loadedArt, loadedGlobe, watchStills } from "./watch/instance.ts";
+import { pushesLayerAt } from "./watch/pushes.ts";
+import { stillMoment } from "./watch/stills.ts";
 import {
   stageState,
   timeScaleAt,
@@ -59,6 +64,14 @@ const posed = computed(() => boardState($frontmatter, $clicks.value));
 /** The click's speed-up, where the still shows the time scale. */
 const timeScale = computed(() =>
   timeScaleAt($frontmatter, $clicks.value, state.value, needsStill.value),
+);
+/** The click's pushes' arrows, where the still shows them, and the still's
+ *  moment of the mechanism. */
+const pushes = computed(() =>
+  pushesLayerAt(art, $frontmatter, $clicks.value, needsStill.value),
+);
+const stillTime = computed(() =>
+  state.value ? stillMoment(art.design.timing, state.value).time : undefined,
 );
 /** Read only where a still or a posed board needs it. */
 const palette = computed(() => slidePalette($frontmatter["class"]));
@@ -120,6 +133,13 @@ onChange(
       :style="palette.variables"
     />
   </div>
+  <PushArrows
+    v-if="pushes"
+    :style="palette.variables"
+    :model="undefined"
+    :shown="pushes"
+    :time="stillTime"
+  />
   <TimeScale
     v-if="timeScale !== undefined"
     :style="palette.variables"

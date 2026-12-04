@@ -107,7 +107,7 @@ outline and its callout), and
 | `watch/board.ts`, `components/DivingBoard.vue`                   | the board's frontmatter to its target, and its clock (`BoardClock`); the component that inlines the SVG and sets its time                                                                                                                                                                                                                  |
 | `watch/navigation.ts`, `slide-state.ts`                          | a step forward, a step back or a jump; `window.slideState()` for `tools/navcheck.ts` ([`navigation.md`](../../docs/navigation.md))                                                                                                                                                                                                         |
 | `watch/callouts.ts`, `components/WatchCallout.vue`               | where the slides' leaders end, on the slide (`escapementMarks`, `gearsMarks`, `gearTrainMarks`); a callout: a label, and a leader from one of its words                                                                                                                                                                                    |
-| `watch/pushes.ts`, `energy-view.ts`, `components/PushArrows.vue` | the Energy slide: where one part pushes another at each stop, and its view; the arrows and their lines ([The Energy slide](#the-energy-slide))                                                                                                                                                                                             |
+| `watch/pushes.ts`, `energy-view.ts`, `components/PushArrows.vue` | the Energy slide: where one part pushes another at each moment, and its view; the live layer of the arrows and their lines ([The Energy slide](#the-energy-slide))                                                                                                                                                                         |
 | `components/TickTock.vue`                                        | the words "tick" and "tock" each time a tooth lands on a pallet stone, in the watch's layer; where they start (`stoneStrikes` in `watch/callouts.ts`)                                                                                                                                                                                      |
 | `components/TimeScale.vue`                                       | the time scale: the mechanism's speed-up, live, in the watch's layer, as "1440×" or "50× slower" (`watch/time-scale.ts`) (`watchTimeScale`; [The Whole Watch slide](#the-whole-watch-slide))                                                                                                                                               |
 | `types/`                                                         | small `.d.ts` files, mapped by `tsconfig.json` `paths` to `@slidev/client` and the internals that the article uses. `vue-tsc` would otherwise check Slidev's own source, which fails our strict settings.                                                                                                                                  |
@@ -116,9 +116,9 @@ outline and its callout), and
 
 A layer is a part of the picture that the live layer (`global-bottom.vue`) draws
 with the watch, with a state at each click: the diving board, "tick" and "tock",
-the time scale, the story maps. Each part of the deck below reads every layer.
-When you add a layer, or a new kind of state to one, go through each of them in
-the same change:
+the pushes' arrows, the time scale, the story maps. Each part of the deck below
+reads every layer. When you add a layer, or a new kind of state to one, go
+through each of them in the same change:
 
 - **The press** (`global-bottom.vue`): `showEndDelay` and `pressJumps` wait for
   the layer's change, and only for a change. A step that changes nothing, and a
@@ -356,11 +356,12 @@ and for the club's lean, the draw and the banking pins in
   fork. The corner of the locked tooth slides along the stone's locking face,
   and the stone pushes the wheel back a little (unlocking, and the recoil). At
   the stone's let-off corner, the tooth starts to push: its club slides along
-  the stone's impulse face, and the fork moves ahead of the jewel, crosses the
-  notch's play and pushes the jewel (impulse). The tooth leaves the stone, and
-  the wheel turns free, about 3° to 4°, until a tooth lands on the other stone
-  (the drop, and the tick). The fork then runs on to its bank, and the wheel
-  creeps on to its whole beat.
+  the stone's impulse face, and the fork moves ahead of the jewel and crosses
+  the notch's play (the cross), until its other wall meets the jewel (the kick)
+  and pushes it (impulse). The tooth leaves the stone, and the wheel turns free,
+  about 3° to 4°, until a tooth lands on the other stone (the drop, and the
+  tick). The fork then runs on to its bank, and the wheel creeps on to its whole
+  beat.
 - **The club tooth** (`escapeOutline`; `CLUB_TOOTH` in `art/watch_design.py`)
   has its locking corner `rise` below the tip circle and its heel on it. Its
   short front face, the locking face, runs from the locking corner down to its
@@ -402,10 +403,13 @@ and for the club's lean, the draw and the banking pins in
   as small tables in `watch/escapement.json`; the banks stay in `design.json`
   alone, and each tick's start and end are its tables' first and last times.
   Each tick also gives the times of its phases: the let-off (`impulse`), the
-  `drop` and the `strike`. The tables always keep these, and the fork's arrival
-  at its bank. `watch/escapement.ts` reads and checks them, and `watch/model.ts`
-  interpolates them (`BalanceClock.windowAfter`, `stepper`, `strikesBetween`). A
-  phone does no more work than before.
+  `kick`, the `drop` and the `strike`; the fork's arrival at its bank (`bank`)
+  is its table's first time at 1. `phaseAt` in `watch/escapement.ts` names the
+  phase at any moment, for the Energy slide's arrows. The tables always keep
+  these, and the fork's arrival at its bank. `watch/escapement.ts` reads and
+  checks them, and `watch/model.ts` interpolates them
+  (`BalanceClock.windowAfter`, `stepper`, `strikesBetween`). A phone does no
+  more work than before.
 - **After a change to a shape, write the file again:** `art/watch_design.py`,
   then `node art/escapement-motion.ts`. `pnpm art:generated` runs it with
   `--check`, which compares what the file means. The solve fails if the fork
@@ -426,10 +430,14 @@ and for the club's lean, the draw and the banking pins in
   frames of a tick; `--scale` and `--centre=X,Y` (watch px from the watch's
   centre; write it with `=`, for a negative X) zoom on a stone. The explorer has
   slow motion ([The explorer](#the-explorer)).
-- **The ink.** The impulse jewel and both stones take the paint role `jewel`,
-  from one constant, `JEWEL_INK` in `watch/generate.ts`: now the subject. To try
-  another ink, change it to any ink of `INKS`. An ink that `INKS` does not have
-  also needs the steps in [`theme.md`](../../docs/theme.md), "Adding a colour".
+- **The ink.** The impulse jewel and both stones are rubies: a line in the
+  jewel's ink on a fill in its wash (the paint roles `jewelLine` and `jewelWash`
+  in `watch/generate.ts`; the palette's `jewel` and `jewel-wash`,
+  [`theme.md`](../../docs/theme.md), "The pairs"). Each jewel then shows its
+  outline and its wall, and a part in front of it, such as the fork's prong at
+  the impulse, stops at its edge. Not an oversight: in the subject, solid and
+  with no line, a jewel was one flat shape, and the prong seemed to dig into it
+  ([the task](../../tasks/2026-12-04-jewel-colours/PLAN.md)).
 
 ## The Balance Wheel slide
 
@@ -1367,32 +1375,91 @@ The Energy Through the Escapement slide is a backup slide, after the closing
 slide, for a question about how the escape wheel's energy reaches the balance.
 In the article it is an appendix at the end of Part 1 (`articleAppendix: 1`;
 [article.md](article.md), "The pages"). Its narration and speaker notes are the
-author's to write: for now each is "placeholder", and the narration has only the
-run's figure marker, so that the figure has its alt text
-(`watch/article.test.ts`). It is a close-up of the pallet fork with both its
-ends. Each click plays one phase of a tick, 50 times slower, and stops; then
-arrows show which part pushes which. The last click runs the ticks slowly. The
-physics, the options and the evidence are in
+author's to write. It is a close-up of the pallet fork with both its ends. It
+shows the pieces of the Escapement slide's last clicks, the hairspring too, and
+the banking pins: it belongs with that slide's aside, so it shows the watch as
+far as the talk has built it there. Arrows show which part pushes which, live,
+as the parts touch. Clicks 0 to 2 build the lock up. Each later click plays one
+phase of a tick, 50 times slower, and stops. The last click runs the ticks
+slowly. The physics, the options and the evidence are in
 [`2026-12-03-energy-flow-slide`](../tasks/2026-12-03-energy-flow-slide/PLAN.md);
-the contacts themselves are in
+the contacts and the phases are in
 [The escapement's contacts](#the-escapements-contacts).
 
-| Click | Stop      | The pushes                                       |
-| ----- | --------- | ------------------------------------------------ |
-| 0     | `locked`  | a stone on a tooth; a banking pin on the fork    |
-| 1     | `unlock`  | the jewel on the fork; the stone on the tooth    |
-| 2     | `impulse` | the tooth on the stone; the fork on the jewel    |
-| 3     | `drop`    | none: the wheel turns free                       |
-| 4     | `landed`  | the other stone on the next tooth; the other pin |
-| 5     | `run`     | no arrows: the ticks at 1/50                     |
+| Click | Stop      | What shows at the stop                                         |
+| ----- | --------- | -------------------------------------------------------------- |
+| 0     | `locked`  | the tooth on the stone                                         |
+| 1     | `locked`  | and its line, and the way that the tooth's push turns the fork |
+| 2     | `locked`  | and a banking pin on the fork                                  |
+| 3     | `unlock`  | the jewel on the fork; the tooth on the stone                  |
+| 4     | `cross`   | the tooth on the stone, its line far from the pivot, its turn  |
+| 5     | `impulse` | the tooth on the stone; the fork on the jewel                  |
+| 6     | `drop`    | none: the wheel turns free                                     |
+| 7     | `landed`  | the next tooth on the other stone, and its turn; the other pin |
+| 8     | `run`     | all the arrows, live, at each tick                             |
 
+- **The arrows are live** (`watchPushes: true`; the layer
+  `components/PushArrows.vue`, in `global-bottom.vue`, `FigureLayer.vue` and
+  `slide-bottom.vue`). At each frame the layer asks the model for the
+  mechanism's time (`WatchModel.mechanismTime`), and `PushMarker` in
+  `watch/pushes.ts` gives the marks there. So an arrow comes and goes as its
+  parts touch and part, and the tooth's line swings past the pivot at the
+  let-off, while the step plays. It follows the model's clock as "tick" and
+  "tock" do: the marks are the mechanism's phase, which may differ on a settled
+  screen ([navigation.md](../../docs/navigation.md)). What a click shows or
+  hides fades, as text does.
+- **The phase says which parts push which** (`PHASE_PUSHES` in
+  `watch/pushes.ts`; `phaseAt` in `watch/escapement.ts`): locked, the tooth on
+  the stone and a pin on the fork; in the unlock, the jewel on the fork and the
+  tooth on the stone; in the cross, the tooth on the stone alone; in the
+  impulse, from the kick, the tooth on the stone and the fork on the jewel; in
+  the drop, none; in the banking, after the strike, the tooth on the stone. The
+  geometry says where they touch, and the way of the push: at right angles to
+  the face that is touched. A test plays both ticks frame by frame and checks
+  that the parts of each push touch (a gap under 0.05 watch px), so the slide
+  cannot show a push that the picture does not. Not an oversight: in the banking
+  the fork still touches the jewel, and the draw turns it onto the jewel, but
+  that push gives the jewel about 3% of what the impulse does (the tooth's arm
+  times the fork's turn), and an arrow on the jewel that came back after the
+  drop confused the user, who chose to leave it out on 2026-12-04.
+- **A contact moves smoothly as the parts roll and slide.** The jewel's D and
+  the banking pins touch from their circles, not their polygons: a polygon's
+  corners made the jewel's arrow jump from one to the next, 6.5 slide px apart.
+  Where two faces lie flat on each other, or a corner passes over a corner, the
+  corners whose gaps are within 0.05 watch px share the push, the nearer the
+  more (`SHARE`): without it, the tooth's arrow jumped 11 to 23 px between the
+  ends of the touch in the cross. A test checks each arrow frame by frame at
+  1/50. Not an oversight: a wider share smooths more, but at 0.4 watch px the
+  tooth's push turned toward the impulse face 8 frames before the let-off, and
+  showed the draw wrong there.
+- **The lock builds up over three clicks,** so that each click adds one idea:
+  the tooth's push; its line and the way that it turns the fork, together, as
+  the line is what the turn is about; and the pin that stops the turn. The watch
+  stands at `locked`; only the marks change. The slide names what shows
+  (`watchPushes: [tooth on stone]`, then `[tooth on stone, line, turn]`, then
+  `true`), and each mark stays one element while later ones come
+  ([navigation.md](../../docs/navigation.md)). A name that is not a push throws
+  (`checkShown`), and `watch/deck.test.ts` resolves every slide's names at every
+  click.
+- **The cross** is the stop after the let-off, before the kick: the tooth pushes
+  the fork alone, its line far on the other side of the pivot, and the fork runs
+  ahead of the jewel. It is the moment where the wheel stops being held and
+  starts to drive.
+- **In the article,** the lock is one figure with three steps
+  (`[figure 0-2: …]`). The figures of the unlock, the cross, the impulse and the
+  drop start at the stop before, with its arrows, and a button that plays the
+  step: "Play, 50× slower" (`slow motion` in `watch/article.ts`, an `article`
+  button). So the reader sees which push wins, which way the parts go, and the
+  arrows change as they do.
 - **Slow motion moves the mechanism's time** (`watchSlow`; `BalanceClock` in
   `watch/model.ts`, "SLOW MOTION"). A stop is a moment of the first tick window
   (`stopTime` in `watch/escapement.ts`): the middle of its phase, so that each
   contact of the phase holds there; `locked` is 15 ms before the window, and
   `landed` 5 ms after it. A step plays the time on to the next time that the
   stop comes, at 1/50, and holds it there. The balance shows, where the running
-  watch has it at that time, so it stands still with the fork.
+  watch has it at that time, so it stands still with the fork. In the article, a
+  figure at a stop is still, and has no pause button (`still` in
+  `components/FigureLayer.vue`); the run's figure has one.
 - **The time only goes forward.** A step back, or a step to a stop more than
   `SLOW_MOTION.reach` ahead, cuts to the stop one period later: the fork and the
   balance stand as at that stop, and the wheel is a tooth on. A jump shows the
@@ -1406,41 +1473,81 @@ the contacts themselves are in
   s, two ticks) then takes about 20 s on the screen, nearly all of it in the two
   ticks and the ramps. Not an oversight: the run does not fade out the free
   swing. A fade would hide the balance's swing, which is the energy's
-  destination, and would cut the motion.
-- **The time scale shows the speed** (`watchTimeScale: true`), as on the Whole
-  Watch slide: "50× slower" at each stop and in each tick of the run, and
-  through "1×" in the free swing (`speedUpText` in `watch/time-scale.ts`). Not
-  "0.02×": it reads poorly. The run has no caption: the time scale says what it
-  would.
+  destination, and would cut the motion. In the free swing the lock's arrows
+  stand still: the lock holds while the balance swings free.
+- **The time scale shows the speed** (`watchTimeScale: true`) from click 3, as
+  on the Whole Watch slide: "50× slower" at each stop and in each tick of the
+  run, and through "1×" in the free swing (`speedUpText` in
+  `watch/time-scale.ts`). Not "0.02×": it reads poorly. The run has no caption:
+  the time scale says what it would. The lock (clicks 0 to 2) has no time scale:
+  nothing has moved yet, and a speed with no motion says nothing. Each later
+  stop keeps it, because the step to it was slow. In the article, a figure where
+  nothing moves has no time scale (`timeScale` in `components/FigureLayer.vue`);
+  a figure with a button shows it when the press plays the step.
 - **The view is the named view `energy`** (`watch/energy-view.ts`): the fork's
   outline and stones at both banks, and the jewel at rest, as large as they fit
   under the title and above the caption. Not an oversight: a fitted view of the
   fork would frame the whole circle that the fork could sweep about its pivot (a
-  turning part's extent), about half the slide's height.
-- **The slide names its pushes** in its frontmatter, `pushes:`: for each stop, a
-  list of "_part_ on _part_" (`tooth`, `stone`, `fork`, `jewel`, `pin`).
-  `pushMarks` in `watch/pushes.ts` finds where the two parts touch at the stop,
-  and the way of the push: at right angles to the face that is touched. It
-  throws if they do not touch (a gap of 0.05 watch px or more), so the slide
-  cannot name a push that the picture does not show. `pushes` does not start
-  with `art` or `watch`, because the watch does not read it: the slide does.
-- **The arrow's tip is at the contact,** and its shaft lies on the part that
-  pushes (`components/PushArrows.vue`). Not an oversight: an arrow that starts
-  at the contact runs across a thin part that is pushed (a tooth's prong) onto
-  the next part, and seems to push that. The arrows are in the second, 4 px, as
-  a leader is ([illustrations.md](../../docs/illustrations.md)).
+  turning part's extent), about half the slide's height. The tilt is 20, as on
+  the Escapement slide, so that the hairspring shows as a ribbon there too.
+- **A push between a tooth and a stone is the tooth's,** at every moment: the
+  force on the fork, which the narration explains, with the pin's or the
+  jewel's. Not an oversight: at the lock, "the stone on the tooth" would show
+  the stone holding the wheel back, but the arrow would point away from the
+  fork, and the line would be about a force that the figure does not show. And
+  the arrow at a contact would flip between stops, as if the force reversed. The
+  user chose this on 2026-12-03. Between the jewel and the fork, the arrow is
+  the push on the fork in the unlock, and the push on the jewel from the kick:
+  where the energy goes.
+- **The arrow points at the contact,** and its shaft lies on the part that
+  pushes (`components/PushArrows.vue`). Its tip stops `LEADER_GAP` (10 px) short
+  of the contact, as a leader's end does, so that the head does not hide the
+  contact: at a lock, the tooth's tip on the stone. Not an oversight: an arrow
+  that starts at the contact runs across a thin part that is pushed (a tooth's
+  prong, a stone) onto the next part, and seems to push that; it also reads as a
+  pull. The arrows are in the second, 4 px, as a leader is
+  ([illustrations.md](../../docs/illustrations.md)).
 - **A push between a tooth and a stone has its line, dashed, in muted,** from
   the contact to past the fork's pivot. At a lock, the line passes near the
   pivot, so the push cannot turn the fork: it presses the fork on its banking
-  pin (the draw). In the impulse, it misses the pivot by far, so it turns the
-  fork. A push by the jewel or a pin is far from the pivot, and has no line.
-- **The arrows and the caption wait for the step** (`after-watch`), and show at
-  their stop only. The title has the paper's outline, because the balance's rim
-  runs behind it.
+  pin (the draw). After the let-off, it misses the pivot by far, on the other
+  side, so it turns the fork. A push by the jewel or a pin is far from the
+  pivot, and has no line.
+- **Where the jewel does not touch the fork, the tooth's push has a turn:** a
+  solid curved arrow in muted about the fork's pivot, the way that the push
+  turns the fork (`PushTurn` in `watch/pushes.ts`). At a lock it shows why the
+  fork does not unlock by itself: the tooth's push turns it onto its banking
+  pin, and the pin's push holds it there. In the cross it shows the tooth
+  driving the fork, the other way; in the banking, the draw turning the fork
+  onto its pin. Not an oversight: where the jewel and the fork push each other
+  (the unlock, the impulse), there is none. There the fork turns as both make
+  it, and the tooth's turn alone would point against it: in the unlock, the
+  jewel turns the fork against the tooth. The arrow is in muted, as
+  [the drive arrow](#the-drive-arrow) is: what acts on the part, and it has the
+  drive arrow's shape (`arcArrowShape` in `watch/generate.ts`). Its middle is on
+  the line's nearest point to the pivot. Its radius is the line's distance from
+  the pivot, so it is tangent to the line, to show that the line turns the fork,
+  up to 1.4 times the lock's (`TURN_REACH`): each lock and the banking are
+  within it. Not an oversight: after the let-off the line is 3.6 times as far
+  out, and a tangent arc there was nearly straight, along the line beside the
+  push's arrow, and read as a second arrow, not a turn about the pivot; it stays
+  at that radius instead. It sweeps 160° at every radius (`TURN_SWEEP`), in the
+  drive arrow's proportions, so an arc farther from the pivot is bigger, as the
+  line's arm is longer: the cross's is 1.4 times the lock's. The user chose
+  160°, with 120° to try if it looks too big. It is drawn in the plan and
+  projected, so at the tilt it stays tangent and round the pivot's post. The
+  fork's pivot circle is as small as every arbor's (`ARBOR_RADIUS`), so that the
+  arc clears it.
+- **The caption waits for the step** (`after-watch`), and shows at its stop
+  only. The title has the paper's outline, because the balance's rim runs behind
+  it.
 - **Tests:** `watch/slow.test.ts` (the stops' order, a step at 1/50, the cut on
   a step back, the run's speeds, the stills, a step as a move) and
-  `watch/pushes.test.ts` (each named push touches at its stop; the lines at a
-  lock and in the impulse; the line reaches past the pivot).
+  `watch/pushes.test.ts` (each phase's pushes touch, frame by frame through both
+  ticks; each arrow moves smoothly; each stop in its phase; the lines at a lock
+  and after the let-off; the line reaches past the pivot; the turns; the arc
+  tangent to its line near the pivot at every frame, with the same sweep; what a
+  slide shows).
 
 ## Balance rim motion
 
@@ -1748,40 +1855,41 @@ the watch model's own (its motion). Any other key that starts with `art` or
 `watch` throws when the deck loads, with its name (`checkNames` in
 `watch/state.ts`), so a misspelt key cannot do nothing.
 
-| Key                                                       | Meaning                                                                                                                                                                                                                                                                                                                                                                                               |
-| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `art: [hairspring, collet, stud]`                         | the pieces shown, or `all` (but the marks: [Pieces](#pieces)); no key hides the watch. A list may hold lists (YAML aliases)                                                                                                                                                                                                                                                                           |
-| `artView: hairspring`                                     | what the camera frames: a named view (`cover`, `hairspring`, `crown`, `centred cover`), or a list of pieces to fit; none: the [fitted view](#fitted-views) of what shows                                                                                                                                                                                                                              |
-| `artRight: 489`                                           | px of the slide: where a [fitted view](#fitted-views) puts its pieces' right edge; none: centred in the left 60%, or at `FIT_LEFT`. Only with a fitted view                                                                                                                                                                                                                                           |
-| `artBand: slide`                                          | the band whose height a [fitted view](#fitted-views) fills: `picture` (default), or `slide`, the slide's height with the same margins, on the screen. Only with a fitted view                                                                                                                                                                                                                         |
-| `artTilt: 20`                                             | degrees, towards the viewer's side (default: a named view's own angles, `View.angles`, as the globe's views have; else 0)                                                                                                                                                                                                                                                                             |
-| `artTurn: 90`                                             | degrees: the watch turns clockwise on the slide, about the view's pivot, before the tilt; at 90, 3 o'clock is nearest the viewer (default as `artTilt`). Only with a named view ([webgl.md](../../docs/webgl.md), "The house style in 3D")                                                                                                                                                            |
-| `artMove: together`                                       | how the camera goes on the step between the click before and this one, in either direction: `ordered` (default): it moves, then tilts and turns, or the reverse ([The one rule](#the-one-rule)); `together`: all at the same time, in 2.5 s (`mixCamera`); `fly`: over the globe, between two of its views ([globe.md](globe.md), "The flight")                                                       |
-| `watchAtRest: true`                                       | the balance is at rest, and the mechanism with it; `false` (default): it swings. To rest, it waits for its next extreme                                                                                                                                                                                                                                                                               |
-| `watchRocks: 1`                                           | a hand holds the fork, with the balance away, and has rocked it this many times on the slide: a change rocks it once ([The fork, rocked by hand](#the-fork-rocked-by-hand)); `false` (default): the balance drives it                                                                                                                                                                                 |
-| `watchSlow: unlock`                                       | slow motion of a tick: a stop (`locked`, `unlock`, `impulse`, `drop`, `landed`), which a step plays to at 1/50 and holds, the balance with it; or `run`: each tick at 1/50 and the free swing between ticks at full speed ([The Energy slide](#the-energy-slide)); `false` (default): none. Not with `watchAtRest: true`, `watchSpin`, `watchRocks`, `watchMainspring`, `watchLapse` or `watchUnwind` |
-| `watchSpin: 135`                                          | the train spins freely, at this speed in degrees a second of the escape wheel, faster than the mechanism's 12 ([The free spin](#the-free-spin)); `false` (default): it follows the mechanism, and a spin stops at the pallet                                                                                                                                                                          |
-| `watchMainspring: wound`                                  | the Mainspring slide's stage: `free`, `wound`, `released`, `barrel` or `run down` ([The Mainspring slide](#the-mainspring-slide)); it says when the watch runs, so not with `watchAtRest`                                                                                                                                                                                                             |
-| `watchUnwind: true`                                       | Unwind the spring with the barrel. Start wound on entry or a jump. At zero wind, keep the mechanism moving. Default false; incompatible with the story, a free spin or a rest.                                                                                                                                                                                                                        |
-| `watchWind: true`                                         | Wind the running spring instantly at the declared click, before the camera moves. Requires `watchUnwind: true`. This setting does not carry to later clicks.                                                                                                                                                                                                                                          |
-| `watchLapse: 1440`                                        | the time-lapse's speed-up, 1 (default) or more; a change eases while the camera moves ([The Whole Watch slide](#the-whole-watch-slide)). Not with `watchSpin`, `watchMainspring` or `watchAtRest: true`                                                                                                                                                                                               |
-| `artDim: [barrel]`                                        | the pieces drawn dimmed, as at opacity 0.35 over the paper (`WATCH_DIM`), from that click on; `false` (default): none ([Dimmed pieces](#dimmed-pieces))                                                                                                                                                                                                                                               |
-| `artHide: [hour hand]`                                    | pieces that `art` holds but that do not show, nor count in a fitted view, from that click on; `false` (default): none. Each must be in `art` ([The Whole Watch slide](#the-whole-watch-slide))                                                                                                                                                                                                        |
-| `globeLeg: east`                                          | on a story map's view: the last leg of its voyage that shows, with the ship at its end, from that click on; `false` (default): none ([`globe.md`](globe.md), "The marks")                                                                                                                                                                                                                             |
-| `globeMarks: [scale, wind]`                               | on a story map's view: its marks that show, from that click on; `false` (default): none ([`globe.md`](globe.md), "The marks")                                                                                                                                                                                                                                                                         |
-| `watchTickTock: true`                                     | the words "tick" and "tock" show each time a tooth lands on a pallet stone ([Tick and tock](#tick-and-tock)); `false` (default): they do not                                                                                                                                                                                                                                                          |
-| `watchEscapeHand: true`                                   | the `escape hand` and the `escape ghost` point at 12 when the click shows, and the ghost turns at half the hand's speed ([The hand on the escape wheel](#the-hand-on-the-escape-wheel)); `false` (default): they turn with the escape wheel                                                                                                                                                           |
-| `watchTimeScale: true`                                    | the time scale shows the speed-up, live, in the lower right corner ([The Whole Watch slide](#the-whole-watch-slide)); `false` (default): it does not                                                                                                                                                                                                                                                  |
-| `artFlash: [balance wheel]`                               | pieces that flash, on the step forward into the slide (on the slide) or into the block's click (in `artClicks`) only; it does not carry on to later clicks ([`stem/docs/illustrations.md`](../../docs/illustrations.md), "Flash")                                                                                                                                                                     |
-| `globeFlash: [crash]`                                     | on a story map's view: of `globeMarks`, the marks that flash, on the step forward into the slide or the block's click only; it does not carry on to later clicks ([`globe.md`](globe.md), "The marks")                                                                                                                                                                                                |
-| `artFlashAfterMove: true`                                 | flash after the camera and fades finish; false (default): use the ordinary flash order. This setting carries to later clicks. The Whole Watch slide uses it.                                                                                                                                                                                                                                          |
-| `artMoveWith: all`                                        | on the slide only: what is on the screen while the camera moves, on the step between this slide and the previous one: `common` (default), `all` or `none`                                                                                                                                                                                                                                             |
-| `artMoveAlso: [hour hand]`                                | on the slide only: pieces of either slide that are also on the screen while the camera moves, on the step between this slide and the previous one: they come before the camera moves into this slide, and go after it moves back. Not with `artMoveWith: all`                                                                                                                                         |
-| `artCut: [mainspring stud]`                               | of the pieces that go or come on a step into the slide (on the slide) or into the block's click (in `artClicks`), those that do so at once, with no fade, before the others fade; it does not carry on to later clicks                                                                                                                                                                                |
-| `artLater: [case band]`                                   | of the pieces that fade in on a step into the slide (on the slide) or into the block's click (in `artClicks`), those that fade in after the others; it does not carry on to later clicks                                                                                                                                                                                                              |
-| `artGoLater: [fourth wheel drive]`                        | of the pieces that go on a step into the slide (on the slide) or into the block's click (in `artClicks`), those that stay on the screen while the camera moves, and go after it; it does not carry on to later clicks                                                                                                                                                                                 |
-| `artLinger: [{pieces: [centre wheel drive], seconds: 1}]` | ordered outgoing groups; each pauses for its declared seconds, then fades out before the next group pauses; the camera waits for all groups; applies only at the declared click                                                                                                                                                                                                                       |
-| `artClicks: {1: {art: […]}}`                              | on the slide only: for a click, the values of the keys that say a state (`CLICK_KEYS`) from that click on, and its flash settings, `artLater`, `artCut`, `artGoLater`, `artLinger` and `watchWind` ([A slide and a click](#a-slide-and-a-click-say-it-the-same-way))                                                                                                                                  |
+| Key                                                       | Meaning                                                                                                                                                                                                                                                                                                                                                                                                        |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `art: [hairspring, collet, stud]`                         | the pieces shown, or `all` (but the marks: [Pieces](#pieces)); no key hides the watch. A list may hold lists (YAML aliases)                                                                                                                                                                                                                                                                                    |
+| `artView: hairspring`                                     | what the camera frames: a named view (`cover`, `hairspring`, `crown`, `centred cover`), or a list of pieces to fit; none: the [fitted view](#fitted-views) of what shows                                                                                                                                                                                                                                       |
+| `artRight: 489`                                           | px of the slide: where a [fitted view](#fitted-views) puts its pieces' right edge; none: centred in the left 60%, or at `FIT_LEFT`. Only with a fitted view                                                                                                                                                                                                                                                    |
+| `artBand: slide`                                          | the band whose height a [fitted view](#fitted-views) fills: `picture` (default), or `slide`, the slide's height with the same margins, on the screen. Only with a fitted view                                                                                                                                                                                                                                  |
+| `artTilt: 20`                                             | degrees, towards the viewer's side (default: a named view's own angles, `View.angles`, as the globe's views have; else 0)                                                                                                                                                                                                                                                                                      |
+| `artTurn: 90`                                             | degrees: the watch turns clockwise on the slide, about the view's pivot, before the tilt; at 90, 3 o'clock is nearest the viewer (default as `artTilt`). Only with a named view ([webgl.md](../../docs/webgl.md), "The house style in 3D")                                                                                                                                                                     |
+| `artMove: together`                                       | how the camera goes on the step between the click before and this one, in either direction: `ordered` (default): it moves, then tilts and turns, or the reverse ([The one rule](#the-one-rule)); `together`: all at the same time, in 2.5 s (`mixCamera`); `fly`: over the globe, between two of its views ([globe.md](globe.md), "The flight")                                                                |
+| `watchAtRest: true`                                       | the balance is at rest, and the mechanism with it; `false` (default): it swings. To rest, it waits for its next extreme                                                                                                                                                                                                                                                                                        |
+| `watchRocks: 1`                                           | a hand holds the fork, with the balance away, and has rocked it this many times on the slide: a change rocks it once ([The fork, rocked by hand](#the-fork-rocked-by-hand)); `false` (default): the balance drives it                                                                                                                                                                                          |
+| `watchSlow: unlock`                                       | slow motion of a tick: a stop (`locked`, `unlock`, `cross`, `impulse`, `drop`, `landed`), which a step plays to at 1/50 and holds, the balance with it; or `run`: each tick at 1/50 and the free swing between ticks at full speed ([The Energy slide](#the-energy-slide)); `false` (default): none. Not with `watchAtRest: true`, `watchSpin`, `watchRocks`, `watchMainspring`, `watchLapse` or `watchUnwind` |
+| `watchSpin: 135`                                          | the train spins freely, at this speed in degrees a second of the escape wheel, faster than the mechanism's 12 ([The free spin](#the-free-spin)); `false` (default): it follows the mechanism, and a spin stops at the pallet                                                                                                                                                                                   |
+| `watchMainspring: wound`                                  | the Mainspring slide's stage: `free`, `wound`, `released`, `barrel` or `run down` ([The Mainspring slide](#the-mainspring-slide)); it says when the watch runs, so not with `watchAtRest`                                                                                                                                                                                                                      |
+| `watchUnwind: true`                                       | Unwind the spring with the barrel. Start wound on entry or a jump. At zero wind, keep the mechanism moving. Default false; incompatible with the story, a free spin or a rest.                                                                                                                                                                                                                                 |
+| `watchWind: true`                                         | Wind the running spring instantly at the declared click, before the camera moves. Requires `watchUnwind: true`. This setting does not carry to later clicks.                                                                                                                                                                                                                                                   |
+| `watchLapse: 1440`                                        | the time-lapse's speed-up, 1 (default) or more; a change eases while the camera moves ([The Whole Watch slide](#the-whole-watch-slide)). Not with `watchSpin`, `watchMainspring` or `watchAtRest: true`                                                                                                                                                                                                        |
+| `artDim: [barrel]`                                        | the pieces drawn dimmed, as at opacity 0.35 over the paper (`WATCH_DIM`), from that click on; `false` (default): none ([Dimmed pieces](#dimmed-pieces))                                                                                                                                                                                                                                                        |
+| `artHide: [hour hand]`                                    | pieces that `art` holds but that do not show, nor count in a fitted view, from that click on; `false` (default): none. Each must be in `art` ([The Whole Watch slide](#the-whole-watch-slide))                                                                                                                                                                                                                 |
+| `globeLeg: east`                                          | on a story map's view: the last leg of its voyage that shows, with the ship at its end, from that click on; `false` (default): none ([`globe.md`](globe.md), "The marks")                                                                                                                                                                                                                                      |
+| `globeMarks: [scale, wind]`                               | on a story map's view: its marks that show, from that click on; `false` (default): none ([`globe.md`](globe.md), "The marks")                                                                                                                                                                                                                                                                                  |
+| `watchTickTock: true`                                     | the words "tick" and "tock" show each time a tooth lands on a pallet stone ([Tick and tock](#tick-and-tock)); `false` (default): they do not                                                                                                                                                                                                                                                                   |
+| `watchEscapeHand: true`                                   | the `escape hand` and the `escape ghost` point at 12 when the click shows, and the ghost turns at half the hand's speed ([The hand on the escape wheel](#the-hand-on-the-escape-wheel)); `false` (default): they turn with the escape wheel                                                                                                                                                                    |
+| `watchTimeScale: true`                                    | the time scale shows the speed-up, live, in the lower right corner ([The Whole Watch slide](#the-whole-watch-slide)); `false` (default): it does not                                                                                                                                                                                                                                                           |
+| `watchPushes: true`                                       | an arrow at each push between the escapement's parts, live, as they touch, with its line and turn ([The Energy slide](#the-energy-slide)); a list: only the pushes named (`tooth on stone`), their lines if it names `line`, and the turn if it names `turn`; `false` (default): none                                                                                                                          |
+| `artFlash: [balance wheel]`                               | pieces that flash, on the step forward into the slide (on the slide) or into the block's click (in `artClicks`) only; it does not carry on to later clicks ([`stem/docs/illustrations.md`](../../docs/illustrations.md), "Flash")                                                                                                                                                                              |
+| `globeFlash: [crash]`                                     | on a story map's view: of `globeMarks`, the marks that flash, on the step forward into the slide or the block's click only; it does not carry on to later clicks ([`globe.md`](globe.md), "The marks")                                                                                                                                                                                                         |
+| `artFlashAfterMove: true`                                 | flash after the camera and fades finish; false (default): use the ordinary flash order. This setting carries to later clicks. The Whole Watch slide uses it.                                                                                                                                                                                                                                                   |
+| `artMoveWith: all`                                        | on the slide only: what is on the screen while the camera moves, on the step between this slide and the previous one: `common` (default), `all` or `none`                                                                                                                                                                                                                                                      |
+| `artMoveAlso: [hour hand]`                                | on the slide only: pieces of either slide that are also on the screen while the camera moves, on the step between this slide and the previous one: they come before the camera moves into this slide, and go after it moves back. Not with `artMoveWith: all`                                                                                                                                                  |
+| `artCut: [mainspring stud]`                               | of the pieces that go or come on a step into the slide (on the slide) or into the block's click (in `artClicks`), those that do so at once, with no fade, before the others fade; it does not carry on to later clicks                                                                                                                                                                                         |
+| `artLater: [case band]`                                   | of the pieces that fade in on a step into the slide (on the slide) or into the block's click (in `artClicks`), those that fade in after the others; it does not carry on to later clicks                                                                                                                                                                                                                       |
+| `artGoLater: [fourth wheel drive]`                        | of the pieces that go on a step into the slide (on the slide) or into the block's click (in `artClicks`), those that stay on the screen while the camera moves, and go after it; it does not carry on to later clicks                                                                                                                                                                                          |
+| `artLinger: [{pieces: [centre wheel drive], seconds: 1}]` | ordered outgoing groups; each pauses for its declared seconds, then fades out before the next group pauses; the camera waits for all groups; applies only at the declared click                                                                                                                                                                                                                                |
+| `artClicks: {1: {art: […]}}`                              | on the slide only: for a click, the values of the keys that say a state (`CLICK_KEYS`) from that click on, and its flash settings, `artLater`, `artCut`, `artGoLater`, `artLinger` and `watchWind` ([A slide and a click](#a-slide-and-a-click-say-it-the-same-way))                                                                                                                                           |
 
 `watch/state.ts` checks each key, and a key of the wrong kind stops the deck at
 load with the key's name.

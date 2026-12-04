@@ -107,12 +107,12 @@ these additions.
   (`webgl/renderer.ts`). `tools/scenecheck.py` checks the scene.
 - **A scene holds inks, not colours.** An `Ink` is one of the objects in `INKS`
   (`webgl/scene.ts`): `subject`, `subjectWash`, `muted`, `mutedWash`, `ink`,
-  `waterWash` and `paper` for the scene, and `second` and `secondWash` for a
-  flash and a mark. Each is an art role of the palette, or the paper
-  ([theme.md](theme.md), "The roles"). A role may be a recipe (`color-mix()`):
-  `watch/palette.ts` resolves each one with computed CSS style, converts it to
-  sRGB, and makes its hexadecimal value. Canvas pixel reads cannot give exact
-  palette colours under fingerprinting protection.
+  `waterWash`, `jewel`, `jewelWash` and `paper` for the scene, and `second` and
+  `secondWash` for a flash and a mark. Each is an art role of the palette, or
+  the paper ([theme.md](theme.md), "The roles"). A role may be a recipe
+  (`color-mix()`): `watch/palette.ts` resolves each one with computed CSS style,
+  converts it to sRGB, and makes its hexadecimal value. Canvas pixel reads
+  cannot give exact palette colours under fingerprinting protection.
   `new Renderer(canvas, scene, palette)` takes a `Palette` (one `#rrggbb` for
   each ink, the paper among them) and turns the inks into colours once, when it
   starts. `InkName` is the one list of the inks: `Palette` is a `Record` over
