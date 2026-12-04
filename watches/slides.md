@@ -1186,11 +1186,10 @@ and the rest of the gear train. The escapement paces the mechanism so everything
 runs with precise timing, like clockwork. When the mainspring is fully unwound,
 the watch stops.
 
-[click] In our model, the mainspring has only a few coils with lots of room
-around them, so you can see the spiral clearly. But that means the barrel only
-turns once, so the watch only runs for six hours. A real watch has a much
-longer, tightly packed spring, so its barrel turns six or seven times over a day
-or two before it runs down.
+[click] A real watch's mainspring has many more coils packed tightly together.
+That makes it harder to see how it works, but it runs for much longer. Our
+barrel turns once over the course of six hours before it runs down, but a real
+watch's barrel turn six or seven times. It runs for a day or two.
 
 -->
 
