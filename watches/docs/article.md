@@ -799,14 +799,18 @@ in `addons/narration/plan.ts`), so it has the page's figures. The whole article
 is one page with every part, and the slides for every page once, at their place
 in the talk. A section (`--section`) is one slide: its heading and what follows
 it, up to the next slide's heading. It finds the slide by its title in the
-article (`articleTitle`) or on the slide, in any case, and fails with the
-article's titles if no slide has it, or more than one. `--through` takes the
-same titles, and gives that slide's part as `--part` does, from its start up to
-and including the slide's section: nothing from another part. `--list-sections`
-gives those titles, a slide on each line, with its title on the slide after it
-when the two differ. A copy of the page is not the same: it has no figures,
-because alt text is not copied, and it loses the headings' levels, the italics
-and the asides' marks. A print of the live page has blank figures (below).
+article (`articleTitle`) or on the slide, in any case. If no title is the same,
+it takes the start of a title, of at least `TITLE_PREFIX_LENGTH` characters
+(`watch/article-text.ts`): `--section "hunt for"` is the Hunt for Juan Fernández
+Island slide. A whole title wins over a longer one that starts with it. It fails
+with the article's titles if no slide matches, or with the matches if more than
+one does. `--through` takes the same titles, and gives that slide's part as
+`--part` does, from its start up to and including the slide's section: nothing
+from another part. `--list-sections` gives those titles, a slide on each line,
+with its title on the slide after it when the two differ. A copy of the page is
+not the same: it has no figures, because alt text is not copied, and it loses
+the headings' levels, the italics and the asides' marks. A print of the live
+page has blank figures (below).
 
 **One line for each paragraph** (`--unwrap`): for a reader that keeps the line
 breaks that Markdown ignores. Prettier formats the text with no line length

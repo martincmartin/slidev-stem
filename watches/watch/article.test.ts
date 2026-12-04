@@ -360,7 +360,7 @@ test("the text export finds one slide's section by its title, in any case", () =
   );
   assert.throws(
     () => markdownPage(slides, watch, { kind: "section", title: "No Such" }),
-    /no slide in the article has the title "No Such"; its titles:\n.*Hour Hand/s,
+    /no slide in the article has the title "No Such", or one that starts with it; its titles:\n.*Hour Hand/s,
   );
 });
 
@@ -386,6 +386,33 @@ test("the text export gives a part up to and including a section", () => {
     "part 2, from its start, with nothing from part 1",
   );
   assert.throws(() => through("No Such"), /no slide in the article/);
+  assert.deepEqual(
+    through("isaac"),
+    toNewton,
+    "--through takes a title's start",
+  );
+});
+
+test("the text export finds a section by a unique start of its title", () => {
+  const section = (title: string): PageBlock[] =>
+    markdownPage(slides, watch, { kind: "section", title });
+  assert.deepEqual(
+    section(" HUNT for "),
+    section("Hunt for Juan Fernández Island, 1741"),
+  );
+  assert.deepEqual(
+    section("mechanical"),
+    section("Mechanical Marvels"),
+    "the start of the title on the slide",
+  );
+  assert.throws(
+    () => section("gear"),
+    /more than one slide has a title that starts with "gear":\n {2}Gears\n {2}Gear Train$/,
+  );
+  assert.throws(
+    () => section("hou"),
+    /no slide in the article has the title "hou", and a title's start needs 4 characters; its titles:/,
+  );
 });
 
 test("a reader can step to each leg of a voyage, and no voyage plays by itself", () => {

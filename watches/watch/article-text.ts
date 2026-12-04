@@ -1,6 +1,7 @@
 // The article as Markdown, on standard output: `pnpm article:text`, all of
 // it; `pnpm article:text --part 2`, one of its pages; or
-// `pnpm article:text --section "hour hand"`, one slide's section
+// `pnpm article:text --section "hour hand"`, one slide's section (or
+// `--section "hunt for"`, a unique start of its title)
 // (`--list-sections` lists their titles); or
 // `pnpm article:text --through "balance wheel"`, its part's page up to and
 // including that section. `--unwrap`: each paragraph on one
@@ -59,7 +60,8 @@ function shownSlides(slides: readonly DeckSlide[]): DeckSlide[] {
 /** What to export: the whole article, as one page; a part's page (`number`,
  *  from 1); one slide's section; or its part's page up to and including that
  *  section (`through`). A section is found by its title in the article or on
- *  the slide (`title`, in any case). */
+ *  the slide (`title`, in any case), or by a unique start of it
+ *  (`sectionSlide`). */
 export type ArticleExtract =
   | { readonly kind: "all" }
   | { readonly kind: "part"; readonly number: number }
@@ -153,27 +155,51 @@ function sectionLine({ input, slideTitle }: ArticleSection): string {
     : title;
 }
 
+/** The fewest characters of a title's start that `--section` and
+ *  `--through` take for the whole title: fewer could match a title by
+ *  chance ("a" for "Age of Sail"). */
+export const TITLE_PREFIX_LENGTH = 4;
+
 /** The one slide in the article whose title in the article or on the slide
- *  is `title`, in any case. `inputs` are `slideInputs(slides)`. Throws, with
- *  the article's titles, if none is, or more than one. */
+ *  is `title`, in any case; else, if `title` has at least
+ *  `TITLE_PREFIX_LENGTH` characters, the one slide with a title that starts
+ *  with it. So a title wins over a longer title that it starts. `inputs` are
+ *  `slideInputs(slides)`. Throws, with the titles that match or else the
+ *  article's titles, if no slide matches, or more than one. */
 function sectionSlide(
   slides: readonly DeckSlide[],
   inputs: readonly SlideInput[],
   title: string,
 ): SlideInput {
   const key = (text: string): string => text.trim().toLowerCase();
+  const wanted = key(title);
   const sections = sectionsOf(slides, inputs);
-  const matches = sections.filter(({ input, slideTitle }) =>
-    [input.title, slideTitle].some((text) => text && key(text) === key(title)),
-  );
+  const matching = (test: (text: string) => boolean): ArticleSection[] =>
+    sections.filter(({ input, slideTitle }) =>
+      [input.title, slideTitle].some((text) => text && test(key(text))),
+    );
+  const exact = matching((text) => text === wanted);
+  const matches =
+    exact.length > 0 || wanted.length < TITLE_PREFIX_LENGTH
+      ? exact
+      : matching((text) => text.startsWith(wanted));
   const [match] = matches;
   if (match && matches.length === 1) return match.input;
   const titles = (list: readonly ArticleSection[]): string =>
     list.map((section) => `  ${sectionLine(section)}`).join("\n");
+  if (matches.length > 1) {
+    throw new Error(
+      exact.length > 1
+        ? `more than one slide has the title "${title}":\n${titles(matches)}`
+        : `more than one slide has a title that starts with "${title}":\n${titles(matches)}`,
+    );
+  }
+  const start =
+    wanted.length < TITLE_PREFIX_LENGTH
+      ? `, and a title's start needs ${String(TITLE_PREFIX_LENGTH)} characters`
+      : ", or one that starts with it";
   throw new Error(
-    matches.length === 0
-      ? `no slide in the article has the title "${title}"; its titles:\n${titles(sections)}`
-      : `more than one slide has the title "${title}":\n${titles(matches)}`,
+    `no slide in the article has the title "${title}"${start}; its titles:\n${titles(sections)}`,
   );
 }
 
@@ -378,7 +404,8 @@ The article as Markdown, on standard output, from slides.md
 
   --part N           one part's page, from 1
   --section TITLE    one slide's section, by its title in the article or
-                     on the slide, in any case
+                     on the slide, in any case, or by the title's start
+                     if only one title starts so, from ${String(TITLE_PREFIX_LENGTH)} characters
   --through TITLE    that section's part, from its start up to and
                      including the section
   --list-sections    the titles that --section and --through take
