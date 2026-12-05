@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" class="palette-ledger article-mode">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Mechanical Watch Keeps Time (Interactive 3D)</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta property="slidev:version" content="53.2.1">
+<meta name="author" content="Martin C. Martin">
+<link rel="icon" href="/slidev-stem/watches/favicon.ico">  <script type="module" crossorigin src="/slidev-stem/watches/assets/index-DGBx7ij_.js"></script>
+  <link rel="modulepreload" crossorigin href="/slidev-stem/watches/assets/rolldown-runtime-BLXQ4ufn.js">
+  <link rel="modulepreload" crossorigin href="/slidev-stem/watches/assets/modules/shiki-kqMQ7NdZ.js">
+  <link rel="modulepreload" crossorigin href="/slidev-stem/watches/assets/modules/vue-ByR4QqnJ.js">
+  <link rel="stylesheet" crossorigin href="/slidev-stem/watches/assets/modules/shiki-V4-KMA-J.css">
+  <link rel="stylesheet" crossorigin href="/slidev-stem/watches/assets/index-CnMblLH0.css">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How a Mechanical Watch Keeps Time (Interactive 3D)">
+<meta name="description" content="How a mechanical watch keeps time, piece by piece: the hairspring, the balance wheel, the escapement and the gears, in live figures you can step through.">
+<meta property="og:description" content="How a mechanical watch keeps time, piece by piece: the hairspring, the balance wheel, the escapement and the gears, in live figures you can step through.">
+<meta property="og:url" content="https://martincmartin.github.io/slidev-stem/watches/article/1/">
+<meta property="og:image" content="https://martincmartin.github.io/slidev-stem/watches/article/1/figures/springs-scurvy-and-style-0.png">
+<meta property="og:image:width" content="1380">
+<meta property="og:image:height" content="1382">
+<link rel="stylesheet" href="/slidev-stem/watches/assets/SlideWrapper-CZ5Y27cg.css">
+<link rel="stylesheet" href="/slidev-stem/watches/assets/ArticlePage-Cw--P9Xp.css">
+<link rel="stylesheet" href="/slidev-stem/watches/assets/md-DrYpBVUW.css">
+<link rel="stylesheet" href="/slidev-stem/watches/assets/WatchCallout-BE2r-FJW.css">
+<link rel="stylesheet" href="/slidev-stem/watches/assets/md-CWZqRphv.css">
+<link rel="stylesheet" href="/slidev-stem/watches/assets/md-CeVQ8QmN.css">
+<link rel="stylesheet" href="/slidev-stem/watches/assets/md-DgqXjyyV.css">
+<link rel="stylesheet" href="/slidev-stem/watches/assets/md-ByvEAADB.css">
+<link rel="stylesheet" href="/slidev-stem/watches/assets/md-BEMNiDPe.css">
+<link rel="stylesheet" href="/slidev-stem/watches/assets/md-CHBPRfis.css">
+<link rel="stylesheet" href="/slidev-stem/watches/assets/md-BXKJBnHg.css">
+</head>
+<body>
+  <div id="app"><main class="slidev-layout article-page" data-article-pages="3" data-article-title="How a Mechanical Watch Keeps Time (Interactive 3D)" data-article-description="How a mechanical watch keeps time, piece by piece: the hairspring, the balance wheel, the escapement and the gears, in live figures you can step through." style="--figure-max-width: 980px; --gutter: 16px;"><article class="article-column"><!--v-if--><!--v-if--><header class="article-header"><p class="article-series">Springs, Scurvy, and Style · PART 1</p><h1 class="font-serif">How a Mechanical Watch Keeps Time</h1><p class="article-subtitle font-serif">Piece by piece</p><p class="article-byline"><a href="https://martincmartin.com/">Martin C. Martin</a></p></header><!--v-if--><div class="article-prose"><p>Mechanical watches have kept time for 500 years. Many of their core parts were
+invented even earlier for giant clock towers before being shrunk into portable
+timepieces. This page explains how a modern watch works. I think it’s
+fascinating that today a fine-tuned, purely mechanical $100 device can keep time
+with 99.99% accuracy.</p>
+</div><!--v-if--><div class="article-prose"><p>This page was partially inspired by Bartosz Ciechanowski’s
+<a href="https://ciechanow.ski/mechanical-watch/">Mechanical Watch</a> article. Think of
+this as a simpler introduction, and head to his article when you want more
+depth.</p>
+</div><!--v-if--><div class="article-prose"><p>You can drag any of the 3D figures to turn them and see the parts from the side.
+On a phone, drag sideways.</p>
+</div><!--v-if--><figure id="springs-scurvy-and-style-0" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 690px; height: 690px;"><img src="figures/springs-scurvy-and-style-0.png" alt="The whole watch, running: its wheels, its balance wheel and its hands,
+inside the case." width="690" height="690" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><nav class="article-contents" aria-label="Contents"><p class="article-contents-title">Contents</p><ol><li class=""><a href="#hairspring">Hairspring</a></li><li class=""><a href="#balance-wheel">Balance Wheel</a></li><li class=""><a href="#escapement">Escapement</a></li><li class=""><a href="#gears">Gears</a></li><li class=""><a href="#gear-train">Gear Train</a></li><li class=""><a href="#mainspring">Mainspring</a></li><li class=""><a href="#hour-hand">Hour Hand</a></li><li class=""><a href="#a-tour-of-the-watch">A Tour of the Watch</a></li><li class=""><a href="#appendix-how-the-hairspring-keeps-swinging">Appendix: How the Hairspring Keeps Swinging</a></li></ol></nav><h2 id="hairspring" class="article-heading font-serif">Hairspring</h2><p class="article-history">c. 1675</p><!--v-if--><figure id="hairspring-0" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 957.28px; height: 453.799px;"><img src="figures/hairspring-0.png" alt="A hairspring, a ribbon of flat steel coiled into a spiral. The outer
+end is held still by a _stud_, while the inner end is attached to an axle and is
+free to wrap and unwrap around it. The spring is winding and unwinding while the
+axle is rotating." width="957" height="454" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>In 1675 Christiaan Huygens, a Dutch scientist, invented the <em>hairspring</em>. Like a
+metronome, it swings back and forth at a steady rate, setting the speed and
+accuracy of the watch. It’s a ribbon of steel, thinner than a hair, bent into a
+spiral. The outer end is fixed (with a <em>stud</em>), while the inner end is attached
+to an axle that is free to turn. Watchmakers call axles <em>arbors</em>.</p>
+</div><!--v-if--><div class="article-prose"><p>Why does it swing? It’s easier to understand for something straight, like a
+diving board. If you bend it down, it pushes back. If you let it go, it
+accelerates upward, and when it reaches straight, momentum carries it right
+past. Now the board pulls back the other way, slows to a stop, and starts moving
+down. When it hits straight, it overshoots again and heads to the bottom. So it
+swings back and forth around its rest shape.</p>
+</div><!--v-if--><figure id="hairspring-1" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 423.375px;"><img src="figures/hairspring-1.png" alt="a diving board swinging up and down with its rest shape as a ghost
+drawn in dashed outline." width="980" height="423" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --><!--v-if--></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>The hairspring works the same way, except its rest shape is a specific spiral.
+Drag the slider under the next figure to curl the diving board into the
+hairspring.</p>
+</div><!--v-if--><figure id="hairspring-2" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 552px;"><img src="figures/hairspring-2.png" alt="Starts as the diving board, then as you drag the slider to the right,
+the pool fades away and the board curls into the hairspring." width="980" height="552" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --><!--v-if--></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>If you twist the inner end, you wind the spring up, just like bending
+the diving board. Let it go and it swings back and forth around its rest shape.
+In the figure below, drag the slider to the right, then let it go.</p>
+</div><!--v-if--><figure id="hairspring-3" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 957.28px; height: 453.799px;"><img src="figures/hairspring-3.png" alt="a hairspring at rest, as you drag the slider it curls up around the
+axle, then when you let go it uncurls, swinging back and forth around its rest
+spiral." width="957" height="454" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><h2 id="balance-wheel" class="article-heading font-serif">Balance Wheel</h2><p class="article-history">c. 1364</p><!--v-if--><div class="article-prose"><p>On its own, the hairspring would swing much faster than we showed above. So
+fast, in fact, that the parts it touches would wear out quickly. Plus, it’s so
+light that friction would throw off its rhythm. So we attach a <em>balance wheel</em>,
+a mass of metal that slows the hairspring down and makes it swing more steadily.</p>
+</div><!--v-if--><figure id="balance-wheel-3" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 703.769px; height: 675.907px;"><img src="figures/balance-wheel-3.png" alt="The balance wheel on the hairspring, swinging. The balance wheel is
+highlighted." width="704" height="676" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>The hairspring provides the <em>restoring force</em>, while the balance wheel provides
+the <em>inertia</em>. Most of the wheel’s mass is at the rim, because the farther the
+mass is from the center, the more inertia it has, so the wheel turns slower and
+is less affected by friction. It’s also finely balanced around its axle, which
+means gravity hardly affects it, no matter what angle you hold your wrist.</p>
+</div><!--v-if--><div class="article-prose"><p>What amazes me is how accurate a modern mechanical watch is. You don’t
+need an expensive Swiss watch. Even a fine-tuned everyday Seiko or Citizen can
+keep time to 99.99% accuracy. A day has 86,400 seconds, so that’s about nine
+seconds a day.</p>
+</div><!--v-if--><div class="article-prose"><p>I’m not particularly handy with mechanical things. If I tried to build a table,
+it would be all wobbly and crooked because the cuts would be off. So it kind of
+blows my mind that, for $100, I can buy a purely mechanical system and tune it
+to a hundredth of a percent!</p>
+</div><!--v-if--><h2 id="escapement" class="article-heading font-serif">Escapement</h2><p class="article-history">c. 1275</p><!--v-if--><div class="article-prose"><p>Our next goal is to drive the second hand. The balance wheel swings back and
+forth, but the hands need to turn one way. The <em>escapement</em> uses the balance
+wheel’s steady beat to pace the one-way turning of the <em>escape wheel</em>.</p>
+</div><!--v-if--><div class="article-prose"><p>The escape wheel has a force trying to turn it. It comes from a mechanism that
+we’ll explain soon, but for now we’ve hidden it. On its own, the wheel would
+just spin and spin.</p>
+</div><!--v-if--><figure id="escapement-1" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 450.234px;"><img src="figures/escapement-1.png" alt="The escape wheel all by itself, spinning freely. A curved arrow shows
+the direction of the turning force." width="980" height="450" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>The <em>pallet fork</em> is what stops it. Press the button under the next
+figure to rock the pallet fork.</p>
+</div><!--v-if--><figure id="escapement-2" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 450.234px;"><img src="figures/escapement-2.png" alt="pallet fork in the center and escape wheel on the right. A stone holds
+a tooth of the wheel, and a button &quot;Rock the fork&quot; rocks the pallet fork,
+causing a single tooth to escape." width="980" height="450" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>Each of the fork’s two prongs holds a <em>pallet stone</em>. One of them catches a
+tooth, stopping the escape wheel from turning. When the pallet fork rocks, it
+moves the stone out of the way so the wheel can turn. The tooth <em>escapes</em>, and
+that’s where the escapement gets its name. At the same time, the other stone
+moves in to catch another tooth. The stones are made of synthetic ruby or
+sapphire, which is harder than any steel, so they slide with very little
+friction and barely wear down.</p>
+</div><!--v-if--><div class="article-prose"><p>We attach a tiny peg, called an <em>impulse jewel</em>, to the balance wheel.
+Like the pallet stones, it’s made of synthetic ruby or sapphire, so it really is
+a jewel.</p>
+</div><!--v-if--><figure id="escapement-6" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 450.234px;"><img src="figures/escapement-6.png" alt="The full escapement at rest. It shows the impulse jewel in a notch at
+the end of the pallet fork." width="980" height="450" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --><!--v-if--></figure><!--v-if--><div class="article-prose"><p>When the balance wheel swings, the jewel strikes one side of the notch at the
+end of the pallet fork and rocks it. On the return swing, it rocks the fork back
+the other way.</p>
+</div><!--v-if--><figure id="escapement-7" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 450.234px;"><img src="figures/escapement-7.png" alt="The full escapement in motion. &quot;tick&quot; and &quot;tock&quot; appear and float away
+whenever a stone lands on a tooth." width="980" height="450" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>When a stone catches a tooth, it makes a sound. This is the tick and tock of a
+watch.</p>
+</div><!--v-if--><div class="article-prose"><p>With each strike of the impulse jewel on the pallet fork, the balance wheel
+loses a little momentum, and it’s always losing more to friction. To replace
+that lost momentum, the escapement also gives the impulse jewel a push on every
+swing. Once the escape wheel starts moving, it pushes on the pallet fork, which
+pushes on the impulse jewel, speeding up the balance wheel. Watchmakers call
+this push an <em>impulse</em>, which is where the <em>impulse jewel</em> gets its name. More
+details are in the <a href="#appendix-how-the-hairspring-keeps-swinging">appendix</a>.</p>
+</div><!--v-if--><div class="article-prose"><p>The balance wheel paces the escape wheel, while energy flows the other way, from
+the escape wheel to the balance wheel. This is another place where the balance
+wheel’s inertia comes in handy, smoothing out each sudden impulse.</p>
+</div><!--v-if--><figure id="escapement-8" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 450.234px;"><img src="figures/escapement-8.png" alt="The full escapement in motion with a second hand on the escape wheel.
+It turns twice as fast as a second hand should, and a ghost second hand with
+dashed outline turns at the correct speed." width="980" height="450" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>The second hand should make one full 360° turn every minute. But if we put the
+second hand on the escape wheel, it turns twice as fast. To fix that, we add
+another wheel that turns at exactly half the escape wheel’s speed.</p>
+</div><!--v-if--><h2 id="gears" class="article-heading font-serif">Gears</h2><p class="article-history">Second hand: c. 1670</p><!--v-if--><div class="article-prose"><p>To get half the escape wheel’s speed, a watch meshes a small gear with a big
+one.</p>
+</div><!--v-if--><figure id="gears-4" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 510.265px;"><img src="figures/gears-4.png" alt="Two gears, turning: a small gear with eight teeth meshes with a big
+gear with sixteen. Four teeth on each gear are highlighted." width="980" height="510" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><div class="article-with-asides"><aside class="article-aside"><p class="article-aside-title">Must the teeth be the same size?</p><div><p>Strictly speaking, the width of a tooth plus the width of a gap, called the
+<em>pitch</em>, must match. A tooth on one gear must fit in a gap on the other, and
+vice versa. That means one gear can have narrower teeth if its gaps are wider.
+Watchmakers use this. The small gears are steel, which is stronger than the
+brass of the big gears. So the steel gears get narrower teeth and wider gaps,
+leaving room for wider, stronger teeth on the brass gears.</p>
+</div></aside><div class="article-prose"><p>The teeth on the two gears must have the same spacing to mesh neatly. Each tooth
+fits into a gap on the other gear, so the gears advance tooth for tooth. Four
+teeth on each gear are highlighted. Those four teeth are half of the small gear,
+but only a quarter of the big one. So while those four teeth pass, the small
+gear makes half a turn and the big one makes only a quarter. The small gear
+turns twice for each turn of the big one. Twice the circumference means exactly
+half the rotational speed.</p>
+</div></div><!--v-if--><figure id="gears-6" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 510.265px;"><img src="figures/gears-6.png" alt="The pinion, now under the escape wheel, meshes with the big gear, and
+the pallet fork is beside the escape wheel. The second hand is on the big gear's
+axle, and steps around clockwise, once a minute." width="980" height="510" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>We mount the small gear, called a <em>pinion</em>, on the escape wheel’s axle (<em>arbor</em>)
+so they turn together. The gears advance one tick at a time, with the escape
+wheel. The escapement controls the speed of both gears.</p>
+</div><!--v-if--><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><div class="article-with-asides"><aside class="article-aside"><p class="article-aside-title">Why “fourth”?</p><div><p>Watchmakers number the wheels starting from the hidden mechanism that powers
+the watch. We’re building the watch from the other end, so the wheel numbers
+will count down from here.</p>
+</div></aside><div class="article-prose"><p>The driving force, though, flows the other way. The big gear (called the <em>fourth
+wheel</em>) pushes the small gear, driving the escape wheel. The fourth wheel is
+turned by the same hidden mechanism that we’ll explain soon.</p>
+</div></div><!--v-if--><div class="article-prose"><p>At half the escape wheel’s speed, the fourth wheel turns exactly once a minute,
+just what the second hand needs. So the second hand goes on its axle. It’s the
+first part of the watch that we can read.</p>
+</div><!--v-if--><h2 id="gear-train" class="article-heading font-serif">Gear Train</h2><p class="article-history">Minute hand: c. 1656</p><!--v-if--><div class="article-prose"><p>Our second hand turns once a minute. Now we need a gear for the minute hand that
+turns once an hour, 60 times slower. We could try the same trick, meshing a
+small gear (<em>pinion</em>) on the fourth wheel with one 60 times bigger.</p>
+</div><!--v-if--><figure id="gear-train-1" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 869.291px; height: 536.95px;"><img src="figures/gear-train-1.png" alt="Our watch with a small gear that's tiny on the fourth wheel and a new
+giant gear, 60 times bigger, sticking out of the case." width="869" height="537" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>However, there’s a limit to how small you can make the small gear before its
+teeth get too fragile and hard to manufacture. At 60 times that size, the big
+gear would stick right out of the case. It would also need hundreds of teeth,
+which costs a lot to make. And it would turn the wrong way, counterclockwise,
+because when two gears mesh they turn in opposite directions.</p>
+</div><!--v-if--><div class="article-prose"><p>Instead, we can reduce the speed in two stages, with two pairs of gears.
+First, the <em>third wheel</em> runs 7½ times slower than the fourth wheel. Then the
+<em>center wheel</em> runs 8 times slower than that. Since 7½ times 8 is 60, the center
+wheel runs 60 times slower than the fourth wheel, once an hour. The center wheel
+is also called the <em>second wheel</em>.</p>
+</div><!--v-if--><figure id="gear-train-2" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 552.591px;"><img src="figures/gear-train-2.png" alt="Initially, the watch so far (balance, escapement, fourth wheel) and
+the first stage, namely the small gear on fourth wheel plus the big gear, the
+third wheel. The two gears of the first stage are highlighted. After a click,
+the two gears of the second stage fade in, the highlight moves to them." width="980" height="553" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><div class="article-with-asides"><aside class="article-aside"><p class="article-aside-title">Why is this second hand off-center?</p><div><p>In most modern watches the second hand is also in the center, but that takes
+more parts, so I chose the simpler mechanism here. Many older watches have it
+off-center, as do ones using the ETA 6497 mechanism that this model is loosely
+based on. Watchmakers call this <em>small seconds</em>.</p>
+</div></aside><div class="article-prose"><p>Because there are two pairs of gears, the direction reverses twice, so
+the center wheel turns clockwise. So we can stick the minute hand on its axle.
+This wheel goes in the center of the watch, hence the name.</p>
+</div></div><!--v-if--><figure id="gear-train-4" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 552.591px;"><img src="figures/gear-train-4.png" alt="Our watch now with a minute hand attached to the center wheel's axle,
+in the middle of the watch case." width="980" height="553" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>Now we see the hidden mechanism that turns the fourth wheel. The third
+wheel turns the fourth wheel, and the center wheel turns the third. The driving
+force still flows in the opposite direction of the pacing. What actually drives
+the center wheel is still hidden. That comes next.</p>
+</div><!--v-if--><h2 id="mainspring" class="article-heading font-serif">Mainspring</h2><p class="article-history">c. 1430</p><!--v-if--><figure id="mainspring-0" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 563.2px; height: 536.95px;"><img src="figures/mainspring-0.png" alt="The bare mainspring: a long ribbon of steel, coiled around its axle, at
+rest." width="563" height="537" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --><!--v-if--></figure><!--v-if--><div class="article-prose"><p>The “hidden mechanism” that turns all these wheels is the <em>mainspring</em>. In the
+figure above, it’s at rest. It’s a spiral spring, like the hairspring. But
+inside a watch, it unwinds slowly over a day or two instead of swinging back and
+forth.</p>
+</div><!--v-if--><div class="article-prose"><p>Its inner end is attached to an axle (<em>arbor</em>). If you hold the outer end still
+and turn the axle, you wind the spring, which pulls the coils toward the axle.
+Drag the slider under the next figure to try it.</p>
+</div><!--v-if--><figure id="mainspring-1" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 563.2px; height: 536.95px;"><img src="figures/mainspring-1.png" alt="The mainspring on an axle with a stud holding the outer end. It starts
+at its rest shape, which is also drawn with a dashed line. A winding key lets
+you wind it up." width="563" height="537" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>When wound away from its rest shape (the dashed line), the mainspring pushes
+back, like the hairspring. A one-way ratchet stops the axle from spinning
+backward, so the spring can only unwind from its outer end. Press the button
+under the next figure to remove the stud and release the outer end.</p>
+</div><!--v-if--><figure id="mainspring-2" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 563.2px; height: 536.95px;"><img src="figures/mainspring-2.png" alt="The mainspring wound up, with its outer end held by a stud. When you
+remove the stud, it whips around." width="563" height="537" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>Once you let go, the mainspring whips around and settles back into its rest
+shape. All the energy you put in by winding comes out at once.</p>
+</div><!--v-if--><div class="article-prose"><p>To harness that energy, we place the spring inside a toothed drum called the
+<em>barrel</em>, with its outer end attached to the inside wall. So as the spring
+unwinds, it has to turn the barrel. The toothed barrel, invented by Jean-Antoine
+Lépine around 1760, is the watch’s <em>first wheel</em>.</p>
+</div><!--v-if--><div class="article-prose"><p>Now we add the barrel to the watch. Press the button under the next
+figure to see six hours pass in six seconds.</p>
+</div><!--v-if--><figure id="mainspring-4" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 676.291px;"><img src="figures/mainspring-4.png" alt="The mainspring in its barrel, driving the whole movement. Then six
+hours pass in six seconds." width="980" height="676" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>As the mainspring pushes the barrel, the barrel’s teeth drive the center wheel
+and the rest of the gear train. The escapement paces the mechanism so everything
+runs with precise timing, like clockwork. When the mainspring is fully unwound,
+the watch stops.</p>
+</div><!--v-if--><div class="article-prose"><p>A real watch’s mainspring has many more coils packed tightly together.
+That makes it harder to see how it works, but it runs for much longer. Our
+barrel turns once in six hours before it runs down, but a real watch’s barrel
+turns six or seven times. It runs for a day or two.</p>
+</div><!--v-if--><h2 id="hour-hand" class="article-heading font-serif">Hour Hand</h2><p class="article-history">Hour hand: c. 1350</p><!--v-if--><div class="article-prose"><p>Now we need to make the hour hand turn once every twelve hours, twelve times
+slower than the minute hand. Going twelve times slower is quite practical with
+one pair of gears, unlike 60 times for the minute hand. But if we did that, the
+big gear’s axle (<em>arbor</em>), and therefore the hour hand, would be off-center.
+Worse, meshing gears turn in opposite directions, so the hour hand would turn
+counterclockwise!</p>
+</div><!--v-if--><figure id="hour-hand-2" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 676.291px;"><img src="figures/hour-hand-2.png" alt="Our watch so far, with a small gear on the center wheel meshing with
+a gear twelve times bigger. The hour hand is mounted on the big gear's axle, far
+from the center of the watch." width="980" height="676" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>Instead, we use the same two-step trick we used for the minute hand.
+We attach a small gear (<em>pinion</em>) to the center wheel and mesh it with the
+confusingly named <em>minute wheel</em>, which is three times bigger and off to the
+side. Three times bigger means three times slower. Then we put another small
+gear on the minute wheel to drive the <em>hour wheel</em>, which is four times bigger
+and four times slower. The hour wheel sits in the middle of the case, right on
+top of the center wheel. Three times four is twelve, so the hour wheel makes a
+full turn every twelve hours, perfect for the hour hand.</p>
+</div><!--v-if--><figure id="hour-hand-5" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 429.56px;"><img src="figures/hour-hand-5.png" alt="The two pairs of gears close up. The minute wheel, the hour wheel,
+and their small gears. The rest of the watch is dimmed." width="980" height="430" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>We can’t attach the hour wheel to the same axle as the minute hand, since that
+spins once an hour. Instead, we put a hollow tube (the <em>pipe</em>) over the minute
+hand’s axle and attach both the hour wheel and the hour hand to it. That way,
+the hour and minute hands can both spin around the center of the dial while
+turning at different speeds. There are two pairs of gears, and each pair
+reverses the direction, so the hour hand turns clockwise.</p>
+</div><!--v-if--><div class="article-prose"><p>And that’s how a mechanical watch works! The next figure has the whole thing.
+All three hands, driven by the mainspring and paced by the hairspring. Remember,
+you can drag the figure to turn it and see the parts from the side.</p>
+</div><!--v-if--><figure id="hour-hand-6" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 676.291px;"><img src="figures/hour-hand-6.png" alt="The whole watch, with hour and minute hands in the middle, second
+hand, mainspring, barrel, hairspring, balance wheel and all the gears." width="980" height="676" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><h2 id="a-tour-of-the-watch" class="article-heading font-serif">A Tour of the Watch</h2><!--v-if--><!--v-if--><div class="article-prose"><p>This tour plays on its own, retracing our steps from the hour hand back to the
+hairspring. The time scale in the corner shows how fast each segment runs
+compared to real time.</p>
+</div><!--v-if--><figure id="a-tour-of-the-watch-0" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 552px;"><img src="figures/a-tour-of-the-watch-0.png" alt="A tour of the watch's train, from the motion works to the
+balance wheel, one touch at a time." width="980" height="552" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><div class="article-figure-caption" aria-live="polite"><p>The <em>minute wheel</em> drives the <em>hour wheel</em>, which holds the hour hand.</p>
+</div><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>For centuries, building an accurate watch was a matter of life and death, both
+for the people who relied on them and for the people who built them.
+<a href="../2/">Part 2</a> tells those stories.</p>
+</div><!--v-if--><h2 id="appendix-how-the-hairspring-keeps-swinging" class="article-heading font-serif">Appendix: How the Hairspring Keeps Swinging</h2><!--v-if--><!--v-if--><div class="article-prose"><p>The way the pallet fork locks the escape wheel, the jewel knocks the fork loose,
+and then the wheel flings the fork back into the jewel is a crowning achievement
+of watchmaking. Thomas Mudge invented this kind of escapement, the <em>lever
+escapement</em>, around 1755, and nearly every mechanical watch still uses one. It’s
+also far more complex than anything else on this page, which is why I relegated
+it to an appendix.</p>
+</div><!--v-if--><div class="article-prose"><p>The <em>pallet stone</em> is angled so that, when the bottom stone catches a tooth, the
+tooth pushes along a line to the <em>left</em> of the pallet fork’s pivot. That force
+tries to turn the pallet fork counterclockwise, so we add a pair of <em>banking
+pins</em> to stop it, locking everything in place. Step through the next figure to
+see the geometry.</p>
+</div><!--v-if--><figure id="how-the-hairspring-keeps-swinging-0" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 552px;"><img src="figures/how-the-hairspring-keeps-swinging-0.png" alt="The escape wheel caught and locked by the pallet stone. An arrow
+shows the direction of the force, a dashed line traces it to the left of the
+pivot, a curved arrow shows the direction the pivot is trying to rotate, and a
+pair of banking pins limit its travel, the bottom one stopping the fork." width="980" height="552" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>When the <em>impulse jewel</em> strikes the pallet fork, it turns the fork clockwise.
+Because of the stone’s angle, that pushes the escape wheel slightly backward,
+fighting it. Press the button under the next figure to see this happen.</p>
+</div><!--v-if--><figure id="how-the-hairspring-keeps-swinging-3" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 552px;"><img src="figures/how-the-hairspring-keeps-swinging-3.png" alt="The jewel strikes the pallet fork, which starts to move." width="980" height="552" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>Once the side of the stone clears the tooth, the <em>edge</em> of the escape
+wheel’s tooth pushes on the <em>end</em> of the stone. Now the line of force shifts to
+the other side of the pivot, pushing the pallet fork <em>clockwise</em> instead. That
+accelerates the pallet fork in the direction it was traveling. The fork now
+moves faster than the impulse jewel, so the back side of the notch catches up to
+the jewel and pushes it. The tables have turned. First the jewel pushed the
+pallet fork to unlock the wheel, and now the pallet fork is pushing the jewel.
+This adds momentum back to the jewel, balance wheel, and hairspring, making up
+for what was lost to friction and to striking the pallet fork.</p>
+</div><!--v-if--><figure id="how-the-hairspring-keeps-swinging-3-2" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 552px;"><img src="figures/how-the-hairspring-keeps-swinging-3-2.png" alt="The pallet fork moves, the contact between the escape wheel and
+stone switches, the pallet fork accelerates and pushes the jewel, adding
+momentum to the balance wheel." width="980" height="552" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><!--v-if--><div class="article-prose"><p>Finally, the upper stone catches a tooth on the opposite side of the escape
+wheel, and the wheel is locked again, just like at the start. All of this
+happens in a hundredth of a second.</p>
+</div><!--v-if--><figure id="how-the-hairspring-keeps-swinging-7" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 552px;"><img src="figures/how-the-hairspring-keeps-swinging-7.png" alt="The upper stone has caught the escape wheel, locking it." width="980" height="552" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --><!--v-if--></figure><!--v-if--><div class="article-prose"><p>The next figure shows the whole sequence as a loop.</p>
+</div><!--v-if--><figure id="how-the-hairspring-keeps-swinging-8" class="article-figure"><div class="article-figure-view"><div class="article-figure-frame" style="width: 980px; height: 552px;"><img src="figures/how-the-hairspring-keeps-swinging-8.png" alt="The whole lever escapement sequence, as a loop." width="980" height="552" class="article-figure-still" loading="lazy" decoding="async"></div><!-- over the picture's corner, where the labels were: they hide
+           while the picture is turned --></div><!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts --><!-- a caption is read out when the reader steps to it, but not while
+         the figure plays by itself, as a carousel that rotates (WAI-ARIA) --><!--v-if--><!-- eslint-enable vue/no-v-html --></figure><nav class="article-next" aria-label="Next part"><a href="/slidev-stem/watches/article/2/">Next: Part 2: When Watches Meant Life or Death</a></nav><nav class="article-parts" aria-label="Parts"><ol><li><span aria-current="page">Part 1: How a Mechanical Watch Keeps Time</span></li><li><a href="/slidev-stem/watches/article/2/">Part 2: When Watches Meant Life or Death</a></li></ol></nav><footer class="article-colophon"><a href="https://github.com/martincmartin/slidev-stem/tree/main/watches">Source code</a><a href="/slidev-stem/watches/licenses.txt">Third-party licenses</a></footer></article></main></div>
+  <div id="mermaid-rendering-container"></div>
+  
+
+
+</body>
+</html>

@@ -1,0 +1,2 @@
+import{n as e}from"../rolldown-runtime-BLXQ4ufn.js";import{C as t,L as n,gt as r,v as i,y as a}from"../modules/shiki-kqMQ7NdZ.js";import{Dn as o}from"../index-DGBx7ij_.js";var s=[`innerHTML`],c=t({__name:`DrawingPreview`,props:{page:{}},setup(e){let{drawingState:t}=o();return(o,c)=>r(t)[e.page]?(n(),a(`svg`,{key:0,class:`w-full h-full absolute top-0 pointer-events-none`,innerHTML:r(t)[e.page]},null,8,s)):i(`v-if`,!0)}}),l=e({default:()=>u}),u=c;export{l as n,u as t};
+//# sourceMappingURL=DrawingPreview-CQLJEPMH.js.map
