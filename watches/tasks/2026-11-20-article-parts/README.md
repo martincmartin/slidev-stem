@@ -30,3 +30,8 @@ Part 2 is unchanged (`evidence/measure.py`, the same way as section 7).
 The section's optional `articleDocumentTitle` sets the browser tab and link
 preview title. Without it, both use the article heading. Parts 1 and 2 set
 their document titles explicitly.
+
+2026-12-05: the router now sends `/article/2` to `/article/2/`, and
+`/article` to `/article/1/`, not `/article/1`. Without the slash, the
+narration's link `../2/` went to the slide at `/2/`, in the dev server and on
+any host that does not add the slash. The pages' addresses are unchanged.

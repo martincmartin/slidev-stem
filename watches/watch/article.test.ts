@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import {
+  MARKDOWN,
   noteIsNarration,
   narrationText,
   parseNarration,
@@ -328,6 +329,55 @@ test("the authored text export has no alt text, no credit, and no word that the 
       assert.ok(!text.includes(block.text.trim()), block.text);
     }
   }
+});
+
+test("each relative link in the narration goes to a part's page, from the page that it is on", () => {
+  // a page's address, as the router and the static host give it: with a
+  // slash at its end (addons/narration/setup/routes.ts); the deck's base
+  // differs between hosts, so a link must not name it
+  const site = "https://example.invalid/base/";
+  const parts = articleWords(slides, watch).length;
+  const partPath = /^\/base\/article\/(\d+)\/$/;
+  let links = 0;
+  for (let part = 1; part <= parts; part++) {
+    const pageUrl = `${site}article/${String(part)}/`;
+    const texts = markdownPage(slides, watch, {
+      kind: "part",
+      number: part,
+    }).flatMap((block): readonly string[] => {
+      switch (block.kind) {
+        case "prose":
+          return [
+            block.text,
+            ...block.asides.flatMap((aside) => [aside.title, aside.text]),
+          ];
+        case "credit":
+          return [block.text];
+        case "quote":
+          return block.lines;
+        case "figure":
+          return block.captions.flatMap((caption) => caption ?? []);
+        default:
+          return [];
+      }
+    });
+    for (const text of texts) {
+      for (const [, href = ""] of MARKDOWN.render(text).matchAll(
+        /href="([^"]*)"/g,
+      )) {
+        if (URL.canParse(href)) continue;
+        links++;
+        const target = Number(
+          partPath.exec(new URL(href, pageUrl).pathname)?.[1] ?? 0,
+        );
+        assert.ok(
+          target >= 1 && target <= parts,
+          `part ${String(part)}: "${href}" does not go to a part's page; write ../2/ for part 2`,
+        );
+      }
+    }
+  }
+  assert.ok(links > 0, "the narration has relative links");
 });
 
 test("the unwrapped text export changes only the line breaks that Markdown ignores", async () => {

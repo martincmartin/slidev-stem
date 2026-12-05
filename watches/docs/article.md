@@ -35,10 +35,19 @@ Android),
 **Each part of the talk is a page**, at `article/<part>/`: a section slide
 starts a part, and its page holds the slides up to the next section
 (`articlePages` in `addons/narration/plan.ts`). The slides before the first
-section, the cover, are on page 1. `/article` goes to `/article/1`: the router
+section, the cover, are on page 1. `/article` goes to `/article/1/`: the router
 redirects it, and the prerender writes a static page that does. Why: one page
 for the whole talk was too long, and each page loads only what its figures need
 (the task's `PLAN.md`).
+
+**A page's address ends with a slash** (`/article/2/`), as the static host's
+does, where the page is `article/2/index.html`. The router sends `/article/2` to
+`/article/2/`, with its query and its `#anchor`
+(`addons/narration/setup/routes.ts`), so the dev server and a host that does not
+add the slash give the same address. **In the narration, link to a part as
+`../2/`**: relative to the page's address, because the deck's base differs
+between hosts. Without the slash, `../2/` would go to the slide at `/2/`. A test
+checks that each relative link goes to a part's page (`watch/article.test.ts`).
 
 - **A page's title is its part's**: the section slide's title in the article
   (its `articleTitle`, or its own), as the page's `<h1>`. The browser's tab and
@@ -708,7 +717,7 @@ unhead's key (`"usehead"`): unhead writes the title, and overwrites one set on
 `document`. An upgrade of Slidev can change them. After an upgrade, open
 `/article/1` and `/article/2` and look.
 
-**The addon's routes are `/article/<part>`, routes of the deck.** The slides
+**The addon's routes are `/article/<part>/`, routes of the deck.** The slides
 keep their own routes. A page at `/narrated/3` would not work (`docs/export.md`,
 "Use no separate route").
 

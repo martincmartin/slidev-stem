@@ -128,7 +128,7 @@ async function checkPhone(
     });
     let pages = 1;
     for (let part = 1; part <= pages; part++) {
-      await page.goto(`${ORIGIN}/article/${String(part)}`);
+      await page.goto(`${ORIGIN}/article/${String(part)}/`);
       await page.locator("header.article-header").waitFor();
       await page.waitForLoadState("networkidle");
       pages = Number(

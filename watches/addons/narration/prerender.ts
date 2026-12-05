@@ -6,7 +6,7 @@
 // https://martincmartin.github.io: with it, each page's head has its own
 // address and its first figure's still as a link's preview image, which
 // need absolute URLs; without it, they are left out. The script serves it on a free port,
-// opens each of the article's pages (/article/1, /article/2, ...) in
+// opens each of the article's pages (/article/1/, /article/2/, ...) in
 // Chromium, and takes a still of each figure, as it shows when it has
 // settled. It writes DIST/article/<part>/index.html: the deck's index.html,
 // with the page's text in it as HTML and each figure a still
@@ -126,7 +126,7 @@ async function prerenderPart(browser: Browser, part: number): Promise<number> {
   try {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.goto(`${articleUrl}${String(part)}`);
+    await page.goto(`${articleUrl}${String(part)}/`);
     await page.locator("header.article-header").waitFor();
     const parts = Number(
       await page
