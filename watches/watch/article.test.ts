@@ -32,7 +32,6 @@ import {
   articleWords,
   copyRich,
   markdownPage,
-  unwrapped,
 } from "./article-text.ts";
 import type { PageBlock } from "../addons/narration/plan.ts";
 import { historyOf } from "../addons/narration/history.ts";
@@ -484,24 +483,6 @@ test(
     assert.ok(plain.includes("it’s"), "a curly apostrophe");
   },
 );
-
-test("the unwrapped text export changes only the line breaks that Markdown ignores", async () => {
-  const text = articleText(slides, watch);
-  const long = await unwrapped(text);
-  // a quote's "> " starts each of its lines; Markdown reads a line break in
-  // a paragraph as a space
-  const words = (markdown: string): string =>
-    markdown.replace(/^> ?/gm, "").replace(/[ \n]+/g, " ");
-  assert.equal(words(long), words(text));
-  const blankLines = (markdown: string): number =>
-    markdown.split("\n").filter((line) => line === "").length;
-  assert.equal(blankLines(long), blankLines(text), "the same blocks");
-  assert.ok(
-    long.split("\n").length < text.split("\n").length,
-    "the paragraphs are on fewer lines",
-  );
-  assert.ok(long.includes("motion of a Ship,\\\n"), "a hard break stays");
-});
 
 test("the text export finds one slide's section by its title, in any case", () => {
   const page = markdownPage(slides, watch, {

@@ -798,9 +798,8 @@ pnpm article:text --part 2 > part-2.md    # one page, as the reader gets it
 pnpm article:text --section "hour hand"   # one slide's section, from its heading
 pnpm article:text --through "balance wheel"  # its part, from the start up to and including that section
 pnpm article:text --list-sections         # the titles that --section and --through take
-pnpm article:text --unwrap > article.md   # the same, with each paragraph on one line; also with --part, --section or --through
 pnpm article:text --copy                  # on the clipboard, formatted, to paste into TextEdit or a web page; also with --part, --section, --through or --authored
-pnpm article:text --authored --unwrap     # only your prose that a reader reads, for an AI-text detector; also with --part, --section or --through
+pnpm article:text --authored              # only your prose that a reader reads, for an AI-text detector; also with --part, --section or --through
 pnpm article:text --count                 # each part's words, and the time to read and to say them
 pnpm article:text --part 2 --count        # the same, for one part; or with --section or --through
 pnpm article:text --help                  # the options
@@ -833,12 +832,6 @@ with its title on the slide after it when the two differ. A copy of the page is
 not the same: it has no figures, because alt text is not copied, and it loses
 the headings' levels, the italics and the asides' marks. A print of the live
 page has blank figures (below).
-
-**One line for each paragraph** (`--unwrap`): for a reader that keeps the line
-breaks that Markdown ignores. Prettier formats the text with no line length
-(`proseWrap: "never"`), so only those line breaks go: a pull quote's hard breaks
-and the blocks stay. A test checks that nothing else changes
-(`watch/article.test.ts`).
 
 **On the clipboard** (`--copy`): for a paste into an editor that shows
 formatting, such as TextEdit, Pages, Mail or a web page's editor. The headings

@@ -4,11 +4,10 @@
 // `--section "hunt for"`, a unique start of its title)
 // (`--list-sections` lists their titles); or
 // `pnpm article:text --through "balance wheel"`, its part's page up to and
-// including that section. `--unwrap`: each paragraph on one
-// line, for a reader that keeps the line breaks that Markdown ignores.
-// `--copy`: on the clipboard, not standard output, as an editor copies
-// text: HTML, RTF and plain text with no Markdown marks, so that a paste
-// has headings as headings and `_italics_` as italics (macOS only).
+// including that section. `--copy`: on the clipboard, not standard
+// output, as an editor copies text: HTML, RTF and plain text with no
+// Markdown marks, so that a paste has headings as headings and
+// `_italics_` as italics (macOS only).
 // `--authored`: only the text that slides.md holds and a reader reads, with
 // no words that the export adds (a figure's steps and controls, "Aside:"),
 // no alt text and no credits, for an AI-text detector. `--count`: the words of each part, and the time to read them, with and
@@ -18,7 +17,6 @@
 
 import { execFileSync } from "node:child_process";
 import { parseArgs } from "node:util";
-import { format } from "prettier";
 import {
   MARKDOWN,
   narrationText,
@@ -288,13 +286,6 @@ export function articleText(
   );
 }
 
-/** `markdown` with each paragraph on one line: Prettier, with no line
- *  length, removes only the line breaks that Markdown ignores. A hard line
- *  break (a pull quote's) stays. */
-export async function unwrapped(markdown: string): Promise<string> {
-  return await format(markdown, { parser: "markdown", proseWrap: "never" });
-}
-
 /** `markdown` as an HTML document, rendered as the page renders the
  *  narration (`MARKDOWN`). */
 export function articleHtml(markdown: string): string {
@@ -483,7 +474,7 @@ function wordTable(pages: readonly CountedPage[]): string {
 }
 
 const USAGE = `usage: pnpm article:text [--part N | --section TITLE | --through TITLE]
-                         [--count | [--unwrap | --copy] [--authored]]
+                         [--count | [--copy] [--authored]]
        pnpm article:text --list-sections
        pnpm article:text --help`;
 
@@ -500,7 +491,6 @@ text (--copy), from slides.md (docs/article.md, "Export the text").
                      including the section
   --list-sections    the titles that --section and --through take
   --count            the words, and the time to read them and to say them
-  --unwrap           each paragraph on one line
   --copy             on the clipboard, not standard output, as rich text
                      (HTML and RTF) and as plain text with no Markdown
                      marks: a paste has headings, italics and links
@@ -519,7 +509,6 @@ type Request =
   | {
       readonly kind: "text";
       readonly extract: ArticleExtract;
-      readonly unwrap: boolean;
       readonly words: ArticleWords["kind"];
     }
   | {
@@ -540,7 +529,6 @@ function request(argv: readonly string[]): Request {
         section: { type: "string" },
         through: { type: "string" },
         count: { type: "boolean" },
-        unwrap: { type: "boolean" },
         copy: { type: "boolean" },
         authored: { type: "boolean" },
         "list-sections": { type: "boolean" },
@@ -574,14 +562,6 @@ function request(argv: readonly string[]): Request {
       reason: "give one of --part, --section and --through",
     };
   }
-  if (values.count === true && values.unwrap === true) {
-    // the word count has no paragraphs to unwrap
-    return { kind: "wrong", reason: "give --count or --unwrap, not both" };
-  }
-  if (values.copy === true && values.unwrap === true) {
-    // rich text has no line breaks inside a paragraph
-    return { kind: "wrong", reason: "give --copy or --unwrap, not both" };
-  }
   if (values.count === true && values.copy === true) {
     return { kind: "wrong", reason: "give --count or --copy, not both" };
   }
@@ -612,7 +592,7 @@ function request(argv: readonly string[]): Request {
   const words = values.authored === true ? "authored" : "described";
   if (values.count === true) return { kind: "count", extract };
   if (values.copy === true) return { kind: "copy", extract, words };
-  return { kind: "text", extract, unwrap: values.unwrap === true, words };
+  return { kind: "text", extract, words };
 }
 
 /** The output for `asked`, which is not wrong and not help; nothing for
@@ -630,10 +610,8 @@ async function output(
         .join("");
     case "count":
       return wordTable(articleWords(slides, watch, asked.extract));
-    case "text": {
-      const text = articleText(slides, watch, asked.extract, asked.words);
-      return asked.unwrap ? await unwrapped(text) : text;
-    }
+    case "text":
+      return articleText(slides, watch, asked.extract, asked.words);
     case "copy":
       copyRich(articleText(slides, watch, asked.extract, asked.words));
       return "";
