@@ -3,6 +3,7 @@
 // `article` settings; and every slide's narration.
 
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import {
@@ -25,9 +26,11 @@ import {
   stepSettings,
 } from "./article.ts";
 import {
+  articleHtml,
   articleSections,
   articleText,
   articleWords,
+  copyRich,
   markdownPage,
   unwrapped,
 } from "./article-text.ts";
@@ -424,6 +427,63 @@ test("each relative link in the narration goes to a part's page, and to an ancho
   }
   assert.ok(links > 0, "the narration has relative links");
 });
+
+test("the rich text export has headings and italics, not Markdown's marks", () => {
+  const text = articleText(slides, watch, { kind: "part", number: 1 });
+  const html = articleHtml(text);
+  const headings = text.match(/^### .*/gm) ?? [];
+  assert.ok(headings.length > 0, "part 1 has headings");
+  assert.equal(html.match(/<h3>/g)?.length, headings.length);
+  assert.ok(html.includes("<em>"), "italics");
+  assert.ok(!/^#/m.test(html), "no Markdown heading");
+});
+
+/** JavaScript for Automation: each type's text on the pasteboard that the
+ *  first argument names, as JSON; then the pasteboard is released. */
+const READ_PASTEBOARD = `
+ObjC.import("AppKit");
+function run(argv) {
+  const pasteboard = $.NSPasteboard.pasteboardWithName(argv[0]);
+  const types = {};
+  for (const type of ObjC.deepUnwrap(pasteboard.types)) {
+    types[type] = ObjC.unwrap(pasteboard.stringForType(type)) ?? null;
+  }
+  pasteboard.releaseGlobally;
+  return JSON.stringify(types);
+}`;
+
+test(
+  "the copy is HTML, RTF and plain text with no Markdown marks",
+  { skip: process.platform !== "darwin" && "the clipboard is macOS's" },
+  () => {
+    // a pasteboard of the test's own, not the clipboard
+    const pasteboard = `watches-article-test-${String(process.pid)}`;
+    copyRich(
+      articleText(slides, watch, { kind: "part", number: 1 }),
+      pasteboard,
+    );
+    const read: unknown = JSON.parse(
+      execFileSync(
+        "osascript",
+        ["-l", "JavaScript", "-e", READ_PASTEBOARD, pasteboard],
+        { encoding: "utf8" },
+      ),
+    );
+    assert.ok(typeof read === "object" && read !== null);
+    const typed = (type: string): string => {
+      const text: unknown = Reflect.get(read, type);
+      assert.equal(typeof text, "string", `${type} on the pasteboard`);
+      return String(text);
+    };
+    assert.ok(typed("public.html").includes("<h3>Hairspring</h3>"));
+    assert.ok(typed("public.rtf").startsWith("{\\rtf1"));
+    const plain = typed("public.utf8-plain-text");
+    assert.ok(plain.includes("Hairspring\n"), plain.slice(0, 200));
+    assert.ok(!/^#|_hairspring_/m.test(plain), "no Markdown marks");
+    // the characters are kept: textutil read the HTML as UTF-8
+    assert.ok(plain.includes("it’s"), "a curly apostrophe");
+  },
+);
 
 test("the unwrapped text export changes only the line breaks that Markdown ignores", async () => {
   const text = articleText(slides, watch);

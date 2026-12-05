@@ -6,6 +6,9 @@
 // `pnpm article:text --through "balance wheel"`, its part's page up to and
 // including that section. `--unwrap`: each paragraph on one
 // line, for a reader that keeps the line breaks that Markdown ignores.
+// `--copy`: on the clipboard, not standard output, as an editor copies
+// text: HTML, RTF and plain text with no Markdown marks, so that a paste
+// has headings as headings and `_italics_` as italics (macOS only).
 // `--authored`: only the text that slides.md holds and a reader reads, with
 // no words that the export adds (a figure's steps and controls, "Aside:"),
 // no alt text and no credits, for an AI-text detector. `--count`: the words of each part, and the time to read them, with and
@@ -13,9 +16,11 @@
 // such as a chatbot asked for feedback (docs/article.md, "Export the text").
 // It reads slides.md as the tests do: no build and no browser.
 
+import { execFileSync } from "node:child_process";
 import { parseArgs } from "node:util";
 import { format } from "prettier";
 import {
+  MARKDOWN,
   narrationText,
   parseNarration,
 } from "../addons/narration/narration.ts";
@@ -290,6 +295,82 @@ export async function unwrapped(markdown: string): Promise<string> {
   return await format(markdown, { parser: "markdown", proseWrap: "never" });
 }
 
+/** `markdown` as an HTML document, rendered as the page renders the
+ *  narration (`MARKDOWN`). */
+export function articleHtml(markdown: string): string {
+  // textutil reads an HTML file with no charset as Latin-1
+  return `<!DOCTYPE html>\n<meta charset="utf-8">\n${MARKDOWN.render(markdown)}`;
+}
+
+/** The output of the macOS tool `command`, given `input`. Throws if there
+ *  is no such tool (not macOS). */
+function macTool(
+  command: string,
+  args: readonly string[],
+  input: string,
+): string {
+  try {
+    return execFileSync(command, args, { input, encoding: "utf8" });
+  } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+      throw new Error(`--copy needs macOS's ${command}`, { cause: error });
+    }
+    throw error;
+  }
+}
+
+/** `html` converted by macOS's textutil to RTF or plain text. */
+function converted(html: string, to: "rtf" | "txt"): string {
+  return macTool(
+    "textutil",
+    ["-stdin", "-format", "html", "-convert", to, "-stdout"],
+    html,
+  );
+}
+
+/** macOS's clipboard: the pasteboard that a copy writes to. */
+export const CLIPBOARD = "Apple CFPasteboard general";
+
+/** JavaScript for Automation (`osascript -l JavaScript`): puts each type's
+ *  text from a JSON object on standard input on the pasteboard that the
+ *  first argument names, in place of what it held. */
+const PUT_ON_PASTEBOARD = `
+ObjC.import("AppKit");
+function run(argv) {
+  const input = $.NSFileHandle.fileHandleWithStandardInput.readDataToEndOfFile;
+  const types = JSON.parse(
+    $.NSString.alloc.initWithDataEncoding(input, $.NSUTF8StringEncoding).js,
+  );
+  const pasteboard = $.NSPasteboard.pasteboardWithName(argv[0]);
+  pasteboard.clearContents;
+  for (const type of Object.keys(types)) {
+    const data = $(types[type]).dataUsingEncoding($.NSUTF8StringEncoding);
+    if (!pasteboard.setDataForType(data, type)) {
+      throw new Error("the pasteboard did not take " + type);
+    }
+  }
+}`;
+
+/** Puts `markdown` on `pasteboard` as an editor's copy does: as HTML
+ *  (`articleHtml`), as RTF, and as plain text with no Markdown marks. An
+ *  editor that shows formatting, such as TextEdit or a web page's, takes
+ *  the HTML or the RTF, and a box for plain text takes the text. Not
+ *  `pbcopy`: from RTF, it stores only the RTF, and a box for plain text
+ *  pastes nothing. */
+export function copyRich(markdown: string, pasteboard = CLIPBOARD): void {
+  const html = articleHtml(markdown);
+  const types = {
+    "public.html": html,
+    "public.rtf": converted(html, "rtf"),
+    "public.utf8-plain-text": converted(html, "txt"),
+  };
+  macTool(
+    "osascript",
+    ["-l", "JavaScript", "-e", PUT_ON_PASTEBOARD, pasteboard],
+    JSON.stringify(types),
+  );
+}
+
 /** The words that a reader reads (`pageWords`) of each page that
  *  `extract` covers, in order, each with a row name and its title: every
  *  part's page for the whole article; else the one part, section, or part
@@ -402,14 +483,14 @@ function wordTable(pages: readonly CountedPage[]): string {
 }
 
 const USAGE = `usage: pnpm article:text [--part N | --section TITLE | --through TITLE]
-                         [--count | [--unwrap] [--authored]]
+                         [--count | [--unwrap | --copy] [--authored]]
        pnpm article:text --list-sections
        pnpm article:text --help`;
 
 const HELP = `${USAGE}
 
-The article as Markdown, on standard output, from slides.md
-(docs/article.md, "Export the text").
+The article as Markdown, on standard output or on the clipboard as rich
+text (--copy), from slides.md (docs/article.md, "Export the text").
 
   --part N           one part's page, from 1
   --section TITLE    one slide's section, by its title in the article or
@@ -420,6 +501,10 @@ The article as Markdown, on standard output, from slides.md
   --list-sections    the titles that --section and --through take
   --count            the words, and the time to read them and to say them
   --unwrap           each paragraph on one line
+  --copy             on the clipboard, not standard output, as rich text
+                     (HTML and RTF) and as plain text with no Markdown
+                     marks: a paste has headings, italics and links
+                     (macOS only)
   --authored         only the text that slides.md holds and a reader reads:
                      no alt text, no credits, no figure's steps or
                      controls, and no labels ("Aside:", "Caption, step
@@ -437,6 +522,11 @@ type Request =
       readonly unwrap: boolean;
       readonly words: ArticleWords["kind"];
     }
+  | {
+      readonly kind: "copy";
+      readonly extract: ArticleExtract;
+      readonly words: ArticleWords["kind"];
+    }
   | { readonly kind: "count"; readonly extract: ArticleExtract }
   | { readonly kind: "wrong"; readonly reason: string };
 
@@ -451,6 +541,7 @@ function request(argv: readonly string[]): Request {
         through: { type: "string" },
         count: { type: "boolean" },
         unwrap: { type: "boolean" },
+        copy: { type: "boolean" },
         authored: { type: "boolean" },
         "list-sections": { type: "boolean" },
         help: { type: "boolean" },
@@ -487,6 +578,13 @@ function request(argv: readonly string[]): Request {
     // the word count has no paragraphs to unwrap
     return { kind: "wrong", reason: "give --count or --unwrap, not both" };
   }
+  if (values.copy === true && values.unwrap === true) {
+    // rich text has no line breaks inside a paragraph
+    return { kind: "wrong", reason: "give --copy or --unwrap, not both" };
+  }
+  if (values.count === true && values.copy === true) {
+    return { kind: "wrong", reason: "give --count or --copy, not both" };
+  }
   if (values.count === true && values.authored === true) {
     // the word count already counts no word that the export adds
     return { kind: "wrong", reason: "give --count or --authored, not both" };
@@ -511,18 +609,15 @@ function request(argv: readonly string[]): Request {
     }
     extract = { kind: "part", number };
   }
-  return values.count === true
-    ? { kind: "count", extract }
-    : {
-        kind: "text",
-        extract,
-        unwrap: values.unwrap === true,
-        words: values.authored === true ? "authored" : "described",
-      };
+  const words = values.authored === true ? "authored" : "described";
+  if (values.count === true) return { kind: "count", extract };
+  if (values.copy === true) return { kind: "copy", extract, words };
+  return { kind: "text", extract, unwrap: values.unwrap === true, words };
 }
 
-/** The output for `asked`, which is not wrong and not help. Throws if the
- *  article has no such part or section. */
+/** The output for `asked`, which is not wrong and not help; nothing for
+ *  `--copy`, which puts the text on the clipboard. Throws if the article
+ *  has no such part or section. */
 async function output(
   asked: Exclude<Request, { kind: "help" } | { kind: "wrong" }>,
 ): Promise<string> {
@@ -539,6 +634,9 @@ async function output(
       const text = articleText(slides, watch, asked.extract, asked.words);
       return asked.unwrap ? await unwrapped(text) : text;
     }
+    case "copy":
+      copyRich(articleText(slides, watch, asked.extract, asked.words));
+      return "";
   }
 }
 
@@ -553,7 +651,8 @@ if (import.meta.main) {
     try {
       process.stdout.write(await output(asked));
     } catch (error) {
-      // a part or a section that the article does not have
+      // a part or a section that the article does not have, or not macOS
+      // for --copy
       console.error(error instanceof Error ? error.message : error);
       process.exitCode = 1;
     }

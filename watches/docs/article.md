@@ -799,6 +799,7 @@ pnpm article:text --section "hour hand"   # one slide's section, from its headin
 pnpm article:text --through "balance wheel"  # its part, from the start up to and including that section
 pnpm article:text --list-sections         # the titles that --section and --through take
 pnpm article:text --unwrap > article.md   # the same, with each paragraph on one line; also with --part, --section or --through
+pnpm article:text --copy                  # on the clipboard, formatted, to paste into TextEdit or a web page; also with --part, --section, --through or --authored
 pnpm article:text --authored --unwrap     # only your prose that a reader reads, for an AI-text detector; also with --part, --section or --through
 pnpm article:text --count                 # each part's words, and the time to read and to say them
 pnpm article:text --part 2 --count        # the same, for one part; or with --section or --through
@@ -838,6 +839,19 @@ breaks that Markdown ignores. Prettier formats the text with no line length
 (`proseWrap: "never"`), so only those line breaks go: a pull quote's hard breaks
 and the blocks stay. A test checks that nothing else changes
 (`watch/article.test.ts`).
+
+**On the clipboard** (`--copy`): for a paste into an editor that shows
+formatting, such as TextEdit, Pages, Mail or a web page's editor. The headings
+are headings, `_italics_` are italics and the links are links, with no Markdown
+marks. It renders the Markdown as the page renders the narration (`MARKDOWN` in
+`addons/narration/narration.ts`, with curly quotes), and macOS's `textutil`
+converts the HTML to RTF and to plain text. It puts all three on the clipboard,
+as an editor's copy does (`copyRich` in `watch/article-text.ts`): an editor
+takes the form that it can show, and a box for plain text takes the text. So
+`--copy` works on macOS only. It writes the clipboard itself, not through
+`pbcopy`, and this is not an oversight: from RTF, `pbcopy` stores only the RTF,
+with empty plain text, and GPTZero's box pasted nothing. A relative link, such
+as `../2/`, goes nowhere outside the page.
 
 **Only the author's text** (`--authored`): for an AI-text detector, such as
 GPTZero, which must judge only what the author wrote. It has each text that
