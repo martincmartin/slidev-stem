@@ -1634,8 +1634,8 @@ art: all
 artView: cover
 artMoveAlso: [hour hand, minute hand]
 articleTitle: "When Watches Meant Life or Death"
-articleSubtitle: "A carpenter, train wrecks, and radium poison"
-articleDocumentTitle: "A Carpenter, Train Wrecks, and Radium Poison: When Watches Meant Life or Death"
+articleSubtitle: "A carpenter, train wrecks, and radium poisoning"
+articleDocumentTitle: "A Carpenter, Train Wrecks, and Radium Poisoning: When Watches Meant Life or Death"
 articleDescription: "How watches changed the world: longitude at sea and John Harrison's thirty-year quest, a deadly train wreck, the first watch factory, and the Radium Girls."
 # the page of Part 2 starts with the watch, whole, as the cover's figure
 # does (docs/article.md, "The pages")
@@ -1651,8 +1651,8 @@ article:
 [figure: The whole watch, running: its wheels, its balance wheel and its hands,
 inside the case.]
 
-The gears and springs we explored in [part 1](../1/) aren't just clever
-engineering. They shaped modern history, starting on the open ocean.
+In [Part 1](../1/), we looked at how mechanical watches work. Now we'll turn to
+their place in history. Our story begins on the open ocean.
 
 -->
 
@@ -1742,7 +1742,7 @@ art: [globe]
 artView: south america
 ---
 
-# Age of Sail: Longitude Is a Guess
+# Age of Sail: Longitude Is Guesswork
 
 <MapLabel view="south america" :on="[-58, -12]" centred>South America</MapLabel>
 
@@ -1750,10 +1750,10 @@ artView: south america
 
 [nofigure]
 
-Sailors during the Age of Sail could easily track their _latitude_ (north-south)
-by sighting the noon sun or the North Star. _Longitude_ (east-west), however,
-was a deadly blind spot. Without a reliable way to calculate longitude on the
-open ocean, ships routinely drifted 400 miles or more off course.
+Sailors from the mid-1400s on could compute their _latitude_ (north-south) from
+the height of the sun at noon or the North Star at night in the northern
+hemisphere. But they had no reliable way to tell their _longitude_ (east-west)
+at sea. Ships could be 500 miles or more off course.
 
 -->
 
@@ -1802,42 +1802,37 @@ clicks: 5
 
 <!-- narration
 
+In May 1741, HMS _Centurion_, Commodore George Anson's flagship, had just
+rounded Cape Horn. It was low on fresh water and provisions. Scurvy was ravaging
+the crew, killing four to six sailors a day. Their survival depended on finding
+Juan Fernández Island, off the coast of Chile. They used the common tactic of
+sailing north to the island's latitude and then heading east or west along it,
+called _running down the latitude_.
+
 [figure 0-1: A ship, with a label "Scurvy killing 4–6 sailors a day", travels
 north to a horizontal dashed line, with a label "Sail to latitude. Then east or
 west?"]
 
-In May 1741, Commodore George Anson's three ships were low on fresh water and
-provisions. Scurvy was rapidly spreading, killing four to six sailors a day.
-They headed for Juan Fernández island, off the coast of Chile. They used a
-common tactic, sailing north to the correct latitude, then turning and sailing
-east or west.
-
-> [!aside] What the count means
-> The figure's daily count is illustrative.
-> [Walter's account](https://www.gutenberg.org/cache/epub/47130/pg47130-images.html),
-> Book I, chapter X, reports four to six deaths a day, and 70 to 80 in all.
+Because they misjudged their longitude, Commodore Anson decided to sail east.
+Two days later they saw land, but it wasn't the island they desperately needed.
+It was Spanish Chile, enemy territory.
 
 [figure 1-4: A ship searches east then west between Chile and Juan Fernández.
 Its route gains a dot for each day at sea. A scurvy death count rises as the
 ship sails.]
 
-When they reached its latitude, they didn't know whether the island was east or
-west of them. Commodore Anson sailed east. Two days later, when they saw land,
-it wasn't the island they desperately needed---it was Chile, enemy territory.
-
 [click:3]
 
-They turned around. Headwinds and calms stretched the return journey to nine
-days, the same distance that had taken two days eastward, with four to six
-sailors dying every day.
+They turned around and headed west. But with unfavorable winds, it took them
+nine days to get back to where they had been just two days earlier.
 
 [click:2]
 
 [nofigure]
 
-At dawn on the eleventh day, they finally saw the island. Not being able to tell
-their longitude led them on a detour costing 70 to 80 lives. They had been only
-a few hours from the island when they turned the wrong way.
+At dawn on the eleventh day, they finally saw the island. Not knowing their
+longitude sent them on a detour that cost 70 to 80 lives. They had been only a
+few hours from the island when they turned the wrong way.
 
 -->
 
@@ -1967,13 +1962,11 @@ clicks: 2
 
 <!-- narration
 
-Nearly thirty years before Anson's ordeal, a string of catastrophic maritime
-disasters pushed Britain's Parliament to pass the Longitude Act in 1714. It
-offered a fortune to anyone who could find a ship's longitude at sea:
-
-Within one degree (about 70 miles), the prize was £10,000, or roughly $2.3
-million in 2026. Within half a degree (35 miles), it doubled to £20,000, about
-$4.6 million in 2026.
+About thirty years before Anson's disastrous adventure, a string of maritime
+disasters pushed the British Parliament to pass the Longitude Act in 1714. It
+offered a fortune for a method to reliably find longitude at sea. If you could
+determine it within 1 degree, about 70 miles, you'd get £10,000, which is
+roughly $2.3 million in 2026. Within half a degree, the prize doubled.
 
 [nofigure]
 
@@ -2035,36 +2028,30 @@ Noon comes later
 
 <!-- narration
 
-[figure: A globe from above the Equator, with the Atlantic in the middle and a
-meridian every 15 degrees. The Sun is under the globe, and a line runs from the
-pole down the meridian through Greenwich. It is noon in Greenwich, and a clock
-beside the globe says so. The ship is 30 degrees to the west.]
+What does this have to do with watches? Noon comes to different places at
+different times, which is why we have time zones. The Earth turns toward the
+east. When it is noon at the Royal Observatory in Greenwich, England (the
+definition of 0° longitude), a ship that's 30 degrees to the west has not
+reached noon yet. Press the buttons on the next figure to advance time by one
+hour each.
 
-What does this have to do with watches? Noon does not come to everyone at once,
-which is why we have time zones. The Earth turns toward the east. When it is
-noon at the Royal Observatory in Greenwich, England (the definition of 0°
-longitude), a ship 30 degrees to the west has not reached noon yet.
-
-[click]
-
-[figure: The globe has turned by one meridian. The line now runs along the
-meridian 15 degrees west of Greenwich. The clock says 1 p.m.]
+[figure 0-2: A globe from above the Equator, with the Atlantic in the middle and
+a meridian every 15 degrees. The Sun is under the globe, and a line runs from
+the pole down the meridian through Greenwich. It is noon in Greenwich, and a
+clock beside the globe says so. The ship is 30 degrees to the west. The other
+two clicks advance time by one hour each.]
 
 [click]
 
-The Earth turns a full 360° in 24 hours. That's 15° per hour, one meridian line
-on this globe. Noon has moved 15 degrees west, and it has not reached the ship
-yet.
+[click] [nofigure]
 
-[click]
+360° divided by 24 hours is 15° per hour, so it takes two hours for noon to
+reach the ship. The sun is highest in the sky at local noon, which is how
+sailors measure it. So if our ship could carry a watch that keeps Greenwich's
+time, at local noon it would read 2 p.m. In general, the number of hours behind
+Greenwich, times 15, gives you your longitude.
 
-[figure: The line runs through the ship, and Greenwich is 30 degrees to the east
-of it. The clock says 2 p.m.]
-
-A navigator can measure noon at sea: it is when the Sun stands highest. After a
-second hour, noon reaches the ship. If the ship carried a watch that keeps
-Greenwich's time, at the ship's noon, it reads 2 p.m. Each hour behind Greenwich
-is 15 degrees west, so the ship is 30 degrees west.
+[click] [nofigure]
 
 -->
 
@@ -2086,10 +2073,12 @@ of time._
 
 ---
 # One column, read down as a sum, and nothing dims
-# (docs/slide-patterns.md, "A slide of words")
+# (docs/slide-patterns.md, "A slide of words"). In the article, no heading: its
+# prose goes on under Longitude From Time's
 layout: full
 class: seconds-a-day
 clicks: 1
+articleTitle: false
 ---
 
 # How Accurate Did the Watch Need to Be?
@@ -2131,18 +2120,16 @@ clicks: 1
 
 <!-- narration
 
-How good must that watch be? Sixty minutes divided by 15 degrees is 4 minutes a
-degree. To find it within half a degree, the Act's top prize, the clock must be
-right within 2 minutes.
+To win the Longitude Act's top prize, you need to compute the longitude to
+within half a degree. That's two minutes' accuracy over the entire voyage, so
+for a six-week (42 day) voyage, the watch can only gain or lose _3 seconds_ a
+day.
 
 [nofigure]
 
 [click]
 
 [nofigure]
-
-Over a voyage of 6 weeks (42 days), the watch can gain or lose only about 3
-_seconds_ a day.
 
 -->
 
@@ -2445,7 +2432,7 @@ function dimAt(clock) {
 [nofigure]
 
 In 1730, at about 37 years old, he took on Newton's obstacles: he began work on
-a clock for the Longitude prize. His first took 5 years and, like his wooden
+a clock for the Longitude Prize. His first took 5 years and, like his wooden
 clocks, needed no oil. To see it move, watch this
 [30-second clip](https://www.youtube.com/watch?v=_mRTMZ3pTtM).
 
@@ -2908,7 +2895,7 @@ hour marks.]
 [click]
 
 World War I pioneered synchronized assaults, coining the phrase "synchronize
-watches." Soldiers need time at a glance, pushing watches out of pockets and
+watches." Soldiers needed time at a glance, pushing watches out of pockets and
 onto wrists. But in a dark trench at night, striking a match invited a sniper's
 bullet.
 
@@ -3501,7 +3488,7 @@ see the geometry.
 
 [figure 0-2: The escape wheel caught and locked by the pallet stone. An arrow
 shows the direction of the force, a dashed line traces it to the left of the
-pivot, a curved arrow show the direction the pivot is trying to rotate, and a
+pivot, a curved arrow shows the direction the pivot is trying to rotate, and a
 pair of banking pins limit its travel, the bottom one stopping the fork.]
 
 [click:3]

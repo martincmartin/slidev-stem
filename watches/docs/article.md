@@ -296,6 +296,15 @@ that is not text is an error (`frontmatterText` in
 `addons/narration/frontmatter.ts`), and the spell check reads it (`SHOWN_KEYS`
 in `../../tools/spellcheck.ts`).
 
+**`articleTitle: false` gives a slide no heading in the article**: no line in
+the table of contents, and its text goes on under the heading before it. Use it
+for a slide whose content belongs in the section before it, where a heading
+would split one thought (the How Accurate Did the Watch Need to Be? slide, under
+Longitude From Time). A cover or a section must have its title: `false` on one
+is an error (`articleTitleOf` in `addons/narration/plan.ts`). The text export's
+`--section` still finds the slide by its title on the slide, and gives its text
+with no heading; `--list-sections` marks it "(no heading in the article)".
+
 ## Which clicks get a figure
 
 **By default, the end of each build-up.** A slide's clicks make runs. A run ends

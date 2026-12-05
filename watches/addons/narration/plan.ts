@@ -29,7 +29,8 @@ import type {
 } from "./narration.ts";
 
 /** The frontmatter key for a slide's title in the article, in place of its
- *  title on the screen (../../docs/article.md, "A title for the article"). */
+ *  title on the screen, or `false` for none (../../docs/article.md, "A title
+ *  for the article"). */
 const ARTICLE_TITLE_KEY = "articleTitle";
 /** An optional title for the browser's tab and the static page's preview. */
 const DOCUMENT_TITLE_KEY = "articleDocumentTitle";
@@ -98,7 +99,8 @@ export type RenderedBlock =
 export interface PagedSlide {
   /** The slide's number (1-based). */
   readonly no: number;
-  /** The slide's title in the article: its `articleTitle`, or its own. */
+  /** The slide's title in the article: its `articleTitle`, or its own;
+   *  `null` for none, so it has no heading (`articleTitle: false`). */
   readonly title: string | null;
   readonly layout: string | null;
   /** A section's browser tab title (`articleDocumentTitle`), or `null`. */
@@ -143,7 +145,7 @@ function pagedSlide(slide: {
   const layout = frontmatter["layout"];
   return {
     no: slide.no,
-    title: frontmatterText(frontmatter, ARTICLE_TITLE_KEY) ?? slide.title,
+    title: articleTitleOf(slide, layout),
     documentTitle: frontmatterText(frontmatter, DOCUMENT_TITLE_KEY),
     layout: typeof layout === "string" ? layout : null,
     hidden: frontmatter[HIDDEN_KEY] === true,
@@ -151,6 +153,29 @@ function pagedSlide(slide: {
     description: frontmatterText(frontmatter, DESCRIPTION_KEY),
     appendix: appendixOf(frontmatter),
   };
+}
+
+/** A slide's title in the article: its `articleTitle`, or its own; `null`
+ *  for `articleTitle: false`, so its text goes on under the heading before
+ *  it. Throws for `false` on a cover or a section: its title is a page's or
+ *  a part's. */
+function articleTitleOf(
+  slide: {
+    readonly no: number;
+    readonly title: string | null;
+    readonly frontmatter: Record<string, unknown>;
+  },
+  layout: unknown,
+): string | null {
+  if (slide.frontmatter[ARTICLE_TITLE_KEY] !== false) {
+    return frontmatterText(slide.frontmatter, ARTICLE_TITLE_KEY) ?? slide.title;
+  }
+  if (layout === "cover" || layout === "section") {
+    throw new Error(
+      `slide ${String(slide.no)}: ${ARTICLE_TITLE_KEY}: false on a ${layout}, whose title is a page's or a part's`,
+    );
+  }
+  return null;
 }
 
 /** A slide's `articleAppendix`: a part's number, from 1; `null` if it has

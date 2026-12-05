@@ -133,6 +133,25 @@ test("a slide's articleTitle is its title in the article", () => {
     () => titleOf({ articleTitle: 2026 }),
     /articleTitle: 2026 is not a line of text/,
   );
+  assert.equal(titleOf({ articleTitle: false }), null);
+  assert.throws(
+    () => titleOf({ articleTitle: false, layout: "section" }),
+    /articleTitle: false on a section/,
+  );
+});
+
+test("a slide with no title in the article goes on under the heading before it", () => {
+  const page = pagePlan([
+    slide({ no: 3, title: "Longitude", parts: [prose(0, "Noon.")] }),
+    slide({ no: 4, title: null, parts: [prose(0, "How good?")] }),
+    slide({ no: 5, title: "Harrison" }),
+  ]);
+  assert.deepEqual(outline(page), [
+    "heading Longitude",
+    "Noon.",
+    "How good?",
+    "heading Harrison",
+  ]);
 });
 
 test("a document title leaves the article's heading and subtitle separate", () => {

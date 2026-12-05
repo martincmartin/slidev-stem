@@ -168,8 +168,12 @@ export function articleSections(
 }
 
 /** A section's titles, as a line: its title in the article, and its title
- *  on the slide if that differs. */
+ *  on the slide if that differs; or, for a slide with no title in the
+ *  article, its title on the slide and that it has no heading. */
 function sectionLine({ input, slideTitle }: ArticleSection): string {
+  if (input.title === null && slideTitle) {
+    return `${slideTitle} (no heading in the article)`;
+  }
   const title = input.title ?? `(slide ${String(input.no)})`;
   return slideTitle && slideTitle !== input.title
     ? `${title} (on the slide: ${slideTitle})`
