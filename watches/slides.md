@@ -1441,6 +1441,7 @@ That's how a mechanical watch works!
 # slide (watch/whole-watch.ts; docs/watch.md, "The Whole Watch slide")
 title: The Whole Watch
 class: whole-watch after-watch
+articleTitle: "A Tour of the Watch"
 art: [all, cannon pinion, minute wheel, minute pinion, minute arbor, hour wheel]
 artView: whole watch motion works
 artFlash: [hour wheel, minute wheel, minute pinion]
@@ -1570,7 +1571,7 @@ Slidev reads a range that starts at click 0 as one that starts at click 1. -->
 
 <!-- narration
 
-This tour plays on its own, retracing our steps from the hour hand to the
+This tour plays on its own, retracing our steps from the hour hand back to the
 hairspring. The time scale in the corner shows how fast each segment runs
 compared to real time.
 
@@ -1589,21 +1590,19 @@ The _minute wheel_ drives the _hour wheel_, which holds the hour hand.
 
 [click] The fourth wheel drives the _escape wheel_.
 
-[click] The _pallet fork_ lets the escape wheel turn tooth by tooth, making the
-ticking sound.
+[click] The _pallet fork_ lets the escape wheel turn one tooth at a time, making
+the ticking sound.
 
-[click] The pallet fork rocks when the balance wheel's _impulse jewel_ strikes
-it.
+[click] The pallet fork rocks when the _impulse jewel_ strikes it.
 
 [click] The _balance wheel_ and _hairspring_ swing back and forth, setting the
-pace for the whole watch.
+precise timing of the whole watch.
 
 [endcaptions]
 
-That's the inner workings of a watch, simplified to make it easier to
-understand. Throughout history, building accurate watches has repeatedly been a
-matter of life and death, both for the people who relied on them and for the
-people who built them. [Part 2](../2/) picks up with those stories.
+For centuries, building an accurate watch was a matter of life and death, both
+for the people who relied on them and for the people who built them.
+[Part 2](../2/) tells those stories.
 
 -->
 
@@ -1658,8 +1657,8 @@ article:
 [figure: The whole watch, running: its wheels, its balance wheel and its hands,
 inside the case.]
 
-The gears and springs we just explored aren't just clever engineering. They
-shaped modern history, starting on the open ocean.
+The gears and springs we explored in [part 1](../1/) aren't just clever
+engineering. They shaped modern history, starting on the open ocean.
 
 -->
 
