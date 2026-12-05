@@ -1,0 +1,1 @@
+{"version":3,"file":"md-C8xhdof7.js","names":["openBlock","guardReactiveProps","withCtx","createBlock","createBaseVNode","unref","createCommentVNode","normalizeProps","section_default","useSlideContext","frontmatterToProps","_sfc_main","__props","$slidev","$nav","$clicksContext","$clicks","$page","$renderContext","$frontmatter","_ctx","_cache"],"sources":[],"mappings":""}
