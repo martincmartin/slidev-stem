@@ -1,9 +1,9 @@
 // The article as Markdown: for a reader that takes text, such as a chatbot
 // asked for feedback. The headings, the history lines, the prose, the asides
 // (each after its paragraph) and the pull quotes, in order, and each figure in
-// its place, as its alt
-// text and what a reader can do with it. Also the count of the words that a
-// reader reads (`pageWords`). No Slidev and no DOM here: the talk's script gives
+// its place, as its alt text and what a reader can do with it; or only the
+// author's text that a reader reads (`authored`), for an AI-text detector. Also the
+// count of the words that a reader reads (`pageWords`). No Slidev and no DOM here: the talk's script gives
 // the page, with its text in Markdown, and the words for a figure's controls
 // (../../docs/article.md, "Export the text").
 
@@ -17,10 +17,51 @@ function quote(text: string): string {
     .join("\n");
 }
 
+/** The words of the Markdown. `described`: the page's text, with each
+ *  figure's alt text and the photos' credits, and words that say what each
+ *  block is: a figure's steps and its controls (`controlsOf`: what a reader
+ *  can do with a figure, apart from its steps, as phrases), and the labels
+ *  "Aside:", "Credit:" and "Caption, step 2:". `authored`: only the words
+ *  that `pageWords` counts: the text that the talk's source holds and that
+ *  a reader reads, with no words that the export adds. Not the alt text,
+ *  which only a screen reader reads, and which describes a picture in a
+ *  style unlike the prose; not the credits, which are not prose. */
+export type ArticleWords =
+  | {
+      readonly kind: "described";
+      readonly controlsOf: (figure: FigureBlock) => readonly string[];
+    }
+  | { readonly kind: "authored" };
+
+/** `label` and `text`, as `**label** text`; `text` alone if `words` are
+ *  `authored`. */
+function labelled(words: ArticleWords, label: string, text: string): string {
+  return words.kind === "authored" ? text : `**${label}** ${text}`;
+}
+
 /** A figure, in square brackets: its alt text, then what a reader can do
- *  with it. A playing figure's captions follow, one for each step that
- *  changes it. */
-function figureText(figure: FigureBlock, controls: readonly string[]): string {
+ *  with it; nothing if `words` are `authored`. A playing figure's captions
+ *  follow, one for each step that changes it. */
+function figureText(figure: FigureBlock, words: ArticleWords): string[] {
+  const chunks =
+    words.kind === "authored"
+      ? []
+      : [described(figure, words.controlsOf(figure))];
+  let previous: string | null = null;
+  for (const [step, caption] of figure.captions.entries()) {
+    if (caption === null || caption === previous) continue;
+    previous = caption;
+    chunks.push(
+      quote(
+        labelled(words, `Caption, step ${String(step + 1)}:`, caption.trim()),
+      ),
+    );
+  }
+  return chunks;
+}
+
+/** A figure in square brackets: its alt text, its steps and `controls`. */
+function described(figure: FigureBlock, controls: readonly string[]): string {
   const sentences = [figure.alt ?? "(no alt text)"];
   if (figure.play) {
     sentences.push(
@@ -32,24 +73,14 @@ function figureText(figure: FigureBlock, controls: readonly string[]): string {
     );
   }
   if (controls.length > 0) sentences.push(`Controls: ${controls.join("; ")}.`);
-  const chunks = [`[Figure: ${sentences.join(" ")}]`];
-  let previous: string | null = null;
-  for (const [step, caption] of figure.captions.entries()) {
-    if (caption === null || caption === previous) continue;
-    previous = caption;
-    chunks.push(
-      quote(`**Caption, step ${String(step + 1)}:** ${caption.trim()}`),
-    );
-  }
-  return chunks.join("\n\n");
+  return `[Figure: ${sentences.join(" ")}]`;
 }
 
-/** The page as Markdown. The page's text must be Markdown: the plan passes
- *  it through. `controlsOf` gives what a reader can do with a figure, apart
- *  from its steps, as phrases. */
+/** The page as Markdown, in `words`. The page's text must be Markdown: the
+ *  plan passes it through. */
 export function articleMarkdown(
   page: readonly PageBlock[],
-  controlsOf: (figure: FigureBlock) => readonly string[],
+  words: ArticleWords,
 ): string {
   const chunks: string[] = [];
   for (const block of page) {
@@ -75,20 +106,22 @@ export function articleMarkdown(
       case "prose":
         chunks.push(block.text.trim());
         for (const aside of block.asides) {
-          chunks.push(
-            quote(`**Aside: ${aside.title}**\n\n${aside.text.trim()}`),
-          );
+          const title =
+            words.kind === "authored" ? aside.title : `Aside: ${aside.title}`;
+          chunks.push(quote(`**${title}**\n\n${aside.text.trim()}`));
         }
         break;
       case "credit":
-        chunks.push(`**Credit:** ${block.text.trim()}`);
+        if (words.kind === "described") {
+          chunks.push(`**Credit:** ${block.text.trim()}`);
+        }
         break;
       case "quote":
         // a backslash at a line's end is Markdown's line break
         chunks.push(quote(block.lines.join("\\\n")));
         break;
       case "figure":
-        chunks.push(figureText(block, controlsOf(block)));
+        chunks.push(...figureText(block, words));
         break;
     }
   }

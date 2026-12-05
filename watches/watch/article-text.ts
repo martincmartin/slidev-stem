@@ -6,7 +6,9 @@
 // `pnpm article:text --through "balance wheel"`, its part's page up to and
 // including that section. `--unwrap`: each paragraph on one
 // line, for a reader that keeps the line breaks that Markdown ignores.
-// `--count`: the words of each part, and the time to read them, with and
+// `--authored`: only the text that slides.md holds and a reader reads, with
+// no words that the export adds (a figure's steps and controls, "Aside:"),
+// no alt text and no credits, for an AI-text detector. `--count`: the words of each part, and the time to read them, with and
 // without the asides. `--help`: the options. For a reader that takes text,
 // such as a chatbot asked for feedback (docs/article.md, "Export the text").
 // It reads slides.md as the tests do: no build and no browser.
@@ -36,7 +38,7 @@ import {
   READING_WORDS_PER_MINUTE,
   SPEAKING_WORDS_PER_MINUTE,
 } from "../addons/narration/text.ts";
-import type { PageWords } from "../addons/narration/text.ts";
+import type { ArticleWords, PageWords } from "../addons/narration/text.ts";
 import {
   ACTION_WORDS,
   BUTTON_WORDS,
@@ -236,13 +238,14 @@ function slideInputs(slides: readonly DeckSlide[], watch: Watch): SlideInput[] {
   });
 }
 
-/** The article as Markdown: the page for `extract` (`markdownPage`). A
- *  figure's controls are its slider and its buttons, at any of its steps, in
- *  their own words. */
+/** The article as Markdown: the page for `extract` (`markdownPage`), in
+ *  `words` (`ArticleWords`). A figure's controls are its slider and its
+ *  buttons, at any of its steps, in their own words. */
 export function articleText(
   slides: readonly DeckSlide[],
   watch: Watch,
   extract: ArticleExtract = WHOLE_ARTICLE,
+  words: ArticleWords["kind"] = "described",
 ): string {
   const shown = shownSlides(slides);
   const controlsOf = (figure: FigureBlock): string[] => {
@@ -271,7 +274,12 @@ export function articleText(
     }
     return [...phrases];
   };
-  return articleMarkdown(markdownPage(slides, watch, extract), controlsOf);
+  return articleMarkdown(
+    markdownPage(slides, watch, extract),
+    words === "authored"
+      ? { kind: "authored" }
+      : { kind: "described", controlsOf },
+  );
 }
 
 /** `markdown` with each paragraph on one line: Prettier, with no line
@@ -393,7 +401,7 @@ function wordTable(pages: readonly CountedPage[]): string {
 }
 
 const USAGE = `usage: pnpm article:text [--part N | --section TITLE | --through TITLE]
-                         [--count | --unwrap]
+                         [--count | [--unwrap] [--authored]]
        pnpm article:text --list-sections
        pnpm article:text --help`;
 
@@ -411,6 +419,10 @@ The article as Markdown, on standard output, from slides.md
   --list-sections    the titles that --section and --through take
   --count            the words, and the time to read them and to say them
   --unwrap           each paragraph on one line
+  --authored         only the text that slides.md holds and a reader reads:
+                     no alt text, no credits, no figure's steps or
+                     controls, and no labels ("Aside:", "Caption, step
+                     2:"); for an AI-text detector
   --help             this help
 `;
 
@@ -422,6 +434,7 @@ type Request =
       readonly kind: "text";
       readonly extract: ArticleExtract;
       readonly unwrap: boolean;
+      readonly words: ArticleWords["kind"];
     }
   | { readonly kind: "count"; readonly extract: ArticleExtract }
   | { readonly kind: "wrong"; readonly reason: string };
@@ -437,6 +450,7 @@ function request(argv: readonly string[]): Request {
         through: { type: "string" },
         count: { type: "boolean" },
         unwrap: { type: "boolean" },
+        authored: { type: "boolean" },
         "list-sections": { type: "boolean" },
         help: { type: "boolean" },
       },
@@ -472,6 +486,10 @@ function request(argv: readonly string[]): Request {
     // the word count has no paragraphs to unwrap
     return { kind: "wrong", reason: "give --count or --unwrap, not both" };
   }
+  if (values.count === true && values.authored === true) {
+    // the word count already counts no word that the export adds
+    return { kind: "wrong", reason: "give --count or --authored, not both" };
+  }
   let extract: ArticleExtract = WHOLE_ARTICLE;
   if (values.section !== undefined) {
     if (values.section.trim() === "") {
@@ -494,7 +512,12 @@ function request(argv: readonly string[]): Request {
   }
   return values.count === true
     ? { kind: "count", extract }
-    : { kind: "text", extract, unwrap: values.unwrap === true };
+    : {
+        kind: "text",
+        extract,
+        unwrap: values.unwrap === true,
+        words: values.authored === true ? "authored" : "described",
+      };
 }
 
 /** The output for `asked`, which is not wrong and not help. Throws if the
@@ -512,7 +535,7 @@ async function output(
     case "count":
       return wordTable(articleWords(slides, watch, asked.extract));
     case "text": {
-      const text = articleText(slides, watch, asked.extract);
+      const text = articleText(slides, watch, asked.extract, asked.words);
       return asked.unwrap ? await unwrapped(text) : text;
     }
   }

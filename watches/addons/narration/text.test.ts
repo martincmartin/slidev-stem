@@ -2,6 +2,14 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { FigureBlock, PageBlock } from "./plan.ts";
 import { articleMarkdown, pageWords, wordCount } from "./text.ts";
+import type { ArticleWords } from "./text.ts";
+
+/** The words that say what each block is, with `controls` for each figure. */
+function described(controls: readonly string[] = []): ArticleWords {
+  return { kind: "described", controlsOf: () => controls };
+}
+
+const AUTHORED: ArticleWords = { kind: "authored" };
 
 function figure(overrides: Partial<FigureBlock> = {}): FigureBlock {
   return {
@@ -38,7 +46,7 @@ test("headings, history lines, prose and asides, each after its paragraph", () =
     { kind: "prose", text: "Then the hand.", asides: [] },
   ];
   assert.equal(
-    articleMarkdown(page, () => []),
+    articleMarkdown(page, described()),
     [
       "_Watches · PART 1_",
       "# Marvels",
@@ -64,7 +72,7 @@ test("a pull quote keeps its lines, with Markdown's line breaks", () => {
           lines: ["By a Ship,", "no Watch."],
         },
       ],
-      () => [],
+      described(),
     ),
     "> By a Ship,\\\n> no Watch.\n",
   );
@@ -72,18 +80,18 @@ test("a pull quote keeps its lines, with Markdown's line breaks", () => {
 
 test("a figure is its alt text, its steps and its controls", () => {
   assert.equal(
-    articleMarkdown([figure()], () => ["a slider"]),
+    articleMarkdown([figure()], described(["a slider"])),
     "[Figure: Two gears, turning. Controls: a slider.]\n",
   );
   assert.equal(
     articleMarkdown(
       [figure({ steps: [2, 3], captions: [null, null] })],
-      () => [],
+      described(),
     ),
     "[Figure: Two gears, turning. The reader steps through it, in 2 steps.]\n",
   );
   assert.equal(
-    articleMarkdown([figure({ alt: null })], () => []),
+    articleMarkdown([figure({ alt: null })], described()),
     "[Figure: (no alt text)]\n",
   );
 });
@@ -95,11 +103,39 @@ test("a playing figure's captions follow it, once each", () => {
     captions: ["The barrel.", "The barrel.", "The wheel."],
   });
   assert.equal(
-    articleMarkdown([playing], () => []),
+    articleMarkdown([playing], described()),
     [
       "[Figure: Two gears, turning. It plays by itself, in 3 steps, with a caption at each.]",
       "> **Caption, step 1:** The barrel.",
       "> **Caption, step 3:** The wheel.",
+    ].join("\n\n") + "\n",
+  );
+});
+
+test("the authored text has no words that the export adds", () => {
+  const page: PageBlock[] = [
+    { kind: "heading", id: "b", text: "Gears", history: "c. 1670" },
+    {
+      kind: "prose",
+      text: "A _pinion_ drives it.",
+      asides: [{ title: "Why?", text: "Because." }],
+    },
+    figure({
+      steps: [0, 1, 2],
+      play: true,
+      captions: ["The barrel.", "The barrel.", null],
+    }),
+    figure({ alt: null, steps: [3, 4], captions: [null, null] }),
+    { kind: "credit", text: "Photo: A. Maker, CC BY 4.0" },
+  ];
+  assert.equal(
+    articleMarkdown(page, AUTHORED),
+    [
+      "### Gears",
+      "_c. 1670_",
+      "A _pinion_ drives it.",
+      "> **Why?**\n>\n> Because.",
+      "> The barrel.",
     ].join("\n\n") + "\n",
   );
 });

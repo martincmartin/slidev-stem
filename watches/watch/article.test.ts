@@ -306,6 +306,30 @@ test("the text export names each figure's controls in their own words", () => {
   }
 });
 
+test("the authored text export has no alt text, no credit, and no word that the export adds", () => {
+  const text = articleText(slides, watch, { kind: "all" }, "authored");
+  for (const added of [
+    "[Figure:",
+    "Controls:",
+    "The reader steps through it",
+    "It plays by itself",
+    "Aside:",
+    "Credit:",
+    "Caption, step",
+    "(no alt text)",
+  ]) {
+    assert.ok(!text.includes(added), added);
+  }
+  for (const block of markdownPage(slides, watch)) {
+    if (block.kind === "figure" && block.alt) {
+      assert.ok(!text.includes(block.alt.trim()), block.alt);
+    }
+    if (block.kind === "credit") {
+      assert.ok(!text.includes(block.text.trim()), block.text);
+    }
+  }
+});
+
 test("the unwrapped text export changes only the line breaks that Markdown ignores", async () => {
   const text = articleText(slides, watch);
   const long = await unwrapped(text);

@@ -779,6 +779,7 @@ pnpm article:text --section "hour hand"   # one slide's section, from its headin
 pnpm article:text --through "balance wheel"  # its part, from the start up to and including that section
 pnpm article:text --list-sections         # the titles that --section and --through take
 pnpm article:text --unwrap > article.md   # the same, with each paragraph on one line; also with --part, --section or --through
+pnpm article:text --authored --unwrap     # only your prose that a reader reads, for an AI-text detector; also with --part, --section or --through
 pnpm article:text --count                 # each part's words, and the time to read and to say them
 pnpm article:text --part 2 --count        # the same, for one part; or with --section or --through
 pnpm article:text --help                  # the options
@@ -817,6 +818,17 @@ breaks that Markdown ignores. Prettier formats the text with no line length
 (`proseWrap: "never"`), so only those line breaks go: a pull quote's hard breaks
 and the blocks stay. A test checks that nothing else changes
 (`watch/article.test.ts`).
+
+**Only the author's text** (`--authored`): for an AI-text detector, such as
+GPTZero, which must judge only what the author wrote. It has each text that
+`slides.md` holds, and no word that the export adds: not a figure's square
+brackets, its steps or its controls, and not the labels "Aside:", "Credit:" and
+"Caption, step 2:". It has no alt text either: only a screen reader reads it,
+and its terse, list-like description of a picture is unlike the prose that the
+detector must judge. A figure is only its captions, if it plays. It has no photo
+credits: they are not prose. So it has the words that `--count` counts. The pull
+quotes stay: a reader reads them, though their words are not the author's
+(`ArticleWords` in `addons/narration/text.ts`).
 
 **The word count** (`--count`) gives each part's words, or with `--part` or
 `--section` or `--through` that one's, and the time to read them, without and
