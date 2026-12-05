@@ -1379,40 +1379,46 @@ recap, as on the Gear Train slide. -->
 
 <!-- narration
 
-The hour hand must turn once every 12 hours, so it needs to run 12 times slower
-than the minute hand. Unlike the minute hand's 60-times slowdown, 12 times is
-small enough for a single pair of gears.
+Now we need to make the hour hand turn once every twelve hours, twelve times
+slower than the minute hand. Going twelve times slower is quite practical with
+one pair of gears, unlike 60 times for the minute hand. But if we did that, the
+big gear's axle (_arbor_), and therefore the hour hand, would be off-center.
+Worse, meshing gears turn in opposite directions, so the hour hand would turn
+counterclockwise!
 
-[nofigure]
+[nofigure] [click]
 
-[click] But if we did that, the big gear's axle would be off center, so the hour
-hand would be too! And it would run backward (counterclockwise) because two
-meshing gears turn in opposite directions.
+[figure 2: Our watch so far, with a small gear on the center wheel meshing with
+a gear twelve times bigger. The hour hand is mounted on the big gear's axle, far
+from the center of the watch.]
 
-[figure 2: The movement, with a 12:1 gear beside the center wheel. The hour hand
-is on that gear's axle, far from the center of the dial.]
+[click:3] Instead, we use the same two-step trick we used for the minute hand.
+We attach a small gear (_pinion_) to the center wheel and mesh it with the
+confusingly named _minute wheel_, which is three times bigger and off to the
+side. Three times bigger means three times slower. Then we put another small
+gear on the minute wheel to drive the _hour wheel_, which is four times bigger
+and four times slower. The hour wheel sits in the middle of the case, right on
+top of the center wheel. Three times four is twelve, so the hour wheel makes a
+full turn every twelve hours, perfect for the hour hand.
 
-[click:3] So we use the same two-step trick we used for the minute hand. This
-time, the _minute wheel_ runs 3 times slower going out from the center wheel.
-(Confusingly, it doesn't hold the minute hand.) The _hour wheel_ runs 4 times
-slower than that coming back, and 3 times 4 is 12.
+[figure 5: The two pairs of gears close up. The minute wheel, the hour wheel,
+and their small gears. The rest of the watch is dimmed.]
 
-[figure 5: The motion works, close up: the cannon pinion, the minute wheel and
-its pinion, and the hour wheel. The rest of the watch is dimmed.]
+[click]
 
-[click] The hour hand goes on the hour wheel's hollow tube (called a _pipe_).
-The pipe slips loosely _over_ the minute hand's axle, so both hands share the
-center of the dial while turning at different speeds. The hour hand turns
-clockwise, twice a day.
+We can't attach the hour wheel to the same axle as the minute hand, since that
+spins once an hour. Instead, we put a hollow tube (the _pipe_) over the minute
+hand's axle, and attach both the hour wheel and the hour hand to it. That way,
+the hour and minute hands can both spin about the center of the dial while
+turning at different speeds. There are two pairs of gears, and each pair
+reverses the direction, so the hour hand turns clockwise.
 
-And that's how a mechanical watch works! Everything we've built is in the figure
-below, with all three hands driven by one wound mainspring and paced by one tiny
-hairspring. Remember, you can drag the figure to look at it from the side. On a
-phone, drag sideways.
+And that's how a mechanical watch works! The next figure has the whole thing.
+All three hands, driven by the mainspring and paced by the hairspring. Remember,
+you can drag the figure to turn it and see the parts from the side.
 
-[figure 6: The finished movement. The hour hand and the minute hand share the
-center of the dial; the hour hand is the shorter one. The barrel is at the
-bottom.]
+[figure 6: The whole watch, with hour and minute hands in the middle, second
+hand, mainspring, barrel, hairspring, balance wheel and all the gears.]
 
 -->
 
