@@ -174,7 +174,7 @@ the pool fades away and the board curls into the hairspring.]
 
 [click] If you twist the inner end, you wind the spring up, just like bending
 the diving board. Let it go and it swings back and forth around its rest shape.
-In the figure below drag the slider to the right, then let it go.
+In the figure below, drag the slider to the right, then let it go.
 
 [figure 3: a hairspring at rest, as you drag the slider it curls up around the
 axle, then when you let go it uncurls, swinging back and forth around its rest
@@ -268,17 +268,17 @@ history: "c. 1364"
 
 On its own, the hairspring would swing much faster than we showed above. So
 fast, in fact, that the parts it touches would wear out quickly. Plus, it's so
-light that friction would throw off its rhythm. We attach a _balance wheel_ to
-it, a mass of metal to slow it down and make it swing more steadily.
+light that friction would throw off its rhythm. So we attach a _balance wheel_,
+a mass of metal that slows the hairspring down and makes it swing more steadily.
 
 [figure 3: The balance wheel on the hairspring, swinging. The balance wheel is
 highlighted.]
 
 The hairspring provides the _restoring force_, while the balance wheel provides
-the _inertia_. Most of its mass is at the rim, because the farther the mass is
-from the center, the slower the wheel turns and the less it's affected by
-friction. It's also finely balanced around its axle, which means gravity hardly
-affects it, no matter what angle you hold your wrist.
+the _inertia_. Most of the wheel's mass is at the rim, because the farther the
+mass is from the center, the more inertia it has, so the wheel turns slower and
+is less affected by friction. It's also finely balanced around its axle, which
+means gravity hardly affects it, no matter what angle you hold your wrist.
 
 [click:2] What amazes me is how accurate a modern mechanical watch is. You don't
 need an expensive Swiss watch. Even a fine-tuned everyday Seiko or Citizen can
@@ -448,8 +448,8 @@ tooth, stopping the escape wheel from turning. When the pallet fork rocks, it
 moves the stone out of the way so the wheel can turn. The tooth _escapes_, and
 that's where the escapement gets its name. At the same time, the other stone
 moves in to catch another tooth. The stones are made of synthetic ruby or
-sapphire, which is harder than any steel, so they have very little friction or
-wear.
+sapphire, which is harder than any steel, so they slide with very little
+friction and barely wear down.
 
 [click:4] We attach a tiny peg, called an _impulse jewel_, to the balance wheel.
 Like the pallet stones, it's made of synthetic ruby or sapphire, so it really is
@@ -472,7 +472,7 @@ watch.
 
 With each strike of the impulse jewel on the pallet fork, the balance wheel
 loses a little momentum, and it's always losing more to friction. To replace
-that lost energy, the escapement also gives the impulse jewel a push on every
+that lost momentum, the escapement also gives the impulse jewel a push on every
 swing. Once the escape wheel starts moving, it pushes on the pallet fork, which
 pushes on the impulse jewel, speeding up the balance wheel. Watchmakers call
 this push an _impulse_, which is where the _impulse jewel_ gets its name. More
@@ -676,15 +676,15 @@ The teeth on the two gears must have the same spacing to mesh neatly. Each tooth
 fits into a gap on the other gear, so the gears advance tooth for tooth. Four
 teeth on each gear are highlighted. Those four teeth are half of the small gear,
 but only a quarter of the big one. So while those four teeth pass, the small
-gear makes half a turn, but the big one makes only a quarter of a turn. The
-small gear turns twice for each turn of the big one. Twice the circumference
-means exactly half the rotational speed.
+gear makes half a turn and the big one makes only a quarter. The small gear
+turns twice for each turn of the big one. Twice the circumference means exactly
+half the rotational speed.
 
 > [!aside] Must the teeth be the same size?
 >
-> Strictly, the width of a tooth plus the width of a gap, called the _pitch_,
-> must match. A tooth on one gear must fit in a gap on the other, and vice
-> versa. That means one gear can have narrower teeth if its gaps are wider.
+> Strictly speaking, the width of a tooth plus the width of a gap, called the
+> _pitch_, must match. A tooth on one gear must fit in a gap on the other, and
+> vice versa. That means one gear can have narrower teeth if its gaps are wider.
 > Watchmakers use this. The small gears are steel, which is stronger than the
 > brass of the big gears. So the steel gears get narrower teeth and wider gaps,
 > leaving room for wider, stronger teeth on the brass gears.
@@ -700,8 +700,8 @@ so they turn together. The gears advance one tick at a time, with the escape
 wheel. The escapement controls the speed of both gears.
 
 The driving force, though, flows the other way. The big gear (called the _fourth
-wheel_) pushes the pinion, driving the escape wheel. The fourth wheel is turned
-by the same hidden mechanism that we'll explain soon.
+wheel_) pushes the small gear, driving the escape wheel. The fourth wheel is
+turned by the same hidden mechanism that we'll explain soon.
 
 > [!aside] Why "fourth"?
 >
@@ -951,7 +951,7 @@ the first stage, namely the small gear on fourth wheel plus the big gear, the
 third wheel. The two gears of the first stage are highlighted. After a click,
 the two gears of the second stage fade in, the highlight moves to them.]
 
-[click:2] Because there are two pairs of gears, the direction reverses twice and
+[click:2] Because there are two pairs of gears, the direction reverses twice, so
 the center wheel turns clockwise. So we can stick the minute hand on its axle.
 This wheel goes in the center of the watch, hence the name.
 
@@ -1153,7 +1153,7 @@ you wind it up.]
 
 When wound away from its rest shape (the dashed line), the mainspring pushes
 back, like the hairspring. A one-way ratchet stops the axle from spinning
-backwards, so the spring can only unwind from its outer end. Press the button
+backward, so the spring can only unwind from its outer end. Press the button
 under the next figure to remove the stud and release the outer end.
 
 [click]
@@ -1182,8 +1182,8 @@ the watch stops.
 
 [click] A real watch's mainspring has many more coils packed tightly together.
 That makes it harder to see how it works, but it runs for much longer. Our
-barrel turns once over the course of six hours before it runs down, but a real
-watch's barrel turn six or seven times. It runs for a day or two.
+barrel turns once in six hours before it runs down, but a real watch's barrel
+turns six or seven times. It runs for a day or two.
 
 -->
 
@@ -1402,8 +1402,8 @@ and their small gears. The rest of the watch is dimmed.]
 
 We can't attach the hour wheel to the same axle as the minute hand, since that
 spins once an hour. Instead, we put a hollow tube (the _pipe_) over the minute
-hand's axle, and attach both the hour wheel and the hour hand to it. That way,
-the hour and minute hands can both spin about the center of the dial while
+hand's axle and attach both the hour wheel and the hour hand to it. That way,
+the hour and minute hands can both spin around the center of the dial while
 turning at different speeds. There are two pairs of gears, and each pair
 reverses the direction, so the hour hand turns clockwise.
 
@@ -3494,9 +3494,10 @@ also far more complex than anything else on this page, which is why I relegated
 it to an appendix.
 
 The _pallet stone_ is angled so that, when the bottom stone catches a tooth, the
-line of force is to the _left_ of the pallet fork's pivot. That tries to turn
-the pallet fork counterclockwise, so we add a pair of _banking pins_ to stop it,
-locking everything in place. Step through the next figure to see the geometry.
+tooth pushes along a line to the _left_ of the pallet fork's pivot. That force
+tries to turn the pallet fork counterclockwise, so we add a pair of _banking
+pins_ to stop it, locking everything in place. Step through the next figure to
+see the geometry.
 
 [figure 0-2: The escape wheel caught and locked by the pallet stone. An arrow
 shows the direction of the force, a dashed line traces it to the left of the
@@ -3505,21 +3506,21 @@ pair of banking pins limit its travel, the bottom one stopping the fork.]
 
 [click:3]
 
-When the _impulse jewel_ strikes the pallet fork, it turns the fork clockwise,
-pushing the escape wheel slightly backwards. It's fighting the escape wheel at
-this point. Press the button under the next figure to see this happen.
+When the _impulse jewel_ strikes the pallet fork, it turns the fork clockwise.
+Because of the stone's angle, that pushes the escape wheel slightly backward,
+fighting it. Press the button under the next figure to see this happen.
 
 [figure: The jewel strikes the pallet fork, which starts to move.]
 
 [click] Once the side of the stone clears the tooth, the _edge_ of the escape
 wheel's tooth pushes on the _end_ of the stone. Now the line of force shifts to
-the other side of the pivot, turning the pallet fork _clockwise_. That
+the other side of the pivot, pushing the pallet fork _clockwise_ instead. That
 accelerates the pallet fork in the direction it was traveling. The fork now
 moves faster than the impulse jewel, so the back side of the notch catches up to
 the jewel and pushes it. The tables have turned. First the jewel pushed the
 pallet fork to unlock the wheel, and now the pallet fork is pushing the jewel.
-This adds momentum to the jewel, balance wheel and hairspring, making up for
-friction and the energy lost when the jewel struck the pallet fork.
+This adds momentum back to the jewel, balance wheel, and hairspring, making up
+for what was lost to friction and to striking the pallet fork.
 
 [figure 3-6: The pallet fork moves, the contact between the escape wheel and
 stone switches, the pallet fork accelerates and pushes the jewel, adding
