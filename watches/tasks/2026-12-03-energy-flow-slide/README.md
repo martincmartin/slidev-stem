@@ -40,3 +40,8 @@ The plan, the options and the results are in [`PLAN.md`](PLAN.md).
   in place of the lock's length at every radius.
 - 2026-12-04: click 0 shows the tooth's arrow alone; its line comes with the
   turn at click 1 (`watchPushes` names `line`), at the user's request.
+- 2026-12-05: the slide's title is now "How the Hairspring Keeps Swinging", not
+  "Energy Through the Escapement": the title says what the reader gets. Its
+  short name is the Keeps Swinging slide, and the code's names follow it
+  (`watch/keeps-swinging-view.ts`, the view `keeps swinging`, the class
+  `keeps-swinging`).

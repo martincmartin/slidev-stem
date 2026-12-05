@@ -1,6 +1,6 @@
-// The Energy slide's pushes (watch/pushes.ts): at every moment of a tick,
+// The Keeps Swinging slide's pushes (watch/pushes.ts): at every moment of a tick,
 // the parts that the escapement's phase says push each other touch, and the
-// lines and turns say what the physics says (docs/watch.md, "The Energy
+// lines and turns say what the physics says (docs/watch.md, "The Keeps Swinging
 // slide").
 
 import assert from "node:assert/strict";
@@ -28,9 +28,14 @@ type Point = readonly [number, number];
 const watch = generate();
 const { design } = watch;
 const { period } = design.timing;
-const ENERGY_SLIDE = await slideFrontmatter("Energy Through the Escapement");
-const marker = new PushMarker(watch, pushProjection(watch, ENERGY_SLIDE));
-const pivot = slideProjection(watch, ENERGY_SLIDE)(
+const KEEPS_SWINGING_SLIDE = await slideFrontmatter(
+  "How the Hairspring Keeps Swinging",
+);
+const marker = new PushMarker(
+  watch,
+  pushProjection(watch, KEEPS_SWINGING_SLIDE),
+);
+const pivot = slideProjection(watch, KEEPS_SWINGING_SLIDE)(
   worldOf(design, design.fork.pivot),
   watch.escapementTops.fork,
 );

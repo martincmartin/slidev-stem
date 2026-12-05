@@ -1,6 +1,6 @@
 // The time scale's number and text (components/TimeScale.vue; docs/watch.md,
 // "The time scale"). A speed-up of 1 or more shows as "1440×". Under 1 (slow
-// motion, the Energy slide) it shows as "50× slower": "0.02×" reads poorly.
+// motion, the Keeps Swinging slide) it shows as "50× slower": "0.02×" reads poorly.
 
 /** The speed-up that the gauge shows, for `speedUp`: to the nearest whole
  *  number, and under 1, the reciprocal of a whole number. */

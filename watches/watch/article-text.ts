@@ -44,7 +44,7 @@ import {
   BUTTON_WORDS,
   speedUpWords,
   defaultFigures,
-  figureSettings,
+  stepSettings,
   pictureKey,
   SLIDER_WORDS,
 } from "./article.ts";
@@ -252,8 +252,9 @@ export function articleText(
     const frontmatter = shown[figure.slide - 1]?.frontmatter ?? {};
     const phrases = new Set<string>();
     for (const clicks of figure.steps) {
-      const { slider, button, action, speedUp } = figureSettings(
+      const { slider, button, action, speedUp } = stepSettings(
         frontmatter,
+        figure.steps,
         clicks,
       );
       if (slider) {

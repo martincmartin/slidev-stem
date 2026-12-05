@@ -22,6 +22,7 @@ import {
   pictureKey,
   SLIDER_WORDS,
   speedUpWords,
+  stepSettings,
 } from "./article.ts";
 import {
   articleSections,
@@ -293,6 +294,38 @@ test("every figure of the article has alt text", () => {
   );
 });
 
+test("a figure with steps has no button, and each button has a figure of its click alone", () => {
+  const settings = { article: { 3: { button: "slow motion" } } };
+  assert.equal(stepSettings(settings, [3], 3).button, "slow motion");
+  assert.equal(
+    stepSettings(settings, [3, 4, 5, 6], 3).button,
+    null,
+    "its steps play the change",
+  );
+  // a button that no figure of its click alone shows does nothing
+  const shown = slides.filter((slide) => slide.frontmatter["hide"] !== true);
+  const figures = markdownPage(slides, watch).flatMap((block) =>
+    block.kind === "figure" ? [block] : [],
+  );
+  shown.forEach(({ title, frontmatter }, index) => {
+    const article = frontmatter["article"];
+    if (typeof article !== "object" || article === null) return;
+    for (const key of Object.keys(article)) {
+      const clicks = Number(key);
+      if (figureSettings(frontmatter, clicks).button === null) continue;
+      assert.ok(
+        figures.some(
+          (figure) =>
+            figure.slide === index + 1 &&
+            figure.steps.length === 1 &&
+            figure.steps[0] === clicks,
+        ),
+        `${title}: article.${key}.button has no figure of click ${key} alone; a figure with steps plays its steps`,
+      );
+    }
+  });
+});
+
 test("the text export names each figure's controls in their own words", () => {
   const text = articleText(slides, watch);
   for (const words of Object.values(SLIDER_WORDS)) {
@@ -331,20 +364,27 @@ test("the authored text export has no alt text, no credit, and no word that the 
   }
 });
 
-test("each relative link in the narration goes to a part's page, from the page that it is on", () => {
+test("each relative link in the narration goes to a part's page, and to an anchor on it, from the page that it is on", () => {
   // a page's address, as the router and the static host give it: with a
   // slash at its end (addons/narration/setup/routes.ts); the deck's base
   // differs between hosts, so a link must not name it
   const site = "https://example.invalid/base/";
-  const parts = articleWords(slides, watch).length;
+  const pages = Array.from(
+    { length: articleWords(slides, watch).length },
+    (_, index) =>
+      markdownPage(slides, watch, { kind: "part", number: index + 1 }),
+  );
+  // the anchors of each page: its parts', headings' and figures' ids
+  const anchors = pages.map(
+    (page) =>
+      new Set(page.flatMap((block) => ("id" in block ? [block.id] : []))),
+  );
   const partPath = /^\/base\/article\/(\d+)\/$/;
   let links = 0;
-  for (let part = 1; part <= parts; part++) {
+  for (const [index, page] of pages.entries()) {
+    const part = index + 1;
     const pageUrl = `${site}article/${String(part)}/`;
-    const texts = markdownPage(slides, watch, {
-      kind: "part",
-      number: part,
-    }).flatMap((block): readonly string[] => {
+    const texts = page.flatMap((block): readonly string[] => {
       switch (block.kind) {
         case "prose":
           return [
@@ -367,12 +407,17 @@ test("each relative link in the narration goes to a part's page, from the page t
       )) {
         if (URL.canParse(href)) continue;
         links++;
-        const target = Number(
-          partPath.exec(new URL(href, pageUrl).pathname)?.[1] ?? 0,
-        );
+        const url = new URL(href, pageUrl);
+        const target = Number(partPath.exec(url.pathname)?.[1] ?? 0);
+        const targetAnchors = anchors[target - 1];
         assert.ok(
-          target >= 1 && target <= parts,
+          targetAnchors,
           `part ${String(part)}: "${href}" does not go to a part's page; write ../2/ for part 2`,
+        );
+        const anchor = decodeURIComponent(url.hash.slice(1));
+        assert.ok(
+          anchor === "" || targetAnchors.has(anchor),
+          `part ${String(part)}: "${href}" names no heading or figure on part ${String(target)}'s page`,
         );
       }
     }

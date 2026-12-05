@@ -43,7 +43,7 @@ import {
 import type { Spring } from "./model.ts";
 import { FLATNESS, Path, circlePath } from "./path.ts";
 import { wholeWatchViews } from "./whole-watch.ts";
-import { energyView } from "./energy-view.ts";
+import { keepsSwingingView } from "./keeps-swinging-view.ts";
 import {
   escapeWheelPath,
   forkShapes,
@@ -2011,7 +2011,7 @@ const DRIVE_ARROW = {
  *  `middle` degrees, pointing the way of growing angles if `turn` is 1, and
  *  of shrinking ones if it is -1. The shaft is the arc from its tail to the
  *  middle of the head, so that the line's round end does not show past the
- *  tip; the head is a triangle from the tip. The drive arrow, and the Energy
+ *  tip; the head is a triangle from the tip. The drive arrow, and the Keeps Swinging
  *  slide's turn of the fork (watch/pushes.ts), are such arrows. */
 export function arcArrowShape(
   centre: Point2,
@@ -2307,8 +2307,8 @@ function forkSolids(kit: Kit): void {
     forkPart,
     "circle",
     forkGroup,
-    // the size of every arbor: the Energy slide's turn arrow runs close
-    // round it (docs/watch.md, "The Energy slide")
+    // the size of every arbor: the Keeps Swinging slide's turn arrow runs close
+    // round it (docs/watch.md, "The Keeps Swinging slide")
     ringsOf([circlePath(0, 0, ARBOR_RADIUS), line(2)]),
     subjectWash,
   );
@@ -3039,7 +3039,7 @@ export function generate(design: Design = DESIGN): Watch {
         hourWheel: bodyLayer(parts.hourWheel),
         jewel: bodyLayer(parts.jewel),
       }),
-      energyView(design, bodyLayer(parts.fork)),
+      keepsSwingingView(design, bodyLayer(parts.fork)),
     ],
     pieces,
   };

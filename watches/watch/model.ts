@@ -558,7 +558,7 @@ function wheelGroup(groups: WatchGroups, wheel: Wheel): Group {
 export const ROCK_SECONDS = 0.6;
 
 // SLOW MOTION. A slide can play a tick slowly, to show which part pushes
-// which (`watchSlow`; docs/watch.md, "The Energy slide"). A stop is a moment
+// which (`watchSlow`; docs/watch.md, "The Keeps Swinging slide"). A stop is a moment
 // of the first tick window (`stopTime`); a step plays the mechanism's time
 // on to the next time that the stop comes, at 1/SLOW_MOTION.factor, and
 // holds it there, with the balance where the running watch has it. If that

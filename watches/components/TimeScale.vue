@@ -3,7 +3,7 @@
 // speed-up: the time-lapse's (`watchLapse`, and see watch/lapse.ts), as
 // "1440×", or slow motion's (`watchSlow`), as "50× slower"
 // (watch/time-scale.ts), in the slide's lower right corner: docs/watch.md,
-// "The Whole Watch slide" and "The Energy slide". The slide says whether it
+// "The Whole Watch slide" and "The Keeps Swinging slide". The slide says whether it
 // shows, at each click (`watchTimeScale`); `shown` is then the click's
 // speed-up, or `undefined` if it does not.
 //

@@ -49,7 +49,8 @@
 // the reader presses it; then it plays the step to the figure's click, as
 // the talk does (on the Mainspring slide: `release`, the stud flashes and
 // goes, and the spring uncoils; `run down`, the time-lapse). A second press
-// shows the click before again, at once.
+// shows the click before again, at once. A figure with steps has no button
+// (`stepSettings`): its steps play each change.
 //
 // THE ACTION. A figure's `action` is a button that does the same at each
 // press: `rock`, the fork that a hand holds rocks once, as a click does in
@@ -100,8 +101,8 @@ import {
   BUTTON_WORDS,
   figureMarks,
   speedUpWords,
-  figureSettings,
   figureState,
+  stepSettings,
   SLIDER_WORDS,
 } from "../watch/article.ts";
 import type { ActionKind, SliderKind } from "../watch/article.ts";
@@ -143,7 +144,7 @@ if (!slidev || !injected) throw new Error("FigureLayer is for a figure");
 const figure: FigureContext = injected;
 const frontmatter = computed(() => frontmatterOf(slidev.nav.currentSlideRoute));
 const settings = computed(() =>
-  figureSettings(frontmatter.value, figure.clicks.value),
+  stepSettings(frontmatter.value, figure.steps, figure.clicks.value),
 );
 const palette = computed(() => slidePalette(frontmatter.value["class"]));
 
@@ -305,7 +306,7 @@ const pushes = computed(() =>
 /** Whether nothing moves by itself at the figure's click, so that the
  *  figure needs no pause button: the watch does not show (the globe's
  *  slides), or a hand holds its fork, or a slow-motion stop holds it (the
- *  Energy slide's stops, not its run), or its balance is at rest, the
+ *  Keeps Swinging slide's stops, not its run), or its balance is at rest, the
  *  train neither spins nor unwinds, and the mainspring story is before the
  *  watch runs (a step's change, such as the release, a rock or a step to a
  *  stop, plays once and ends); no wind blows on a story map; the
@@ -334,7 +335,7 @@ const still = computed(() => {
 
 /** Whether the figure's `button`, or a step of the figure, changes the
  *  watch: the change then moves it, as the talk's step does. Steps that
- *  only add the slide's marks change nothing (the Energy slide's lock). */
+ *  only add the slide's marks change nothing (the Keeps Swinging slide's lock). */
 const changes = computed(
   () =>
     settings.value.button !== null ||

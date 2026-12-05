@@ -160,7 +160,7 @@ function readEscapement(json: unknown): EscapementMotion {
 export const ESCAPEMENT: EscapementMotion = readEscapement(motionFile);
 
 /** A moment of the first tick window that a slide can stop the mechanism
- *  at, in slow motion (`watchSlow`; docs/watch.md, "The Energy slide"):
+ *  at, in slow motion (`watchSlow`; docs/watch.md, "The Keeps Swinging slide"):
  *  locked, before the jewel comes; in the unlock; in the cross, where the
  *  fork runs ahead of the jewel; in the impulse; in the drop; and locked on
  *  the other stone, at its bank. */

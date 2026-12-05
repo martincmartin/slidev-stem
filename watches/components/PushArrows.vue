@@ -1,6 +1,6 @@
 <script setup lang="ts">
-// The Energy slide's pushes, live, in the watch's layer (global-bottom.vue;
-// docs/watch.md, "The Energy slide"): an arrow at each contact, the way that
+// The Keeps Swinging slide's pushes, live, in the watch's layer (global-bottom.vue;
+// docs/watch.md, "The Keeps Swinging slide"): an arrow at each contact, the way that
 // one part pushes another, and, for a push between a tooth and a stone, its
 // line past the fork's pivot, dashed. The slide says what shows, at each
 // click (`watchPushes`); `shown` is then its marker for the slide's view

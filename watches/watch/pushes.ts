@@ -1,6 +1,6 @@
 // Where one part of the escapement pushes another, at any moment of the
-// mechanism: the Energy slide's arrows, live (`watchPushes`; docs/watch.md,
-// "The Energy slide"). The escapement's phase at the moment (`phaseAt` in
+// mechanism: the Keeps Swinging slide's arrows, live (`watchPushes`; docs/watch.md,
+// "The Keeps Swinging slide"). The escapement's phase at the moment (`phaseAt` in
 // escapement.ts) says which parts push which (`PHASE_PUSHES`); this finds
 // where the two parts touch, and the way of the push: at right angles to the
 // face that is touched, into the part that is pushed. A push between a tooth

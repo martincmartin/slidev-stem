@@ -61,7 +61,7 @@ export const SLIDER_WORDS: Readonly<
 /** What a figure's button plays. Each shows the click before the figure's,
  *  and plays the step to the figure's click when pressed: `release`, the
  *  mainspring's release; `run down`, its time-lapse; `slow motion`, a step
- *  of the Energy slide's slow motion, from one stop to the next. */
+ *  of the Keeps Swinging slide's slow motion, from one stop to the next. */
 const BUTTONS = ["release", "run down", "slow motion"] as const;
 export type ButtonKind = (typeof BUTTONS)[number];
 
@@ -280,6 +280,21 @@ export function figureSettings(
         ? null
         : viewOf(`article.${String(clicks)}.view`, view),
   };
+}
+
+/** The settings of a figure with `steps` at its step of `clicks`:
+ *  `figureSettings`, but a figure with more than one step has no `button`.
+ *  Its steps already play each change, as the talk's clicks do, and a
+ *  button would show the click before a step: a second way to play it. A
+ *  `button` is for a figure of its click alone (docs/article.md, "The
+ *  release is a button, not a slider"). */
+export function stepSettings(
+  frontmatter: Record<string, unknown>,
+  steps: readonly number[],
+  clicks: number,
+): FigureSettings {
+  const settings = figureSettings(frontmatter, clicks);
+  return steps.length > 1 ? { ...settings, button: null } : settings;
 }
 
 /** The watch's state in a figure at `clicks`: the slide's, with the camera

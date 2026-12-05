@@ -78,8 +78,8 @@ change then seems to happen all at once at the fast end. A zoom is not a change
 of speed but a change of scale; it eases evenly in its logarithm for the same
 reason ([webgl.md](webgl.md), "Motion and slides"). In the watch talk: the Whole
 Watch slide's time-lapse (`speedUpAt` in `watches/watch/lapse.ts`), and the
-Energy slide's run (`RunTable` in `watches/watch/model.ts`), which uses it
-([watch.md](../watches/docs/watch.md#the-energy-slide)).
+Keeps Swinging slide's run (`RunTable` in `watches/watch/model.ts`), which uses
+it ([watch.md](../watches/docs/watch.md#the-keeps-swinging-slide)).
 
 ## Mouse clicks
 

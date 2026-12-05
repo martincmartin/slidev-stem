@@ -47,7 +47,8 @@ does, where the page is `article/2/index.html`. The router sends `/article/2` to
 add the slash give the same address. **In the narration, link to a part as
 `../2/`**: relative to the page's address, because the deck's base differs
 between hosts. Without the slash, `../2/` would go to the slide at `/2/`. A test
-checks that each relative link goes to a part's page (`watch/article.test.ts`).
+checks that each relative link goes to a part's page, and that its `#anchor`
+names a heading or a figure there (`watch/article.test.ts`).
 
 - **A page's title is its part's**: the section slide's title in the article
   (its `articleTitle`, or its own), as the page's `<h1>`. The browser's tab and
@@ -69,10 +70,10 @@ checks that each relative link goes to a part's page (`watch/article.test.ts`).
   its own photos.
 - **A slide with `articleAppendix: 1`** is at the end of Part 1's page, as an
   appendix, and not where it is in the talk: a backup slide for questions that
-  belongs with that part (the Energy Through the Escapement slide). Its heading
-  is "Appendix: " and its title, in the page, its contents and the text export.
-  Several appendices keep the talk's order. A part's number that the talk does
-  not have stops the page with an error.
+  belongs with that part (the How the Hairspring Keeps Swinging slide). Its
+  heading is "Appendix: " and its title, in the page, its contents and the text
+  export. Several appendices keep the talk's order. A part's number that the
+  talk does not have stops the page with an error.
 - **A section's `articleDescription`** is its page's description: what a link's
   preview (Slack, Mastodon, a chat) and a search engine show under the title.
   One or two sentences, in quotes; the spell check reads it. The preview's image
@@ -436,14 +437,14 @@ article:
     mark: false # no mark
 ```
 
-| Key       | Values                                                                                                                                                                                                                                                                                 |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `mark`    | a list of pieces, or `false`                                                                                                                                                                                                                                                           |
-| `slider`  | `curl`: the diving board's curl, to the hairspring at rest (the Hairspring slide); `twist`: the hairspring's wind from rest, and a swing from there when the reader lets go (the Hairspring slide); `wind`: the Mainspring slide's story, from the bare spring through the key's turns |
-| `button`  | the figure shows the click before its own; the button plays the step to its own click. Its words: `release`, the Mainspring slide's release; `run down`, its time-lapse                                                                                                                |
-| `action`  | a button that does the same at each press: `rock`, the fork that a hand holds rocks once (the Escapement slide)                                                                                                                                                                        |
-| `speedUp` | a button that runs the whole mechanism this much faster, in step (`watchLapse`'s scale): `120` runs an hour in 30 s. An even whole number above 1                                                                                                                                      |
-| `view`    | the figure's camera, in place of the slide's, with the values of `artView`: a named view, or the pieces that a fitted view fits                                                                                                                                                        |
+| Key       | Values                                                                                                                                                                                                                                                                                         |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mark`    | a list of pieces, or `false`                                                                                                                                                                                                                                                                   |
+| `slider`  | `curl`: the diving board's curl, to the hairspring at rest (the Hairspring slide); `twist`: the hairspring's wind from rest, and a swing from there when the reader lets go (the Hairspring slide); `wind`: the Mainspring slide's story, from the bare spring through the key's turns         |
+| `button`  | the figure shows the click before its own; the button plays the step to its own click. Only in a figure of that click alone: a figure with steps has none. Its words: `release`, the Mainspring slide's release; `run down`, its time-lapse; `slow motion`, a step of the Keeps Swinging slide |
+| `action`  | a button that does the same at each press: `rock`, the fork that a hand holds rocks once (the Escapement slide)                                                                                                                                                                                |
+| `speedUp` | a button that runs the whole mechanism this much faster, in step (`watchLapse`'s scale): `120` runs an hour in 30 s. An even whole number above 1                                                                                                                                              |
+| `view`    | the figure's camera, in place of the slide's, with the values of `artView`: a named view, or the pieces that a fitted view fits                                                                                                                                                                |
 
 **Use `view` when the slide cuts the picture across, or cuts the fitted
 pieces.** The crop stops at the slide's edge, so there the watch shows cut and
@@ -495,13 +496,23 @@ buttons below say their speed. It is not a `speedUp`: the time-lapse lets the
 spring down and stops the watch, so it plays once, as the talk's step does, and
 a second press winds the spring again ("Start again").
 
-**The Energy slide's steps of slow motion are buttons** (`slow motion`): "Play,
-50× slower". The figures of the unlock, the cross, the impulse and the drop each
-start at the stop before, and a press plays the talk's step, so the reader sees
-which push wins and which way the parts go
-([watch.md](watch.md#the-energy-slide)). The arrows are a layer of the watch,
-and follow its time: before the press they are the stop before's, and they
-change as the parts touch and part.
+**A figure with steps has no button** (`stepSettings` in `watch/article.ts`).
+Its steps already play each change, as the talk's clicks do, so a button would
+be a second way to play a step: it shows the click before the step until a
+press, and a step forward then skips the move. A `button` is for a figure of its
+click alone, and the tests fail on a `button` that no such figure shows
+(`watch/article.test.ts`).
+
+**The Keeps Swinging slide's slow motion is a button, then steps.** The figure
+of the unlock starts at the stop before, with a button (`slow motion`): "Play,
+50× slower". A press plays the talk's step, so the reader sees which push wins
+and which way the parts go ([watch.md](watch.md#the-keeps-swinging-slide)). The
+figure of the cross, the impulse and the drop (`[figure 3-6: …]`) starts at the
+unlock's stop, and each step forward plays the next phase at 1/50 and stops, as
+a video that pauses itself. A step back cuts to the stop, because slow motion's
+time only runs forward. At a stop the figure is still, so it has no pause
+button. The arrows are a layer of the watch, and follow its time: they change as
+the parts touch and part.
 
 **An action is a button that does the same at each press** (`action`). The
 Escapement slide's clicks 3 to 5 rock the fork that a hand holds, one rock at a

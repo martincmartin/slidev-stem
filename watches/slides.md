@@ -436,7 +436,7 @@ just spin and spin.
 [figure: The escape wheel all by itself, spinning freely. A curved arrow shows
 the direction of the turning force.]
 
-[click] The _pallet fork_ is what stops it. Click the button under the next
+[click] The _pallet fork_ is what stops it. Press the button under the next
 figure to rock the pallet fork.
 
 [figure: pallet fork in the center and escape wheel on the right. A stone holds
@@ -447,18 +447,20 @@ Each of the fork's two prongs holds a _pallet stone_. One of them catches a
 tooth, stopping the escape wheel from turning. When the pallet fork rocks, it
 moves the stone out of the way so the wheel can turn. The tooth _escapes_, and
 that's where the escapement gets its name. At the same time, the other stone
-moves in to catch another tooth.
+moves in to catch another tooth. The stones are made of synthetic ruby or
+sapphire, which is harder than any steel, so they have very little friction or
+wear.
 
 [click:4] We attach a tiny peg, called an _impulse jewel_, to the balance wheel.
-It's made of synthetic ruby or sapphire, so it really is a jewel.
+Like the pallet stones, it's made of synthetic ruby or sapphire, so it really is
+a jewel.
 
 [figure: The full escapement at rest. It shows the impulse jewel in a notch at
 the end of the pallet fork.]
 
 When the balance wheel swings, the jewel strikes one side of the notch at the
 end of the pallet fork and rocks it. On the return swing, it rocks the fork back
-the other way. The jewel is harder than any steel, so it rubs against the steel
-fork with very little friction or wear.
+the other way.
 
 [click]
 
@@ -469,20 +471,12 @@ When a stone catches a tooth, it makes a sound. This is the tick and tock of a
 watch.
 
 With each strike of the impulse jewel on the pallet fork, the balance wheel
-loses a little momentum, and it's always losing more to friction. So the
-escapement also gives a push on every swing. Once the escape wheel starts
-moving, it pushes on the pallet fork, which pushes on the impulse jewel,
-speeding up the balance wheel. Watchmakers call this push an _impulse_, which is
-where the _impulse jewel_ gets its name.
-
-> [!aside] How does the pallet fork push the jewel?
->
-> Once the escape wheel starts moving, the escaping tooth actually pushes on the
-> pallet stone, accelerating the pallet fork. The pallet fork swings faster than
-> the jewel, so the other side of its notch catches up and pushes the jewel.
-> First, the balance wheel strikes the pallet fork, and then the pallet fork
-> pushes the balance wheel. All of this happens in one hundredth of a second.
-> [Bartosz](https://ciechanow.ski/mechanical-watch/#balance) has more details.
+loses a little momentum, and it's always losing more to friction. To replace
+that lost energy, the escapement also gives the impulse jewel a push on every
+swing. Once the escape wheel starts moving, it pushes on the pallet fork, which
+pushes on the impulse jewel, speeding up the balance wheel. Watchmakers call
+this push an _impulse_, which is where the _impulse jewel_ gets its name. More
+details are in the [appendix](#appendix-how-the-hairspring-keeps-swinging).
 
 The balance wheel paces the escape wheel, while energy flows the other way, from
 the escape wheel to the balance wheel. This is another place where the balance
@@ -1756,8 +1750,8 @@ artView: south america
 
 [nofigure]
 
-Sailors during the Age of Sail could easily track their _latitude_ (north–south)
-by sighting the noon sun or the North Star. _Longitude_ (east–west), however,
+Sailors during the Age of Sail could easily track their _latitude_ (north-south)
+by sighting the noon sun or the North Star. _Longitude_ (east-west), however,
 was a deadly blind spot. Without a reliable way to calculate longitude on the
 open ocean, ships routinely drifted 400 miles or more off course.
 
@@ -3376,11 +3370,12 @@ Lose Yourself (Eminem).
 # and the pin that holds the fork. Each later click plays one phase of a tick, 50 times
 # slower, and stops (watchSlow). The last click runs the ticks slowly and
 # the free swing between them at full speed. In the article, an appendix at
-# the end of Part 1, where the escapement is (docs/watch.md, "The Energy
-# slide"; docs/article.md, "The pages"); the figures of clicks 3 to 6 start at
-# the stop before, with a button that plays the step
-title: Energy Through the Escapement
-class: energy after-watch
+# the end of Part 1, where the escapement is (docs/watch.md, "The Keeps Swinging
+# slide"; docs/article.md, "The pages"). The figure of click 3 starts at the
+# stop before, with a button that plays the step; the figure of clicks 3 to
+# 6 plays a step at each step forward, and has no button
+title: How the Hairspring Keeps Swinging
+class: keeps-swinging after-watch
 articleAppendix: 1
 art:
   [
@@ -3396,7 +3391,7 @@ art:
     collet,
     stud,
   ]
-artView: energy
+artView: keeps swinging
 artTilt: 20
 watchSlow: locked
 watchPushes: [tooth on stone]
@@ -3422,15 +3417,9 @@ clicks: 8
 article:
   3:
     button: slow motion
-  4:
-    button: slow motion
-  5:
-    button: slow motion
-  6:
-    button: slow motion
 ---
 
-# Energy Through the Escapement
+# How the Hairspring Keeps Swinging
 
 <script setup>
 // the caption at each click, in order, as HTML: `<em>` for italics (the
@@ -3456,32 +3445,32 @@ no caption: the time scale shows its speed. The captions are in a <div>: a
 <div>
   <p
     v-click.hide="1"
-    class="energy-step energy-caption after-watch"
+    class="keeps-swinging-step keeps-swinging-caption after-watch"
     v-html="captions[0]"
   />
   <p
     v-for="index in captions.length - 1"
     :key="index"
     v-click="[index, index + 1]"
-    class="energy-step energy-caption after-watch"
+    class="keeps-swinging-step keeps-swinging-caption after-watch"
     v-html="captions[index]"
   />
 </div>
 <style>
 /* The balance's rim runs behind the title: the paper's outline keeps it
    legible, as on the Gear Train slide. */
-.slidev-layout.energy h1 {
+.slidev-layout.keeps-swinging h1 {
   -webkit-text-stroke: 6px var(--palette-background);
   paint-order: stroke fill;
 }
 /* At the bottom, in ink with the paper's outline, as the Whole Watch slide's
    captions: the picture is the whole slide. Between the left edge and the
    time scale in the lower right corner, as there. */
-.slidev-layout.energy .energy-step {
+.slidev-layout.keeps-swinging .keeps-swinging-step {
   transition-property: opacity;
   transition-duration: var(--text-fade);
 }
-.slidev-layout.energy .energy-caption {
+.slidev-layout.keeps-swinging .keeps-swinging-caption {
   position: absolute;
   left: 150px;
   right: 150px;
@@ -3497,37 +3486,58 @@ no caption: the time scale shows its speed. The captions are in a <div>: a
 
 <!-- narration
 
-The details of how the pallet fork catches the escape wheel, how the jewel
-knocks it loose, and then how the escape wheel turns the tables and accelerates
-the pallet fork into the jewel, is a lot more complicated than anything else in
-this page. That's why I relegated it to an appendix. Ready to dig in?
+The way the pallet fork locks the escape wheel, the jewel knocks the fork loose,
+and then the wheel flings the fork back into the jewel is a crowning achievement
+of watchmaking. Thomas Mudge invented this kind of escapement, the _lever
+escapement_, around 1755, and nearly every mechanical watch still uses one. It's
+also far more complex than anything else on this page, which is why I relegated
+it to an appendix.
 
-[figure 0-2: Locked]
+The _pallet stone_ is angled so that, when the bottom stone catches a tooth, the
+line of force is to the _left_ of the pallet fork's pivot. That tries to turn
+the pallet fork counterclockwise, so we add a pair of _banking pins_ to stop it,
+locking everything in place. Step through the next figure to see the geometry.
 
-The _pallet stone_ is another jewel, made of the same synthetic ruby or sapphire
-as the _impulse jewel_. It's angled so that, when the bottom stone catches the
-escape wheel, the line of force is to the left of the pivot point, meaning the
-force is trying to turn the pallet fork counterclockwise. So we add _banking
-pins_ to stop it.
+[figure 0-2: The escape wheel caught and locked by the pallet stone. An arrow
+shows the direction of the force, a dashed line traces it to the left of the
+pivot, a curved arrow show the direction the pivot is trying to rotate, and a
+pair of banking pins limit its travel, the bottom one stopping the fork.]
 
 [click:3]
 
-[figure: The jewel strikes]
+When the _impulse jewel_ strikes the pallet fork, it turns the fork clockwise,
+pushing the escape wheel slightly backwards. It's fighting the escape wheel at
+this point. Press the button under the next figure to see this happen.
+
+[figure: The jewel strikes the pallet fork, which starts to move.]
+
+[click] Once the side of the stone clears the tooth, the _edge_ of the escape
+wheel's tooth pushes on the _end_ of the stone. Now the line of force shifts to
+the other side of the pivot, turning the pallet fork _clockwise_. That
+accelerates the pallet fork in the direction it was traveling. The fork now
+moves faster than the impulse jewel, so the back side of the notch catches up to
+the jewel and pushes it. The tables have turned. First the jewel pushed the
+pallet fork to unlock the wheel, and now the pallet fork is pushing the jewel.
+This adds momentum to the jewel, balance wheel and hairspring, making up for
+friction and the energy lost when the jewel struck the pallet fork.
+
+[figure 3-6: The pallet fork moves, the contact between the escape wheel and
+stone switches, the pallet fork accelerates and pushes the jewel, adding
+momentum to the balance wheel.]
+
+[click:3]
+
+Finally, the upper stone catches a tooth on the opposite side of the escape
+wheel, and the wheel is locked again, just like at the start. All of this
+happens in a hundredth of a second.
+
+[figure: The upper stone has caught the escape wheel, locking it.]
 
 [click]
 
-[figure: placeholder]
+The next figure shows the whole sequence as a loop.
 
-[click]
-
-[figure: The escape wheel strikes back!]
-
-[click]
-
-[figure: free and clear, the pallet fork is rotating clockwise, free of the
-escape wheel for now.]
-
-[figure 8: placeholder]
+[figure 8: The whole lever escapement sequence, as a loop.]
 
 -->
 

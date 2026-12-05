@@ -1,7 +1,7 @@
 // Slow motion of a tick (`watchSlow`; model.ts, SLOW MOTION): a step plays
 // to its stop at 1/SLOW_MOTION.factor and holds it; a step back cuts on to
 // the stop a period later; the run is slow in each tick and fast between
-// them (docs/watch.md, "The Energy slide").
+// them (docs/watch.md, "The Keeps Swinging slide").
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
