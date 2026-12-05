@@ -797,6 +797,7 @@ pnpm article:text > article.md            # the whole article, as one page, in u
 pnpm article:text --part 2 > part-2.md    # one page, as the reader gets it
 pnpm article:text --section "hour hand"   # one slide's section, from its heading
 pnpm article:text --through "balance wheel"  # its part, from the start up to and including that section
+pnpm article:text --section "balance wheel" --through "isaac"  # the sections from one through the other, also across parts
 pnpm article:text --list-sections         # the titles that --section and --through take
 pnpm article:text --copy                  # on the clipboard, formatted, to paste into TextEdit or a web page; also with --part, --section, --through or --authored
 pnpm article:text --authored              # only your prose that a reader reads, for an AI-text detector; also with --part, --section or --through
@@ -827,11 +828,13 @@ Island slide. A whole title wins over a longer one that starts with it. It fails
 with the article's titles if no slide matches, or with the matches if more than
 one does. `--through` takes the same titles, and gives that slide's part as
 `--part` does, from its start up to and including the slide's section: nothing
-from another part. `--list-sections` gives those titles, a slide on each line,
-with its title on the slide after it when the two differ. A copy of the page is
-not the same: it has no figures, because alt text is not copied, and it loses
-the headings' levels, the italics and the asides' marks. A print of the live
-page has blank figures (below).
+from another part. With `--section` too, it gives the sections from the first
+through the second, as the whole article has them, with the headings of the
+parts between them. It fails if the second comes first. `--list-sections` gives
+those titles, a slide on each line, with its title on the slide after it when
+the two differ. A copy of the page is not the same: it has no figures, because
+alt text is not copied, and it loses the headings' levels, the italics and the
+asides' marks. A print of the live page has blank figures (below).
 
 **On the clipboard** (`--copy`): for a paste into an editor that shows
 formatting, such as TextEdit, Pages, Mail or a web page's editor. The headings

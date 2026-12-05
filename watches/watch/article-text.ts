@@ -4,7 +4,8 @@
 // `--section "hunt for"`, a unique start of its title)
 // (`--list-sections` lists their titles); or
 // `pnpm article:text --through "balance wheel"`, its part's page up to and
-// including that section. `--copy`: on the clipboard, not standard
+// including that section; or both, `--section "hour hand" --through
+// "balance wheel"`, the sections from one through the other. `--copy`: on the clipboard, not standard
 // output, as an editor copies text: HTML, RTF and plain text with no
 // Markdown marks, so that a paste has headings as headings and
 // `_italics_` as italics (macOS only).
@@ -63,22 +64,27 @@ function shownSlides(slides: readonly DeckSlide[]): DeckSlide[] {
 }
 
 /** What to export: the whole article, as one page; a part's page (`number`,
- *  from 1); one slide's section; or its part's page up to and including that
- *  section (`through`). A section is found by its title in the article or on
- *  the slide (`title`, in any case), or by a unique start of it
- *  (`sectionSlide`). */
+ *  from 1); or the sections from `first` through `last`, as the whole
+ *  article has them, also across parts. With no `first`, they start where
+ *  `last`'s part's page starts, and have nothing from another part. A
+ *  section is found by its title in the article or on the slide, in any
+ *  case, or by a unique start of it (`sectionSlide`). One section is
+ *  `first` and `last` the same. */
 export type ArticleExtract =
   | { readonly kind: "all" }
   | { readonly kind: "part"; readonly number: number }
-  | { readonly kind: "section"; readonly title: string }
-  | { readonly kind: "through"; readonly title: string };
+  | {
+      readonly kind: "sections";
+      readonly first: string | null;
+      readonly last: string;
+    };
 
 const WHOLE_ARTICLE: ArticleExtract = { kind: "all" };
 
 /** The article's page for `extract`, as the page plans it, with its text in
  *  Markdown. A figure's `slide` is its slide's place in `shownSlides`, from
- *  1. Throws if the article has no such part, or if not exactly one of its
- *  slides has the section's title. */
+ *  1. Throws if the article has no such part, if not exactly one of its
+ *  slides has a section's title, or if `last` comes before `first`. */
 export function markdownPage(
   slides: readonly DeckSlide[],
   watch: Watch,
@@ -95,19 +101,29 @@ export function markdownPage(
       }
       return pageSlidesPlan(page.slides);
     }
-    case "section":
-      return pagePlan([sectionSlide(slides, inputs, extract.title)]);
-    case "through": {
-      const last = sectionSlide(slides, inputs, extract.title);
-      for (const page of articlePages(inputs)) {
-        // the cover's title on a later page is not the cover's section
-        const end = page.slides.findIndex(
-          ({ slide, titleOnly }) => slide === last && !titleOnly,
-        );
-        if (end >= 0) return pageSlidesPlan(page.slides.slice(0, end + 1));
+    case "sections": {
+      const last = sectionSlide(slides, inputs, extract.last);
+      if (extract.first === null) {
+        for (const page of articlePages(inputs)) {
+          // the cover's title on a later page is not the cover's section
+          const end = page.slides.findIndex(
+            ({ slide, titleOnly }) => slide === last && !titleOnly,
+          );
+          if (end >= 0) return pageSlidesPlan(page.slides.slice(0, end + 1));
+        }
+        // sectionSlide finds only a slide that is in the article
+        throw new Error(`no page has the section "${extract.last}"`);
       }
-      // sectionSlide finds only a slide that is in the article
-      throw new Error(`no page has the section "${extract.title}"`);
+      const first = sectionSlide(slides, inputs, extract.first);
+      const article = inputs.filter((input) => !input.hidden);
+      const start = article.indexOf(first);
+      const end = article.indexOf(last);
+      if (end < start) {
+        throw new Error(
+          `the section "${extract.last}" comes before "${extract.first}"`,
+        );
+      }
+      return pagePlan(article.slice(start, end + 1));
     }
   }
 }
@@ -364,8 +380,8 @@ export function copyRich(markdown: string, pasteboard = CLIPBOARD): void {
 
 /** The words that a reader reads (`pageWords`) of each page that
  *  `extract` covers, in order, each with a row name and its title: every
- *  part's page for the whole article; else the one part, section, or part
- *  up to a section. */
+ *  part's page for the whole article; else the one part, or the
+ *  sections. */
 export function articleWords(
   slides: readonly DeckSlide[],
   watch: Watch,
@@ -401,10 +417,8 @@ export function articleWords(
     }
     case "part":
       return [part(extract.number)];
-    case "section":
-      return [counted("Section", markdownPage(slides, watch, extract))];
-    case "through":
-      return [counted("Through", markdownPage(slides, watch, extract))];
+    case "sections":
+      return [counted("Sections", markdownPage(slides, watch, extract))];
   }
 }
 
@@ -473,7 +487,7 @@ function wordTable(pages: readonly CountedPage[]): string {
   ].join("\n");
 }
 
-const USAGE = `usage: pnpm article:text [--part N | --section TITLE | --through TITLE]
+const USAGE = `usage: pnpm article:text [--part N | [--section TITLE] [--through TITLE]]
                          [--count | [--copy] [--authored]]
        pnpm article:text --list-sections
        pnpm article:text --help`;
@@ -489,6 +503,9 @@ text (--copy), from slides.md (docs/article.md, "Export the text").
                      if only one title starts so, from ${String(TITLE_PREFIX_LENGTH)} characters
   --through TITLE    that section's part, from its start up to and
                      including the section
+  --section TITLE --through TITLE
+                     the sections from the first through the second,
+                     also across parts
   --list-sections    the titles that --section and --through take
   --count            the words, and the time to read them and to say them
   --copy             on the clipboard, not standard output, as rich text
@@ -553,13 +570,13 @@ function request(argv: readonly string[]): Request {
       ? { kind: "list sections" }
       : { kind: "wrong", reason: "--list-sections takes no other option" };
   }
-  const extracts = [values.part, values.section, values.through].filter(
-    (value) => value !== undefined,
-  );
-  if (extracts.length > 1) {
+  if (
+    values.part !== undefined &&
+    (values.section !== undefined || values.through !== undefined)
+  ) {
     return {
       kind: "wrong",
-      reason: "give one of --part, --section and --through",
+      reason: "give --part, or --section and --through, not both",
     };
   }
   if (values.count === true && values.copy === true) {
@@ -570,17 +587,15 @@ function request(argv: readonly string[]): Request {
     return { kind: "wrong", reason: "give --count or --authored, not both" };
   }
   let extract: ArticleExtract = WHOLE_ARTICLE;
-  if (values.section !== undefined) {
-    if (values.section.trim() === "") {
-      return { kind: "wrong", reason: "--section needs a title" };
-    }
-    extract = { kind: "section", title: values.section };
+  if (values.section?.trim() === "") {
+    return { kind: "wrong", reason: "--section needs a title" };
   }
-  if (values.through !== undefined) {
-    if (values.through.trim() === "") {
-      return { kind: "wrong", reason: "--through needs a title" };
-    }
-    extract = { kind: "through", title: values.through };
+  if (values.through?.trim() === "") {
+    return { kind: "wrong", reason: "--through needs a title" };
+  }
+  const last = values.through ?? values.section;
+  if (last !== undefined) {
+    extract = { kind: "sections", first: values.section ?? null, last };
   }
   if (values.part !== undefined) {
     const number = Number(values.part);

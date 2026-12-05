@@ -486,8 +486,9 @@ test(
 
 test("the text export finds one slide's section by its title, in any case", () => {
   const page = markdownPage(slides, watch, {
-    kind: "section",
-    title: "  hour HAND ",
+    kind: "sections",
+    first: "  hour HAND ",
+    last: "  hour HAND ",
   });
   assert.deepEqual(
     page.flatMap((block) => (block.kind === "heading" ? [block.text] : [])),
@@ -496,8 +497,9 @@ test("the text export finds one slide's section by its title, in any case", () =
   assert.equal(page[0]?.kind, "heading", "the section starts at its heading");
   assert.ok(page.some((block) => block.kind === "prose"));
   const [counted, ...more] = articleWords(slides, watch, {
-    kind: "section",
-    title: "hour hand",
+    kind: "sections",
+    first: "hour hand",
+    last: "hour hand",
   });
   assert.ok(counted, "a section's word count has a row");
   assert.equal(more.length, 0, "a section's word count has one row");
@@ -509,17 +511,24 @@ test("the text export finds one slide's section by its title, in any case", () =
   assert.equal(part1?.slideTitle, "Mechanical Marvels", "--list-sections");
   assert.deepEqual(
     markdownPage(slides, watch, {
-      kind: "section",
-      title: "mechanical marvels",
+      kind: "sections",
+      first: "mechanical marvels",
+      last: "mechanical marvels",
     }),
     markdownPage(slides, watch, {
-      kind: "section",
-      title: "How a Mechanical Watch Keeps Time",
+      kind: "sections",
+      first: "How a Mechanical Watch Keeps Time",
+      last: "How a Mechanical Watch Keeps Time",
     }),
     "--section takes a title on the slide or in the article",
   );
   assert.throws(
-    () => markdownPage(slides, watch, { kind: "section", title: "No Such" }),
+    () =>
+      markdownPage(slides, watch, {
+        kind: "sections",
+        first: "No Such",
+        last: "No Such",
+      }),
     /no slide in the article has the title "No Such", or one that starts with it; its titles:\n.*Hour Hand/s,
   );
 });
@@ -528,7 +537,7 @@ test("the text export gives a part up to and including a section", () => {
   const headings = (page: readonly PageBlock[]): string[] =>
     page.flatMap((block) => (block.kind === "heading" ? [block.text] : []));
   const through = (title: string): PageBlock[] =>
-    markdownPage(slides, watch, { kind: "through", title });
+    markdownPage(slides, watch, { kind: "sections", first: null, last: title });
   const part = (number: number): PageBlock[] =>
     markdownPage(slides, watch, { kind: "part", number });
   const toBalance = through("balance wheel");
@@ -553,9 +562,43 @@ test("the text export gives a part up to and including a section", () => {
   );
 });
 
+test("the text export gives the sections from one through another", () => {
+  const headings = (page: readonly PageBlock[]): string[] =>
+    page.flatMap((block) => (block.kind === "heading" ? [block.text] : []));
+  const sections = (first: string, last: string): PageBlock[] =>
+    markdownPage(slides, watch, { kind: "sections", first, last });
+  assert.deepEqual(headings(sections("hairspring", "balance wheel")), [
+    "Hairspring",
+    "Balance Wheel",
+  ]);
+  const whole = markdownPage(slides, watch);
+  const across = sections("balance wheel", "Isaac Newton's Doubts, 1714");
+  const start = whole.findIndex(
+    (block) => block.kind === "heading" && block.text === "Balance Wheel",
+  );
+  assert.deepEqual(
+    across,
+    whole.slice(start, start + across.length),
+    "across parts, as the whole article has them",
+  );
+  assert.ok(
+    across.some((block) => block.kind === "part"),
+    "with the next part's heading",
+  );
+  assert.equal(headings(across).at(-1), "Isaac Newton's Doubts, 1714");
+  assert.throws(
+    () => sections("balance wheel", "hairspring"),
+    /the section "hairspring" comes before "balance wheel"/,
+  );
+});
+
 test("the text export finds a section by a unique start of its title", () => {
   const section = (title: string): PageBlock[] =>
-    markdownPage(slides, watch, { kind: "section", title });
+    markdownPage(slides, watch, {
+      kind: "sections",
+      first: title,
+      last: title,
+    });
   assert.deepEqual(
     section(" HUNT for "),
     section("Hunt for Juan Fernández Island, 1741"),
