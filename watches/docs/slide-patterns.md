@@ -425,8 +425,8 @@ few words in the house's text says what it does to a watch ("jolts the
 balance"). The words are in a column of their own, right-aligned, so that each
 ends next to its note, and the earlier rows dim. The slide leaves out his line
 on gravity, which matters for a pendulum, not a balance, and an ellipsis marks
-the cut. The article quotes him in full. A script has a low x-height and thin
-hairlines, so check both at the size that fits
+the cut. The article's quote makes the same cut. A script has a low x-height and
+thin hairlines, so check both at the size that fits
 ([legibility.md](../../docs/legibility.md)). The script's class (`script-1714`
 in `style.css`) adds `-webkit-text-stroke` to bring its hairlines over the
 stroke floor. Put the class on an element inside the slide's `side-text`, which

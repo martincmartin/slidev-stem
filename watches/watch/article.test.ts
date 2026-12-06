@@ -549,8 +549,8 @@ test("the text export gives a part up to and including a section", () => {
     part(1).slice(0, toBalance.length),
     "part 1, from its start",
   );
-  const toNewton = through("Isaac Newton's Doubts, 1714");
-  assert.equal(headings(toNewton).at(-1), "Isaac Newton's Doubts, 1714");
+  const toNewton = through("Sir Isaac Newton's Doubts, 1714");
+  assert.equal(headings(toNewton).at(-1), "Sir Isaac Newton's Doubts, 1714");
   assert.deepEqual(
     toNewton,
     part(2).slice(0, toNewton.length),
@@ -558,7 +558,7 @@ test("the text export gives a part up to and including a section", () => {
   );
   assert.throws(() => through("No Such"), /no slide in the article/);
   assert.deepEqual(
-    through("isaac"),
+    through("sir isaac"),
     toNewton,
     "--through takes a title's start",
   );
@@ -574,7 +574,7 @@ test("the text export gives the sections from one through another", () => {
     "Balance Wheel",
   ]);
   const whole = markdownPage(slides, watch);
-  const across = sections("balance wheel", "Isaac Newton's Doubts, 1714");
+  const across = sections("balance wheel", "Sir Isaac Newton's Doubts, 1714");
   const start = whole.findIndex(
     (block) => block.kind === "heading" && block.text === "Balance Wheel",
   );
@@ -587,7 +587,7 @@ test("the text export gives the sections from one through another", () => {
     across.some((block) => block.kind === "part"),
     "with the next part's heading",
   );
-  assert.equal(headings(across).at(-1), "Isaac Newton's Doubts, 1714");
+  assert.equal(headings(across).at(-1), "Sir Isaac Newton's Doubts, 1714");
   assert.throws(
     () => sections("balance wheel", "hairspring"),
     /the section "hairspring" comes before "balance wheel"/,

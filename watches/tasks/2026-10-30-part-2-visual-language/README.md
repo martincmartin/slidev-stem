@@ -275,3 +275,6 @@ Run each tool from the talk's directory (`PLAN.md`, section 11).
   name.
 - 2026-11-29: the talk's name is now "Springs, Scurvy, and Style: How Mechanical Watches Work, Meant
   Life or Death, and Look Good". Earlier lines and tasks keep the old names.
+- 2026-12-06: the article's quote of Newton now leaves out his line on gravity too, with the same
+  "…" as the slide. The aside on Richer's clock in Cayenne, which the full quote served, left the
+  article earlier (commit 0cf41ba1).

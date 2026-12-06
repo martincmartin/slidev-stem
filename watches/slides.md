@@ -2152,7 +2152,7 @@ class: newton-1714
 clicks: 3
 ---
 
-# Isaac Newton's Doubts, 1714
+# Sir Isaac Newton's Doubts, 1714
 
 <div class="newton-words side-text">
   <div class="newton-row text-dims">
@@ -2204,13 +2204,13 @@ clicks: 3
 
 <!-- narration
 
-In 1714, the most famous scientist alive, Isaac Newton, weighed in. A watch that
-keeps time exactly, he said, was one way to find longitude. But:
+In 1714, Parliament consulted Sir Isaac Newton, the most famous scientist alive,
+on the longitude problem. He said a watch that keeps exact time was one way to
+find longitude. But:
 
 > [!quote script-1714]
 > by reason of the motion of a Ship,
-> the variation of heat & cold, wet and dry,
-> and the difference of Gravity in different Latitudes,
+> the variation of heat & cold, wet and dry, …
 > _such a Watch hath not yet been made._
 
 [nofigure]
@@ -2228,15 +2228,16 @@ keeps time exactly, he said, was one way to find longitude. But:
 [nofigure]
 
 On land, pendulum clocks were far more accurate than watches. But at sea, a ship
-rolls and pitches, rendering pendulums useless. A watch's balance swings on a
-spring instead, but each roll still jostles it.
+rolls and pitches, making pendulums useless. A watch's _balance wheel_ swings on
+a _hairspring_ instead, but each roll still jostles it.
 
-Heat is worse. As a steel hairspring warms, it gets weaker, and the watch loses
-about 6 seconds a day for each degree Fahrenheit. Warm it by half a degree, and
-the prize's 3 seconds a day are gone. The weather plunges from the tropics to
-the English cold, and the animal and vegetable oils on all those axles thicken
-in the cold and go rancid in the heat. Salt spray rusts the steel, and stainless
-steel wouldn't be invented for another 200 years.
+Heat is worse. As a steel hairspring warms, it gets softer, and the watch loses
+about 6 seconds a day for each degree Fahrenheit. A temperature change of more
+than half a degree is past the prize's limit of 3 seconds a day. On a voyage
+from the tropics to the English cold, the animal and vegetable oils that
+lubricated the watch went rancid in the heat and thickened in the cold. Salt
+spray rusts ordinary steel, and stainless steel wasn't invented for another 200
+years.
 
 -->
 
@@ -2300,7 +2301,7 @@ him, in the shadows, a large clock in a glass case.]
 > Painting by Thomas King, about 1767.
 > [Public domain](<https://commons.wikimedia.org/wiki/File:John_Harrison_(Gem%C3%A4lde)_01.jpg>).
 
-John Harrison was a village carpenter by trade. He taught himself to build
+John Harrison was a village carpenter by trade who taught himself to build
 clocks. His first clocks, from 1713, were made almost entirely of wood. A metal
 clock had to stop to be cleaned and oiled. So he made clocks that needed no oil.
 Their bearings were _lignum vitae_, a tropical hardwood that oils itself.
