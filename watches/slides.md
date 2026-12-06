@@ -2301,18 +2301,19 @@ him, in the shadows, a large clock in a glass case.]
 > Painting by Thomas King, about 1767.
 > [Public domain](<https://commons.wikimedia.org/wiki/File:John_Harrison_(Gem%C3%A4lde)_01.jpg>).
 
-John Harrison was a village carpenter by trade who taught himself to build
-clocks. His first clocks, from 1713, were made almost entirely of wood. A metal
-clock had to stop to be cleaned and oiled. So he made clocks that needed no oil.
-Their bearings were _lignum vitae_, a tropical hardwood that oils itself.
+Around the time Parliament consulted Newton, John Harrison, a village carpenter
+by trade, was teaching himself to build clocks. Starting in 1713 he built his
+first clocks, almost entirely of wood. Clocks had to be stopped to be cleaned
+and oiled, so he made the bearings from _lignum vitae_, a tropical hardwood that
+oils itself.
 
 > [!aside] What is in the painting?
 >
-> Behind him is his third attempt at a marine clock, in its traveling case. The
-> watch in his hand is a watch of 1753, made to his design by John Jefferys.
+> Behind him is his third attempt at a marine clock, in its traveling case. In
+> his hand is a 1753 watch made to his design by John Jefferys.
 
 In about 1722, he built a wooden clock for the tower at Brocklesby Park, in
-Lincolnshire. It still runs, over 300 years later, and it has never been oiled.
+Lincolnshire. Over 300 years later, it still runs without oil.
 
 -->
 
