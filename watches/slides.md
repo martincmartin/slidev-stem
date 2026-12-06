@@ -2434,28 +2434,33 @@ function dimAt(clock) {
 
 [nofigure]
 
-In 1730, at about 37 years old, he took on Newton's obstacles: he began work on
-a clock for the Longitude Prize. His first took 5 years and, like his wooden
-clocks, needed no oil. To see it move, watch this
+In 1730, at about 37 years old, Harrison began work on a clock for the Longitude
+Prize, taking on Newton's obstacles. His first attempt took five years and, like
+his wooden clocks, needed no oil. To see two of its weights swing gently in
+mirror image, linked by a spring, watch this
 [30-second clip](https://www.youtube.com/watch?v=_mRTMZ3pTtM).
 
-It had its sea trial in 1736, to Lisbon and back. It did poorly on the way out,
-but on the way home, the ship's master put the ship about 70 miles east of where
-it was, while Harrison's clock got the longitude right. It had started as a side
-project. Now it worked, and from 1737 the Board of Longitude paid him to build a
-better one.
+In 1736, it was tested at sea on a voyage to Lisbon and back. It did poorly on
+the way out, but on the way home, the ship's navigator thought they were about
+70 miles east of their actual position, while Harrison's clock got the longitude
+right. That was promising enough that, from 1737, the Board of Longitude paid
+him to build a better one. What started as a side project was now his day job.
 
 [click]
 
 [nofigure]
 
-After 2 years on his second, he realized a design flaw and abandoned it. It
-never sailed.
+After two years on his second clock, he realized the time was affected by the
+ship turning, which it did often while zigzagging into the wind (_tacking_). He
+decided the best way to fix it was to start over. The second clock never sailed.
 
-He spent 19 years on his third clock. Along the way, he invented the _bimetallic
-strip_, his answer to Newton's heat and cold, and the _caged roller bearing_, to
-cut friction. Both are still in wide use today. But he couldn't get it to keep
-time regularly in all conditions.
+He spent 19 years, almost two decades, on his third clock. Along the way, he
+invented the _bimetallic strip_, which solves the temperature problem by bonding
+two different metals that expand at different rates. The strip bends with
+temperature, compensating for the softening. He also invented the _caged roller
+bearing_, which cuts friction by letting a spinning axle ride on spaced-apart
+rollers instead of rubbing against its support. Both are still in wide use
+today. But he couldn't get the clock to keep time reliably in all conditions.
 
 [click:2]
 
@@ -2463,26 +2468,30 @@ time regularly in all conditions.
 
 [click]
 
-By 1755, after twenty-five years of heavy, table-sized clocks, the third was
-still not right. But a watch that John Jefferys made to his design, in 1753, had
-shown him that a small timekeeper could work. And a small, fast-beating balance
-wheel resists a ship's motion, Newton's first obstacle, far better than a large,
-slow one. So he began a fourth, and kept working on the third alongside it. The
-fourth was an oversized pocket watch, just five inches across and three pounds
-in weight. He finished both in 1759. In 1761, the watch went to sea.
+By 1755, after 25 years of heavy, table-sized _clocks_, the third was still not
+right. But a _watch_ that John Jefferys had made to Harrison's design in 1753
+showed him that a small timekeeper could work. A fast-beating balance wheel
+resists a ship's motion far better than a slow one, and shrinking the wheel lets
+it beat five times as fast.
+
+So he began work on a watch, his fourth timekeeper, and kept working on the
+third clock alongside it. The fourth was an oversized pocket watch, just five
+inches across and three pounds in weight. He finished both in 1759. In 1761, the
+watch went to sea.
 
 [figure: A timeline from 1730 to 1760, with a bar for each clock, and its photo
-at the start of its bar. H1's bar is 5 years long and H2's is 2. H3's is 19, the
-longest. H4's is 4, the same 4 years as the end of H3's.]
+at the start of its bar. The first clock's bar is 5 years long and the second's
+is 2. The third's is 19, the longest. The fourth's is 4, the same 4 years as the
+end of the third's.]
 
 > [!credit]
 > Photos of
-> [H1](<https://commons.wikimedia.org/wiki/File:Clock_at_Royal_Observatory_Greenwich_(32416544837).jpg>),
-> [H2](<https://commons.wikimedia.org/wiki/File:Clock_at_Royal_Observatory_Greenwich_(46635402754).jpg>)
+> [First clock](<https://commons.wikimedia.org/wiki/File:Clock_at_Royal_Observatory_Greenwich_(32416544837).jpg>),
+> [Second clock](<https://commons.wikimedia.org/wiki/File:Clock_at_Royal_Observatory_Greenwich_(46635402754).jpg>)
 > and
-> [H4](<https://commons.wikimedia.org/wiki/File:Clock_at_Royal_Observatory_Greenwich_(32416554787).jpg>)
+> [Fourth timekeeper](<https://commons.wikimedia.org/wiki/File:Clock_at_Royal_Observatory_Greenwich_(32416554787).jpg>)
 > by Mike Prince, and of
-> [H3](<https://commons.wikimedia.org/wiki/File:Harrison_H3_Clock_(35491292866).jpg>)
+> [Third clock](<https://commons.wikimedia.org/wiki/File:Harrison_H3_Clock_(35491292866).jpg>)
 > by Tony Hisgett, under
 > [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 
