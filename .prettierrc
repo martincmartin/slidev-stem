@@ -10,7 +10,8 @@
       "options": {
         "parser": "slidev",
         "plugins": ["prettier-plugin-slidev", "./tools/prettier-slidev.ts"],
-        "proseWrap": "preserve"
+        "proseWrap": "preserve",
+        "notesAndNarrationWrap": "always"
       }
     }
   ]

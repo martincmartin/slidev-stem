@@ -55,6 +55,15 @@ directory. A talk links the theme with
 Markdown parser, which breaks a slide's frontmatter with no error (the
 `slidev-practices` skill, "Prettier").
 
+`tools/prettier-slidev.ts` reads each deck with the Slidev parser of the talk
+that holds it (`tools/slidev-parser.ts`), and `prettier-plugin-slidev` prints
+it. The plugin brings an old Slidev parser of its own. It ends a slide at a line
+that starts with `---`, even in a comment, and takes a line that starts with
+` ``` ` there as the start of code, so the next format drops text. Each talk has
+`@slidev/parser` in its `devDependencies`, at its Slidev's version; the spell
+check reads it too. A deck outside a talk gets the root's, which the tools'
+tests use.
+
 The override globs are `slides.md`, `slides-*.md` and `**/pages/*.md`, in any
 talk. If a new deck file does not match them, add its name to the `files` array
 in `.prettierrc` in the same change. If you format a deck without that entry,
@@ -71,10 +80,22 @@ Write `\ast` instead. If you add an override with its own `plugins`, name the
 right one there too.
 
 `tools/prettier-slidev.ts` also wraps the prose of a slide's speaker notes and
-its narration (`<!-- narration … -->`) at the print width. Prettier copies any
-other HTML comment as it is. Both are Markdown, so the wrap changes the file,
-not what anyone sees. A quote block's marker line (`> [!aside] Title`,
-`> [!credit]`) stays as it is, and a pull quote (`> [!quote]`) keeps every line.
+its narration (`<!-- narration … -->`) at the print width. Its option
+`notesAndNarrationWrap` says so in `.prettierrc`, beside the deck's `proseWrap`.
+Prettier copies any other HTML comment as it is. Both are Markdown, so the wrap
+changes the file, not what anyone sees. A quote block's marker line
+(`> [!aside] Title`, `> [!credit]`) stays as it is, and a pull quote
+(`> [!quote]`) keeps every line.
+
+A wrap can move a word that is Markdown syntax to the start or the end of a
+line. For example, a spaced dash (`--`) alone on a line under text is a
+heading's underline, `~~~` opens code, and a backslash at the end of a line is a
+line break. Prettier keeps some of these words on the line of the word next to
+them (`-`, `#`, `>`, `1.`), and the plugin keeps the others there. So a line can
+run one word past the print width. Code in a note or a narration is not
+formatted. If a reader would still see the text otherwise, as Prettier's
+Markdown parser reads it, the format fails: rewrite the text.
+
 Other comments are not wrapped: they are notes for whoever edits the deck, and
 some hold lists or sketches that a wrap would join. The decision and its check
 are in

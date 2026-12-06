@@ -2,12 +2,16 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { format, resolveConfig } from "prettier";
+import type { Options } from "prettier";
 import slidevPlugin from "prettier-plugin-slidev";
 import * as prettierSlidev from "./prettier-slidev.ts";
+import { slidevParserFor } from "./slidev-parser.ts";
 
 const OPTIONS = {
   parser: "slidev",
   plugins: [slidevPlugin, prettierSlidev],
+  // a deck at the root, which the root's Slidev parser reads
+  filepath: fileURLToPath(new URL("example-deck.md", import.meta.url)),
 };
 const LONG =
   "This sentence is long enough that a wrap at eighty columns must break it, and then once more.";
@@ -15,6 +19,14 @@ const LONG =
 /** A deck of one slide, after its frontmatter, with `body`. */
 function deck(body: string): string {
   return `---\ntitle: Example\n---\n\n# A slide\n\n${body}\n`;
+}
+
+/** Format a deck of one slide whose narration is `narration`. */
+async function narrated(
+  narration: string,
+  options: Options = OPTIONS,
+): Promise<string> {
+  return await format(deck(`<!-- narration\n${narration}\n-->`), options);
 }
 
 /** Each line of `text` fits in 80 columns. */
@@ -47,7 +59,7 @@ test("a narration is wrapped, with its word on the first line, and keeps its mar
 });
 
 test("a narration that ends its slide stays a narration", async () => {
-  const once = await format(deck(`<!-- narration\n${LONG}\n-->`), OPTIONS);
+  const once = await narrated(LONG);
   assert.ok(fits(once), once);
   assert.match(once, /<!--\s*narration\s*\n\nThis sentence/);
 });
@@ -87,6 +99,123 @@ test("a marked quote keeps its marker line; a pull quote keeps every line", asyn
   assert.equal(await format(once, OPTIONS), once);
 });
 
+/** The start of a paragraph: 78 columns at a print width of 80, so that the
+ *  word after it does not fit on its line. */
+const LEAD = `${"a ".repeat(38)}bb`;
+/** Words too long to fit on a line after the word before them. */
+const FAR = `${"y".repeat(79)} far.`;
+
+/** A paragraph whose wrap puts `word` at the start of the second line,
+ *  where it does not fit after `LEAD` and `after` does not fit after it:
+ *  a spaced dash, then alone on its line, is syntax. */
+function paragraphWith(word: string, after = FAR): string {
+  return `${LEAD} ${word} ${after}`;
+}
+
+test("a word that is Markdown syntax at a line's start stays with the word before it", async () => {
+  const cases = [
+    paragraphWith("--"),
+    paragraphWith("---", "often far."),
+    `> ${paragraphWith("--")}`,
+    `${LEAD}\n--\n\n${paragraphWith("--")}`,
+    `${LEAD}b = ${FAR}`,
+    paragraphWith("~~~", "yyyyyyyyyy far."),
+    paragraphWith("```", "yyyyyyyyyy far."),
+    paragraphWith("<div>", "yyyyyyyyyy far."),
+    `${LEAD.slice(0, -1)} \\ ${FAR}`,
+  ];
+  for (const text of cases) {
+    const once = await prettierSlidev.wrapped(text, 80);
+    assert.equal(await prettierSlidev.wrapped(once, 80), once, text);
+  }
+});
+
+test("a wrap that still changes what a reader sees fails, and names the paragraph", async () => {
+  // the dash is on a line of its own in the text, so nothing holds it
+  await assert.rejects(
+    prettierSlidev.wrapped(`${LEAD}\n-- ${FAR}`, 80),
+    /changes what a reader sees in the paragraph that starts:\na a a/,
+  );
+});
+
+test("--- and ``` lines in a note or a narration stay in their slide", async () => {
+  for (const narration of [
+    "Text.\n\n***\n\nMore.",
+    "Foo Bar   \n  ----\nBaz",
+    "Text.\n\n  ````md\n  ```\n  ````",
+    "Text.\n\n  ```sql\n  SELECT 1\n  --- a comment\n  ```",
+    "Text.\n--- written by hand",
+  ]) {
+    const once = await narrated(narration);
+    assert.equal(await format(once, OPTIONS), once, narration);
+    const deckRead = (await slidevParserFor(OPTIONS.filepath)).parseSync(
+      once,
+      OPTIONS.filepath,
+    ) as { slides: unknown[] };
+    assert.equal(deckRead.slides.length, 1, once);
+  }
+});
+
+test("a code example in a note keeps its code, and a change to its code fails", async () => {
+  const once = await narrated("Text.\n\n```js\nlet x=1\n```");
+  assert.match(once, /\nlet x=1\n/);
+  await assert.rejects(
+    narrated("Text.\n\n```\nx  \ny\n```"),
+    /changes what a reader sees/,
+  );
+});
+
+test("--- inside an aside stays in its quote, and is no slide break", async () => {
+  const once = await narrated(
+    "Text.\n\n> [!aside] A title\n>\n> One.\n>\n> ***\n>\n> Two.",
+  );
+  assert.match(once, /\n> One\.\n>\n> ---\n>\n> Two\./);
+  assert.equal(await format(once, OPTIONS), once);
+});
+
+test("a spaced -- anywhere else is left to Prettier, and a second wrap changes nothing", async () => {
+  for (let words = 30; words <= 42; words++) {
+    const text = `${"a ".repeat(words)}bb -- often far.`;
+    const once = await prettierSlidev.wrapped(text, 80);
+    assert.equal(await prettierSlidev.wrapped(once, 80), once);
+  }
+});
+
+test("Markdown with dashes wraps as Prettier wraps it: a table, a list, a quote, a break, a heading and code", async () => {
+  const samples = [
+    "| Year | Event |\n| --- | --- |\n| 1714 | Act |",
+    "- first\n- -- second\n- third",
+    "> A clock is a clock.\n> -- John Harrison",
+    "line one  \n-- line two",
+    "# Title\n-- by me",
+    "```sql\nSELECT 1\n-- a comment\nx  -- y\n```\n-- after",
+    "Run `a  -- b` with\n--quick, in 1850s--1870s.",
+    "   ```sql\n   SELECT 1\n   --\n   ```",
+  ];
+  for (const sample of samples) {
+    const prettier = await format(sample, {
+      parser: "markdown",
+      proseWrap: "always",
+      printWidth: 80,
+    });
+    assert.equal(
+      await prettierSlidev.wrapped(sample, 80),
+      prettier.trimEnd(),
+      sample,
+    );
+  }
+});
+
+test("notesAndNarrationWrap: preserve keeps the lines of the notes and the narration", async () => {
+  const body = `<!-- narration\n${LONG}\n-->\n\n<!--\n${LONG}\n-->`;
+  const kept = await format(deck(body), {
+    ...OPTIONS,
+    notesAndNarrationWrap: "preserve",
+  });
+  assert.ok(kept.includes(`<!-- narration\n${LONG}\n-->`), kept);
+  assert.ok(kept.includes(`<!--\n${LONG}\n-->`), kept);
+});
+
 test("`*` in math is still refused, before any wrap", async () => {
   await assert.rejects(
     format(deck("<!--\nIn $a^*$ and $b^*$.\n-->"), OPTIONS),
@@ -113,4 +242,7 @@ test("with the root's config, a doc is wrapped, and a deck's slide keeps its lin
     filepath: slides,
   });
   assert.ok(deckOut.includes(markup), deckOut);
+  // its narration is wrapped all the same (notesAndNarrationWrap)
+  const narration = await narrated(LONG, { ...slidesConfig, filepath: slides });
+  assert.ok(fits(narration), narration);
 });

@@ -30,7 +30,8 @@
 
 import MarkdownExit from "markdown-exit";
 
-/** The narration's Markdown, as Slidev renders notes: with smart quotes. */
+/** The narration's Markdown, with the typographer: smart quotes, and `--`
+ *  as an en dash. Slidev renders a slide's speaker notes without it. */
 export const MARKDOWN = MarkdownExit({ html: true, typographer: true });
 
 /** A figure placed in the narration. */

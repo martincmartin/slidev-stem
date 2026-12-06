@@ -28,6 +28,13 @@ first; the rest of the evening is social.
   American. Code, its comments and the frontmatter's names keep their British
   spelling ("colour", "centre wheel"): only the shown text changes. Validation
   checks the shown text (`docs/talks.md`, "Check your work").
+- Write an en dash as `--` in a slide's Markdown and in its narration: Markdown
+  shows it as `–`. A range has no spaces: `4--6`. Where no Markdown renders the
+  text, type `–`. These places are a slide's title (the article copies it as
+  written), a line that starts with a component, frontmatter, alt text and the
+  speaker notes. Slidev's Markdown leaves a line that starts with a component as
+  HTML. The presenter view shows a narration that ends its slide as notes, with
+  `--` as written.
 - Name a slide by its title, not its number, in docs, code and messages: "the
   Escapement slide", not "slide 4". A number changes when a slide is added,
   moved, hidden or previewed. A tool may number the slides of a walk.

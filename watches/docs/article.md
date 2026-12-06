@@ -220,9 +220,11 @@ names, as on Bartosz's page, do not fit the house look. The theme allows one
 accent on a slide, and the art has one "look here" colour, so two parts in one
 figure could not have two colours ([`theme.md`](../../docs/theme.md)).
 
-The markdown is rendered with `markdown-exit`, as Slidev renders notes, with
-smart quotes. A table is Markdown. There is no math yet: write "seven and a half
-times eight is sixty".
+The markdown is rendered with `markdown-exit`, the library that Slidev renders
+notes with, but with its typographer: smart quotes, and `--` as an en dash
+(`MARKDOWN` in `addons/narration/narration.ts`). Slidev's notes have no
+typographer, so the presenter view shows `--` as written. A table is Markdown.
+There is no math yet: write "seven and a half times eight is sixty".
 
 ### An aside
 

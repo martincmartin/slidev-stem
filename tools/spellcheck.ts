@@ -39,11 +39,11 @@ import {
   readFile,
   writeFile,
 } from "node:fs/promises";
-import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { slidevParserFor } from "./slidev-parser.ts";
 
 const STEM = fileURLToPath(new URL("..", import.meta.url));
 /** The talk's words that cspell does not know, one a line. */
@@ -181,31 +181,10 @@ function isSlideLines(value: unknown): value is SlideLines {
   );
 }
 
-/** The part of Slidev's parser that this reads: its types are the talk's,
- *  and the house does not depend on Slidev. */
-interface SlidevParser {
-  parseSync(source: string, file: string): unknown;
-}
-
-function isParser(module: unknown): module is SlidevParser {
-  return (
-    typeof module === "object" &&
-    module !== null &&
-    "parseSync" in module &&
-    typeof module.parseSync === "function"
-  );
-}
-
 /** Each slide's lines in `source`, as the talk's own Slidev parser reads
  *  them. */
 async function slidesOf(talk: string, source: string): Promise<SlideLines[]> {
-  const require = createRequire(resolve(talk, "package.json"));
-  const parser: unknown = await import(
-    pathToFileURL(require.resolve("@slidev/parser/core")).href
-  );
-  if (!isParser(parser)) {
-    throw new Error(`${talk}'s @slidev/parser has no parseSync`);
-  }
+  const parser = await slidevParserFor(resolve(talk, "package.json"));
   const parsed = parser.parseSync(source, "slides.md");
   const slides =
     typeof parsed === "object" && parsed !== null && "slides" in parsed

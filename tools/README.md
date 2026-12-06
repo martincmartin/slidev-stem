@@ -55,10 +55,14 @@ Each tool, with what it needs in brackets, and what it answers:
 - `prettier-math.ts` (Prettier's Markdown parser): a Prettier plugin, not a
   script. `.prettierrc` loads it, so that each run of Prettier first refuses a
   Markdown file with `*` in its math (write `\ast`)
-- `prettier-slidev.ts` (prettier-plugin-slidev): a Prettier plugin, not a
-  script. `.prettierrc` loads it for each deck file: it refuses `*` in math too,
-  and wraps the prose of each slide's speaker notes and narration
-  ([talks.md](../docs/talks.md), "Add a deck file")
+- `prettier-slidev.ts` (prettier-plugin-slidev, the talk's Slidev parser): a
+  Prettier plugin, not a script. `.prettierrc` loads it for each deck file: it
+  reads the deck with the talk's own Slidev parser, refuses `*` in math too, and
+  wraps the prose of each slide's speaker notes and narration, as its option
+  `notesAndNarrationWrap` says ([talks.md](../docs/talks.md), "Add a deck file")
+- `slidev-parser.ts` (the talk's Slidev parser): not a script. It loads the
+  Slidev parser of the talk that holds a deck, for `prettier-slidev.ts` and
+  `spellcheck.ts`
 - `talkcheck.py` (stdlib, pnpm): does a talk have its own `pnpm-workspace.yaml`,
   and does Prettier read each of its deck files with the Slidev parser
 - `vuecheck.ts` (@vue/compiler-sfc): does each Vue component keep the class and
