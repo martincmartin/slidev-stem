@@ -1939,8 +1939,8 @@ clicks: 2
 # The Longitude Prize, 1714
 
 <div class="act-cards">
-  <BigWords v-click class="card">1°<br>70 miles<br>£10,000<br>~$2.3 M<small> today</small></BigWords>
-  <BigWords v-click class="card">½°<br>35 miles<br><em>£20,000</em><br>~$4.6 M<small> today</small></BigWords>
+  <BigWords v-click class="card">70 miles<br>1°<br>£10,000<br>~$2.3 M<small> today</small></BigWords>
+  <BigWords v-click class="card">35 miles<br>½°<br><em>£20,000</em><br>~$4.6 M<small> today</small></BigWords>
 </div>
 
 <style>
@@ -1963,11 +1963,11 @@ clicks: 2
 
 <!-- narration
 
-About thirty years before Anson's disastrous adventure, a string of maritime
-disasters pushed the British Parliament to pass the Longitude Act in 1714. It
-offered a fortune for a method to reliably find longitude at sea. If you could
-determine it within 1 degree, about 70 miles, you'd get £10,000, which is
-roughly $2.3 million in 2026. Within half a degree, the prize doubled.
+About thirty years before Anson's ordeal, a string of maritime disasters pushed
+the British Parliament to pass the Longitude Act in 1714. It offered a fortune
+for a method to reliably find longitude at sea. If you could find your longitude
+to within 70 miles, you'd get £10,000. Within 35 miles (half a degree), the
+prize doubled to £20,000, roughly $4.6 million in 2026.
 
 [nofigure]
 
@@ -1975,8 +1975,8 @@ roughly $2.3 million in 2026. Within half a degree, the prize doubled.
 
 [click]
 
-[figure: Two cards side by side. One degree, 70 miles, £10,000. Half a degree,
-35 miles, £20,000.]
+[figure: Two cards side by side. 70 miles, one degree, £10,000. 35 miles, half a
+degree, £20,000.]
 
 -->
 
@@ -2030,11 +2030,10 @@ Noon comes later
 <!-- narration
 
 What does this have to do with watches? Noon comes to different places at
-different times, which is why we have time zones. The Earth turns toward the
-east. When it is noon at the Royal Observatory in Greenwich, England (the
-definition of 0° longitude), a ship that's 30 degrees to the west has not
-reached noon yet. Press the buttons on the next figure to advance time by one
-hour each.
+different times, which is why we have time zones. When it's noon at the Royal
+Observatory in Greenwich, England (defined as 0° longitude), a ship 30° to the
+west hasn't reached noon yet. Press the buttons below the next figure to advance
+time by an hour.
 
 [figure 0-2: A globe from above the Equator, with the Atlantic in the middle and
 a meridian every 15 degrees. The Sun is under the globe, and a line runs from
@@ -2046,11 +2045,12 @@ two steps advance time by one hour each.]
 
 [click] [nofigure]
 
-360° divided by 24 hours is 15° per hour, so it takes two hours for noon to
-reach the ship. The sun is highest in the sky at local noon, which is how
-sailors measure it. So if our ship could carry a watch that keeps Greenwich's
-time, at local noon it would read 2 p.m. In general, the number of hours behind
-Greenwich, times 15, gives you your longitude.
+The Earth turns 360° in 24 hours, which is 15° per hour, so it takes two hours
+for noon to reach the ship. The Sun is highest in the sky at local noon, which
+is how sailors tell when it's noon. So if our ship could carry a watch that
+keeps Greenwich time, at local noon it would read 2 p.m. In general, the
+difference in hours between local time and your Greenwich watch, times 15, gives
+you your longitude.
 
 [click] [nofigure]
 
