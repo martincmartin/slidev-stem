@@ -1651,8 +1651,8 @@ article:
 [figure: The whole watch, running: its wheels, its balance wheel and its hands,
 inside the case.]
 
-In [Part 1](../1/), we looked at how mechanical watches work. Now we'll turn to
-their place in history. Our story begins on the open ocean.
+In [Part 1](../1/), we looked at how mechanical watches work. For centuries,
+getting the time right could save lives, starting on the open ocean.
 
 -->
 
@@ -1705,10 +1705,10 @@ Around Cape Horn, then heading north, 1741
 In April 1741, George Anson's squadron rounded Cape Horn and turned north into
 the Pacific. They estimated they were safely hundreds of miles from the coast.
 
-But around 1–2 a.m. on April 14, 1741, the weather suddenly cleared, and
+But around 1--2 a.m. on April 14, 1741, the weather suddenly cleared, and
 moonlight revealed cliffs only about two miles away. The ships were heading
-straight toward them. If the clouds had stayed, the could easily have wrecked on
-the rocks.
+straight toward them. If the clouds had stayed, they could easily have wrecked
+on the rocks.
 
 [click:5]
 
@@ -1716,7 +1716,7 @@ the rocks.
 its estimated position to the west. A bracket measures the gap between them.]
 
 _Latitude_, how far north or south you are, they could find from the height of
-the Sun at noon or the angle of the north star. But _longitude_ is their
+the Sun at noon or the angle of the North Star. But _longitude_ is their
 position east or west. Throughout most of the age of sail, it was a guess.
 
 -->
@@ -1742,7 +1742,7 @@ art: [globe]
 artView: south america
 ---
 
-# Age of Sail: Longitude Is Guesswork
+# Age of Sail: Longitude Was Guesswork
 
 <MapLabel view="south america" :on="[-58, -12]" centred>South America</MapLabel>
 
@@ -1750,9 +1750,9 @@ artView: south america
 
 [nofigure]
 
-Sailors from the mid-1400s on could compute their _latitude_ (north-south) from
-the height of the sun at noon or the North Star at night in the northern
-hemisphere. But they had no reliable way to tell their _longitude_ (east-west)
+From the mid-1400s on, sailors could find their _latitude_ (north-south) from
+the height of the sun at noon or, at night in the northern hemisphere, from the
+North Star. But they had no reliable way to tell their _longitude_ (east-west)
 at sea. Ships could be 500 miles or more off course.
 
 -->
@@ -1802,20 +1802,21 @@ clicks: 5
 
 <!-- narration
 
-In May 1741, HMS _Centurion_, Commodore George Anson's flagship, had just
-rounded Cape Horn. It was low on fresh water and provisions. Scurvy was ravaging
-the crew, killing four to six sailors a day. Their survival depended on finding
-Juan Fernández Island, off the coast of Chile. They used the common tactic of
-sailing north to the island's latitude and then heading east or west along it,
-called _running down the latitude_.
+In May 1741, HMS _Centurion_, Commodore George Anson's flagship, was off the
+west coast of South America heading north. It was low on fresh water and
+provisions, with scurvy ravaging the crew. Their survival depended on finding
+Juan Fernández Island, off the coast of Chile. They used a common tactic,
+sailing north to the island's latitude and then heading east or west along it.
+Sailors called this _running down the latitude_.
 
 [figure 0-1: A ship, with a label "Scurvy killing 4–6 sailors a day", travels
 north to a horizontal dashed line, with a label "Sail to latitude. Then east or
 west?"]
 
-Because they misjudged their longitude, Commodore Anson decided to sail east.
-Two days later they saw land, but it wasn't the island they desperately needed.
-It was Spanish Chile, enemy territory.
+When they reached the island's latitude, Anson thought he saw land to the east,
+but his officers thought it was a cloud. With scurvy killing four to six sailors
+a day, they decided to sail east. Two days later they saw land, but it wasn't
+the island they desperately needed. It was Spanish Chile, enemy territory.
 
 [figure 1-4: A ship searches east then west between Chile and Juan Fernández.
 Its route gains a dot for each day at sea. A scurvy death count rises as the
@@ -1823,14 +1824,14 @@ ship sails.]
 
 [click:3]
 
-They turned around and headed west. But with unfavorable winds, it took them
-nine days to get back to where they had been just two days earlier.
+They turned around and headed west. With unfavorable winds, it took them nine
+days to get back to where they had been just two days earlier.
 
 [click:2]
 
 [nofigure]
 
-At dawn on the eleventh day, they finally saw the island. Not knowing their
+At dawn on the twelfth day, they finally saw the island. Not knowing their
 longitude sent them on a detour that cost 70 to 80 lives. They had been only a
 few hours from the island when they turned the wrong way.
 
@@ -2039,7 +2040,7 @@ hour each.
 a meridian every 15 degrees. The Sun is under the globe, and a line runs from
 the pole down the meridian through Greenwich. It is noon in Greenwich, and a
 clock beside the globe says so. The ship is 30 degrees to the west. The other
-two clicks advance time by one hour each.]
+two steps advance time by one hour each.]
 
 [click]
 
@@ -2122,7 +2123,7 @@ articleTitle: false
 
 To win the Longitude Act's top prize, you need to compute the longitude to
 within half a degree. That's two minutes' accuracy over the entire voyage, so
-for a six-week (42 day) voyage, the watch can only gain or lose _3 seconds_ a
+for a six-week (42-day) voyage, the watch can only gain or lose _3 seconds_ a
 day.
 
 [nofigure]
@@ -2226,9 +2227,9 @@ keeps time exactly, he said, was one way to find longitude. But:
 
 [nofigure]
 
-On land, pendulum clocks were far more accurate, but a ship rolls and pitches,
-rendering them useless. A watch's balance swings on a spring instead, but each
-roll still jostles it.
+On land, pendulum clocks were far more accurate than watches. But at sea, a ship
+rolls and pitches, rendering pendulums useless. A watch's balance swings on a
+spring instead, but each roll still jostles it.
 
 Heat is worse. As a steel hairspring warms, it gets weaker, and the watch loses
 about 6 seconds a day for each degree Fahrenheit. Warm it by half a degree, and
@@ -2301,8 +2302,8 @@ him, in the shadows, a large clock in a glass case.]
 
 John Harrison was a village carpenter by trade. He taught himself to build
 clocks. His first clocks, from 1713, were made almost entirely of wood. A metal
-clock had to stop to be cleaned and oiled. So he made clocks that need no oil.
-Their bearings are _lignum vitae_, a tropical hardwood that oils itself.
+clock had to stop to be cleaned and oiled. So he made clocks that needed no oil.
+Their bearings were _lignum vitae_, a tropical hardwood that oils itself.
 
 > [!aside] What is in the painting?
 >
@@ -2463,10 +2464,10 @@ time regularly in all conditions.
 By 1755, after twenty-five years of heavy, table-sized clocks, the third was
 still not right. But a watch that John Jefferys made to his design, in 1753, had
 shown him that a small timekeeper could work. And a small, fast-beating balance
-wheel resisted a ship's motion, Newton's first obstacle, far better than a
-large, slow one. So he began a fourth, and kept working on the third alongside
-it. The fourth was an oversized pocket watch, just five inches across and three
-pounds in weight. He finished both in 1759. In 1761, the watch went to sea.
+wheel resists a ship's motion, Newton's first obstacle, far better than a large,
+slow one. So he began a fourth, and kept working on the third alongside it. The
+fourth was an oversized pocket watch, just five inches across and three pounds
+in weight. He finished both in 1759. In 1761, the watch went to sea.
 
 [figure: A timeline from 1730 to 1760, with a bar for each clock, and its photo
 at the start of its bar. H1's bar is 5 years long and H2's is 2. H3's is 19, the
@@ -2511,7 +2512,7 @@ class: h4-prize
 clicks: 2
 ---
 
-# Does Harrison Win the Prize?
+# Did Harrison Win the Prize?
 
 <div class="prize-words side-text">
   <div>
@@ -2749,7 +2750,7 @@ class: watch-factory
 clicks: 3
 ---
 
-# Waltham Watch Company, 1850s-1870s
+# Waltham Watch Company, 1850s–1870s
 
 <img class="factory-photo bleed in-figure" src="/waltham/machine-room.jpg" alt="A long factory room with tall windows, in the 1870s: rows of young women at small machines, each driven by a belt from a pulley under the ceiling.">
 
