@@ -1813,7 +1813,7 @@ Sailors called this _running down the latitude_.
 north to a horizontal dashed line, with a label "Sail to latitude. Then east or
 west?"]
 
-When they reached the island's latitude, Anson thought he saw land to the east,
+When they reached the island's latitude, Anson thought he saw land to the west,
 but his officers thought it was a cloud. With scurvy killing four to six sailors
 a day, they decided to sail east. Two days later they saw land, but it wasn't
 the island they desperately needed. It was Spanish Chile, enemy territory.
@@ -1825,7 +1825,7 @@ ship sails.]
 [click:3]
 
 They turned around and headed west. With unfavorable winds, it took them nine
-days to get back to where they had been just two days earlier.
+days to sail back the distance they had covered in just two days.
 
 [click:2]
 
