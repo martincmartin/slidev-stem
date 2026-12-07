@@ -2560,7 +2560,8 @@ clicks: 2
 
 <!-- narration
 
-The prize needed 2 minutes in 6 weeks: 3 seconds a day.
+To win the top prize, a watch had to stay within 2 minutes over 6 weeks, or 3
+seconds a day.
 
 [nofigure]
 
@@ -2569,22 +2570,28 @@ The prize needed 2 minutes in 6 weeks: 3 seconds a day.
 [nofigure]
 
 Harrison's watch sailed for Jamaica in November 1761. After 81 days, it was 5
-_seconds_ slow, or 0.06 seconds per day.
+_seconds_ slow, or 0.06 seconds a day.
 
 [click]
 
 [nofigure]
 
-But the Board was not convinced, and sent the watch on a second trial. In 1765,
-it agreed that the watch had kept time within the strictest limit of the Act.
-But it paid only half the prize, holding the rest until Harrison proved his
-watch could be copied. Harrison appealed to King George III, who declared, "By
-God, Harrison, I will see you righted!"
+Suspecting the result was a fluke, the Board sent the watch for a second trial.
+The watch passed again, and in 1765 the Board agreed it had met the Act's
+strictest limit. Even then, it paid only half the prize, holding the rest until
+Harrison proved his watch could be copied. Harrison handed over all four
+timekeepers, and another watchmaker made a working copy of the fourth, but the
+Board still stalled. Finally, Harrison appealed to King George III, who
+declared, "By God, Harrison, I will see you righted!"
 
-The last payment came in 1773, 43 years after he started, from Parliament, not
-the Board. He was 80 years old. He died three years later.
+In the end, the Board never officially awarded the full prize to Harrison, or to
+anyone else. Instead, in 1773, 43 years after he started, Harrison got his final
+payment from Parliament. He was 80 years old. He died three years later.
 
-Longitude at sea was solved.
+Watchmakers soon copied and simplified Harrison's design. Within a few decades,
+sailors no longer had to run down the latitude, and longitude at sea was solved.
+
+---
 
 -->
 
@@ -2702,12 +2709,11 @@ and the state lines dashed. A railroad runs from Uxbridge, Massachusetts, down
 the Blackstone River to Providence, Rhode Island. A burst marks the crash, just
 south of Valley Falls.]
 
-A train of the Providence & Worcester Railroad left Uxbridge, Massachusetts,
-with about 475 people, heading south for Providence.
-
-At Valley Falls, the conductor, Frederick Putnam, looked at his watch. He
-thought he had time before the northbound train passed. But his watch was two
-minutes slow, although he had set it to the company's time the night before.
+A Providence & Worcester Railroad train left Uxbridge, Massachusetts, with about
+475 people, heading south for Providence. The conductor, Frederick Putnam,
+thought he had just enough time before the northbound train passed. But his
+watch was two minutes slow, even though he had set it to the company's time the
+night before.
 
 Just past a blind curve, the two trains collided head-on.
 
@@ -2726,19 +2732,20 @@ the cars behind them broken, and a crowd beside the track.]
 
 Fourteen people died, and seventeen were seriously injured.
 
-A photographer from Pawtucket, L. Wright, made this daguerreotype 10 minutes
+A photographer from Pawtucket, L. Wright, made this daguerreotype ten minutes
 later. It may be the first photograph of a train wreck.
 
-It was the second crash of its kind that week. Three days earlier, two trains of
-the Camden & Amboy Railroad collided in New Jersey. Four people died. The
-watches of the two crews were two and a half minutes apart.
+It was the second crash of its kind that week. Three days earlier, two Camden &
+Amboy Railroad trains collided in New Jersey. Four people died. The two crews'
+watches were two and a half minutes apart.
 
 The public was outraged, and the railroads changed their rules. Within days, the
 Boston & Providence Railroad, whose line met this one at Boston Switch, made
 each conductor have his watch certified as reliable by Bond & Sons of Boston.
-Bond repaired the watches at the railroad's cost, and lent a reliable one while
-a conductor's watch was in the shop. And the railroads of New England agreed on
-one time, sent by telegraph from the Harvard College Observatory, in Cambridge.
+Bond repaired the watches at the railroad's expense, and lent a reliable one
+while a conductor's watch was in the shop. And the railroads of New England
+agreed on one time, sent by telegraph from the Harvard College Observatory, in
+Cambridge. This became the first U.S. time zone.
 
 -->
 
