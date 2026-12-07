@@ -2818,7 +2818,7 @@ clicks: 3
 
 A reliable watch, the kind railroads needed, cost $150, about $5,000 in 2026.
 Nearly every good watch was made by hand by a craftsman. If a part broke, a
-watchmaker had to make a new one, by hand.
+watchmaker had to make a new one, also by hand.
 
 [click:3]
 
@@ -2833,7 +2833,7 @@ In the 1850s, the Waltham Watch Company pioneered the mass production of
 precision watches using machines and standardized parts. Steam engines turned
 long shafts under the ceilings, and belts from the shafts drove rows of machines
 that cut brass and steel finer than a hair. You could order replacement parts by
-number. In 1876, the factory made 2,200 watches a week.
+number. By 1876, the factory made 2,200 watches a week.
 
 And the watches were good. Waltham's everyday watch, the P.S. Bartlett, kept
 time to within 10 to 15 seconds a day. Before, only a watch fitted by hand kept
