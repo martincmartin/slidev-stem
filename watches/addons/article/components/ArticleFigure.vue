@@ -9,7 +9,7 @@
 // Whole Watch slide's tour) steps by itself while it is on the screen: each step
 // waits for the change at the click to end (`busyUntil`), then for
 // DWELL_MS, and after the last step it starts again. Its caption is the
-// narration of its step.
+// article text of its step.
 //
 // The reader can pause a figure that moves or plays; "pause all" on the
 // page pauses every one. A still figure has no pause button. A paused
@@ -438,7 +438,7 @@ watch(picture, measureSoon);
         Reset view
       </button>
     </div>
-    <!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts -->
+    <!-- eslint-disable vue/no-v-html -- the article text, rendered by setup/preparser.ts -->
     <!-- a caption is read out when the reader steps to it, but not while
          the figure plays by itself, as a carousel that rotates (WAI-ARIA) -->
     <div
@@ -622,7 +622,7 @@ watch(picture, measureSoon);
   visibility: visible;
   transition: opacity 0.25s ease;
 }
-/* the caption is narration */
+/* the caption is article text */
 .article-figure-caption {
   -webkit-user-select: text;
   user-select: text;

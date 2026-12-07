@@ -1,21 +1,22 @@
 # The article: the talk as a web page
 
 **Covers:** the article at `/article/1`, `/article/2` and so on: the talk for
-people who did not see it, as a page for each part, of narration with live
-figures between the paragraphs, in the style of Bartosz Ciechanowski's
-"Mechanical Watch". The pages, the keys that place a slide on them, and what
-each page loads; how to write the narration and place the figures; asides; pull
-quotes; a slide's title for the article; what a figure shows, and why; the
-sliders, the buttons, the playing figure, and Part 2's story figures; how a page
-is checked on a phone; how the code is split between the addon and the talk; how
-a reader turns a figure of the watch; how to build the static page, and where it
-can go; how to export its text, and count its words. **Read before** you write
-or change a slide's narration, add a click to a slide that has narration, add a
-part or a slide for every page, give a slide a title for the article, change
-`addons/narration/`, the figure layer (`components/FigureLayer.vue`,
-`webgl/shared.ts`, `watch/article.ts`) or the phone check (`art/phone-check.ts`,
-`art/phone.ts`), or build the article, export its text or count its words.
-**Tasks:**
+people who did not see it, for readers on the web (a blog post, for example on
+Hacker News), as a page for each part, of article text with live figures between
+the paragraphs, in the style of Bartosz Ciechanowski's "Mechanical Watch". The
+pages, the keys that place a slide on them, and what each page loads; the
+article text, its markers, and how it places the figures; asides; pull quotes; a
+slide's title for the article; what a figure shows, and why; the sliders, the
+buttons, the playing figure, and Part 2's story figures; how a page is checked
+on a phone; how the code is split between the addon and the talk; how a reader
+turns a figure of the watch; how to build the static page, and where it can go;
+how to export its text, and count its words. **Read before** you review a
+slide's article text, or change it (only when the user asks), add a click to a
+slide that has article text, add a part or a slide for every page, give a slide
+a title for the article, change `addons/article/`, the figure layer
+(`components/FigureLayer.vue`, `webgl/shared.ts`, `watch/article.ts`) or the
+phone check (`art/phone-check.ts`, `art/phone.ts`), or build the article, export
+its text or count its words. **Tasks:**
 [`tasks/2026-10-03-narrated-export/`](../../tasks/2026-10-03-narrated-export/README.md)
 (the forms, the measurements, and the page's design in its `page-design.md`),
 [`tasks/2026-10-22-article-prerender-speed/`](../tasks/2026-10-22-article-prerender-speed/PLAN.md)
@@ -34,7 +35,7 @@ Android),
 
 **Each part of the talk is a page**, at `article/<part>/`: a section slide
 starts a part, and its page holds the slides up to the next section
-(`articlePages` in `addons/narration/plan.ts`). The slides before the first
+(`articlePages` in `addons/article/plan.ts`). The slides before the first
 section, the cover, are on page 1. `/article` goes to `/article/1/`: the router
 redirects it, and the prerender writes a static page that does. Why: one page
 for the whole talk was too long, and each page loads only what its figures need
@@ -43,8 +44,8 @@ for the whole talk was too long, and each page loads only what its figures need
 **A page's address ends with a slash** (`/article/2/`), as the static host's
 does, where the page is `article/2/index.html`. The router sends `/article/2` to
 `/article/2/`, with its query and its `#anchor`
-(`addons/narration/setup/routes.ts`), so the dev server and a host that does not
-add the slash give the same address. **In the narration, link to a part as
+(`addons/article/setup/routes.ts`), so the dev server and a host that does not
+add the slash give the same address. **In the article text, link to a part as
 `../2/`**: relative to the page's address, because the deck's base differs
 between hosts. Without the slash, `../2/` would go to the slide at `/2/`. A test
 checks that each relative link goes to a part's page, and that its `#anchor`
@@ -60,9 +61,9 @@ names a heading or a figure there (`watch/article.test.ts`).
   page. Why: a reader follows a link for the part, so its title identifies the
   page. A page with no section has the cover's title.
 - **A page after the first** starts with the cover's title, as the series, and
-  not the cover's narration or figure. Its section slide gets no figure by
-  default, as on any page: its narration's `[figure: …]` gives it one. The Part
-  2 and Part 3 sections show the watch so, centred
+  not the cover's article text or figure. Its section slide gets no figure by
+  default, as on any page: its article text's `[figure: …]` gives it one. The
+  Part 2 and Part 3 sections show the watch so, centred
   (`article: 0: view: centred cover`).
 - **A slide with `articleHidden: true`** is in the talk, but on no page: the
   Questions slide. The article has no list of credits: each photo's credit is
@@ -102,43 +103,49 @@ names a heading or a figure there (`watch/article.test.ts`).
   title, or its title for the article ("A title for the article", below).
 - Under a slide's heading, its history line, if it has one
   ([slide-patterns.md](slide-patterns.md), "The history line").
-- For each slide, its narration, its asides (each beside its paragraph, in the
-  right margin, on a window at least 1,280 px wide, and after it on a narrower
-  one: "An aside", below), its pull quotes and its figures.
+- For each slide, its article text, its asides (each beside its paragraph, in
+  the right margin, on a window at least 1,280 px wide, and after it on a
+  narrower one: "An aside", below), its pull quotes and its figures.
 - **A figure is the slide itself, live**, at one click: the WebGL watch, the
   diving board, the labels. It runs while it is on the screen. Near the screen,
   it gets one picture, so that it is not blank when it comes on.
 - Some figures have controls: steps (‹ ›), a slider, a button, an action (a
   button that does the same at each press), or a tour that plays by itself, with
   captions. A figure that moves by itself, or plays, has a pause button; a still
-  one has none (`still` in `addons/narration/figure.ts`).
+  one has none (`still` in `addons/article/figure.ts`).
 - A figure of the watch turns when the reader drags it ("Turning a figure",
   below).
 - At the end, a link to the next part and links to every part ("The pages",
   above).
-- **A copy of the page is its prose**: the headings, the narration, the asides,
-  the pull quotes and the captions. A figure's words (its labels, the diving
-  board's sentence also where it has faded out, its controls) and the "Pause
-  them all" button cannot be selected (`user-select: none` in
+- **A copy of the page is its prose**: the headings, the article text, the
+  asides, the pull quotes and the captions. A figure's words (its labels, the
+  diving board's sentence also where it has faded out, its controls) and the
+  "Pause them all" button cannot be selected (`user-select: none` in
   `ArticleFigure.vue` and `ArticlePage.vue`). So a reader can paste the page
   into a spell checker, or quote it.
 
 `pnpm dev` prints the article's URL last, after Slidev's own list and its
-shortcuts (`addons/narration/vite.config.ts`). Slidev has no hook to add a URL
-to its list.
+shortcuts (`addons/article/vite.config.ts`). Slidev has no hook to add a URL to
+its list.
 
 The page works on a desktop and on a phone ("On a phone", below).
 
-## Write the narration
+## The article text
 
-The narration is an HTML comment, `<!-- narration ... -->`, **before** the
-slide's speaker notes. So the narration shows neither in the presenter view nor
-on the slide (the `slidev-practices` skill, "Speaker notes"). The notes stay as
-they are: the cues for the speaker. `watch/article.test.ts` fails if a slide's
-last comment is its narration.
+**The article text is for readers on the web, not for the room.** Nobody reads
+it aloud, and it does not mention the room, the venue or its city. It is the
+user's to write: change it only when the user asks
+([`../../AGENTS.md`](../../AGENTS.md), "Two destinations: the room and the
+web"). To review it, use the `public-writing` skill.
 
-The narration is Markdown, written for readers: no stage directions ("the camera
-zooms out"). Prettier wraps it, and the notes, at the print width
+The article text is an HTML comment, `<!-- article ... -->`, **before** the
+slide's speaker notes. So the article text shows neither in the presenter view
+nor on the slide (the `slidev-practices` skill, "Speaker notes"). The notes stay
+as they are: the cues for the speaker. `watch/article.test.ts` fails if a
+slide's last comment is its article text.
+
+The article text is Markdown, written for readers: no stage directions ("the
+camera zooms out"). Prettier wraps it, and the notes, at the print width
 ([export.md](../../docs/export.md), "Rules that hold now"); a marker can move
 within its paragraph, and is still found there. `[click]` markers split it into
 parts, as in the notes. A part goes with its click: it picks the figure that
@@ -146,7 +153,7 @@ stands beside it. A part need not exist for every click, and a part may hold
 several paragraphs.
 
 ```md
-<!-- narration
+<!-- article
 The balance swings back and forth, but the hands must turn one way only.
 [nofigure]
 
@@ -180,13 +187,12 @@ The speaker's cues, as before.
 | `> [!quote classes]` | a quote block that starts so is a pull quote, a line for each line; the classes are the talk's, and optional                                                                                                                     |
 
 Case does not matter, in a marker or in the comment's first word: `[Figure 4]`
-is `[figure 4]`, and `<!-- Narration` is `<!-- narration`, because a reader sees
+is `[figure 4]`, and `<!-- Article` is `<!-- article`, because a reader sees
 them as the same. The article, the spelling check and Prettier all take any
 case. Write them in lower case, as above; Prettier writes the comment's first
 word so. A bracket that starts with a marker's word but is not a marker, such as
 `[click 2]` or `[figure two]`, is an error (`MARKER_WORD` in
-`addons/narration/narration.ts`): as prose, it would lose its figure with no
-error.
+`addons/article/comment.ts`): as prose, it would lose its figure with no error.
 
 **Every figure has alt text.** A screen reader gets only that, and so does a
 chatbot that reads the article as text. It says what the picture shows that the
@@ -222,30 +228,31 @@ figure could not have two colours ([`theme.md`](../../docs/theme.md)).
 
 The markdown is rendered with `markdown-exit`, the library that Slidev renders
 notes with, but with its typographer: smart quotes, and `--` as an en dash
-(`MARKDOWN` in `addons/narration/narration.ts`). Slidev's notes have no
-typographer, so the presenter view shows `--` as written. A table is Markdown.
-There is no math yet: write "seven and a half times eight is sixty".
+(`MARKDOWN` in `addons/article/comment.ts`). Slidev's notes have no typographer,
+so the presenter view shows `--` as written. A table is Markdown. There is no
+math yet: write "seven and a half times eight is sixty".
 
 ### An aside
 
 **An aside goes with one paragraph: the one right before it in its slide.** So
 write it just after that paragraph. A window at least 1,280 px wide shows the
 aside beside its paragraph, in the right margin. A narrower window and the text
-export show it where it is written, after the paragraph. So the narration shows
-an aside where a narrow window does. A paragraph here is one block of Markdown:
-a paragraph, a table or a list (`paragraphs` in
-`addons/narration/narration.ts`). The page model gives each paragraph its asides
-(`withAsides` in `addons/narration/plan.ts`), so the page and the text export
+export show it where it is written, after the paragraph. So the article text
+shows an aside where a narrow window does. A paragraph here is one block of
+Markdown: a paragraph, a table or a list (`paragraphs` in
+`addons/article/comment.ts`). The page model gives each paragraph its asides
+(`withAsides` in `addons/article/plan.ts`), so the page and the text export
 agree. Two asides after one paragraph both go with it. An aside with no
 paragraph right before it in its slide is an error: first in its slide, or after
 a figure, a pull quote or a credit, it could not show where it is written.
 
 **In the page's HTML, the aside comes before its paragraph**, although the
-narration writes it after. Not an oversight: on a wide window the aside floats
-into the margin, and a float can only go down the page. So to float beside its
-paragraph, it must come first. On a narrow window, CSS shows the paragraph first
-(`order`, in `views/ArticlePage.vue`). But a screen reader, the Tab key and a
-copy of the page follow the page's order, so they get the aside first.
+article text writes it after. Not an oversight: on a wide window the aside
+floats into the margin, and a float can only go down the page. So to float
+beside its paragraph, it must come first. On a narrow window, CSS shows the
+paragraph first (`order`, in `views/ArticlePage.vue`). But a screen reader, the
+Tab key and a copy of the page follow the page's order, so they get the aside
+first.
 
 ### A pull quote
 
@@ -291,19 +298,18 @@ also in the README of the photo's directory
 **A slide can have a title in the article that is not its title on the screen**:
 `articleTitle` in its frontmatter. The page uses it for the slide's heading, its
 line in the table of contents and its heading's fragment, and the text export
-uses it too (`slideInput` in `addons/narration/plan.ts`). Use it where the
-slide's title is for the room, not for a reader. For a section, it sets the page
-title ("The pages", above). Quote the value, as for the history line: a value
-that is not text is an error (`frontmatterText` in
-`addons/narration/frontmatter.ts`), and the spell check reads it (`SHOWN_KEYS`
-in `../../tools/spellcheck.ts`).
+uses it too (`slideInput` in `addons/article/plan.ts`). Use it where the slide's
+title is for the room, not for a reader. For a section, it sets the page title
+("The pages", above). Quote the value, as for the history line: a value that is
+not text is an error (`frontmatterText` in `addons/article/frontmatter.ts`), and
+the spell check reads it (`SHOWN_KEYS` in `../../tools/spellcheck.ts`).
 
 **`articleTitle: false` gives a slide no heading in the article**: no line in
 the table of contents, and its text goes on under the heading before it. Use it
 for a slide whose content belongs in the section before it, where a heading
 would split one thought (the How Accurate Did the Watch Need to Be? slide, under
 Longitude From Time). A cover or a section must have its title: `false` on one
-is an error (`articleTitleOf` in `addons/narration/plan.ts`). The text export's
+is an error (`articleTitleOf` in `addons/article/plan.ts`). The text export's
 `--section` still finds the slide by its title on the slide, and gives its text
 with no heading; `--list-sections` marks it "(no heading in the article)".
 
@@ -325,8 +331,8 @@ end of the part before it. The markers above override the default.
 Why: this is the rule "when clicks only reveal text, show the last one", for
 pieces too. In Part 1 it gives 30 figures. "A figure for each change of the
 picture" gave 43 (the task's `page-design.md`, "Which clicks become figures").
-On 2026-10-13, the narration's 19 markers (13 figures and 6 `[nofigure]`) bring
-Part 1 to 20 figures; most of the figure markers only move a figure to its
+On 2026-10-13, the article text's 19 markers (13 figures and 6 `[nofigure]`)
+bring Part 1 to 20 figures; most of the figure markers only move a figure to its
 sentence and give it alt text.
 
 ## What a figure shows
@@ -356,20 +362,20 @@ so, and the Waltham Watch Company, Lip, Dip, Paint and Radium Girls slides their
 photos.
 
 **The figures of one slide that share a camera share a crop** (`frameKey` in
-`watch/article.ts`, `cropGroups` in `addons/narration/plan.ts`): the box over
-all their pictures and all their labels. The diving board's picture counts as
-part of the camera: the Hairspring slide's hairspring, its board over the pool
-and its curl are three pictures, so only the curl's figure keeps the room that
-the curl rises into. The board over the pool is cropped at the top of its swing,
-and the watch that it covers is not part of its picture. After the curl, the
-board's picture has gone, and its sentence is a label that the figure measures
-(it is `in-figure` while the board shows). In a figure of one step, a part of a
-label that does not show (opacity 0: the words that the edit writes in, before
-it) takes no room. So a piece keeps its place and size from one figure to the
-next, as on the slide, and the reader sees that it is the same piece with new
-ones beside it. An earlier figure keeps empty room for what comes later. A
-figure after the camera moves (the Gear Train slide's big wheel) gets a crop of
-its own.
+`watch/article.ts`, `cropGroups` in `addons/article/plan.ts`): the box over all
+their pictures and all their labels. The diving board's picture counts as part
+of the camera: the Hairspring slide's hairspring, its board over the pool and
+its curl are three pictures, so only the curl's figure keeps the room that the
+curl rises into. The board over the pool is cropped at the top of its swing, and
+the watch that it covers is not part of its picture. After the curl, the board's
+picture has gone, and its sentence is a label that the figure measures (it is
+`in-figure` while the board shows). In a figure of one step, a part of a label
+that does not show (opacity 0: the words that the edit writes in, before it)
+takes no room. So a piece keeps its place and size from one figure to the next,
+as on the slide, and the reader sees that it is the same piece with new ones
+beside it. An earlier figure keeps empty room for what comes later. A figure
+after the camera moves (the Gear Train slide's big wheel) gets a crop of its
+own.
 
 **Where the slide's top or bottom cuts the watch, the crop centres it.** A watch
 that the slide's bottom cuts sits below the title's space, which the figure does
@@ -417,7 +423,7 @@ jump goes to another place in the talk, and here the reader asks to see that
 click.
 
 **A paused figure's time stands, but its controls still work.** A figure runs on
-its own time (`addons/narration/clock.ts`), which stands while it is paused. A
+its own time (`addons/article/clock.ts`), which stands while it is paused. A
 step in a paused figure plays its move from the picture that shows, then the
 figure stands again: its time runs to the end of the step's change
 (`busyUntil`). The figure draws that exact endpoint before it stops, so a count
@@ -487,11 +493,11 @@ holds the balance at an angle, up to its amplitude (`WatchModel.twist`). When
 the reader lets go of the thumb, the hairspring swings from that angle, with no
 friction, and the thumb follows it back to rest, in a quarter of its period: the
 reader can catch it and wind it again. A slider's `release`
-(`addons/narration/figure.ts`) tells the talk that the reader let go. A slider
-is a long track with a large thumb in the accent, with what it does written
-above it. Not an oversight: a story is not looped, as a GIF would be. A loop
-pulls the eye from the text, as the old `<blink>` did. The narration invites the
-reader to drag the slider instead.
+(`addons/article/figure.ts`) tells the talk that the reader let go. A slider is
+a long track with a large thumb in the accent, with what it does written above
+it. Not an oversight: a story is not looped, as a GIF would be. A loop pulls the
+eye from the text, as the old `<blink>` did. The article text invites the reader
+to drag the slider instead.
 
 **The release is a button, not a slider.** The Mainspring slide's story has two
 figures: the `wind` slider winds the spring, and the next figure shows it wound,
@@ -500,7 +506,7 @@ does: the stud flashes and goes, and the spring uncoils. The reader watches a
 thing happen, so it plays at the talk's speed; a slider would let the reader
 drag the uncoil instead of seeing the fling. A second press puts the wound
 spring back at once, as a step back in the talk does. The button is a
-`FigureButton` (`addons/narration/figure.ts`): it says what it does, and what a
+`FigureButton` (`addons/article/figure.ts`): it says what it does, and what a
 second press does. The Mainspring slide's last figure plays its time-lapse with
 a button too (`run down`): "Speed up: 6 hours in 6 seconds", as the speed-up
 buttons below say their speed. It is not a `speedUp`: the time-lapse lets the
@@ -533,7 +539,7 @@ button instead: "Rock the fork". Each press rocks it once, as a click does, and
 a press does not undo the one before: the escape wheel only turns forward. A
 press while a rock runs ends that rock at once, then rocks. For a reader who
 asks for reduced motion, a press is a jump, as a step is. The button is a
-`FigureAction` (`addons/narration/figure.ts`), with its words in `ACTION_WORDS`
+`FigureAction` (`addons/article/figure.ts`), with its words in `ACTION_WORDS`
 (`watch/article.ts`).
 
 **A speed-up is a button** (`speedUp`), for a part too slow to see move: at real
@@ -612,7 +618,7 @@ stays near the top.
 
 The article owns the drag, the button and the fade (`ArticleFigure.vue`); the
 talk's layer owns the turn and its limit (`FigureTurner` in
-`addons/narration/figure.ts`, and `FigureLayer.vue`). A still in the static page
+`addons/article/figure.ts`, and `FigureLayer.vue`). A still in the static page
 does not turn.
 
 ## Part 2's story figures
@@ -623,14 +629,14 @@ punchline in the prose only.
 
 The Juan Fernández story opens on a slide of South America, with text and no
 figure. Then the Hunt for Juan Fernández slide has two figures with steps
-(`slides.md`, the narration's figure markers): the sail north to the island's
+(`slides.md`, the article text's figure markers): the sail north to the island's
 latitude, and the search, from there to the anchorage. Readers step the ship
 forward or back. The death count follows the day dots. The punchline's click has
 no figure: if the article needs the punchline, a pull quote says it, not a
 figure. The static article shows the search's first step only ("Build the static
 page"), so the prose tells how the search ends. `watch/article.test.ts` checks
 that a reader can step to each leg of each shown voyage, and that no voyage
-plays by itself. The narration explains that the daily count illustrates the
+plays by itself. The article text explains that the daily count illustrates the
 reported rate; it is not a record of each day's deaths.
 
 The gusts loop while that figure runs. A pause stops them. The page's pause
@@ -692,16 +698,16 @@ support".
 
 ## How the code is split
 
-| Where                                                           | What                                                                                                                                                                                                      |
-| --------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `addons/narration/` (a Slidev addon; the headmatter's `addons`) | the narration's parser, the preparser, the page model, the `/article/<part>` routes and their line in `pnpm dev`, the page, its figures and its pull quotes, the prerender. It knows nothing of the watch |
-| `addons/narration/figure.ts`                                    | what the addon and the talk say to each other: `FIGURE` (a figure's click, its time, controls, stillness) and `ARTICLE_HOOKS` (the talk's rules)                                                          |
-| `setup/main.ts`                                                 | makes the page's art before the app mounts, with the globe only where the page shows it ("What a page loads"), and gives the article the talk's rules (`ARTICLE_HOOKS`)                                   |
-| `watch/article.ts`                                              | the talk's rules: default figures, a picture's key and box, the camera's key, marks, the `article` settings, the controls' words                                                                          |
-| `addons/narration/text.ts`                                      | the page plan as Markdown, for the text export                                                                                                                                                            |
-| `watch/article-text.ts`                                         | the text export (`pnpm article:text`, and its options in "Export the text") and its word count, and the page that the talk's tests check, from `slides.md`                                                |
-| `global-bottom.vue`, `components/FigureLayer.vue`               | in a figure, the layer is the figure's: the watch at the figure's click, the board, "tick" and "tock", the time scale                                                                                     |
-| `webgl/shared.ts`, `watch/instance.ts`                          | one renderer, one WebGL context, for all the figures (`sharedStage`)                                                                                                                                      |
+| Where                                                         | What                                                                                                                                                                                                         |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `addons/article/` (a Slidev addon; the headmatter's `addons`) | the article text's parser, the preparser, the page model, the `/article/<part>` routes and their line in `pnpm dev`, the page, its figures and its pull quotes, the prerender. It knows nothing of the watch |
+| `addons/article/figure.ts`                                    | what the addon and the talk say to each other: `FIGURE` (a figure's click, its time, controls, stillness) and `ARTICLE_HOOKS` (the talk's rules)                                                             |
+| `setup/main.ts`                                               | makes the page's art before the app mounts, with the globe only where the page shows it ("What a page loads"), and gives the article the talk's rules (`ARTICLE_HOOKS`)                                      |
+| `watch/article.ts`                                            | the talk's rules: default figures, a picture's key and box, the camera's key, marks, the `article` settings, the controls' words                                                                             |
+| `addons/article/text.ts`                                      | the page plan as Markdown, for the text export                                                                                                                                                               |
+| `watch/article-text.ts`                                       | the text export (`pnpm article:text`, and its options in "Export the text") and its word count, and the page that the talk's tests check, from `slides.md`                                                   |
+| `global-bottom.vue`, `components/FigureLayer.vue`             | in a figure, the layer is the figure's: the watch at the figure's click, the board, "tick" and "tock", the time scale                                                                                        |
+| `webgl/shared.ts`, `watch/instance.ts`                        | one renderer, one WebGL context, for all the figures (`sharedStage`)                                                                                                                                         |
 
 **One renderer for the page.** A browser keeps about 16 WebGL contexts on a
 page. Each figure is a 2D canvas, with its own timeline and model, and the one
@@ -726,9 +732,9 @@ each (the task's `PLAN.md`, "Follow-up (2026-10-04)").
 The evidence is in
 [`tasks/2026-10-27-firefox-figure-copies/`](../tasks/2026-10-27-firefox-figure-copies/PLAN.md).
 
-**The addon is in the talk for now.** It lives in `addons/narration/` so that
-the talk's type check, lint and tests cover it, with the talk's stubs of
-Slidev's types (`types/`). Move it to the house when a second talk uses it.
+**The addon is in the talk for now.** It lives in `addons/article/` so that the
+talk's type check, lint and tests cover it, with the talk's stubs of Slidev's
+types (`types/`). Move it to the house when a second talk uses it.
 
 **The addon uses Slidev internals** (`types/slidev-internals.d.ts`):
 `PrintSlideClick`, `useFixedNav`, `createFixedClicks`, `slideWidth`,
@@ -740,13 +746,13 @@ unhead's key (`"usehead"`): unhead writes the title, and overwrites one set on
 `/article/1` and `/article/2` and look.
 
 **The addon's routes are `/article/<part>/`, routes of the deck.** The slides
-keep their own routes. A page at `/narrated/3` would not work (`docs/export.md`,
+keep their own routes. A page at `/reading/3` would not work (`docs/export.md`,
 "Use no separate route").
 
 ## Build the static page
 
 ```bash
-pnpm article   # slidev build, then pnpm prerender: node addons/narration/prerender.ts dist
+pnpm article   # slidev build, then pnpm prerender: node addons/article/prerender.ts dist
 ```
 
 `prerender.ts` serves the built deck, opens each page (`/article/1`,
@@ -760,7 +766,7 @@ are most of what is left
 `dist/article/<part>/index.html`: the deck's `index.html`, with the page's text
 in it as HTML and each figure a still (`dist/article/<part>/figures/`, about 6
 MB in all at twice the pixel density). `dist/article/index.html` sends a reader
-to `1/` (`redirectPage` in `addons/narration/static-page.ts`): a static host has
+to `1/` (`redirectPage` in `addons/article/static-page.ts`): a static host has
 no redirect rules. **Each page's head is its own:** its title, its description,
 and the Open Graph tags of a link's preview, in place of the deck's
 (`metaTags`). With `--origin URL` (the site's origin), it also has its own
@@ -787,7 +793,7 @@ A file that the talk's code fetches must be under the base:
 **The static page keeps the palette's class on `<html>`.** The palette addon
 puts its class there
 ([`themes/palettes/README.md`](../../themes/palettes/README.md)), and the page
-adds `article-mode` to it (`staticPage` in `addons/narration/static-page.ts`). A
+adds `article-mode` to it (`staticPage` in `addons/article/static-page.ts`). A
 second `class` attribute would be lost: the live article that takes the static
 one's place would then have no palette, and every figure would be blank. The
 live article in `pnpm dev` has no static page, so it does not show this: look at
@@ -819,8 +825,8 @@ pnpm article:text --help                  # the options
 
 For a reader that takes text, such as a chatbot asked for feedback on the
 wording and the structure. It holds what the page holds, in its order: the
-headings, the history lines, the narration's Markdown as written, each aside as
-a quote after its paragraph, each pull quote as a quote with a line break at
+headings, the history lines, the article text's Markdown as written, each aside
+as a quote after its paragraph, each pull quote as a quote with a line break at
 each line, and each figure in its place, as
 `[Figure: <alt text> <its steps>. Controls: <its slider or button>.]`. A playing
 figure's captions follow it. The controls are in the words that the figure shows
@@ -828,12 +834,12 @@ figure's captions follow it. The controls are in the words that the figure shows
 
 It reads `slides.md` as the tests do, with no build and no browser, and plans
 the page with the page's own code (`slideInput`, `articlePages` and `pagePlan`
-in `addons/narration/plan.ts`), so it has the page's figures. The whole article
-is one page with every part, and the slides for every page once, at their place
-in the talk. A section (`--section`) is one slide: its heading and what follows
-it, up to the next slide's heading. It finds the slide by its title in the
-article (`articleTitle`) or on the slide, in any case. If no title is the same,
-it takes the start of a title, of at least `TITLE_PREFIX_LENGTH` characters
+in `addons/article/plan.ts`), so it has the page's figures. The whole article is
+one page with every part, and the slides for every page once, at their place in
+the talk. A section (`--section`) is one slide: its heading and what follows it,
+up to the next slide's heading. It finds the slide by its title in the article
+(`articleTitle`) or on the slide, in any case. If no title is the same, it takes
+the start of a title, of at least `TITLE_PREFIX_LENGTH` characters
 (`watch/article-text.ts`): `--section "hunt for"` is the Hunt for Juan Fernández
 Island slide. A whole title wins over a longer one that starts with it. It fails
 with the article's titles if no slide matches, or with the matches if more than
@@ -850,8 +856,8 @@ asides' marks. A print of the live page has blank figures (below).
 **On the clipboard** (`--copy`): for a paste into an editor that shows
 formatting, such as TextEdit, Pages, Mail or a web page's editor. The headings
 are headings, `_italics_` are italics and the links are links, with no Markdown
-marks. It renders the Markdown as the page renders the narration (`MARKDOWN` in
-`addons/narration/narration.ts`, with curly quotes), and macOS's `textutil`
+marks. It renders the Markdown as the page renders the article text (`MARKDOWN`
+in `addons/article/comment.ts`, with curly quotes), and macOS's `textutil`
 converts the HTML to RTF and to plain text. It puts all three on the clipboard,
 as an editor's copy does (`copyRich` in `watch/article-text.ts`): an editor
 takes the form that it can show, and a box for plain text takes the text. So
@@ -869,27 +875,27 @@ and its terse, list-like description of a picture is unlike the prose that the
 detector must judge. A figure is only its captions, if it plays. It has no photo
 credits: they are not prose. So it has the words that `--count` counts. The pull
 quotes stay: a reader reads them, though their words are not the author's
-(`ArticleWords` in `addons/narration/text.ts`).
+(`ArticleWords` in `addons/article/text.ts`).
 
 **The word count** (`--count`) gives each part's words, or with `--part` or
 `--section` or `--through` that one's, and the time to read them, without and
 with the asides: a reader who skips the asides reads the first; and the time to
 say them in the talk. It counts what a reader reads: the titles, headings,
 history lines, prose, pull quotes and a playing figure's captions (`pageWords`
-in `addons/narration/text.ts`). It leaves out the figures' alt text, which only
-a screen reader reads, their controls' words and the photo credits. The time is
-at 238 words a minute (`READING_WORDS_PER_MINUTE`): the mean of adults' silent
+in `addons/article/text.ts`). It leaves out the figures' alt text, which only a
+screen reader reads, their controls' words and the photo credits. The time is at
+238 words a minute (`READING_WORDS_PER_MINUTE`): the mean of adults' silent
 reading of English non-fiction (Brysbaert, 2019). It leaves out the time that a
 reader spends on the figures. The speaking time is an estimate of the talk's:
 the words without the asides, which the talk does not say, at 130 to 160 words a
 minute (`SPEAKING_WORDS_PER_MINUTE`), the usual range of a speaker who explains
-from slides. The narration is close to what the talk says, not the same: it has
-the article's own lines ("Drag the slider"), and the talk has pauses for its
+from slides. The article text is close to what the talk says, not the same: it
+has the article's own lines ("Drag the slider"), and the talk has pauses for its
 animations. A rehearsal with a clock gives the real time.
 
 ## Not done yet
 
-- Math in the narration (KaTeX).
+- Math in the article text (KaTeX).
 - A print stylesheet or a PDF of the article. A print of the live page draws
   only the figures near the screen; the others are blank, with their labels
   (Chromium, 2026-10-27).

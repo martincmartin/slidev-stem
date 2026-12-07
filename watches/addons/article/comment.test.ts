@@ -1,26 +1,30 @@
-// The narration comment: its parts, its figure markers, its asides and its
+// The article comment: its parts, its figure markers, its asides and its
 // pull quotes.
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { noteIsNarration, narrationText, parseNarration } from "./narration.ts";
+import {
+  noteIsArticleText,
+  articleCommentText,
+  parseArticleText,
+} from "./comment.ts";
 
 test("the comment's text is found, and other comments are not it", () => {
-  const content = "# Title\n\n<!--\na note\n-->\n<!-- narration\nSaid.\n-->\n";
-  assert.equal(narrationText(content), "Said.\n");
-  assert.equal(narrationText("# Title\n<!--\nnote\n-->"), null);
-  assert.equal(narrationText("<!-- Narration\nSaid.\n-->"), "Said.\n");
+  const content = "# Title\n\n<!--\na note\n-->\n<!-- article\nSaid.\n-->\n";
+  assert.equal(articleCommentText(content), "Said.\n");
+  assert.equal(articleCommentText("# Title\n<!--\nnote\n-->"), null);
+  assert.equal(articleCommentText("<!-- Article\nSaid.\n-->"), "Said.\n");
 });
 
-test("a note that is the narration is found: the comment was the last", () => {
-  assert.equal(noteIsNarration("narration\nSaid.\n"), true);
-  assert.equal(noteIsNarration(" narration\nSaid."), true);
-  assert.equal(noteIsNarration("NARRATION\nSaid."), true);
-  assert.equal(noteIsNarration("A cue about the narration.\n"), false);
+test("a note that is the article text is found: the comment was the last", () => {
+  assert.equal(noteIsArticleText("article\nSaid.\n"), true);
+  assert.equal(noteIsArticleText(" article\nSaid."), true);
+  assert.equal(noteIsArticleText("ARTICLE\nSaid."), true);
+  assert.equal(noteIsArticleText("A cue about the article text.\n"), false);
 });
 
-test("[click] splits the narration into parts, as in the notes", () => {
-  const parts = parseNarration(
+test("[click] splits the article text into parts, as in the notes", () => {
+  const parts = parseArticleText(
     "First.\n\n[click] Second.\n\n[click:2] Fourth.",
   );
   assert.deepEqual(
@@ -31,7 +35,7 @@ test("[click] splits the narration into parts, as in the notes", () => {
 });
 
 test("an empty part is left out", () => {
-  const parts = parseNarration("[click] After the first click.");
+  const parts = parseArticleText("[click] After the first click.");
   assert.deepEqual(
     parts.map((part) => part.clicks),
     [1],
@@ -39,7 +43,7 @@ test("an empty part is left out", () => {
 });
 
 test("a figure marker stays in its place in the prose", () => {
-  const [part] = parseNarration(
+  const [part] = parseArticleText(
     "Before.\n[figure: The wheel, spinning.]\nAfter.",
   );
   assert.deepEqual(part?.blocks, [
@@ -56,22 +60,24 @@ test("a figure marker stays in its place in the prose", () => {
 });
 
 test("a figure can show a range of clicks, and play them", () => {
-  const [steps] = parseNarration("[figure 2-3]");
+  const [steps] = parseArticleText("[figure 2-3]");
   assert.deepEqual(steps?.blocks, [
     { kind: "figure", from: 2, to: 3, play: false, alt: null },
   ]);
-  const [plays] = parseNarration("[figure 0-8 play: The tour.]");
+  const [plays] = parseArticleText("[figure 0-8 play: The tour.]");
   assert.deepEqual(plays?.blocks, [
     { kind: "figure", from: 0, to: 8, play: true, alt: "The tour." },
   ]);
-  const [one] = parseNarration("[figure 4]");
+  const [one] = parseArticleText("[figure 4]");
   assert.deepEqual(one?.blocks, [
     { kind: "figure", from: 4, to: 4, play: false, alt: null },
   ]);
 });
 
 test("[endcaptions] stays in its place, as a marker", () => {
-  const [part] = parseNarration("Last stop. [endcaptions]\n\nAfter the tour.");
+  const [part] = parseArticleText(
+    "Last stop. [endcaptions]\n\nAfter the tour.",
+  );
   assert.deepEqual(part?.blocks, [
     { kind: "prose", markdown: "Last stop." },
     { kind: "endcaptions" },
@@ -80,7 +86,7 @@ test("[endcaptions] stays in its place, as a marker", () => {
 });
 
 test("a marker's case does not matter", () => {
-  const [first, second] = parseNarration(
+  const [first, second] = parseArticleText(
     "[Figure 4: The barrel.] Last stop. [ENDCAPTIONS]\n[Click][NoFigure]",
   );
   assert.ok(first && second);
@@ -91,7 +97,7 @@ test("a marker's case does not matter", () => {
   ]);
   assert.equal(second.clicks, 1);
   assert.equal(second.noFigure, true);
-  const [plays] = parseNarration("[FIGURE 0-8 Play]");
+  const [plays] = parseArticleText("[FIGURE 0-8 Play]");
   assert.deepEqual(plays?.blocks, [
     { kind: "figure", from: 0, to: 8, play: true, alt: null },
   ]);
@@ -106,21 +112,23 @@ test("a bracket that starts with a marker's word but is not a marker is an error
     "Said. [NoFigure here]",
     "[figure: The wheel.",
   ]) {
-    assert.throws(() => parseNarration(text), /not a marker/, text);
+    assert.throws(() => parseArticleText(text), /not a marker/, text);
   }
   // a word that only starts like a marker's is prose
-  const [part] = parseNarration("The [figures] and [clicks] stay.");
+  const [part] = parseArticleText("The [figures] and [clicks] stay.");
   assert.deepEqual(part?.blocks, [
     { kind: "prose", markdown: "The [figures] and [clicks] stay." },
   ]);
 });
 
 test("a range that runs backward is an error", () => {
-  assert.throws(() => parseNarration("[figure 3-2]"), /runs backward/);
+  assert.throws(() => parseArticleText("[figure 3-2]"), /runs backward/);
 });
 
 test("[nofigure] marks the part, and keeps it with no text", () => {
-  const [first, second] = parseNarration("Said. [nofigure]\n[click][nofigure]");
+  const [first, second] = parseArticleText(
+    "Said. [nofigure]\n[click][nofigure]",
+  );
   assert.ok(first && second);
   assert.equal(first.noFigure, true);
   assert.deepEqual(first.blocks, [{ kind: "prose", markdown: "Said." }]);
@@ -129,7 +137,7 @@ test("[nofigure] marks the part, and keeps it with no text", () => {
 });
 
 test("prose is a block for each paragraph; a table or a list stays whole", () => {
-  const [part] = parseNarration(
+  const [part] = parseArticleText(
     "One\nline.\n\nTwo.\n\n| a | b |\n| - | - |\n| 1 | 2 |\n\n- x\n\n- y\n\n  more",
   );
   assert.deepEqual(part?.blocks, [
@@ -143,13 +151,15 @@ test("prose is a block for each paragraph; a table or a list stays whole", () =>
 test("text outside every paragraph, such as a link's definition, is an error", () => {
   assert.throws(
     () =>
-      parseNarration("See [the wheel][wheel].\n\n[wheel]: https://example.com"),
+      parseArticleText(
+        "See [the wheel][wheel].\n\n[wheel]: https://example.com",
+      ),
     /not in a paragraph: \[wheel\]:/,
   );
 });
 
 test("a quote block that starts [!aside] is an aside, with its title", () => {
-  const [part] = parseNarration(
+  const [part] = parseArticleText(
     "Prose.\n\n> [!aside] Why a wheel?\n> Mass at the rim.\n> It counts most.\n\nMore prose.",
   );
   assert.deepEqual(part?.blocks, [
@@ -164,7 +174,7 @@ test("a quote block that starts [!aside] is an aside, with its title", () => {
 });
 
 test("a quote block that starts [!quote] is a pull quote, a line for each line", () => {
-  const [part] = parseNarration(
+  const [part] = parseArticleText(
     "But:\n\n> [!quote script-1714 large]\n> by reason of a Ship,\n>   such a Watch.\n\nMore prose.",
   );
   assert.deepEqual(part?.blocks, [
@@ -176,21 +186,21 @@ test("a quote block that starts [!quote] is a pull quote, a line for each line",
     },
     { kind: "prose", markdown: "More prose." },
   ]);
-  const [plain] = parseNarration("> [!quote]\n> Words.");
+  const [plain] = parseArticleText("> [!quote]\n> Words.");
   assert.deepEqual(plain?.blocks, [
     { kind: "quote", classes: [], lines: ["Words."] },
   ]);
 });
 
 test("an ordinary quote block stays prose", () => {
-  const [part] = parseNarration("> A quotation.");
+  const [part] = parseArticleText("> A quotation.");
   assert.deepEqual(part?.blocks, [
     { kind: "prose", markdown: "> A quotation." },
   ]);
 });
 
 test("a quote block that starts [!credit] is a photo's credit", () => {
-  const [part] = parseNarration(
+  const [part] = parseArticleText(
     "[figure: A photo.]\n\n> [!credit]\n> Photo by [someone](https://example.org).\n\nProse.",
   );
   assert.deepEqual(part?.blocks.slice(1), [

@@ -343,7 +343,7 @@ cover the coils. The slide's `art` and `artFlash` lists control this.
 
 ## The escapement's contacts
 
-The narration says that the escape wheel pushes the fork, and the fork pushes
+The article text says that the escape wheel pushes the fork, and the fork pushes
 the balance. So in each tick the parts touch in the order of a Swiss lever
 escapement, and no part goes into another, also in slow motion. Read this before
 you change a tooth, a stone, the fork's outline, the jewel, the bank, the
@@ -1224,9 +1224,10 @@ The tilt is 20 at every click, so the stack of the motion works shows.
   moves or flashes at click 0. Each later text comes after the motion of its
   click (`after-watch`).
 - **Not an oversight: click 0's and click 2's texts go at click 3**, though old
-  text usually stays ([`../../AGENTS.md`](../../AGENTS.md), "Writing a talk").
-  "12:1 gear ratio" and "Hour hand off centre!" are about the one-step wheel,
-  which goes at click 3. They do not agree with the two stages.
+  text usually stays ([`../../AGENTS.md`](../../AGENTS.md), "Writing for the
+  room and the web"). "12:1 gear ratio" and "Hour hand off centre!" are about
+  the one-step wheel, which goes at click 3. They do not agree with the two
+  stages.
 
 ## The Whole Watch slide
 
@@ -1257,10 +1258,10 @@ are in [`2026-10-12-victory-lap`](../tasks/2026-10-12-victory-lap/PLAN.md).
   edge and the time scale. It shows at its stop only, because the next stop's
   picture no longer agrees with it. It fades in after the camera and the flash
   (`after-watch`; the slide has the class too, for the first caption). A part's
-  name is in italics the first time that it is on the screen, as the narration's
-  new terms are. The captions are an array of HTML in the slide's
+  name is in italics the first time that it is on the screen, as the article
+  text's new terms are. The captions are an array of HTML in the slide's
   `<script setup>`; the slide's `<style>` places them. A figure in the article
-  does not show them: the narration beside it says the same.
+  does not show them: the article text beside it says the same.
 - **Each focus flashes after the camera finishes**, on a forward step only
   (`artFlashAfterMove: true` in `slides.md`). Each wheel flashes with the pinion
   it meets. The first stop also flashes the minute wheel with its pinion and the
@@ -1375,8 +1376,8 @@ The How the Hairspring Keeps Swinging slide (the Keeps Swinging slide, for
 short) is a backup slide, after the closing slide, for a question about how the
 escape wheel's energy reaches the balance. In the article it is an appendix at
 the end of Part 1 (`articleAppendix: 1`; [article.md](article.md), "The pages").
-Its narration and speaker notes are the author's to write. It is a close-up of
-the pallet fork with both its ends. It shows the pieces of the Escapement
+Its article text and speaker notes are the author's to write. It is a close-up
+of the pallet fork with both its ends. It shows the pieces of the Escapement
 slide's last clicks, the hairspring too, and the banking pins: it belongs with
 that slide's aside, so it shows the watch as far as the talk has built it there.
 Arrows show which part pushes which, live, as the parts touch. Clicks 0 to 2
@@ -1495,7 +1496,7 @@ the contacts and the phases are in
   about half the slide's height. The tilt is 20, as on the Escapement slide, so
   that the hairspring shows as a ribbon there too.
 - **A push between a tooth and a stone is the tooth's,** at every moment: the
-  force on the fork, which the narration explains, with the pin's or the
+  force on the fork, which the article text explains, with the pin's or the
   jewel's. Not an oversight: at the lock, "the stone on the tooth" would show
   the stone holding the wheel back, but the arrow would point away from the
   fork, and the line would be about a force that the figure does not show. And

@@ -102,7 +102,7 @@ history: "Minute hand: c. 1656"
   on the Gear Train slide, and "Hour hand: c. 1350" on the Hour Hand slide,
   which is about its gears.
 - **Quote the value.** YAML reads a bare `1675` as a number, and a value with
-  `: ` as a map. `historyOf` (`addons/narration/history.ts`) throws on a value
+  `: ` as a map. `historyOf` (`addons/article/history.ts`) throws on a value
   that is not text, and `watch/article.test.ts` checks every slide, and that
   each year has its "c.".
 - **On the slide**, `slide-top.vue` shows it in the lower left corner, in ink at
@@ -317,7 +317,7 @@ back to the cover's picture. They are described in [watch.md](watch.md).
 `<BigWords v-click="5">Not knowing longitude<br><em>cost 70–80 lives</em></BigWords>`.
 It is a screen of paper over the whole slide, with a few words in a screen's big
 type (Fraunces 600, 76 px), its number in the accent (`<em>`), the slide's one
-accent. The article says the punchline in its narration: the screen is not
+accent. The article says the punchline in its article text: the screen is not
 `in-figure`, so a figure shows the map and its labels
 ([article.md](article.md)). Part 2's three slides are the examples.
 
@@ -432,8 +432,8 @@ in `style.css`) adds `-webkit-text-stroke` to bring its hairlines over the
 stroke floor. Put the class on an element inside the slide's `side-text`, which
 holds the lines: on the `side-text` itself, the house's rule for it wins. In the
 article, the words are a pull quote in the same class ([article.md](article.md),
-"A pull quote"), not a figure. Say in the narration that the script is a font,
-not the person's hand. The choice of font is in
+"A pull quote"), not a figure. Say in the article text that the script is a
+font, not the person's hand. The choice of font is in
 [the visual language task](../tasks/2026-10-30-part-2-visual-language/PLAN.md),
 section 20.
 
@@ -483,9 +483,9 @@ sundial was war loot from Sicily; Pliny says Romans followed its wrong hours for
 - **`IF ASKED:` at the end** holds the material that is too good to delete and
   too long to say. A 15–20 minute talk in a bar has no room for it, and the
   questions afterwards do.
-- **The narration for readers is a comment of its own**, `<!-- narration -->`,
+- **The article text for readers is a comment of its own**, `<!-- article -->`,
   before the notes: the notes stay the last comment, so the presenter view shows
-  only them. The article (`/article`) shows the narration with live figures
+  only them. The article (`/article`) shows the article text with live figures
   ([article.md](article.md)). The notes can then shrink to cues.
 
 ## Slide sizes and what fits
@@ -503,8 +503,8 @@ minutes of a monthly meetup, not a document.
 **Anything not drawn for this deck needs a credit on a slide**: the title, the
 author and the licence, in plain text at the size for credits
 ([legibility.md](../../docs/legibility.md)). Nobody clicks a projected screen,
-so the links are in the narration, for the article. The README beside the file
-says what was changed. A talk is a public performance, and the licences we
+so the links are in the article text, for the article. The README beside the
+file says what was changed. A talk is a public performance, and the licences we
 borrow under ask for credit on every copy performed, not just every copy
 distributed. Not an oversight: CC BY 2.0 also asks for the licence's address
 with each copy, so the slide shows that address as text.

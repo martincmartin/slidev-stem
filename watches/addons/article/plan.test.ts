@@ -209,7 +209,7 @@ test("a default with no part of its own goes after the part before it", () => {
   assert.deepEqual(outline(page).slice(1), ["zero", "figure 2", "three"]);
 });
 
-test("a slide with no narration shows its default figures", () => {
+test("a slide with no article text shows its default figures", () => {
   const page = pagePlan([slide({ defaults: [0, 4] })]);
   assert.deepEqual(outline(page).slice(1), ["figure 0", "figure 4"]);
 });
@@ -554,7 +554,7 @@ test("each section starts a page; the cover is on page 1, whole", () => {
     [first?.number, first?.section?.title, second?.section?.title],
     [1, "Part One", "Part Two"],
   );
-  // a later page has the cover's title, and not its narration or figure
+  // a later page has the cover's title, and not its article text or figure
   const plan = (page: typeof second) =>
     pagePlan(
       (page?.slides ?? []).map(({ slide, titleOnly }) =>
@@ -658,7 +658,7 @@ test("slideInput reads the keys for hidden slides and for links", () => {
   }
 });
 
-test("a credit goes where the narration puts it, and takes no aside", () => {
+test("a credit goes where the article text puts it, and takes no aside", () => {
   const page = pagePlan([
     slide({
       parts: [

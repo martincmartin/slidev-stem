@@ -1,5 +1,5 @@
 // The page's art, made before the app mounts, and the watch talk's rules for
-// its article (addons/narration).
+// its article (addons/article).
 //
 // THE ART (watch/instance.ts). Slidev waits for this setup before it mounts
 // the app, so the art is there when the layers and the figures mount, and a
@@ -13,8 +13,8 @@
 // docs/article.md).
 import { slides } from "@slidev/client/logic/slides.ts";
 import { defineAppSetup } from "@slidev/types";
-import { ARTICLE_HOOKS } from "../addons/narration/figure.ts";
-import { frontmatterOf, routePages } from "../addons/narration/plan.ts";
+import { ARTICLE_HOOKS } from "../addons/article/figure.ts";
+import { frontmatterOf, routePages } from "../addons/article/plan.ts";
 import { showsGlobe } from "../watch/art.ts";
 import {
   defaultFigures,

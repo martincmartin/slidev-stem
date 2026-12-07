@@ -3,6 +3,11 @@
 The house rules for every STEM talk are in `../AGENTS.md` and `../docs/`. This
 talk's own docs are in `docs/`.
 
+This talk has two destinations, and the docs explain both: the talk, in the
+room, and the article, on the web (`/article/<part>/`, `docs/article.md`). Who
+reads each, and who writes the speaker notes and the article text:
+`../AGENTS.md`, "Two destinations: the room and the web".
+
 ## Docs: read before you act
 
 Before you…
@@ -17,13 +22,13 @@ Before you…
   `art/earth-data.ts`, `art/fetch-earth.sh`, `components/StoryMaps.vue`,
   `components/MapLabel.vue`, the globe's frontmatter, `globeLeg`, `globeMarks`):
   `docs/globe.md`, and `../docs/webgl.md`.
-- write or change a slide's narration, its `articleTitle`, a page's
-  `articleSubtitle`, `articleDocumentTitle` or `articleDescription`, or a
+- change a slide's article text (only when the user asks), its `articleTitle`, a
+  page's `articleSubtitle`, `articleDocumentTitle` or `articleDescription`, or a
   photo's credit, add a part, hide a slide from the article or make it an
   appendix (`articleHidden`, `articleLinked`, `articleAppendix`), or change the
-  article (`addons/narration/`, `components/FigureLayer.vue`,
-  `watch/article.ts`), build it, export its text or count its words:
-  `docs/article.md`, and `../docs/export.md`.
+  article (`addons/article/`, `components/FigureLayer.vue`, `watch/article.ts`),
+  build it, export its text or count its words: `docs/article.md`, and
+  `../docs/export.md`.
 - change a drawing, or claim that one is legible: `docs/measurements.md`,
   `../docs/legibility.md`.
 - choose what the next slide says: `docs/rough-slides.md`.

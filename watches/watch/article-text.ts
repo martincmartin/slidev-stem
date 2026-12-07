@@ -20,29 +20,29 @@ import { execFileSync } from "node:child_process";
 import { parseArgs } from "node:util";
 import {
   MARKDOWN,
-  narrationText,
-  parseNarration,
-} from "../addons/narration/narration.ts";
+  articleCommentText,
+  parseArticleText,
+} from "../addons/article/comment.ts";
 import {
   articlePages,
   pageInput,
   pagePlan,
   slideInput,
-} from "../addons/narration/plan.ts";
+} from "../addons/article/plan.ts";
 import type {
   FigureBlock,
   PageBlock,
   PageSlide,
   RenderedBlock,
   SlideInput,
-} from "../addons/narration/plan.ts";
+} from "../addons/article/plan.ts";
 import {
   articleMarkdown,
   pageWords,
   READING_WORDS_PER_MINUTE,
   SPEAKING_WORDS_PER_MINUTE,
-} from "../addons/narration/text.ts";
-import type { ArticleWords, PageWords } from "../addons/narration/text.ts";
+} from "../addons/article/text.ts";
+import type { ArticleWords, PageWords } from "../addons/article/text.ts";
 import {
   ACTION_WORDS,
   BUTTON_WORDS,
@@ -231,11 +231,11 @@ function sectionSlide(
 /** The shown slides as the page reads them, with their text in Markdown. */
 function slideInputs(slides: readonly DeckSlide[], watch: Watch): SlideInput[] {
   return shownSlides(slides).map((slide, index) => {
-    const text = narrationText(slide.content);
+    const text = articleCommentText(slide.content);
     const parts =
       text === null
         ? null
-        : parseNarration(text).map((part) => ({
+        : parseArticleText(text).map((part) => ({
             ...part,
             blocks: part.blocks.map((block): RenderedBlock =>
               block.kind === "figure" ||
@@ -307,7 +307,7 @@ export function articleText(
 }
 
 /** `markdown` as an HTML document, rendered as the page renders the
- *  narration (`MARKDOWN`). */
+ *  article text (`MARKDOWN`). */
 export function articleHtml(markdown: string): string {
   // textutil reads an HTML file with no charset as Latin-1
   return `<!DOCTYPE html>\n<meta charset="utf-8">\n${MARKDOWN.render(markdown)}`;
@@ -485,7 +485,7 @@ function wordTable(pages: readonly CountedPage[]): string {
   return [
     lines.join("\n"),
     "",
-    `Reading: at ${String(READING_WORDS_PER_MINUTE)} words a minute. Speaking: the words without the asides, at ${String(slow)} to ${String(fast)} words a minute; the narration is close to what the talk says, but a rehearsal with a clock gives the real time.`,
+    `Reading: at ${String(READING_WORDS_PER_MINUTE)} words a minute. Speaking: the words without the asides, at ${String(slow)} to ${String(fast)} words a minute; the article text is close to what the talk says, but a rehearsal with a clock gives the real time.`,
     "Not counted: the figures' alt text, their controls and the photo credits.",
     "",
   ].join("\n");

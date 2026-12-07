@@ -11,11 +11,11 @@ articleSource: https://github.com/martincmartin/slidev-stem/tree/main/watches
 # The article's byline links to the author's page (docs/article.md)
 articleAuthorUrl: https://martincmartin.com/
 # The article, a page for each part at /article/1, /article/2 and so on: the
-# talk for readers, with its narration and live figures (docs/article.md).
+# talk for readers, with its article text and live figures (docs/article.md).
 # "@/" is this talk's directory: a relative path would start at its parent.
 addons:
   - palette-ledger
-  - "@/addons/narration"
+  - "@/addons/article"
 # The favicon is in index.html, under the deck's base. Without this line
 # Slidev links its own icon, on a CDN.
 favicon: false
@@ -50,7 +50,7 @@ How Mechanical Watches Work, Meant Life or Death, and Look Good
 
 Martin C. Martin
 
-<!-- narration
+<!-- article
 
 Mechanical watches have kept time for 500 years. Many of their core parts were
 invented even earlier for giant clock towers before being shrunk into portable
@@ -138,7 +138,7 @@ history: "c. 1675"
 
 # Hairspring
 
-<!-- narration
+<!-- article
 
 [figure: A hairspring, a ribbon of flat steel coiled into a spiral. The outer
 end is held still by a _stud_, while the inner end is attached to an axle and is
@@ -264,7 +264,7 @@ history: "c. 1364"
 }
 </style>
 
-<!-- narration
+<!-- article
 
 On its own, the hairspring would swing much faster than we showed above. So
 fast, in fact, that the parts it touches would wear out quickly. Plus, it's so
@@ -419,7 +419,7 @@ The wheel's and the pallet's leaders end LEADER_GAP px outside their parts
 }
 </style>
 
-<!-- narration
+<!-- article
 
 Our next goal is to drive the second hand. The balance wheel swings back and
 forth, but the hands need to turn one way. The _escapement_ uses the balance
@@ -660,7 +660,7 @@ second would merge with the span (docs/watch.md, "The Gears slide"). -->
 }
 </style>
 
-<!-- narration
+<!-- article
 
 To get half the escape wheel's speed, a watch meshes a small gear with a big
 one.
@@ -921,7 +921,7 @@ recap for anyone who missed clicks 2 and 3. -->
 }
 </style>
 
-<!-- narration
+<!-- article
 
 Our second hand turns once a minute. Now we need a gear for the minute hand that
 turns once an hour, 60 times slower. We could try the same trick, meshing a
@@ -1131,7 +1131,7 @@ One spring to power them all
 }
 </style>
 
-<!-- narration
+<!-- article
 
 [figure: The bare mainspring: a long ribbon of steel, coiled around its axle, at
 rest.]
@@ -1371,7 +1371,7 @@ recap, as on the Gear Train slide. -->
 }
 </style>
 
-<!-- narration
+<!-- article
 
 Now we need to make the hour hand turn once every twelve hours, twelve times
 slower than the minute hand. Going twelve times slower is quite practical with
@@ -1563,7 +1563,7 @@ Slidev reads a range that starts at click 0 as one that starts at click 1. -->
 }
 </style>
 
-<!-- narration
+<!-- article
 
 This tour plays on its own, retracing our steps from the hour hand back to the
 hairspring. The time scale in the corner shows how fast each segment runs
@@ -1646,7 +1646,7 @@ article:
 
 # Changed The World
 
-<!-- narration
+<!-- article
 
 [figure: The whole watch, running: its wheels, its balance wheel and its hands,
 inside the case.]
@@ -1698,7 +1698,7 @@ Around Cape Horn, then heading north, 1741
 
 <BigWords v-click="5">Longitude<br><em>400 miles</em> off</BigWords>
 
-<!-- narration
+<!-- article
 
 [figure: The globe shows South America, with Cape Horn at its southern tip.]
 
@@ -1746,7 +1746,7 @@ artView: south america
 
 <MapLabel view="south america" :on="[-58, -12]" centred>South America</MapLabel>
 
-<!-- narration
+<!-- article
 
 [nofigure]
 
@@ -1800,7 +1800,7 @@ clicks: 5
 
 <BigWords v-click="5">Not knowing longitude<br><em>costs 70–80 lives</em></BigWords>
 
-<!-- narration
+<!-- article
 
 In May 1741, HMS _Centurion_, Commodore George Anson's flagship, was off the
 west coast of South America heading north. It was low on fresh water and
@@ -1876,7 +1876,7 @@ hide: true
 
 <BigWords v-click="4">4 warships lost,<br>over <em>1,400 lives.</em></BigWords>
 
-<!-- narration
+<!-- article
 
 [figure: The globe shows the English Channel between England and France.]
 
@@ -1961,7 +1961,7 @@ clicks: 2
 }
 </style>
 
-<!-- narration
+<!-- article
 
 About thirty years before Anson's ordeal, a string of maritime disasters pushed
 the British Parliament to pass the Longitude Act in 1714. It offered a fortune
@@ -2027,7 +2027,7 @@ Noon comes later
 }
 </style>
 
-<!-- narration
+<!-- article
 
 What does this have to do with watches? Noon comes to different places at
 different times, which is why we have time zones. When it's noon at the Royal
@@ -2119,7 +2119,7 @@ articleTitle: false
 }
 </style>
 
-<!-- narration
+<!-- article
 
 To win the Longitude Act's top prize, you need to compute the longitude to
 within half a degree. That's two minutes' accuracy over the entire voyage, so
@@ -2202,7 +2202,7 @@ clicks: 3
 }
 </style>
 
-<!-- narration
+<!-- article
 
 In 1714, Parliament consulted Sir Isaac Newton, the most famous scientist alive,
 on the longitude problem. He said a watch that keeps exact time was one way to
@@ -2288,7 +2288,7 @@ clicks: 1
 }
 </style>
 
-<!-- narration
+<!-- article
 
 [nofigure]
 
@@ -2426,7 +2426,7 @@ function dimAt(clock) {
 }
 </style>
 
-<!-- narration
+<!-- article
 
 [nofigure]
 
@@ -2558,7 +2558,7 @@ clicks: 2
 }
 </style>
 
-<!-- narration
+<!-- article
 
 To win the top prize, a watch had to stay within 2 minutes over 6 weeks, or 3
 seconds a day.
@@ -2699,7 +2699,7 @@ clicks: 4
 }
 </style>
 
-<!-- narration
+<!-- article
 
 Eighty years after Harrison's success, an accurate watch was essential equipment
 on a ship. Yet railroads expected their conductors to use their own everyday
@@ -2814,7 +2814,7 @@ clicks: 3
 }
 </style>
 
-<!-- narration
+<!-- article
 
 A reliable watch, the kind railroads needed, cost $150, about $5,000 in 2026.
 Nearly every good watch was made by hand by a craftsman. If a part broke, a
@@ -2908,7 +2908,7 @@ clicks: 2
 }
 </style>
 
-<!-- narration
+<!-- article
 
 [figure: A wristwatch in the dark: only its case, crown and strap show, faint
 shapes barely lighter than the night around them. Its face shows no hands and no
@@ -2990,7 +2990,7 @@ clicks: 3
 }
 </style>
 
-<!-- narration
+<!-- article
 
 Across the United States and Canada, thousands of young women were hired to
 paint those tiny dials by hand. It was considered an elite factory job. The work
@@ -3102,7 +3102,7 @@ clicks: 3
 }
 </style>
 
-<!-- narration
+<!-- article
 
 Former dial painter Grace Fryer fought back. Wearing a steel brace because
 radium had crushed her spine, she and four co-workers, called the "Radium Girls"
@@ -3170,7 +3170,7 @@ articleDescription: "Why wear a mechanical watch today, when your phone keeps be
 
 # Look Good on Your Wrist
 
-<!-- narration
+<!-- article
 
 [figure: The whole watch, running: its wheels, its balance wheel and its hands,
 inside the case.]
@@ -3493,7 +3493,7 @@ no caption: the time scale shows its speed. The captions are in a <div>: a
 }
 </style>
 
-<!-- narration
+<!-- article
 
 The way the pallet fork locks the escape wheel, the jewel knocks the fork loose,
 and then the wheel flings the fork back into the jewel is a crowning achievement

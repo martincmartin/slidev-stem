@@ -40,9 +40,9 @@ test("a frontmatter value shows only for a shown key", () => {
   ]);
 });
 
-test("the narration shows, but not its markers; a figure's alt text shows", () => {
+test("the article text shows, but not its markers; a figure's alt text shows", () => {
   const source = [
-    "<!-- narration",
+    "<!-- article",
     "Start here.",
     "[nofigure]",
     "[endcaptions]",
@@ -74,9 +74,9 @@ test("the narration shows, but not its markers; a figure's alt text shows", () =
   ]);
 });
 
-test("the narration's word and its markers are found in any case", () => {
+test("the article text's word and its markers are found in any case", () => {
   const source = [
-    "<!-- Narration",
+    "<!-- Article",
     "Start here. [NoFigure]",
     "",
     "[Click] [Figure 4: The barrel.]",
@@ -85,7 +85,7 @@ test("the narration's word and its markers are found in any case", () => {
   assert.deepEqual(shownWords(source, 0), ["Start", "here.", "The", "barrel."]);
 });
 
-test("a comment that is neither the narration nor the note does not show", () => {
+test("a comment that is neither the article text nor the note does not show", () => {
   const source =
     "<!-- a colour for the code -->\n# Title\n<!-- The note. -->\nText\n";
   // the last comment has text after it, so it is not the note

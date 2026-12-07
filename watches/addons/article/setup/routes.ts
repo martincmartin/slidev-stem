@@ -1,10 +1,10 @@
-// The article: the talk as a page for each part, with the narration and live
+// The article: the talk as a page for each part, with the article text and live
 // figures (views/ArticlePage.vue), at /article/1/, /article/2/ and so on;
 // /article goes to the first. It needs no change to the talk's own routes:
 // the slides stay at /1, /2, and so on.
 //
 // A page's address ends with a slash, as on a static host, where the page is
-// article/<part>/index.html: the narration's relative links (`../2/`) resolve
+// article/<part>/index.html: the article text's relative links (`../2/`) resolve
 // against it. So the router sends /article/2 to /article/2/, with its query
 // and its #anchor (../../docs/article.md, "The pages").
 import { defineRoutesSetup } from "@slidev/types";

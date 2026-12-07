@@ -16,12 +16,12 @@ two lists in step.
 - [globe.md](globe.md): Part 2's globe and story maps: the land data, the
   globe's meshes and levels, its views, the story maps' marks and their keys,
   the labels on them, the flight, and how it joins the watch's scene
-- [article.md](article.md): the article, a page for each part at
-  `/article/<part>`: the pages and what each loads, the narration, its figure
-  markers, asides, pull quotes, a slide's title for the article, what a figure
-  shows, the sliders and the buttons, the code, the Part 2 story figures, how a
-  page is checked on a phone, the static page, the text export and the word
-  count
+- [article.md](article.md): the article, for readers on the web, a page for each
+  part at `/article/<part>`: the pages and what each loads, the article text,
+  its figure markers, asides, pull quotes, a slide's title for the article, what
+  a figure shows, the sliders and the buttons, the code, the Part 2 story
+  figures, how a page is checked on a phone, the static page, the text export
+  and the word count
 - [measurements.md](measurements.md): what the timekeepers, the cover watch,
   balance rim motion, and the diving board measure at the back row
 - [rough-slides.md](rough-slides.md): the talk's outline, as working notes.

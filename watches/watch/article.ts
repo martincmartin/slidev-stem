@@ -1,4 +1,4 @@
-// What the article (addons/narration) needs from the watch talk: which clicks
+// What the article (addons/article) needs from the watch talk: which clicks
 // of a slide get a figure by default, a key for each click's picture and
 // camera, where the picture is on the slide (the figure is cropped to it),
 // the pieces that a figure marks, and a figure's control. docs/article.md has
@@ -36,8 +36,8 @@ import type { Piece, View } from "../webgl/scene.ts";
 import { pivotOnSlide, slidePoint } from "../webgl/renderer.ts";
 import type { StageState } from "../webgl/timeline.ts";
 import { isRecord } from "../webgl/checked.ts";
-import { union } from "../addons/narration/figure.ts";
-import type { Box } from "../addons/narration/figure.ts";
+import { union } from "../addons/article/figure.ts";
+import type { Box } from "../addons/article/figure.ts";
 
 /** What a figure can scrub with a slider: the diving board's curl, the
  *  hairspring's twist (let go, it swings), or the mainspring's winding. */

@@ -1,10 +1,10 @@
 // The article's page model: what the page shows, in order, from each slide's
-// narration (narration.ts, rendered by setup/preparser.ts) and the talk's
+// article text (comment.ts, rendered by setup/preparser.ts) and the talk's
 // rule for default figures. No Slidev and no DOM here, so a test can drive
 // it with made-up slides.
 //
 // THE FIGURES. A slide's default figures are the clicks that the talk's rule
-// gives (`SlideInput.defaults`; ../../docs/article.md). The narration's markers
+// gives (`SlideInput.defaults`; ../../docs/article.md). The article text's markers
 // override them: `[figure]` puts the part's figure where the marker is, and
 // adds it if the default has none; `[nofigure]` drops the part's default;
 // `[figure 2-3]` is one figure with steps, which takes the place of the
@@ -15,18 +15,14 @@
 // on the slide before (`SlideInput.keyOf`).
 //
 // THE ASIDES. Each aside goes with one paragraph (a prose block): the one
-// right before it in its slide, so that the narration shows the aside where a
+// right before it in its slide, so that the article text shows the aside where a
 // narrow page does. The paragraph holds it (`PageProse.asides`): the page and
 // the text export show it after the paragraph, or beside it in the margin.
 
 import type { ArticleHooks } from "./figure.ts";
 import { frontmatterText } from "./frontmatter.ts";
 import { historyOf } from "./history.ts";
-import type {
-  EndCaptionsMarker,
-  FigureMarker,
-  QuoteBlock,
-} from "./narration.ts";
+import type { EndCaptionsMarker, FigureMarker, QuoteBlock } from "./comment.ts";
 
 /** The frontmatter key for a slide's title in the article, in place of its
  *  title on the screen, or `false` for none (../../docs/article.md, "A title
@@ -49,8 +45,8 @@ const LINKED_KEY = "articleLinked";
  *  appendix (../../docs/article.md, "The pages"). */
 const APPENDIX_KEY = "articleAppendix";
 
-/** A part of a slide's narration, rendered for the plan's output: as
- *  `NarrationPart`, with each block's `text` in the output's format. The plan
+/** A part of a slide's article text, rendered for the plan's output: as
+ *  `ArticleTextPart`, with each block's `text` in the output's format. The plan
  *  passes the text through: HTML on the page (setup/preparser.ts renders
  *  it), Markdown in the text export. */
 export interface RenderedPart {
@@ -60,7 +56,7 @@ export interface RenderedPart {
 }
 
 /** Whether `value` is a slide's parts as the preparser writes them in its
- *  frontmatter (`narration`): each with its clicks, its blocks and its
+ *  frontmatter (`articleText`): each with its clicks, its blocks and its
  *  `noFigure`. */
 export function isRenderedParts(value: unknown): value is RenderedPart[] {
   return (
@@ -127,7 +123,7 @@ export interface SlideInput extends PagedSlide {
   readonly subtitle: string | null;
   /** The slide's history line (history.ts), or `null`. */
   readonly history: string | null;
-  /** The narration, or `null` if the slide has none. */
+  /** The article text, or `null` if the slide has none. */
   readonly parts: readonly RenderedPart[] | null;
   /** The clicks that get a figure by default, in order. */
   readonly defaults: readonly number[];
@@ -192,7 +188,7 @@ function appendixOf(frontmatter: Record<string, unknown>): number | null {
 }
 
 /** A slide as the page reads it, from its number, its title, its
- *  frontmatter, and its narration, rendered (`null`: none). The talk's
+ *  frontmatter, and its article text, rendered (`null`: none). The talk's
  *  `hooks` give its default figures and its pictures' keys. The page and the
  *  talk's tests both call this, so both see the same figures. */
 export function slideInput(
@@ -395,7 +391,7 @@ function withAsides(placed: readonly PlacedBlock[]): PageBlock[] {
     const paragraph = blocks.at(-1);
     if (paragraph?.kind !== "prose") {
       throw new Error(
-        `narration: the aside "${block.title}" has no paragraph right before it in its slide`,
+        `article text: the aside "${block.title}" has no paragraph right before it in its slide`,
       );
     }
     blocks[blocks.length - 1] = {
@@ -499,7 +495,7 @@ function slideBlocks(
   }
   const misplaced = (part: RenderedPart): Error =>
     new Error(
-      `narration: [endcaptions] at click ${String(part.clicks)} of ${name} is not in the part of a playing figure's last step`,
+      `article text: [endcaptions] at click ${String(part.clicks)} of ${name} is not in the part of a playing figure's last step`,
     );
 
   const placed: PlacedBlock[] = [];

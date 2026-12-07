@@ -3,12 +3,12 @@
 //     pnpm spellcheck watches watches/slides.md     # at the root
 //
 // It checks the text of a talk's deck files that shows: the slides, the
-// speaker notes, the narration (the article, with each figure's alt text),
+// speaker notes, the article text (the article, with each figure's alt text),
 // and the frontmatter's shown values (`SHOWN_KEYS`). It leaves out the rest:
 // the frontmatter's other values (piece names, settings), `<style>` and
 // `<script>`, code, HTML tags and their attributes, Vue expressions, the
-// comments that are neither the narration nor the speaker note, and the
-// narration's markers. The house rule is in ../AGENTS.md, "Writing a talk".
+// comments that are neither the article text nor the speaker note, and the
+// article text's markers. The house rule is in ../AGENTS.md, "Writing for the room and the web".
 //
 // Two checkers read that text, and each finds what the other cannot:
 //
@@ -138,17 +138,17 @@ export function visibleText(
     for (const comment of comments) {
       const from = contentStart + comment.index;
       const to = from + comment[0].length;
-      const narration = /^<!--\s*narration\s*\n/i.exec(comment[0]);
+      const articleComment = /^<!--\s*article\s*\n/i.exec(comment[0]);
       // Slidev's speaker note: the slide's last comment, with only space after
       const isNote =
         comment === last &&
-        narration === null &&
+        articleComment === null &&
         source.slice(to, end).trim() === "";
-      if (narration === null && !isNote) {
+      if (articleComment === null && !isNote) {
         blank(from, to);
         continue;
       }
-      blank(from, from + (narration?.[0].length ?? "<!--".length));
+      blank(from, from + (articleComment?.[0].length ?? "<!--".length));
       blank(to - "-->".length, to);
       blankMatches(
         from,

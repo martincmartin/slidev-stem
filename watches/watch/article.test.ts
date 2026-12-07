@@ -1,6 +1,6 @@
 // The article's rules for the watch talk (watch/article.ts), on the real
 // slides: the default figures, the marks, the picture's box and the
-// `article` settings; and every slide's narration.
+// `article` settings; and every slide's article text.
 
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -8,10 +8,10 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import {
   MARKDOWN,
-  noteIsNarration,
-  narrationText,
-  parseNarration,
-} from "../addons/narration/narration.ts";
+  noteIsArticleText,
+  articleCommentText,
+  parseArticleText,
+} from "../addons/article/comment.ts";
 import {
   BOARD_SWING_TOP,
   BUTTON_WORDS,
@@ -33,8 +33,8 @@ import {
   copyRich,
   markdownPage,
 } from "./article-text.ts";
-import type { PageBlock } from "../addons/narration/plan.ts";
-import { historyOf } from "../addons/narration/history.ts";
+import type { PageBlock } from "../addons/article/plan.ts";
+import { historyOf } from "../addons/article/history.ts";
 import { deckSlides, slideFrontmatter } from "./deck.ts";
 import { voyageState } from "./state.ts";
 import { makeGlobe } from "../globe/model.ts";
@@ -238,17 +238,17 @@ test("every picture's box is inside the slide, and holds something", () => {
   }
 });
 
-test("every slide's narration parses, comes before the note, and names real pieces", () => {
+test("every slide's article text parses, comes before the note, and names real pieces", () => {
   const names = new Set(watch.scene.pieces.map((piece) => piece.name));
   for (const { title, frontmatter, content, note } of slides) {
     assert.ok(
-      !noteIsNarration(note),
-      `${title}: the narration is the last comment`,
+      !noteIsArticleText(note),
+      `${title}: the article text is the last comment`,
     );
-    const text = narrationText(content);
+    const text = articleCommentText(content);
     const clicks = totalClicks(frontmatter);
     if (text !== null) {
-      for (const part of parseNarration(text)) {
+      for (const part of parseArticleText(text)) {
         assert.ok(
           part.clicks <= clicks,
           `${title}: a part after the last click`,
@@ -368,9 +368,9 @@ test("the authored text export has no alt text, no credit, and no word that the 
   }
 });
 
-test("each relative link in the narration goes to a part's page, and to an anchor on it, from the page that it is on", () => {
+test("each relative link in the article text goes to a part's page, and to an anchor on it, from the page that it is on", () => {
   // a page's address, as the router and the static host give it: with a
-  // slash at its end (addons/narration/setup/routes.ts); the deck's base
+  // slash at its end (addons/article/setup/routes.ts); the deck's base
   // differs between hosts, so a link must not name it
   const site = "https://example.invalid/base/";
   const pages = Array.from(
@@ -426,7 +426,7 @@ test("each relative link in the narration goes to a part's page, and to an ancho
       }
     }
   }
-  assert.ok(links > 0, "the narration has relative links");
+  assert.ok(links > 0, "the article text has relative links");
 });
 
 test("the rich text export has headings and italics, not Markdown's marks", () => {

@@ -25,7 +25,7 @@ lists in step. What is true of one talk only is in that talk's `docs/` (for
   adding a deck file, changing a house item, giving a talk, validation,
   upgrading a talk's packages, publishing a talk on GitHub Pages
 - [export.md](export.md): the forms of a talk for readers (the article, a
-  narrated mode, a PDF): which exist, the rules, the traps
+  reading mode, a PDF): which exist, the rules, the traps
 - [text-display-deep-research-report.md](text-display-deep-research-report.md):
   background, not rules: ways to show text on a screen (film, TV, games,
   explainers), the design dimensions, ranked families to prototype

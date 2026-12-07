@@ -1,4 +1,4 @@
-// See slidev-client.d.ts: what the article (addons/narration) uses of Slidev's
+// See slidev-client.d.ts: what the article (addons/article) uses of Slidev's
 // internals, which are not its public API. tsconfig.json maps each of these
 // module names here. docs/article.md lists them: an upgrade of Slidev may
 // change them.

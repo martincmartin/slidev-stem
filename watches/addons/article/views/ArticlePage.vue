@@ -1,7 +1,7 @@
 <script setup lang="ts">
 // The article: the talk as a page for each part, for readers (`part`, from
 // the route: setup/routes.ts). The cover's title and the author, links to
-// the other parts, the contents, then each slide's heading, its narration, its
+// the other parts, the contents, then each slide's heading, its article text, its
 // asides (beside their paragraphs in the margin on a wide window, after them
 // on a narrow one), its pull quotes
 // (components/ArticleQuote.vue), and its figures: the slides themselves,
@@ -67,13 +67,13 @@ const FIGURE_HEIGHT_SHARE = 0.8;
 
 function inputOf(route: SlideRoute): SlideInput {
   const frontmatter = frontmatterOf(route);
-  const narration = frontmatter["narration"];
+  const articleText = frontmatter["articleText"];
   return slideInput(
     {
       no: route.no,
       title: route.meta.slide?.title ?? null,
       frontmatter,
-      parts: isRenderedParts(narration) ? narration : null,
+      parts: isRenderedParts(articleText) ? articleText : null,
     },
     hooks,
   );
@@ -395,7 +395,7 @@ onBeforeUnmount(() => {
             {{ block.history }}
           </p>
         </template>
-        <!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts -->
+        <!-- eslint-disable vue/no-v-html -- the article text, rendered by setup/preparser.ts -->
         <div
           v-else-if="block.kind === 'prose' && block.asides.length > 0"
           class="article-with-asides"

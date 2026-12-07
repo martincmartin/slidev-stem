@@ -195,7 +195,7 @@ def test_a_talk_names_its_palette_and_schema_in_its_headmatter(tmp_path: Path) -
     write(
         tmp_path / "slides.md",
         "---\ntheme: house\ncolorSchema: dark # Campfire\naddons:\n"
-        '  - "@/addons/narration"\n  - palette-campfire # the palette\n---\n',
+        '  - "@/addons/article"\n  - palette-campfire # the palette\n---\n',
     )
     assert lib.talk_palette(tmp_path) == "campfire"
     assert lib.talk_color_schema(tmp_path) == "dark"

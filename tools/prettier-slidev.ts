@@ -4,10 +4,10 @@
 //
 // - a slide's speaker notes: its last comment, when the comment ends the
 //   slide (Slidev's rule, and prettier-plugin-slidev's);
-// - a slide's narration, `<!-- narration … -->`, which a talk's article shows
+// - a slide's article text, `<!-- article … -->`, which a talk's article shows
 //   (watches/docs/article.md).
 //
-// Its option `notesAndNarrationWrap` says whether it wraps them
+// Its option `notesAndArticleWrap` says whether it wraps them
 // (docs/talks.md, "Add a deck file").
 //
 // Prettier copies any other HTML comment as it is, and so it left these too.
@@ -29,14 +29,14 @@ import slidevPlugin from "prettier-plugin-slidev";
 import { refusingStarsInMath } from "./prettier-math.ts";
 import { slidevParserFor } from "./slidev-parser.ts";
 
-/** The first word of a narration comment, as the plugin writes it. The
- *  article takes it in any case, so `<!-- Narration` becomes this. */
-const NARRATION_WORD = "narration";
-/** A narration comment in a slide's content, and its body after the word,
- *  as the article reads them (watches/addons/narration/narration.ts). */
-const NARRATION = /<!--\s*narration\s*\n([\s\S]*?)-->/gi;
-/** A note that is a narration: the comment that ends its slide. */
-const NARRATION_NOTE = /^narration\s*\n/i;
+/** The first word of an article comment, as the plugin writes it. The
+ *  article takes it in any case, so `<!-- Article` becomes this. */
+const ARTICLE_WORD = "article";
+/** An article comment in a slide's content, and its body after the word,
+ *  as the article reads them (watches/addons/article/comment.ts). */
+const ARTICLE_COMMENT = /<!--\s*article\s*\n([\s\S]*?)-->/gi;
+/** A note that is the article comment: the comment that ends its slide. */
+const ARTICLE_NOTE = /^article\s*\n/i;
 
 /** A quote block whose first line is a marker, `> [!kind …]`, and the lines
  *  that quote after it. The marker line is syntax: the article reads an
@@ -179,7 +179,7 @@ async function prettierWrapped(
 ): Promise<string> {
   if (markdown.includes(HOLD)) {
     throw new Error(
-      "a note or a narration has a FOUR-PER-EM SPACE (U+2005), which the wrap uses: write a space",
+      "a note or an article comment has a FOUR-PER-EM SPACE (U+2005), which the wrap uses: write a space",
     );
   }
   const held = (
@@ -241,39 +241,39 @@ export async function wrapped(
   );
 }
 
-/** A narration comment's body (after its first word), wrapped, as a comment:
+/** An article comment's body (after its first word), wrapped, as a comment:
  *  the word on the first line, and a blank line before and after the text. */
-async function narrationComment(
+async function articleComment(
   body: string,
   printWidth: number,
 ): Promise<string> {
   const text = await wrapped(body, printWidth);
-  return `<!-- ${NARRATION_WORD}\n\n${text}\n\n-->`;
+  return `<!-- ${ARTICLE_WORD}\n\n${text}\n\n-->`;
 }
 
-/** `content` with each narration comment's prose wrapped. */
-export async function withNarrationWrapped(
+/** `content` with each article comment's prose wrapped. */
+export async function withArticleTextWrapped(
   content: string,
   printWidth: number,
 ): Promise<string> {
-  const comments = Array.from(content.matchAll(NARRATION));
+  const comments = Array.from(content.matchAll(ARTICLE_COMMENT));
   const replacements = await Promise.all(
-    comments.map((match) => narrationComment(match[1] ?? "", printWidth)),
+    comments.map((match) => articleComment(match[1] ?? "", printWidth)),
   );
   let index = 0;
-  return content.replace(NARRATION, () => replacements[index++] ?? "");
+  return content.replace(ARTICLE_COMMENT, () => replacements[index++] ?? "");
 }
 
-/** A note (the inside of a slide's last comment), wrapped. A narration that
+/** A note (the inside of a slide's last comment), wrapped. An article comment that
  *  ends its slide is the note, as Slidev reads it; it keeps its first word. */
 export async function noteWrapped(
   note: string,
   printWidth: number,
 ): Promise<string> {
   const trimmed = note.trim();
-  if (NARRATION_NOTE.test(trimmed)) {
-    const body = trimmed.slice(NARRATION_WORD.length);
-    return `${NARRATION_WORD}\n\n${await wrapped(body, printWidth)}`;
+  if (ARTICLE_NOTE.test(trimmed)) {
+    const body = trimmed.slice(ARTICLE_WORD.length);
+    return `${ARTICLE_WORD}\n\n${await wrapped(body, printWidth)}`;
   }
   return wrapped(trimmed, printWidth);
 }
@@ -309,9 +309,9 @@ function slideInfos(tree: unknown): SlideInfo[] {
   });
 }
 
-/** The option that says whether a deck's notes and narration are wrapped
+/** The option that says whether a deck's notes and article text are wrapped
  *  (docs/talks.md, "Add a deck file"). */
-const WRAP_OPTION = "notesAndNarrationWrap";
+const WRAP_OPTION = "notesAndArticleWrap";
 const WRAP = "always";
 const PRESERVE = "preserve";
 
@@ -321,7 +321,7 @@ export const options: SupportOptions = {
     category: "Slidev",
     default: WRAP,
     description:
-      "Wrap a slide's speaker notes and narration at the print width, whatever proseWrap says for the rest of the slide.",
+      "Wrap a slide's speaker notes and article text at the print width, whatever proseWrap says for the rest of the slide.",
     choices: [
       { value: WRAP, description: "Wrap them at the print width." },
       { value: PRESERVE, description: "Keep their lines as written." },
@@ -369,7 +369,7 @@ function withTalkParser(parser: Parser<unknown>): Parser<unknown> {
   };
 }
 
-/** `parser`, but its slides' notes and narration are wrapped, unless
+/** `parser`, but its slides' notes and article text are wrapped, unless
  *  `WRAP_OPTION` is `PRESERVE`. */
 function wrappingComments(parser: Parser<unknown>): Parser<unknown> {
   return {
@@ -384,7 +384,10 @@ function wrappingComments(parser: Parser<unknown>): Parser<unknown> {
       const { printWidth } = formatOptions;
       await Promise.all(
         slideInfos(tree).map(async (info) => {
-          const content = await withNarrationWrapped(info.content, printWidth);
+          const content = await withArticleTextWrapped(
+            info.content,
+            printWidth,
+          );
           const note =
             info.note === undefined
               ? undefined

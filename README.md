@@ -63,7 +63,7 @@ How the talks, their versions and their checks work:
 - **Code** is under the [MIT License](LICENSE). Code is each script, component,
   style sheet and configuration file.
 - **All other files** are under [CC BY 4.0](LICENSE-content): the slides, their
-  narration and notes, the art and the docs. To credit them, write "Martin C.
+  article text and notes, the art and the docs. To credit them, write "Martin C.
   Martin" and link to this repository.
 - **A file that you did not make keeps its own licence.** Add it only if its
   licence lets anyone download it from a public repository. Write its source and

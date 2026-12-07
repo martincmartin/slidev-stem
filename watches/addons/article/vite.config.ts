@@ -6,7 +6,7 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [
     {
-      name: "narration:print-article-url",
+      name: "article:print-url",
       configureServer(server) {
         const httpServer = server.httpServer;
         httpServer?.once("listening", () => {

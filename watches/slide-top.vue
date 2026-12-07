@@ -7,7 +7,7 @@
 // `.slidev-layout`, so it takes the slide's palette as slide-bottom.vue does.
 import { useSlideContext } from "@slidev/client";
 import { computed } from "vue";
-import { historyOf } from "./addons/narration/history.ts";
+import { historyOf } from "./addons/article/history.ts";
 import { slidePalette } from "./watch/palette.ts";
 
 const { $frontmatter } = useSlideContext();

@@ -9,7 +9,7 @@
 // (`FIGURE_CLOCK_AT`).
 import { radians } from "../webgl/math.ts";
 import { inject } from "vue";
-import { FIGURE } from "../addons/narration/figure.ts";
+import { FIGURE } from "../addons/article/figure.ts";
 import { FIGURE_CLOCK_AT, NOON_CLOCK, NOON_GLOBE } from "../globe/noon.ts";
 import { loadedArt } from "../watch/instance.ts";
 

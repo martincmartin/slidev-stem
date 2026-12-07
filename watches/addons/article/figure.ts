@@ -151,7 +151,7 @@ export interface FigureContext {
   readonly turner: Ref<FigureTurner | null>;
 }
 
-export const FIGURE: InjectionKey<FigureContext> = Symbol("narration:figure");
+export const FIGURE: InjectionKey<FigureContext> = Symbol("article:figure");
 
 /** A talk's rules for its figures. `frontmatter` is a slide's. */
 export interface ArticleHooks {
@@ -176,7 +176,7 @@ export interface ArticleHooks {
 }
 
 export const ARTICLE_HOOKS: InjectionKey<ArticleHooks> =
-  Symbol("narration:hooks");
+  Symbol("article:hooks");
 
 /** The rules without a talk's: one figure for each slide, at its last
  *  click, the whole slide. */

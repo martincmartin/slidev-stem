@@ -1,11 +1,11 @@
 # Exporting a talk for people who did not see it
 
-**Covers:** the forms of a talk for readers (the article, a narrated mode, a
-PDF, a blog post, a video), which exist, the rules that hold for any talk, and
-the traps that you meet if you build one. True for any talk. **Read before** you
-export a talk (PDF, images, a web page for readers), write a talk's narration,
-write or rewrite a slide's speaker notes, or plan a version of a talk for
-readers. **Tasks:**
+**Covers:** the forms of a talk for readers (the article, a reading mode, a PDF,
+a blog post, a video), which exist, the rules that hold for any talk, and the
+traps that you meet if you build one. True for any talk. **Read before** you
+export a talk (PDF, images, a web page for readers), change a talk's article
+text or a slide's speaker notes (only when the user asks), or plan a version of
+a talk for readers. **Tasks:**
 [`tasks/2026-10-03-narrated-export/`](../tasks/2026-10-03-narrated-export/README.md)
 (the forms, the prototype and its measurements; the article's design in
 `page-design.md`).
@@ -14,19 +14,19 @@ readers. **Tasks:**
 
 The best slides are pictures and a few words. They do not stand alone, and the
 speaker notes are cues, not text. So slides plus notes are not worth sending to
-a person who did not see the talk. A form for readers shows the narration (the
-full text, written for readers) with the slides.
+a person who did not see the talk. A form for readers shows the article text
+(the full text, written for readers) with the slides.
 
 ## What exists
 
 - **The article** (the watches talk, 2026-10-13): one long page, `/article`,
-  with the narration and the slides as live figures between the paragraphs, in
-  the style of Bartosz Ciechanowski's "Mechanical Watch". A Slidev addon makes
-  it, with a static page of the same text and stills for readers with no
+  with the article text and the slides as live figures between the paragraphs,
+  in the style of Bartosz Ciechanowski's "Mechanical Watch". A Slidev addon
+  makes it, with a static page of the same text and stills for readers with no
   JavaScript, for search engines and for keeping as files. How it works and how
   to write for it: [`watches/docs/article.md`](../watches/docs/article.md).
 - Slidev's own exports: a PDF, PNG images, and `--format md`. They have no
-  narration. Without `--with-clicks`, a slide is one page at its last click.
+  article text. Without `--with-clicks`, a slide is one page at its last click.
   With it, a slide is one page for each click, and in `--format md` a slide's
   images come first and then its whole note.
 - **A click and a slide are the same to the audience**, so an export shows one
@@ -38,22 +38,22 @@ full text, written for readers) with the slides.
   `uv run ../tools/validate.py --print` in the talk before you export it
   ([`talks.md`](talks.md#the-print-check)).
 
-Not built: a narrated mode (the live slide, with its narration in a panel), a
+Not built: a reading mode (the live slide, with its article text in a panel), a
 PDF of the article, a blog post with stills and clips, and a video with a voice
-that reads the narration. The task's `PLAN.md` has their sizes.
+that reads the article text. The task's `PLAN.md` has their sizes.
 
 ## Rules that hold now
 
-- **The narration is a comment before the speaker notes**:
-  `<!-- narration ... -->`, with the notes' `[click]` markers. So the narration
+- **The article text is a comment before the speaker notes**:
+  `<!-- article ... -->`, with the notes' `[click]` markers. So the article text
   shows neither in the presenter view nor on the slide (the `slidev-practices`
   skill, "Speaker notes"). The notes become cues for the speaker.
-- **Prettier wraps the narration and the speaker notes**, as Markdown, at the
+- **Prettier wraps the article text and the speaker notes**, as Markdown, at the
   print width (`tools/prettier-slidev.ts`; [talks.md](talks.md), "Add a deck
   file"). Write a paragraph at any width. A line break that must stay is a pull
   quote's (`> [!quote]`) or a Markdown hard break.
 - **A given talk can still change.** Its tag keeps the version that you gave;
-  the narration and the page can improve after the talk
+  the article text and the page can improve after the talk
   ([`../AGENTS.md`](../AGENTS.md), "Given talks, retired talks and versions").
 - **A figure does not flash: it marks.** A flash points at a part at the moment
   that the speaker names it. A reader's eyes are on the words, at a moment that
@@ -73,11 +73,11 @@ that reads the narration. The task's `PLAN.md` has their sizes.
 - **Keep the hosting open**: relative paths or Slidev's `--base`, no server
   rewrite rules, no outside requests, and a still and alt text for each figure.
 - **Use no separate route for a mode of the slides.** Use a query flag
-  (`?narration`) instead (the `slidev-practices` skill, "Routes"). A page that
-  is not a slide (the article) can have its own route.
+  (`?reading`) instead (the `slidev-practices` skill, "Routes"). A page that is
+  not a slide (the article) can have its own route.
 - **A relative addon path starts at the parent of the talk's directory.**
-  `addons: [./addons/narration]` in `watches/slides.md` looks in `stem/`. Use
-  `@/addons/narration` or a package name.
+  `addons: [./addons/article]` in `watches/slides.md` looks in `stem/`. Use
+  `@/addons/article` or a package name.
 - **A still follows the click of its page.** See [webgl.md](webgl.md), "Mistakes
   that were made once".
 - **The addon uses some Slidev internals** (`PrintSlideClick`, `useFixedNav`,

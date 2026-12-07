@@ -36,7 +36,7 @@
 // watch's change to end, with its flash, the model's story and a story
 // map's voyage (`--watch-end-delay`).
 //
-// In a figure of the article (addons/narration, which provides `FIGURE`), the
+// In a figure of the article (addons/article, which provides `FIGURE`), the
 // layer is the figure's (components/FigureLayer.vue): the slide at the
 // figure's click, drawn by the renderer that the page's figures share. The
 // live layer is not made.
@@ -49,7 +49,7 @@
 // the slide, so a slide class that changes the palette (a palette class,
 // ../docs/theme.md) does not reach it: the layer sets the slide's palette
 // variables on itself, and gives the stage the slide's colours.
-import { frontmatterOf } from "./addons/narration/plan.ts";
+import { frontmatterOf } from "./addons/article/plan.ts";
 import { useNav } from "@slidev/client";
 import { injectionSlidevContext } from "@slidev/client/constants.ts";
 import {
@@ -62,7 +62,7 @@ import {
   useTemplateRef,
   watch as onChange,
 } from "vue";
-import { FIGURE } from "./addons/narration/figure.ts";
+import { FIGURE } from "./addons/article/figure.ts";
 import DivingBoard from "./components/DivingBoard.vue";
 import StoryMaps from "./components/StoryMaps.vue";
 import FigureLayer from "./components/FigureLayer.vue";

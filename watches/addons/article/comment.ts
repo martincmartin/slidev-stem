@@ -1,6 +1,6 @@
-// The narration of a slide: the text of the talk for readers, in a comment
-// before the speaker notes (`<!-- narration ... -->`). Slidev takes only a
-// slide's last comment as its note, so the narration shows neither in the
+// The article text of a slide: the text of the talk for readers, in a comment
+// before the speaker notes (`<!-- article ... -->`). Slidev takes only a
+// slide's last comment as its note, so the article text shows neither in the
 // presenter view nor on the slide (../../../docs/export.md).
 //
 // `[click]` (or `[click:N]`, N clicks) splits it into parts, as in the notes:
@@ -30,11 +30,11 @@
 
 import MarkdownExit from "markdown-exit";
 
-/** The narration's Markdown, with the typographer: smart quotes, and `--`
+/** The article text's Markdown, with the typographer: smart quotes, and `--`
  *  as an en dash. Slidev renders a slide's speaker notes without it. */
 export const MARKDOWN = MarkdownExit({ html: true, typographer: true });
 
-/** A figure placed in the narration. */
+/** A figure placed in the article text. */
 export interface FigureMarker {
   readonly kind: "figure";
   /** The first and the last click that the figure shows, or `null`: the
@@ -78,7 +78,7 @@ export interface QuoteBlock {
   readonly lines: readonly string[];
 }
 
-export type NarrationBlock =
+export type ArticleTextBlock =
   | ProseBlock
   | AsideBlock
   | QuoteBlock
@@ -86,15 +86,15 @@ export type NarrationBlock =
   | FigureMarker
   | EndCaptionsMarker;
 
-export interface NarrationPart {
+export interface ArticleTextPart {
   /** The click from which the part is said. */
   readonly clicks: number;
-  readonly blocks: readonly NarrationBlock[];
+  readonly blocks: readonly ArticleTextBlock[];
   /** `[nofigure]`: no figure for the part's click, even by default. */
   readonly noFigure: boolean;
 }
 
-const NARRATION = /<!--\s*narration\s*\n([\s\S]*?)-->/i;
+const ARTICLE_COMMENT = /<!--\s*article\s*\n([\s\S]*?)-->/i;
 const CLICK = /\[click(?::(\d+))?\]/gi;
 const FIGURE =
   /\[figure(?:\s+(\d+)(?:-(\d+))?)?(?:\s+(play))?(?::\s*([^\]]*?))?\s*\]|\[nofigure\]|\[endcaptions\]/gi;
@@ -105,16 +105,16 @@ const ASIDE = /^>\s*\[!aside\]\s*(.*)$/i;
 const QUOTE = /^>\s*\[!quote((?:\s+[\w-]+)*)\]\s*$/i;
 const CREDIT = /^>\s*\[!credit\]\s*$/i;
 
-/** The narration comment's text, or `null` if the slide has none. */
-export function narrationText(content: string): string | null {
-  return NARRATION.exec(content)?.[1] ?? null;
+/** The article comment's text, or `null` if the slide has none. */
+export function articleCommentText(content: string): string | null {
+  return ARTICLE_COMMENT.exec(content)?.[1] ?? null;
 }
 
-/** Whether a speaker note is a narration: the narration comment was the
+/** Whether a speaker note is the article comment: the article comment was the
  *  slide's last, so Slidev took it as the note, and the presenter view would
  *  show it. */
-export function noteIsNarration(note: string): boolean {
-  return /^\s*narration\s*\n/i.test(note);
+export function noteIsArticleText(note: string): boolean {
+  return /^\s*article\s*\n/i.test(note);
 }
 
 /** The top-level blocks of `markdown`: each paragraph, table or list, as
@@ -131,7 +131,7 @@ function paragraphs(markdown: string): string[] {
       !ranges.some(([start, end]) => index >= start && index < end),
   );
   if (outside !== undefined) {
-    throw new Error(`narration: not in a paragraph: ${outside}`);
+    throw new Error(`article text: not in a paragraph: ${outside}`);
   }
   return ranges.map(([start, end]) =>
     lines.slice(start, end).join("\n").trim(),
@@ -195,14 +195,14 @@ function clickNumber(text: string | undefined): number | null {
 /** One part's blocks (with its markers) and its `[nofigure]`. Throws on a
  *  figure whose range runs backward, and on a marker written wrong
  *  (`MARKER_WORD`). */
-function partOf(clicks: number, text: string): NarrationPart {
+function partOf(clicks: number, text: string): ArticleTextPart {
   const wrong = MARKER_WORD.exec(text.replace(FIGURE, ""));
   if (wrong) {
     throw new Error(
-      `narration: not a marker: ${wrong[0]}; the markers are [click], [click:N], [figure], [figure N], [figure N-M], [figure N-M play], each with an optional ": alt text", [nofigure] and [endcaptions]`,
+      `article text: not a marker: ${wrong[0]}; the markers are [click], [click:N], [figure], [figure N], [figure N-M], [figure N-M play], each with an optional ": alt text", [nofigure] and [endcaptions]`,
     );
   }
-  const blocks: NarrationBlock[] = [];
+  const blocks: ArticleTextBlock[] = [];
   let noFigure = false;
   let start = 0;
   for (const match of text.matchAll(FIGURE)) {
@@ -219,7 +219,7 @@ function partOf(clicks: number, text: string): NarrationPart {
     const from = clickNumber(match[1]);
     const to = match[2] === undefined ? from : clickNumber(match[2]);
     if (from !== null && to !== null && to < from) {
-      throw new Error(`narration: ${match[0]} runs backward`);
+      throw new Error(`article text: ${match[0]} runs backward`);
     }
     const alt = match[4]?.trim() ?? "";
     blocks.push({
@@ -234,10 +234,10 @@ function partOf(clicks: number, text: string): NarrationPart {
   return { clicks, blocks, noFigure };
 }
 
-/** The parts of a narration, in order of their clicks. A part with no text
+/** The parts of a slide's article text, in order of their clicks. A part with no text
  *  and no marker is left out. */
-export function parseNarration(text: string): NarrationPart[] {
-  const parts: NarrationPart[] = [];
+export function parseArticleText(text: string): ArticleTextPart[] {
+  const parts: ArticleTextPart[] = [];
   let clicks = 0;
   let start = 0;
   const add = (end: number): void => {

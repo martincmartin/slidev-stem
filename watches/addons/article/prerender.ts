@@ -1,6 +1,6 @@
 // The article as static pages: run after `slidev build`.
 //
-//     node addons/narration/prerender.ts [DIST] [--origin URL]
+//     node addons/article/prerender.ts [DIST] [--origin URL]
 //
 // DIST (default dist/) is the built deck. URL is the site's origin, such as
 // https://martincmartin.github.io: with it, each page's head has its own
@@ -35,7 +35,7 @@ const { positionals, values } = parseArgs({
 });
 if (positionals.length > 1) {
   console.error(
-    "usage: node addons/narration/prerender.ts [DIST] [--origin URL]",
+    "usage: node addons/article/prerender.ts [DIST] [--origin URL]",
   );
   process.exit(2);
 }

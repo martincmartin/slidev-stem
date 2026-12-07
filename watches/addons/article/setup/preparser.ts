@@ -1,14 +1,14 @@
-// Each slide's narration (../narration.ts), rendered to HTML, into the slide's
-// frontmatter as `narration` (`RenderedPart[]`, ../plan.ts): the client gets
+// Each slide's article text (../comment.ts), rendered to HTML, into the slide's
+// frontmatter as `articleText` (`RenderedPart[]`, ../plan.ts): the client gets
 // it in the dev server and in a build, where Vue has dropped the comments.
 // The comment stays in the slide's content, unchanged, so Slidev's editor
-// writes it back as it was. A slide with no narration gets no key.
+// writes it back as it was. A slide with no article text gets no key.
 import { definePreparserSetup } from "@slidev/types";
-import { MARKDOWN, narrationText, parseNarration } from "../narration.ts";
-import type { NarrationPart } from "../narration.ts";
+import { MARKDOWN, articleCommentText, parseArticleText } from "../comment.ts";
+import type { ArticleTextPart } from "../comment.ts";
 import type { RenderedPart } from "../plan.ts";
 
-function rendered(part: NarrationPart): RenderedPart {
+function rendered(part: ArticleTextPart): RenderedPart {
   return {
     clicks: part.clicks,
     noFigure: part.noFigure,
@@ -42,11 +42,11 @@ function rendered(part: NarrationPart): RenderedPart {
 
 export default definePreparserSetup(() => [
   {
-    name: "narration",
+    name: "article",
     transformSlide(content: string, frontmatter: Record<string, unknown>) {
-      const text = narrationText(content);
+      const text = articleCommentText(content);
       if (text !== null) {
-        frontmatter["narration"] = parseNarration(text).map(rendered);
+        frontmatter["articleText"] = parseArticleText(text).map(rendered);
       }
       return Promise.resolve(undefined);
     },

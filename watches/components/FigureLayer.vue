@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // The watch, the diving board, "tick" and "tock" and the time scale in one
-// figure of the article (addons/narration): what the live layer draws
+// figure of the article (addons/article): what the live layer draws
 // (global-bottom.vue), at the figure's click, with the renderer that all the
 // page's figures share (webgl/shared.ts), not a WebGL context of its own.
 // global-bottom.vue draws this in place of the live layer when it finds the
@@ -22,7 +22,7 @@
 //
 // THE TURN. Where the figure shows the watch (not the globe, a story map, or
 // the diving board's picture over it), the reader can turn it (`FigureTurner`,
-// addons/narration/figure.ts): an orbit after the step's camera
+// addons/article/figure.ts): an orbit after the step's camera
 // (webgl/orbit.ts), clamped short of edge-on from the camera's angles at the
 // time. `reset` eases it back on the page's clock. A step, or the `release`
 // button, keeps the turn: it changes what the watch does, not where the reader
@@ -63,7 +63,7 @@
 // (`watchLapse`, watch/lapse.ts), for a part too slow to see move: the
 // centre wheel, the hour hand. It eases up and back down; it starts at real
 // speed, and goes back to it at a click with no speed-up.
-import { frontmatterOf } from "../addons/narration/plan.ts";
+import { frontmatterOf } from "../addons/article/plan.ts";
 import { injectionSlidevContext } from "@slidev/client/constants.ts";
 import {
   computed,
@@ -75,14 +75,14 @@ import {
   useTemplateRef,
   watch as onChange,
 } from "vue";
-import { FIGURE } from "../addons/narration/figure.ts";
+import { FIGURE } from "../addons/article/figure.ts";
 import type {
   Box,
   FigureContext,
   FigureControl,
   FigureSlider,
   FigureTurner,
-} from "../addons/narration/figure.ts";
+} from "../addons/article/figure.ts";
 import DivingBoard from "./DivingBoard.vue";
 import StoryMaps from "./StoryMaps.vue";
 import { movesByItself, settled, voyageEndAt } from "../globe/voyage.ts";
@@ -278,7 +278,7 @@ function setEnd(part: keyof typeof ends, at: number): void {
  *  a slide without one mounts no board, and fetches no SVG. */
 const hasBoard = computed(() => boardState(frontmatter.value, 0) !== undefined);
 /** The layers over the canvas draw nothing while the figure is paused or far
- *  from the screen (the contract: addons/narration/figure.ts). */
+ *  from the screen (the contract: addons/article/figure.ts). */
 const layersStill = computed(() => !figure.moving.value || !figure.near.value);
 /** Set when the click changes, which says if the board jumps. */
 const board = shallowRef<BoardTarget>({

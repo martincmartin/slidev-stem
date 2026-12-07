@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// A pull quote of the article (`> [!quote]` in the narration): large words,
+// A pull quote of the article (`> [!quote]` in the article text): large words,
 // as wide as a figure, a line for each line of the quote. Its size and font
 // are the talk's classes' (`classes`), or the page's default. The classes go
 // on the element that holds the lines, not on the <blockquote>: Slidev's own
@@ -82,7 +82,7 @@ onBeforeUnmount(() => {
 <template>
   <blockquote ref="quote" class="article-quote">
     <div class="article-quote-text" :class="props.classes">
-      <!-- eslint-disable vue/no-v-html -- the narration, rendered by setup/preparser.ts -->
+      <!-- eslint-disable vue/no-v-html -- the article text, rendered by setup/preparser.ts -->
       <span
         v-for="(line, index) in props.lines"
         :key="index"

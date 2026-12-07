@@ -21,12 +21,12 @@ function deck(body: string): string {
   return `---\ntitle: Example\n---\n\n# A slide\n\n${body}\n`;
 }
 
-/** Format a deck of one slide whose narration is `narration`. */
-async function narrated(
-  narration: string,
+/** Format a deck of one slide whose article text is `articleText`. */
+async function formattedArticle(
+  articleText: string,
   options: Options = OPTIONS,
 ): Promise<string> {
-  return await format(deck(`<!-- narration\n${narration}\n-->`), options);
+  return await format(deck(`<!-- article\n${articleText}\n-->`), options);
 }
 
 /** Each line of `text` fits in 80 columns. */
@@ -44,36 +44,36 @@ test("a slide's speaker notes are wrapped at the print width, and a second forma
   assert.equal(await format(once, OPTIONS), once);
 });
 
-test("a narration is wrapped, with its word on the first line, and keeps its markers", async () => {
+test("an article comment is wrapped, with its word on the first line, and keeps its markers", async () => {
   const once = await format(
     deck(
-      `<!-- narration\n${LONG}\n\n[click]\n\n[figure: ${LONG}]\n-->\n\n<!--\nNotes.\n-->`,
+      `<!-- article\n${LONG}\n\n[click]\n\n[figure: ${LONG}]\n-->\n\n<!--\nNotes.\n-->`,
     ),
     OPTIONS,
   );
   assert.ok(fits(once), once);
-  assert.match(once, /<!-- narration\n\nThis sentence/);
+  assert.match(once, /<!-- article\n\nThis sentence/);
   assert.match(once, /\n\n\[click\]\n\n\[figure: This sentence/);
   assert.match(once, /then once more\.\]\n\n-->/);
   assert.equal(await format(once, OPTIONS), once);
 });
 
-test("a narration that ends its slide stays a narration", async () => {
-  const once = await narrated(LONG);
+test("an article comment that ends its slide stays an article comment", async () => {
+  const once = await formattedArticle(LONG);
   assert.ok(fits(once), once);
-  assert.match(once, /<!--\s*narration\s*\n\nThis sentence/);
+  assert.match(once, /<!--\s*article\s*\n\nThis sentence/);
 });
 
-test("a narration's first word, in any case, becomes lower case", async () => {
+test("an article comment's first word, in any case, becomes lower case", async () => {
   const once = await format(
-    deck(`<!-- Narration\n${LONG}\n-->\n\n<!--\nNotes.\n-->`),
+    deck(`<!-- Article\n${LONG}\n-->\n\n<!--\nNotes.\n-->`),
     OPTIONS,
   );
   assert.ok(fits(once), once);
-  assert.match(once, /<!-- narration\n\nThis sentence/);
-  const note = await format(deck(`<!-- NARRATION\n${LONG}\n-->`), OPTIONS);
+  assert.match(once, /<!-- article\n\nThis sentence/);
+  const note = await format(deck(`<!-- ARTICLE\n${LONG}\n-->`), OPTIONS);
   assert.ok(fits(note), note);
-  assert.match(note, /<!--\s*narration\s*\n\nThis sentence/);
+  assert.match(note, /<!--\s*article\s*\n\nThis sentence/);
 });
 
 test("another comment is left as it is", async () => {
@@ -90,7 +90,7 @@ test("a marked quote keeps its marker line; a pull quote keeps every line", asyn
   const pull =
     "> [!quote script-1714]\n> by reason of the motion of a Ship,\n> the variation of heat & cold,";
   const once = await format(
-    deck(`<!-- narration\n${LONG}\n\n${aside}\n\n${pull}\n-->`),
+    deck(`<!-- article\n${LONG}\n\n${aside}\n\n${pull}\n-->`),
     OPTIONS,
   );
   assert.ok(fits(once.replace(pull, "")), once);
@@ -138,16 +138,16 @@ test("a wrap that still changes what a reader sees fails, and names the paragrap
   );
 });
 
-test("--- and ``` lines in a note or a narration stay in their slide", async () => {
-  for (const narration of [
+test("--- and ``` lines in a note or an article comment stay in their slide", async () => {
+  for (const articleText of [
     "Text.\n\n***\n\nMore.",
     "Foo Bar   \n  ----\nBaz",
     "Text.\n\n  ````md\n  ```\n  ````",
     "Text.\n\n  ```sql\n  SELECT 1\n  --- a comment\n  ```",
     "Text.\n--- written by hand",
   ]) {
-    const once = await narrated(narration);
-    assert.equal(await format(once, OPTIONS), once, narration);
+    const once = await formattedArticle(articleText);
+    assert.equal(await format(once, OPTIONS), once, articleText);
     const deckRead = (await slidevParserFor(OPTIONS.filepath)).parseSync(
       once,
       OPTIONS.filepath,
@@ -157,16 +157,16 @@ test("--- and ``` lines in a note or a narration stay in their slide", async () 
 });
 
 test("a code example in a note keeps its code, and a change to its code fails", async () => {
-  const once = await narrated("Text.\n\n```js\nlet x=1\n```");
+  const once = await formattedArticle("Text.\n\n```js\nlet x=1\n```");
   assert.match(once, /\nlet x=1\n/);
   await assert.rejects(
-    narrated("Text.\n\n```\nx  \ny\n```"),
+    formattedArticle("Text.\n\n```\nx  \ny\n```"),
     /changes what a reader sees/,
   );
 });
 
 test("--- inside an aside stays in its quote, and is no slide break", async () => {
-  const once = await narrated(
+  const once = await formattedArticle(
     "Text.\n\n> [!aside] A title\n>\n> One.\n>\n> ***\n>\n> Two.",
   );
   assert.match(once, /\n> One\.\n>\n> ---\n>\n> Two\./);
@@ -206,13 +206,13 @@ test("Markdown with dashes wraps as Prettier wraps it: a table, a list, a quote,
   }
 });
 
-test("notesAndNarrationWrap: preserve keeps the lines of the notes and the narration", async () => {
-  const body = `<!-- narration\n${LONG}\n-->\n\n<!--\n${LONG}\n-->`;
+test("notesAndArticleWrap: preserve keeps the lines of the notes and the article text", async () => {
+  const body = `<!-- article\n${LONG}\n-->\n\n<!--\n${LONG}\n-->`;
   const kept = await format(deck(body), {
     ...OPTIONS,
-    notesAndNarrationWrap: "preserve",
+    notesAndArticleWrap: "preserve",
   });
-  assert.ok(kept.includes(`<!-- narration\n${LONG}\n-->`), kept);
+  assert.ok(kept.includes(`<!-- article\n${LONG}\n-->`), kept);
   assert.ok(kept.includes(`<!--\n${LONG}\n-->`), kept);
 });
 
@@ -242,7 +242,10 @@ test("with the root's config, a doc is wrapped, and a deck's slide keeps its lin
     filepath: slides,
   });
   assert.ok(deckOut.includes(markup), deckOut);
-  // its narration is wrapped all the same (notesAndNarrationWrap)
-  const narration = await narrated(LONG, { ...slidesConfig, filepath: slides });
-  assert.ok(fits(narration), narration);
+  // its article text is wrapped all the same (notesAndArticleWrap)
+  const articleText = await formattedArticle(LONG, {
+    ...slidesConfig,
+    filepath: slides,
+  });
+  assert.ok(fits(articleText), articleText);
 });
