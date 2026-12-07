@@ -2701,21 +2701,25 @@ clicks: 4
 
 <!-- narration
 
-On land, for the next eighty years, a minute here or there didn't matter. Then
-came the railroads.
+Eighty years after Harrison's success, an accurate watch was essential equipment
+on a ship. Yet railroads expected their conductors to use their own everyday
+pocket watches to time their trains. And every city used local noon to set its
+clocks, so even nearby cities were a few minutes apart.
 
 [figure 2: A map of southern New England, with Boston, Worcester and Providence,
 and the state lines dashed. A railroad runs from Uxbridge, Massachusetts, down
 the Blackstone River to Providence, Rhode Island. A burst marks the crash, just
-south of Valley Falls.]
+south of Valley Falls, RI.]
 
-A Providence & Worcester Railroad train left Uxbridge, Massachusetts, with about
-475 people, heading south for Providence. The conductor, Frederick Putnam,
-thought he had just enough time before the northbound train passed. But his
-watch was two minutes slow, even though he had set it to the company's time the
-night before.
+On August 12, 1853, a train of the Providence and Worcester Railroad left
+Uxbridge, Massachusetts, heading south. Eight cars carrying 475 people to the
+beaches of Narragansett Bay, Rhode Island. Northbound and southbound trains
+mostly shared a single track, and the conductor, Frederick Putnam, thought he
+had enough time to reach the stretch with the double track where the trains
+could pass each other. But his watch was two minutes slow.
 
-Just past a blind curve, the two trains collided head-on.
+Just south of Valley Falls, Rhode Island, his train collided head-on with a
+northbound train.
 
 [click:3]
 
@@ -2732,20 +2736,19 @@ the cars behind them broken, and a crowd beside the track.]
 
 Fourteen people died, and seventeen were seriously injured.
 
-A photographer from Pawtucket, L. Wright, made this daguerreotype ten minutes
-later. It may be the first photograph of a train wreck.
+> [!aside] The first train-wreck photograph
+>
+> A photographer from nearby Pawtucket, likely L. Wright, arrived ten minutes
+> after the crash and took this daguerreotype. It's the first known photograph
+> of a train wreck.
 
-It was the second crash of its kind that week. Three days earlier, two Camden &
-Amboy Railroad trains collided in New Jersey. Four people died. The two crews'
-watches were two and a half minutes apart.
+Three days earlier, another collision of two trains in New Jersey had killed
+four people. The two crews' watches were two and a half minutes apart.
 
-The public was outraged, and the railroads changed their rules. Within days, the
-Boston & Providence Railroad, whose line met this one at Boston Switch, made
-each conductor have his watch certified as reliable by Bond & Sons of Boston.
-Bond repaired the watches at the railroad's expense, and lent a reliable one
-while a conductor's watch was in the shop. And the railroads of New England
-agreed on one time, sent by telegraph from the Harvard College Observatory, in
-Cambridge. This became the first U.S. time zone.
+The public was outraged. Railroads set new standards for watches, requiring them
+to be certified and paying for any repairs. All the railroads of New England
+standardized on Boston time, synchronized by telegraph from the Harvard College
+Observatory. In effect, the shared clock was America's first time zone.
 
 -->
 
