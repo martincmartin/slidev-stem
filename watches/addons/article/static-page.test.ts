@@ -55,6 +55,16 @@ test("the page has the article, its title and its styles", () => {
   assert.match(page, /<div id="app"><main>The article<\/main><\/div>/);
 });
 
+test("the page shows a figure alone when its address asks for one", () => {
+  const page = staticPage(index("<html>"), PARTS);
+  const head = page.slice(0, page.indexOf("</head>"));
+  assert.match(
+    head,
+    /new URLSearchParams\(location\.search\)\.get\("figure"\)/,
+  );
+  assert.match(head, /CSS\.escape\(id\)/);
+});
+
 test("the article's dollar signs are its own text", () => {
   const article = "<main>It costs $100, not $&amp; or $' or $`.</main>";
   const page = staticPage(index("<html>"), { ...PARTS, article });

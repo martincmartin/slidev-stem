@@ -10,6 +10,8 @@ and what WordPress.com allows: `PLAN.md`.
   imports the talk's code (`markdownPage`, `MARKDOWN`, `pictureKey`), so it
   runs only with the talk as it was when it ran: a later run must check that
   those still exist.
+- `tools/still-check.ts`: what an iframe of a figure shows before the
+  deck's code runs, with its scripts blocked.
 - `tools/embed-check.ts`: the figure-only view in an iframe, on another
   origin, in each engine: the height messages and a screenshot of each.
 - `evidence/`: what the runs printed, and the screenshots.
@@ -29,3 +31,15 @@ and what WordPress.com allows: `PLAN.md`.
   window's height, and the palette's paper as the post's background. The
   post needs a theme with wide blocks (a block theme's "wide width"): the
   user switched the site's theme from Twenty Ten to Twenty Twenty-Five.
+- 2026-12-08: the figure-only view published (commit `948caf26`).
+  `embed-check.ts` with `DECK` set to GitHub Pages passes in Chromium and
+  WebKit. Draft 743 updated with the default `--figures` (GitHub Pages), and
+  pull quotes as the article's (`ArticleQuote.vue`): a line for each line,
+  the type shrunk to fit, the italics in the palette's accent. Italianno
+  installed in the site's Font Library through the API, at the user's
+  request: the Fontsource file that the deck uses.
+- 2026-12-08: before the deck's code ran, each iframe showed the top of the
+  part's static page, its title. The static page now shows only the
+  figure's still with `?figure=` (`FIGURE_ALONE` in `static-page.ts`).
+  `still-check.ts` loads three figures with the deck's scripts blocked: each
+  shows its still alone (`evidence/still-check/`).

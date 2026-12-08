@@ -769,6 +769,10 @@ line that says so.
   window is the iframe, whose height the figure sets.
 - **It has no "Pause all figures":** a reader who asks for reduced motion starts
   it paused, as the page does.
+- **Before the deck's code runs, the static page shows the figure's still
+  alone,** as wide as the window (`FIGURE_ALONE` in `static-page.ts`, a script
+  in the page's `<head>`). Without it, an iframe of a figure shows the top of
+  the part's static page, its title, until the live view takes its place.
 - The page still loads the art for its whole part, as "What a page loads" says.
 
 The WordPress post of Part 2 uses it:

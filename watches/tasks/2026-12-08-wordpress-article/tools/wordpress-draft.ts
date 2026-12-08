@@ -46,32 +46,58 @@ const LOGIN_ITEM = { vault: "Private", title: "WordPress application password" }
 const PUBLISHED_DECK = "https://martincmartin.github.io/slidev-stem/watches/";
 /** The message that the figure-only view sends (views/ArticlePage.vue). */
 const HEIGHT_MESSAGE = "article-figure-height";
-/** A pull quote's style for each of the talk's classes (style.css). */
-const QUOTE_STYLES: Readonly<Record<string, string>> = {
-  "script-1714": "font-family: Italianno, cursive; font-size: 2.2em; line-height: 1.15;",
-};
 /** The palette that the deck uses (its headmatter's `palette-ledger`):
  *  the post's background is its paper. */
 const PALETTE_CSS = new URL("../../../../themes/palettes/ledger/palette.css", import.meta.url);
 
-/** The palette's paper colour, `--palette-background`. */
-async function paperColour(): Promise<string> {
+/** The palette's colours that the post uses. */
+interface PostColours {
+  /** `--palette-background`: the page's paper. */
+  readonly paper: string;
+  /** `--palette-accent`: a pull quote's emphasis. */
+  readonly accent: string;
+}
+
+async function paletteColours(): Promise<PostColours> {
   const css = await readFile(PALETTE_CSS, "utf8");
-  const match = /--palette-background:\s*(#[0-9a-fA-F]{6})\s*;/.exec(css);
-  if (!match?.[1]) throw new Error(`no --palette-background in ${PALETTE_CSS.pathname}`);
-  return match[1];
+  const colour = (name: string): string => {
+    const match = new RegExp(`--palette-${name}:\\s*(#[0-9a-fA-F]{6})\\s*;`).exec(css);
+    if (!match?.[1]) throw new Error(`no --palette-${name} in ${PALETTE_CSS.pathname}`);
+    return match[1];
+  };
+  return { paper: colour("background"), accent: colour("accent") };
 }
 
 /** The post's own CSS, as the article page's (views/ArticlePage.vue,
  *  components/ArticleFigure.vue): a figure and a pull quote are wide, up to
  *  the deck's width, and an aside is a sidenote in the right margin on a
- *  wide window, else a box after its paragraph. The theme's layout must
- *  allow wide blocks (a block theme's "wide width"). The page's background is
- *  the palette's paper (`paper`), on the post's own page only: a page of
- *  one post that has the article's figures. */
-function postStyle(paper: string): string {
+ *  wide window, else a box after its paragraph. A pull quote's lines are
+ *  each a line, its italics are the accent (components/ArticleQuote.vue),
+ *  and a talk's class gives its type (`.script-1714`, as in style.css). The
+ *  theme's layout must allow wide blocks (a block theme's "wide width").
+ *  The page's background is the palette's paper, on the post's own page
+ *  only: a page of one post that has the article's figures. */
+function postStyle(colours: PostColours): string {
   return `<style>
-body.single:has(.article-wide) { background-color: ${paper}; }
+body.single:has(.article-wide) { background-color: ${colours.paper}; }
+.article-quote { margin-block: 0.4em 0.8em; }
+.article-quote > blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 2em;
+  line-height: 1.3;
+  text-align: center;
+}
+.article-quote > blockquote.script-1714 {
+  font-family: Italianno, cursive;
+  font-size: 65px;
+  font-weight: 400;
+  -webkit-text-stroke: 0.7px;
+}
+.article-quote-line { display: block; }
+.article-quote-text :is(em, i) { font-style: normal; color: ${colours.accent}; }
+.article-quote-measure .article-quote-line { width: max-content; white-space: nowrap; }
 .article-wide {
   max-width: min(980px, var(--wp--style--global--wide-size, 980px)) !important;
   clear: both;
@@ -203,11 +229,38 @@ function iframeBlock(
   );
 }
 
-/** The script that fits each iframe to its figure's height. It takes a
- *  message only from `origin`, and only from one of the post's iframes. */
-function heightScript(origin: string): string {
+/** The post's script. It fits each iframe to its figure's height, from a
+ *  message from `origin` and from one of the post's iframes only. And it
+ *  keeps each line of a pull quote on one line: where the widest would not
+ *  fit, the quote's type shrinks until it does (components/ArticleQuote.vue).
+ *  Without the script, a line that does not fit wraps. */
+function postScript(origin: string): string {
   return htmlBlock(`<script>
 (function () {
+  function fitQuote(quote) {
+    var lines = quote.querySelectorAll(".article-quote-line");
+    var room = quote.clientWidth;
+    if (room === 0) return;
+    quote.classList.add("article-quote-measure");
+    var widest = 0;
+    for (var index = 0; index < lines.length; index++) {
+      lines[index].style.fontSize = "";
+      widest = Math.max(widest, lines[index].getBoundingClientRect().width);
+    }
+    quote.classList.remove("article-quote-measure");
+    var fit = widest > 0 ? Math.min(1, (0.99 * room) / widest) : 1;
+    for (var each = 0; each < lines.length; each++) {
+      lines[each].style.fontSize = fit + "em";
+    }
+  }
+  var quotes = document.querySelectorAll(".article-quote-text");
+  function fitAll() {
+    for (var index = 0; index < quotes.length; index++) fitQuote(quotes[index]);
+  }
+  fitAll();
+  if (document.fonts) document.fonts.ready.then(fitAll);
+  window.addEventListener("resize", fitAll);
+
   var origin = ${JSON.stringify(origin)};
   window.addEventListener("message", function (event) {
     if (event.origin !== origin) return;
@@ -270,7 +323,7 @@ function postContent(
   page: readonly PageBlock[],
   part: number,
   figureDeck: string,
-  paper: string,
+  colours: PostColours,
   handlingOf: (figure: FigureBlock) => FigureHandling,
 ): { title: string; content: string } {
   const render = (markdown: string): string =>
@@ -279,7 +332,7 @@ function postContent(
     withLinks(MARKDOWN.renderInline(markdown), part, PUBLISHED_DECK);
   const headingLevel = page.some((block) => block.kind === "part") ? 3 : 2;
   let title = "";
-  const blocks: string[] = [htmlBlock(postStyle(paper))];
+  const blocks: string[] = [htmlBlock(postStyle(colours))];
   for (const [index, block] of page.entries()) {
     switch (block.kind) {
       case "title": {
@@ -328,13 +381,13 @@ function postContent(
         }
         break;
       case "quote": {
-        const style = block.classes
-          .map((name) => QUOTE_STYLES[name] ?? "")
-          .join(" ");
-        const lines = block.lines.map(renderInline).join("<br>");
+        const classes = ["article-quote-text", ...block.classes].join(" ");
+        const lines = block.lines
+          .map((line) => `<span class="article-quote-line">${renderInline(line)}</span>`)
+          .join("");
         blocks.push(
           htmlBlock(
-            `<figure class="wp-block-pullquote alignwide article-wide"><blockquote><p style="${style}">${lines}</p></blockquote></figure>`,
+            `<figure class="alignwide article-wide article-quote"><blockquote class="${escapeHtml(classes)}">${lines}</blockquote></figure>`,
           ),
         );
         break;
@@ -360,7 +413,7 @@ function postContent(
       }
     }
   }
-  blocks.push(heightScript(new URL(figureDeck).origin));
+  blocks.push(postScript(new URL(figureDeck).origin));
   return { title, content: blocks.join("\n\n") };
 }
 
@@ -540,7 +593,7 @@ async function main(): Promise<void> {
     });
   }
 
-  const { title, content } = postContent(page, part, deck, await paperColour(), (figure) => {
+  const { title, content } = postContent(page, part, deck, await paletteColours(), (figure) => {
     const each = handling.get(figure);
     if (!each) throw new Error(`no handling for figure ${figure.id}`);
     return each;

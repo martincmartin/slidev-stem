@@ -8,6 +8,28 @@ import type { ParserError } from "parse5";
 /** The class that ArticlePage.vue puts on <html>, here before any code runs. */
 const ARTICLE_CLASS = "article-mode";
 
+/** The figure alone (`?figure=<id>`, views/ArticlePage.vue): until the
+ *  live page takes its place, the static page shows only that figure's
+ *  still, as wide as the window, as the live view shows the figure. Else an
+ *  iframe of the figure shows the top of the page, its title, while the
+ *  deck's code loads. The script runs in the <head>, before the page is
+ *  drawn. (docs/article.md, "One figure in another page".) */
+const FIGURE_ALONE = `<script>
+(function () {
+  var id = new URLSearchParams(location.search).get("figure");
+  if (id === null) return;
+  var style = document.createElement("style");
+  style.textContent =
+    ".article-page { padding: 0 !important; min-height: 0 !important; }" +
+    ".article-column { max-width: none !important; }" +
+    ".article-column > :not(#" + CSS.escape(id) + ") { display: none !important; }" +
+    "#" + CSS.escape(id) + " { width: 100% !important; margin: 0 !important; }" +
+    "#" + CSS.escape(id) + " .article-figure-frame { width: 100% !important; height: auto !important; }" +
+    "#" + CSS.escape(id) + " .article-figure-still { display: block; width: 100%; height: auto; }";
+  document.head.appendChild(style);
+})();
+</script>`;
+
 /** A page's preview image: a still, at its absolute URL, and its size in
  *  px. */
 export interface PreviewImage {
@@ -80,8 +102,9 @@ function withClass(tag: string, name: string): string {
 
 /** The static article: `index` (the deck's index.html) with the article in
  *  `<div id="app">`, its title, its `<meta>` tags in place of the deck's
- *  (Slidev writes an `og:title` of its own), its styles, and the article's
- *  class on <html>. */
+ *  (Slidev writes an `og:title` of its own), its styles, the article's
+ *  class on <html>, and the script that shows a figure alone
+ *  (`FIGURE_ALONE`). */
 export function staticPage(index: string, parts: ArticleParts): string {
   const tag = /<html\b[^>]*>/.exec(index)?.[0];
   if (tag === undefined) throw new Error("the deck's index.html has no <html>");
@@ -96,7 +119,8 @@ export function staticPage(index: string, parts: ArticleParts): string {
     .replace(/<meta (?:property="og:|name="description")[^>]*>\n?/g, "")
     .replace(
       "</head>",
-      () => `${metaTags(parts.title, parts.meta)}\n${parts.head}\n</head>`,
+      () =>
+        `${FIGURE_ALONE}\n${metaTags(parts.title, parts.meta)}\n${parts.head}\n</head>`,
     )
     .replace(
       '<div id="app"></div>',

@@ -9,7 +9,7 @@ import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { ENGINES, isEngine } from "../../../art/browser.ts";
 
-const DECK = "http://127.0.0.1:8400/slidev-stem/watches/";
+const DECK = process.env["DECK"] ?? "http://127.0.0.1:8400/slidev-stem/watches/";
 const FIGURES = [
   "when-watches-meant-life-or-death-0",
   "hunt-for-juan-fernandez-island-1741-1",
