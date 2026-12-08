@@ -9,14 +9,15 @@ article text, its markers, and how it places the figures; asides; pull quotes; a
 slide's title for the article; what a figure shows, and why; the sliders, the
 buttons, the playing figure, and Part 2's story figures; how a page is checked
 on a phone; how the code is split between the addon and the talk; how a reader
-turns a figure of the watch; how to build the static page, and where it can go;
-how to export its text, and count its words. **Read before** you review a
-slide's article text, or change it (only when the user asks), add a click to a
-slide that has article text, add a part or a slide for every page, give a slide
-a title for the article, change `addons/article/`, the figure layer
-(`components/FigureLayer.vue`, `webgl/shared.ts`, `watch/article.ts`) or the
-phone check (`art/phone-check.ts`, `art/phone.ts`), or build the article, export
-its text or count its words. **Tasks:**
+turns a figure of the watch; one figure alone, for an iframe in another page;
+how to build the static page, and where it can go; how to export its text, and
+count its words. **Read before** you review a slide's article text, or change it
+(only when the user asks), add a click to a slide that has article text, add a
+part or a slide for every page, give a slide a title for the article, change
+`addons/article/`, the figure layer (`components/FigureLayer.vue`,
+`webgl/shared.ts`, `watch/article.ts`) or the phone check (`art/phone-check.ts`,
+`art/phone.ts`), or build the article, export its text or count its words.
+**Tasks:**
 [`tasks/2026-10-03-narrated-export/`](../../tasks/2026-10-03-narrated-export/README.md)
 (the forms, the measurements, and the page's design in its `page-design.md`),
 [`tasks/2026-10-22-article-prerender-speed/`](../tasks/2026-10-22-article-prerender-speed/PLAN.md)
@@ -29,7 +30,9 @@ Android),
 [`tasks/2026-11-20-article-parts/`](../tasks/2026-11-20-article-parts/PLAN.md)
 (a page for each part, and what each page loads),
 [`tasks/2026-11-20-article-turning/`](../tasks/2026-11-20-article-turning/PLAN.md)
-(turning a figure: the rotation, the limit, the traps).
+(turning a figure: the rotation, the limit, the traps),
+[`tasks/2026-12-08-wordpress-article/`](../tasks/2026-12-08-wordpress-article/PLAN.md)
+(Part 2 as a WordPress post, with iframes of single figures).
 
 ## The pages
 
@@ -748,6 +751,28 @@ unhead's key (`"usehead"`): unhead writes the title, and overwrites one set on
 **The addon's routes are `/article/<part>/`, routes of the deck.** The slides
 keep their own routes. A page at `/reading/3` would not work (`docs/export.md`,
 "Use no separate route").
+
+## One figure in another page
+
+**`/article/<part>/?figure=<id>` shows one figure alone,** for an iframe in
+another page, such as a blog post: the figure, with its steps and controls, as
+wide as the window (up to 980 px), with no room around it
+(`views/ArticlePage.vue`). Its `id` is the figure's id on the page (the `id` of
+its `<figure>`, and its still's name). An id that the part does not have shows a
+line that says so.
+
+- **It tells its parent window its height,** at each change of its size: a
+  message `{ kind: "article-figure-height", figure, height }`, to any origin
+  (the height is no secret). The parent sets the iframe's height from it, so the
+  iframe has no scroll bar. A parent must check the message's origin.
+- **Its height limit is a part of the screen's height, not the window's:** the
+  window is the iframe, whose height the figure sets.
+- **It has no "Pause all figures":** a reader who asks for reduced motion starts
+  it paused, as the page does.
+- The page still loads the art for its whole part, as "What a page loads" says.
+
+The WordPress post of Part 2 uses it:
+[`tasks/2026-12-08-wordpress-article/`](../tasks/2026-12-08-wordpress-article/PLAN.md).
 
 ## Build the static page
 

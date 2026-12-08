@@ -12,6 +12,11 @@
 //
 // "Pause all" stops every figure. A reader who asks for reduced motion
 // starts with it on.
+//
+// THE FIGURE ALONE. With `?figure=<id>`, the page shows only that figure, as
+// wide as the window, for an iframe in another page (a blog post,
+// docs/article.md, "One figure in another page"). It tells the parent window
+// its height, so that the iframe can fit it.
 import { useNav } from "@slidev/client";
 import { CLICKS_MAX } from "@slidev/client/constants.ts";
 import { configs } from "@slidev/client/env.ts";
@@ -24,6 +29,7 @@ import {
   onMounted,
   reactive,
   ref,
+  useTemplateRef,
   watch,
 } from "vue";
 import ArticleFigure from "../components/ArticleFigure.vue";
@@ -293,13 +299,57 @@ function setLabels(figure: FigureBlock, box: Box | null): void {
   else labelsOf.delete(figure.id);
 }
 
+/** `setLabels` for the figure that the page shows alone. */
+function setEmbedLabels(box: Box | null): void {
+  if (embedFigure.value) setLabels(embedFigure.value, box);
+}
+
+/** The figure that the page shows alone (`?figure=<id>`), or `null`: the
+ *  whole page. Read once: an iframe's address does not change. */
+const embedId = new URLSearchParams(location.search).get("figure");
+const embedFigure = computed(() =>
+  embedId === null
+    ? null
+    : (figures.value.find((figure) => figure.id === embedId) ?? null),
+);
+
 const windowSize = useWindowSize();
 const figureWidth = computed(() =>
-  Math.min(FIGURE_MAX_WIDTH, windowSize.width.value - 2 * GUTTER),
+  embedId === null
+    ? Math.min(FIGURE_MAX_WIDTH, windowSize.width.value - 2 * GUTTER)
+    : Math.min(FIGURE_MAX_WIDTH, windowSize.width.value),
 );
+/** Alone, the window is the iframe, whose height the figure sets: so the
+ *  figure's limit is a part of the screen's height, not the window's. */
 const figureHeight = computed(
-  () => windowSize.height.value * FIGURE_HEIGHT_SHARE,
+  () =>
+    (embedId === null ? windowSize.height.value : screen.availHeight) *
+    FIGURE_HEIGHT_SHARE,
 );
+
+/** The message that tells the parent window the figure's height. */
+const EMBED_HEIGHT_MESSAGE = "article-figure-height";
+const embedMain = useTemplateRef<HTMLElement>("embedMain");
+let embedResize: ResizeObserver | undefined;
+onMounted(() => {
+  const main = embedMain.value;
+  if (!main || window.parent === window) return;
+  embedResize = new ResizeObserver(() => {
+    // the height is no secret: any parent may have it
+    window.parent.postMessage(
+      {
+        kind: EMBED_HEIGHT_MESSAGE,
+        figure: embedId,
+        height: Math.ceil(main.getBoundingClientRect().height),
+      },
+      "*",
+    );
+  });
+  embedResize.observe(main);
+});
+onBeforeUnmount(() => {
+  embedResize?.disconnect();
+});
 
 const reducedMotion =
   typeof matchMedia === "function" &&
@@ -321,6 +371,30 @@ onBeforeUnmount(() => {
 
 <template>
   <main
+    v-if="embedId !== null"
+    ref="embedMain"
+    class="slidev-layout article-page article-embed"
+    :style="LAYOUT_STYLE"
+  >
+    <ArticleFigure
+      v-if="embedFigure"
+      :figure="embedFigure"
+      :route="routeOfFigure(embedFigure)"
+      :steps="stepsOf.get(embedFigure) ?? embedFigure.steps"
+      :box="boxOf.get(embedFigure) ?? null"
+      :labels="labelsBoxOf.get(embedFigure) ?? null"
+      :width="figureWidth"
+      :height="figureHeight"
+      :paused-by-page="reducedMotion"
+      :reduced-motion="reducedMotion"
+      @labels="setEmbedLabels"
+    />
+    <p v-else class="article-prose">
+      Part {{ part }} has no figure “{{ embedId }}”.
+    </p>
+  </main>
+  <main
+    v-else
     class="slidev-layout article-page"
     :style="LAYOUT_STYLE"
     :data-article-pages="pages.length"
@@ -479,6 +553,15 @@ html.article-mode #app {
   line-height: 1.6;
   color: var(--palette-ink);
   background: var(--palette-background);
+}
+/* The figure alone: no room around it, and as tall as the figure, which the
+   parent's iframe takes as its height. */
+.slidev-layout.article-page.article-embed {
+  min-height: 0;
+  padding: 0;
+}
+.article-embed > .article-figure {
+  margin: 0;
 }
 .article-column {
   max-width: 700px;
