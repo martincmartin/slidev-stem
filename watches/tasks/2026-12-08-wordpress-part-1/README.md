@@ -1,0 +1,47 @@
+# Part 1 of the article as a WordPress.com post, with one copy of the deck
+
+Started 2026-12-08. The request: `instructions.md`. The options and the
+choices: `PLAN.md`. How the embed build works now:
+`../../docs/article.md`, "The figures in another page".
+
+## Files
+
+- `tools/wordpress-draft.ts`: writes a part as a draft post, with a box for
+  each live figure and the loader of the embed build. A copy of the Part 2
+  task's tool, changed for the embed build. How to run it: its header.
+- `tools/mock-post.ts`: a local mock of a post: a published post's page from
+  the site, with its content replaced by the draft's, and its scripts
+  removed.
+- `tools/serve.ts`: a static server with CORS open, as GitHub Pages serves.
+- `tools/mock-check.ts`: the mock post in each engine: page errors, what the
+  deck put in the page, screenshots, a drag that turns a figure, and a press
+  of "Pause all figures".
+- `evidence/`: what the runs printed, and the screenshots.
+
+## How to run the mock
+
+```bash
+S=<a scratch directory>
+curl -s -o $S/post.html https://martincmartin.com/2023/10/17/easy-quantum-entanglement/
+uv run ../tools/pages_preview.py watches --article     # at the repo root; serves :8400
+node tasks/2026-12-08-wordpress-part-1/tools/wordpress-draft.ts --dry-run --part 1 \
+  --deck http://127.0.0.1:8400/slidev-stem/watches/embed/ \
+  --stills http://127.0.0.1:8400/slidev-stem/watches/ > $S/content.html
+mkdir -p $S/wp && node tasks/2026-12-08-wordpress-part-1/tools/mock-post.ts \
+  $S/post.html $S/content.html $S/wp/index.html
+node tasks/2026-12-08-wordpress-part-1/tools/serve.ts $S/wp 8401 &
+node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401/ OUT_DIR
+```
+
+## Runs
+
+- 2026-12-08: the first spike, with the embed build served at its own origin
+  (`serve.ts`). Three bugs found and fixed: Slidev's `/` route won over the
+  embed's (now a `router.replace` in the setup); the palette read only
+  `document.styleSheets`, not the adopted sheets; and the scoper read
+  declarations property by property, which loses a shorthand with `var()`
+  (the buttons' borders and backgrounds). Then, in Chromium, Firefox and
+  WebKit: all 29 figures of Part 1 live in about 1 s, the post's title and
+  fonts unchanged, a drag turns the watch, and "Pause all figures" works. The
+  figures match the article page's (compared by eye: the Hairspring slide's
+  slider and the Escapement slide's "Pause").

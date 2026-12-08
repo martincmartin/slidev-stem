@@ -14,7 +14,9 @@ The server does what GitHub Pages does, so that a page that works here works
 there: a path is a file; a directory is its `index.html`, after a redirect to
 the path with a final `/`; `/a` is `a.html` if there is no `a`; any other path
 gets the `404.html` at the root of the `gh-pages` branch (`/<repo>/404.html`),
-with status 404. So a link to one slide (`/<repo>/<talk>/5`) works here only if
+with status 404; and any site may load a file (CORS's
+`Access-Control-Allow-Origin: *`), as a blog post loads a talk's embed build.
+So a link to one slide (`/<repo>/<talk>/5`) works here only if
 it works on Pages. A plain static server, or `slidev dev`, gives the deck's
 `index.html` for every path, and hides a missing 404 page.
 
@@ -93,6 +95,12 @@ class PagesHandler(http.server.SimpleHTTPRequestHandler):
             return None
         self.wfile.write(body)
         return None
+
+    def end_headers(self) -> None:
+        # GitHub Pages lets any site load its files: a blog post loads a
+        # talk's embed build (watches/docs/article.md)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        super().end_headers()
 
     def log_message(self, format: str, *args: Any) -> None:
         pass

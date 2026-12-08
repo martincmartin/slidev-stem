@@ -1,0 +1,647 @@
+// A part of the article as a WordPress post, through the site's REST API,
+// with ONE copy of the deck drawing all its live figures (option 4 of this
+// task's PLAN.md). A copy of ../../2026-12-08-wordpress-article/tools/
+// wordpress-draft.ts, which made each live figure an iframe.
+//
+//   node tasks/2026-12-08-wordpress-part-1/tools/wordpress-draft.ts --dry-run
+//   node tasks/2026-12-08-wordpress-part-1/tools/wordpress-draft.ts --create
+//   node tasks/2026-12-08-wordpress-part-1/tools/wordpress-draft.ts --post ID
+//
+// A live figure is a box (`data-article-figure`) with its still in it. The
+// post's loader fetches the embed build's index.html at `--deck`, makes the
+// app's #app (with the build's style sheets, its palette and the part), and
+// imports the build's script. The deck then draws each figure into its box
+// (views/ArticlePage.vue, "THE FIGURES IN A POST"). Build the embed build
+// with `ARTICLE_EMBED=1 pnpm exec slidev build --base <deck URL> --out DIR`.
+//
+// `--dry-run --stills URL` names each still at URL (`article/<part>/figures/
+// <id>.png` under it) in place of uploading it: for a local mock of the post.
+//
+// Run it in the talk's directory, after `pnpm article` or
+// `tools/pages_preview.py watches --article`: it uploads the stills that the
+// prerender wrote (`dist/article/<part>/figures/<id>.png`).
+//
+// It reads the part as the text export does (`markdownPage`), renders its
+// Markdown as the page does (`MARKDOWN`), and writes WordPress blocks. A live
+// figure (one that shows the watch, plays or has steps) is an iframe of the
+// article's figure-only view (`?figure=<id>`) at `--figures`; any other
+// figure is its still, uploaded once to the media library. One script in the
+// post sets each iframe's height from the figure's message.
+//
+// `--create` makes a draft. `--post ID` replaces a draft's content, and
+// refuses a post that is not a draft. Neither sends a status: the user
+// publishes by hand. `--dry-run` prints the content, and touches nothing.
+//
+// The login is `WP_USER` and `WP_APP_PASSWORD`, if both are set (from the
+// Keychain, for example); else the script reads both from 1Password, in one
+// call (`op item get`).
+// The task's PLAN.md has the reasons.
+
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { parseArgs } from "node:util";
+import { MARKDOWN } from "../../../addons/article/comment.ts";
+import type { FigureBlock, PageBlock } from "../../../addons/article/plan.ts";
+import { makeGlobe } from "../../../globe/model.ts";
+import { markdownPage } from "../../../watch/article-text.ts";
+import { pictureKey } from "../../../watch/article.ts";
+import { makeArt } from "../../../watch/art.ts";
+import { deckSlides } from "../../../watch/deck.ts";
+import type { DeckSlide } from "../../../watch/deck.ts";
+
+const SITE = "https://martincmartin.com";
+/** The 1Password item that holds the site's user name and application
+ *  password, and its vault. */
+const LOGIN_ITEM = { vault: "Private", title: "WordPress application password" };
+/** The deck as GitHub Pages publishes it: the iframes' pages. */
+const PUBLISHED_DECK = "https://martincmartin.github.io/slidev-stem/watches/";
+/** The embed build, as GitHub Pages would publish it. */
+const PUBLISHED_EMBED = "https://martincmartin.github.io/slidev-stem/watches/embed/";
+/** The class that scopes the deck's CSS (addons/article/setup/main.ts). */
+const SCOPE_CLASS = "deck-scope";
+/** The palette that the deck uses (its headmatter's `palette-ledger`):
+ *  the post's background is its paper. */
+const PALETTE_CSS = new URL("../../../../themes/palettes/ledger/palette.css", import.meta.url);
+
+/** The palette's colours that the post uses. */
+interface PostColours {
+  /** `--palette-background`: the page's paper. */
+  readonly paper: string;
+  /** `--palette-accent`: a pull quote's emphasis. */
+  readonly accent: string;
+}
+
+async function paletteColours(): Promise<PostColours> {
+  const css = await readFile(PALETTE_CSS, "utf8");
+  const colour = (name: string): string => {
+    const match = new RegExp(`--palette-${name}:\\s*(#[0-9a-fA-F]{6})\\s*;`).exec(css);
+    if (!match?.[1]) throw new Error(`no --palette-${name} in ${PALETTE_CSS.pathname}`);
+    return match[1];
+  };
+  return { paper: colour("background"), accent: colour("accent") };
+}
+
+/** The post's own CSS, as the article page's (views/ArticlePage.vue,
+ *  components/ArticleFigure.vue): a figure and a pull quote are wide, up to
+ *  the deck's width, and an aside is a sidenote in the right margin on a
+ *  wide window, else a box after its paragraph. A pull quote's lines are
+ *  each a line, its italics are the accent (components/ArticleQuote.vue),
+ *  and a talk's class gives its type (`.script-1714`, as in style.css). The
+ *  theme's layout must allow wide blocks (a block theme's "wide width").
+ *  The page's background is the palette's paper, on the post's own page
+ *  only: a page of one post that has the article's figures. */
+function postStyle(colours: PostColours): string {
+  return `<style>
+body.single:has(.article-wide) { background-color: ${colours.paper}; }
+.article-quote { margin-block: 0.4em 0.8em; }
+.article-quote > blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 2em;
+  line-height: 1.3;
+  text-align: center;
+}
+.article-quote > blockquote.script-1714 {
+  font-family: Italianno, cursive;
+  font-size: 65px;
+  font-weight: 400;
+  -webkit-text-stroke: 0.7px;
+}
+.article-quote-line { display: block; }
+.article-quote-text :is(em, i) { font-style: normal; color: ${colours.accent}; }
+.article-quote-measure .article-quote-line { width: max-content; white-space: nowrap; }
+.article-wide {
+  max-width: min(980px, var(--wp--style--global--wide-size, 980px)) !important;
+  clear: both;
+}
+/* as the page's figures: at most 80% of the window's height
+   (FIGURE_HEIGHT_SHARE), so a tall picture is narrower, not cut off */
+.wp-block-image.article-wide img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 80vh;
+  margin-inline: auto;
+}
+.article-live-figure { margin-block: 2em; }
+.article-motion { font-size: 0.85em; }
+.article-figure-box > img { display: block; width: 100%; height: auto; }
+.article-aside {
+  margin: 0 0 1em;
+  padding: 0.6em 0.9em;
+  border-left: 2px solid currentColor;
+  font-size: 0.8em;
+  line-height: 1.5;
+}
+.article-aside > p { margin: 0 0 0.5em; }
+.article-aside-title { font-weight: 600; }
+@media (width < 1280px) {
+  .article-with-asides { display: flex; flex-direction: column; }
+  .article-with-asides > .article-prose { order: -1; }
+}
+@media (min-width: 1280px) {
+  .article-aside {
+    float: right;
+    clear: right;
+    width: 250px;
+    margin: 0.3em -290px 1em 0;
+    padding: 0 0 0 0.9em;
+  }
+}
+</style>`;
+}
+
+const USAGE = `usage: node tools/wordpress-draft.ts (--dry-run [--stills URL] | --create | --post ID)
+       [--part N] [--deck URL] [--dist DIR]`;
+
+function escapeHtml(text: string): string {
+  return text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+// ---- the blocks ------------------------------------------------------------
+
+/** A block's comment attributes, or nothing. */
+function attributes(values: Record<string, unknown>): string {
+  const set = Object.fromEntries(
+    Object.entries(values).filter(([, value]) => value !== undefined),
+  );
+  return Object.keys(set).length > 0 ? ` ${JSON.stringify(set)}` : "";
+}
+
+function headingBlock(level: number, id: string, text: string): string {
+  const tag = `h${String(level)}`;
+  return [
+    `<!-- wp:heading${attributes({ level: level === 2 ? undefined : level, anchor: id })} -->`,
+    `<${tag} class="wp-block-heading" id="${escapeHtml(id)}">${escapeHtml(text)}</${tag}>`,
+    "<!-- /wp:heading -->",
+  ].join("\n");
+}
+
+function paragraphBlock(inner: string): string {
+  return ["<!-- wp:paragraph -->", `<p>${inner}</p>`, "<!-- /wp:paragraph -->"].join(
+    "\n",
+  );
+}
+
+function htmlBlock(html: string): string {
+  return ["<!-- wp:html -->", html, "<!-- /wp:html -->"].join("\n");
+}
+
+/** A paragraph as a paragraph block; anything else (a table, a list, more
+ *  than one paragraph) as an HTML block. */
+function proseBlock(html: string): string {
+  const match = /^<p>([\s\S]*)<\/p>$/.exec(html.trim());
+  const inner = match?.[1];
+  return inner !== undefined && !inner.includes("<p>")
+    ? paragraphBlock(inner)
+    : htmlBlock(html.trim());
+}
+
+/** Media that the post shows: an uploaded still. */
+interface Media {
+  readonly id: number;
+  readonly url: string;
+}
+
+function imageBlock(
+  figure: FigureBlock,
+  media: Media,
+  caption: string | null,
+): string {
+  const figcaption =
+    caption === null ? "" : `<figcaption class="wp-element-caption">${caption}</figcaption>`;
+  return [
+    `<!-- wp:image${attributes({ id: media.id, sizeSlug: "full", linkDestination: "none", align: "wide", className: "article-wide", anchor: figure.id })} -->`,
+    `<figure class="wp-block-image alignwide size-full article-wide" id="${escapeHtml(figure.id)}"><img src="${escapeHtml(media.url)}" alt="${escapeHtml(altOf(figure, ""))}" class="wp-image-${String(media.id)}"/>${figcaption}</figure>`,
+    "<!-- /wp:image -->",
+  ].join("\n");
+}
+
+/** A live figure: its box, with its still, which the deck replaces. */
+function liveBlock(figure: FigureBlock, still: Media, caption: string | null): string {
+  const figcaption =
+    caption === null ? "" : `<figcaption class="wp-element-caption">${caption}</figcaption>`;
+  return htmlBlock(
+    `<figure class="alignwide article-wide article-live-figure" id="${escapeHtml(figure.id)}"><div class="article-figure-box" data-article-figure="${escapeHtml(figure.id)}"><img src="${escapeHtml(still.url)}" alt="${escapeHtml(altOf(figure, "A figure"))}"/></div>${figcaption}</figure>`,
+  );
+}
+
+/** The post's script. It loads the deck from `deck`, for the post's live
+ *  figures of part `part`. And it keeps each line of a pull quote on one line: where the widest would not
+ *  fit, the quote's type shrinks until it does (components/ArticleQuote.vue).
+ *  Without the script, a line that does not fit wraps. */
+function postScript(deck: string, part: number): string {
+  return htmlBlock(`<script>
+(function () {
+  function fitQuote(quote) {
+    var lines = quote.querySelectorAll(".article-quote-line");
+    var room = quote.clientWidth;
+    if (room === 0) return;
+    quote.classList.add("article-quote-measure");
+    var widest = 0;
+    for (var index = 0; index < lines.length; index++) {
+      lines[index].style.fontSize = "";
+      widest = Math.max(widest, lines[index].getBoundingClientRect().width);
+    }
+    quote.classList.remove("article-quote-measure");
+    var fit = widest > 0 ? Math.min(1, (0.99 * room) / widest) : 1;
+    for (var each = 0; each < lines.length; each++) {
+      lines[each].style.fontSize = fit + "em";
+    }
+  }
+  var quotes = document.querySelectorAll(".article-quote-text");
+  function fitAll() {
+    for (var index = 0; index < quotes.length; index++) fitQuote(quotes[index]);
+  }
+  fitAll();
+  if (document.fonts) document.fonts.ready.then(fitAll);
+  window.addEventListener("resize", fitAll);
+
+  // THE LOADER: one copy of the deck, for every figure box in the post
+  var deck = ${JSON.stringify(deck)};
+  if (!document.querySelector("[data-article-figure]")) return;
+  fetch(deck + "index.html")
+    .then(function (response) {
+      if (!response.ok) throw new Error(deck + "index.html: " + response.status);
+      return response.text();
+    })
+    .then(function (html) {
+      var page = new DOMParser().parseFromString(html, "text/html");
+      var script = page.querySelector('script[type="module"][src]');
+      if (!script) throw new Error("no module script in " + deck + "index.html");
+      var styles = [];
+      page.querySelectorAll('link[rel="stylesheet"][href]').forEach(function (link) {
+        styles.push(new URL(link.getAttribute("href"), deck).href);
+      });
+      var app = document.createElement("div");
+      app.id = "app";
+      app.hidden = true;
+      app.className = ${JSON.stringify(SCOPE_CLASS)} + " " + page.documentElement.className;
+      app.setAttribute("data-article-part", ${JSON.stringify(String(part))});
+      app.setAttribute("data-article-styles", styles.join(" "));
+      document.body.appendChild(app);
+      var module = document.createElement("script");
+      module.type = "module";
+      module.crossOrigin = "anonymous";
+      module.src = new URL(script.getAttribute("src"), deck).href;
+      document.head.appendChild(module);
+    })
+    .catch(function (error) {
+      console.error("the article's figures:", error);
+    });
+})();
+</script>`);
+}
+
+// ---- the page --------------------------------------------------------------
+
+/** Whether a figure is live: it plays, has steps, or shows the watch. A
+ *  story map (art of the globe alone, at one step) is a still: it does not
+ *  move. */
+function isLive(figure: FigureBlock, slides: readonly DeckSlide[]): boolean {
+  if (figure.play || figure.steps.length > 1) return true;
+  const shown = slides.filter((slide) => slide.frontmatter["hide"] !== true);
+  const frontmatter = shown[figure.slide - 1]?.frontmatter ?? {};
+  const art = frontmatter["art"];
+  if (Array.isArray(art) && art.every((piece) => piece === "globe")) return false;
+  return figure.steps.some((clicks) => pictureKey(frontmatter, clicks) !== null);
+}
+
+/** A figure's alt text on one line, as an attribute needs it. */
+function altOf(figure: FigureBlock, fallback: string): string {
+  return (figure.alt ?? fallback).replaceAll(/\s+/g, " ").trim();
+}
+
+/** `html` with each relative link made absolute: to an anchor in the post,
+ *  if it is in the post's part; else to the part's page on GitHub Pages. */
+function withLinks(html: string, part: number, deck: string): string {
+  const pageUrl = new URL(`article/${String(part)}/`, deck);
+  return html.replaceAll(/href="([^"]*)"/g, (whole, href: string) => {
+    if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return whole;
+    const target = new URL(href, pageUrl);
+    if (target.pathname === pageUrl.pathname) {
+      return `href="${target.hash || "#"}"`;
+    }
+    return `href="${escapeHtml(target.href)}"`;
+  });
+}
+
+/** What the post needs of each figure: a live one's still size, or an
+ *  image's media. */
+interface FigureHandling {
+  readonly kind: "live" | "image";
+  readonly media: Media;
+}
+
+/** The post's title and content, as blocks: its links go to the published
+ *  deck, and its live figures are drawn by the embed build at `figureDeck`. */
+function postContent(
+  page: readonly PageBlock[],
+  part: number,
+  figureDeck: string,
+  colours: PostColours,
+  handlingOf: (figure: FigureBlock) => FigureHandling,
+): { title: string; content: string } {
+  const render = (markdown: string): string =>
+    withLinks(MARKDOWN.render(markdown), part, PUBLISHED_DECK);
+  const renderInline = (markdown: string): string =>
+    withLinks(MARKDOWN.renderInline(markdown), part, PUBLISHED_DECK);
+  const headingLevel = page.some((block) => block.kind === "part") ? 3 : 2;
+  let title = "";
+  const blocks: string[] = [htmlBlock(postStyle(colours))];
+  for (const [index, block] of page.entries()) {
+    switch (block.kind) {
+      case "title": {
+        title = block.text;
+        const series = [block.series, block.eyebrow].filter(Boolean).join(" · ");
+        if (series) blocks.push(paragraphBlock(`<small>${escapeHtml(series)}</small>`));
+        if (block.subtitle) {
+          blocks.push(paragraphBlock(`<em>${escapeHtml(block.subtitle)}</em>`));
+        }
+        // the deck puts "Pause all figures" here (WCAG 2.2.2)
+        blocks.push(htmlBlock('<p class="article-motion" data-article-pause-all></p>'));
+        break;
+      }
+      case "part":
+        blocks.push(headingBlock(2, block.id, block.text));
+        break;
+      case "heading":
+        blocks.push(headingBlock(headingLevel, block.id, block.text));
+        if (block.history) {
+          blocks.push(paragraphBlock(`<strong>${escapeHtml(block.history)}</strong>`));
+        }
+        break;
+      case "prose": {
+        if (block.asides.length === 0) {
+          blocks.push(proseBlock(render(block.text)));
+          break;
+        }
+        // the asides first, so that they float beside their paragraph: a
+        // float goes only down the page. A narrow window shows the
+        // paragraph first (postStyle).
+        const asides = block.asides
+          .map(
+            (aside) =>
+              `<aside class="article-aside"><p class="article-aside-title">${renderInline(aside.title)}</p>${render(aside.text)}</aside>`,
+          )
+          .join("");
+        blocks.push(
+          htmlBlock(
+            `<div class="article-with-asides">${asides}<div class="article-prose">${render(block.text)}</div></div>`,
+          ),
+        );
+        break;
+      }
+      case "credit":
+        // a credit right after its figure is the figure's caption
+        if (page[index - 1]?.kind !== "figure") {
+          blocks.push(paragraphBlock(`<small>${renderInline(block.text)}</small>`));
+        }
+        break;
+      case "quote": {
+        const classes = ["article-quote-text", ...block.classes].join(" ");
+        const lines = block.lines
+          .map((line) => `<span class="article-quote-line">${renderInline(line)}</span>`)
+          .join("");
+        blocks.push(
+          htmlBlock(
+            `<figure class="alignwide article-wide article-quote"><blockquote class="${escapeHtml(classes)}">${lines}</blockquote></figure>`,
+          ),
+        );
+        break;
+      }
+      case "figure": {
+        const next = page[index + 1];
+        const caption = next?.kind === "credit" ? renderInline(next.text) : null;
+        const handling = handlingOf(block);
+        blocks.push(
+          handling.kind === "live"
+            ? liveBlock(block, handling.media, caption)
+            : imageBlock(block, handling.media, caption),
+        );
+        break;
+      }
+    }
+  }
+  blocks.push(postScript(figureDeck, part));
+  return { title, content: blocks.join("\n\n") };
+}
+
+// ---- the site --------------------------------------------------------------
+
+/** A user name and its application password. */
+interface Login {
+  readonly user: string;
+  readonly password: string;
+}
+
+/** The site's REST API, logged in as `login`. */
+class Site {
+  readonly #authorization: string;
+
+  constructor(login: Login) {
+    this.#authorization = `Basic ${Buffer.from(`${login.user}:${login.password}`).toString("base64")}`;
+  }
+
+  /** The JSON that `path` answers, or an error with the answer's text. */
+  async request(path: string, init: RequestInit = {}): Promise<unknown> {
+    const headers = new Headers(init.headers);
+    headers.set("Authorization", this.#authorization);
+    const response = await fetch(`${SITE}/wp-json${path}`, { ...init, headers });
+    const text = await response.text();
+    if (!response.ok) {
+      throw new Error(`${init.method ?? "GET"} ${path}: HTTP ${String(response.status)}: ${text.slice(0, 500)}`);
+    }
+    return JSON.parse(text) as unknown;
+  }
+
+  async json(path: string, method: string, body: unknown): Promise<unknown> {
+    return this.request(path, {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  }
+}
+
+function mediaOf(value: unknown): Media {
+  if (
+    typeof value === "object" &&
+    value !== null &&
+    "id" in value &&
+    typeof value.id === "number" &&
+    "source_url" in value &&
+    typeof value.source_url === "string"
+  ) {
+    return { id: value.id, url: value.source_url };
+  }
+  throw new Error(`not a media item: ${JSON.stringify(value).slice(0, 200)}`);
+}
+
+/** The still in the media library: found by its name, which has a hash of
+ *  its bytes, or uploaded, with its alt text. */
+async function uploadedStill(
+  site: Site,
+  name: string,
+  bytes: Uint8Array,
+  alt: string,
+): Promise<Media> {
+  const found = await site.request(`/wp/v2/media?slug=${encodeURIComponent(name)}`);
+  if (Array.isArray(found) && found.length > 0) return mediaOf(found[0]);
+  const media = mediaOf(
+    await site.request("/wp/v2/media", {
+      method: "POST",
+      headers: {
+        "Content-Type": "image/png",
+        "Content-Disposition": `attachment; filename="${name}.png"`,
+      },
+      body: new Blob([new Uint8Array(bytes)], { type: "image/png" }),
+    }),
+  );
+  await site.json(`/wp/v2/media/${String(media.id)}`, "POST", { alt_text: alt });
+  return media;
+}
+
+function statusOf(value: unknown): string {
+  if (typeof value === "object" && value !== null && "status" in value) {
+    return String(value.status);
+  }
+  throw new Error("the post has no status");
+}
+
+function idOf(value: unknown): number {
+  if (typeof value === "object" && value !== null && "id" in value && typeof value.id === "number") {
+    return value.id;
+  }
+  throw new Error("the answer has no id");
+}
+
+// ---- the command -----------------------------------------------------------
+
+/** The login: `WP_USER` and `WP_APP_PASSWORD`, else 1Password's item
+ *  (`LOGIN_ITEM`), its fields for a user name and a password. */
+function siteLogin(): Login {
+  const user = process.env["WP_USER"];
+  const password = process.env["WP_APP_PASSWORD"];
+  if (user && password) return { user, password };
+  if (user || password) {
+    throw new Error("set both WP_USER and WP_APP_PASSWORD, or neither");
+  }
+  const item: unknown = JSON.parse(
+    execFileSync(
+      "op",
+      ["item", "get", LOGIN_ITEM.title, "--vault", LOGIN_ITEM.vault, "--format", "json"],
+      { encoding: "utf8" },
+    ),
+  );
+  const fields =
+    typeof item === "object" && item !== null && "fields" in item && Array.isArray(item.fields)
+      ? (item.fields as unknown[])
+      : [];
+  const valueOf = (purpose: string): string => {
+    for (const field of fields) {
+      if (
+        typeof field === "object" &&
+        field !== null &&
+        "purpose" in field &&
+        field.purpose === purpose &&
+        "value" in field &&
+        typeof field.value === "string" &&
+        field.value
+      ) {
+        return field.value;
+      }
+    }
+    throw new Error(`the 1Password item "${LOGIN_ITEM.title}" has no ${purpose.toLowerCase()}`);
+  };
+  return { user: valueOf("USERNAME"), password: valueOf("PASSWORD") };
+}
+
+async function main(): Promise<void> {
+  const { values, positionals } = parseArgs({
+    options: {
+      "dry-run": { type: "boolean", default: false },
+      create: { type: "boolean", default: false },
+      post: { type: "string" },
+      part: { type: "string", default: "1" },
+      deck: { type: "string", default: PUBLISHED_EMBED },
+      stills: { type: "string" },
+      dist: { type: "string", default: "dist" },
+    },
+    allowPositionals: true,
+  });
+  const modes = [values["dry-run"], values.create, values.post !== undefined].filter(Boolean);
+  const part = Number(values.part);
+  if (positionals.length > 0 || modes.length !== 1 || !Number.isInteger(part) || part < 1) {
+    console.error(USAGE);
+    process.exitCode = 2;
+    return;
+  }
+  const deck = values.deck.endsWith("/") ? values.deck : `${values.deck}/`;
+  if (values.stills !== undefined && !values["dry-run"]) {
+    console.error(USAGE);
+    process.exitCode = 2;
+    return;
+  }
+
+  const slides = await deckSlides();
+  const watch = makeArt(makeGlobe).art;
+  const page = markdownPage(slides, watch, { kind: "part", number: part });
+  const figures = page.filter((block): block is FigureBlock => block.kind === "figure");
+
+  const site = values["dry-run"] ? null : new Site(siteLogin());
+
+  const handling = new Map<FigureBlock, FigureHandling>();
+  for (const figure of figures) {
+    const path = join(values.dist, "article", String(part), "figures", `${figure.id}.png`);
+    const bytes = new Uint8Array(await readFile(path));
+    const hash = createHash("sha256").update(bytes).digest("hex").slice(0, 10);
+    const name = `watches-${figure.id}-${hash}`;
+    const stillUrl =
+      values.stills === undefined
+        ? `(upload ${path})`
+        : new URL(`article/${String(part)}/figures/${figure.id}.png`, values.stills).href;
+    handling.set(figure, {
+      kind: isLive(figure, slides) ? "live" : "image",
+      media: site
+        ? await uploadedStill(site, name, bytes, altOf(figure, ""))
+        : { id: 0, url: stillUrl },
+    });
+  }
+
+  const { title, content } = postContent(page, part, deck, await paletteColours(), (figure) => {
+    const each = handling.get(figure);
+    if (!each) throw new Error(`no handling for figure ${figure.id}`);
+    return each;
+  });
+
+  const live = [...handling.values()].filter((each) => each.kind === "live").length;
+  console.error(`${String(figures.length)} figures: ${String(live)} live, ${String(figures.length - live)} images`);
+  if (!site) {
+    console.log(`<!-- title: ${title} -->\n${content}`);
+    return;
+  }
+  if (values.create) {
+    const id = idOf(await site.json("/wp/v2/posts", "POST", { title, content, status: "draft" }));
+    console.log(`created draft ${String(id)}: ${SITE}/?p=${String(id)}&preview=true`);
+    return;
+  }
+  const id = Number(values.post);
+  const status = statusOf(await site.request(`/wp/v2/posts/${String(id)}?context=edit`));
+  if (status !== "draft") {
+    throw new Error(`post ${String(id)} is "${status}", not a draft: not changed`);
+  }
+  await site.json(`/wp/v2/posts/${String(id)}`, "POST", { content });
+  console.log(`updated draft ${String(id)}: ${SITE}/?p=${String(id)}&preview=true`);
+}
+
+if (import.meta.main) {
+  await main();
+}

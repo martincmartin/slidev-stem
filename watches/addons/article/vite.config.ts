@@ -1,9 +1,15 @@
 import { defineConfig } from "vite";
 
+/** Set (to anything) for the build that a blog post loads: the deck's figures
+ *  drawn into the post's own page (../../docs/article.md, "The figures in
+ *  another page"). Build it with an absolute `--base`, the URL of its files. */
+const EMBED = process.env["ARTICLE_EMBED"] !== undefined;
+
 // Slidev's dev server prints its own URLs and has no hook to add one. So print
 // the article's URL after them: Slidev prints its list in one step, right after
 // the server starts listening, and a timer runs after that step.
 export default defineConfig({
+  define: { "import.meta.env.ARTICLE_EMBED": JSON.stringify(EMBED) },
   plugins: [
     {
       name: "article:print-url",
@@ -19,6 +25,19 @@ export default defineConfig({
           });
         });
       },
+    },
+    // The embed build: Slidev's memory router, which does not read the
+    // page's address (the post's), and all the CSS in one file, which the
+    // app scopes to its boxes at start-up (setup/embed.ts). After Slidev's
+    // own `define`, which this replaces.
+    {
+      name: "article:embed",
+      enforce: "post",
+      apply: () => EMBED,
+      config: () => ({
+        define: { __SLIDEV_MEMORY_ROUTE__: "true" },
+        build: { cssCodeSplit: false },
+      }),
     },
   ],
 });

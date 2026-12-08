@@ -16,10 +16,16 @@
 // article takes the static one's place. DIST/article/index.html sends a
 // reader to the first page.
 //
+// With --origin, it also makes the embed build at DIST/embed/: the deck that
+// a blog post loads, to draw the article's figures into the post's own page.
+// Its base is an absolute URL, `<origin><base>embed/`, so it needs the
+// origin (docs/article.md, "The figures in another page").
+//
 // The pages are at /article/<part>/ on any static host, with no rewrite
 // rules. Build the deck with Slidev's --base if it is not at the host's root.
 // docs/article.md has the rest.
 
+import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, resolve, sep } from "node:path";
@@ -260,4 +266,25 @@ try {
 } finally {
   await browser.close();
   server.close();
+}
+
+if (origin !== null) {
+  // in the talk's directory: Slidev builds its slides.md
+  execFileSync(
+    "pnpm",
+    [
+      "exec",
+      "slidev",
+      "build",
+      "--base",
+      `${origin}${base}embed/`,
+      "--out",
+      join(dist, "embed"),
+    ],
+    {
+      cwd: new URL("../..", import.meta.url),
+      env: { ...process.env, ARTICLE_EMBED: "1" },
+      stdio: "inherit",
+    },
+  );
 }

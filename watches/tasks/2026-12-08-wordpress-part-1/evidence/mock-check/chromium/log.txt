@@ -1,0 +1,18 @@
+first live figure after 1070 ms
+{
+ "title": "Easy Quantum Entanglement: Simplest Description Of A Classically Impossible Result – Martin C. Martin",
+ "htmlClass": "light",
+ "boxes": 29,
+ "live": 29,
+ "stillsHidden": 29,
+ "bodyFont": "Manrope, sans-serif",
+ "bodyHeight": "31023.2px",
+ "canvases": 29,
+ "pauseAll": "Pause all figures"
+}
+warning: [.WebGL-0x10c00842c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x10c00842c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x10c00842c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x10c00842c00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+turned after a drag: 1 figure(s)
+after a press: Play all figures

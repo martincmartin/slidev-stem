@@ -1,0 +1,15 @@
+requestfailed: https://martincmartin.com/wp-content/plugins/jetpack/_inc/blocks/swiper.js NS_BINDING_ABORTED
+first live figure after 1084 ms
+{
+ "title": "Easy Quantum Entanglement: Simplest Description Of A Classically Impossible Result – Martin C. Martin",
+ "htmlClass": "light",
+ "boxes": 29,
+ "live": 29,
+ "stillsHidden": 29,
+ "bodyFont": "Manrope, sans-serif",
+ "bodyHeight": "31035.9px",
+ "canvases": 29,
+ "pauseAll": "Pause all figures"
+}
+turned after a drag: 1 figure(s)
+after a press: Play all figures

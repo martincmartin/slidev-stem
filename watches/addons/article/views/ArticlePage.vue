@@ -17,6 +17,13 @@
 // wide as the window, for an iframe in another page (a blog post,
 // docs/article.md, "One figure in another page"). It tells the parent window
 // its height, so that the iframe can fit it.
+//
+// THE FIGURES IN A POST. In the embed build (`import.meta.env.ARTICLE_EMBED`),
+// the page is a guest in a blog post's page: it draws each figure into the
+// post's box for it (`[data-article-figure="<id>"]`), and "Pause all
+// figures" into its box for that (`[data-article-pause-all]`), and nothing
+// else (docs/article.md, "The figures in another page"). One app, one renderer,
+// for all the post's figures.
 import { useNav } from "@slidev/client";
 import { CLICKS_MAX } from "@slidev/client/constants.ts";
 import { configs } from "@slidev/client/env.ts";
@@ -313,6 +320,72 @@ const embedFigure = computed(() =>
     : (figures.value.find((figure) => figure.id === embedId) ?? null),
 );
 
+/** The embed build: each figure goes into its box in the post. */
+const host = import.meta.env.ARTICLE_EMBED;
+/** The post's box for each figure, by its id: read once, before the app
+ *  mounts. The post writes them, with the figure's still in each. */
+const hostBoxes = new Map(
+  host
+    ? [...document.querySelectorAll<HTMLElement>("[data-article-figure]")].map(
+        (box) => [box.dataset["articleFigure"] ?? "", box] as const,
+      )
+    : [],
+);
+/** The post's box for "Pause all figures", if it has one. */
+const hostPauseBox = host
+  ? document.querySelector<HTMLElement>("[data-article-pause-all]")
+  : null;
+/** The page's figures that the post has a box for. */
+const hostFigures = computed(() =>
+  figures.value.filter((figure) => hostBoxes.has(figure.id)),
+);
+/** The width of each box, in px, as the post lays it out. */
+const hostWidths = reactive(new Map<string, number>());
+let hostResize: ResizeObserver | undefined;
+onMounted(() => {
+  if (!host) return;
+  // the app's own classes (the scope, the palette: the post's loader puts
+  // them on #app), for the deck's CSS in each box (../scope-css.ts)
+  const scope = document.getElementById("app")?.classList ?? [];
+  // A width changes the figure's height, and so the box's: set it at the
+  // next frame, not in the observer, or the observer reports a loop
+  // (WebKit: "ResizeObserver loop completed with undelivered
+  // notifications").
+  hostResize = new ResizeObserver((entries) => {
+    const widths = entries.map(
+      (entry) => [entry.target, Math.floor(entry.contentRect.width)] as const,
+    );
+    requestAnimationFrame(() => {
+      for (const [target, width] of widths) {
+        for (const [id, box] of hostBoxes) {
+          if (box === target && hostWidths.get(id) !== width)
+            hostWidths.set(id, width);
+        }
+      }
+    });
+  });
+  for (const box of hostBoxes.values()) {
+    box.classList.add(...scope);
+    hostResize.observe(box);
+  }
+  hostPauseBox?.classList.add(...scope);
+});
+onBeforeUnmount(() => {
+  hostResize?.disconnect();
+});
+/** Hide a box's still once its live figure is there. */
+function hideStill(id: string): void {
+  const box = hostBoxes.get(id);
+  if (!box) return;
+  for (const child of box.children) {
+    if (
+      child instanceof HTMLElement &&
+      !child.classList.contains("article-host-figure")
+    )
+      child.hidden = true;
+  }
+}
+
 const windowSize = useWindowSize();
 const figureWidth = computed(() =>
   embedId === null
@@ -357,6 +430,7 @@ const reducedMotion =
 const pausedAll = ref(reducedMotion);
 
 onMounted(() => {
+  if (host) return;
   document.documentElement.classList.add("article-mode");
   // the page is made by script: go to the fragment once it is there
   const target = location.hash
@@ -370,8 +444,46 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <template v-if="host">
+    <Teleport v-if="hostPauseBox" :to="hostPauseBox">
+      <button
+        type="button"
+        class="article-link-button"
+        :data-paused="pausedAll"
+        @click="pausedAll = !pausedAll"
+      >
+        {{ pausedAll ? "Play all figures" : "Pause all figures" }}
+      </button>
+    </Teleport>
+    <Teleport
+      v-for="figure of hostFigures"
+      :key="figure.id"
+      :to="hostBoxes.get(figure.id)"
+    >
+      <div
+        v-if="(hostWidths.get(figure.id) ?? 0) > 0"
+        class="slidev-layout article-page article-embed article-host-figure"
+        :style="LAYOUT_STYLE"
+      >
+        <ArticleFigure
+          :figure="figure"
+          :route="routeOfFigure(figure)"
+          :steps="stepsOf.get(figure) ?? figure.steps"
+          :box="boxOf.get(figure) ?? null"
+          :labels="labelsBoxOf.get(figure) ?? null"
+          :width="hostWidths.get(figure.id) ?? 0"
+          :height="windowSize.height.value * FIGURE_HEIGHT_SHARE"
+          :paused-by-page="pausedAll"
+          :reduced-motion="reducedMotion"
+          in-post
+          @labels="(box: Box | null) => setLabels(figure, box)"
+          @vue:mounted="hideStill(figure.id)"
+        />
+      </div>
+    </Teleport>
+  </template>
   <main
-    v-if="embedId !== null"
+    v-else-if="embedId !== null"
     ref="embedMain"
     class="slidev-layout article-page article-embed"
     :style="LAYOUT_STYLE"

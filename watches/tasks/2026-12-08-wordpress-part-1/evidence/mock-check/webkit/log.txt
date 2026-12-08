@@ -1,0 +1,21 @@
+info: Successfully preconnected to http://i0.wp.com/
+info: Successfully preconnected to http://c0.wp.com/
+first live figure after 1228 ms
+{
+ "title": "Easy Quantum Entanglement: Simplest Description Of A Classically Impossible Result – Martin C. Martin",
+ "htmlClass": "light",
+ "boxes": 29,
+ "live": 29,
+ "stillsHidden": 29,
+ "bodyFont": "Manrope, sans-serif",
+ "bodyHeight": "31552.40625px",
+ "canvases": 29,
+ "pauseAll": "Pause all figures"
+}
+warning: The resource https://martincmartin.com/wp-content/plugins/gutenberg/build/modules/interactivity/index.min.js?ver=dc65100a2802734c9586 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it wasn't preloaded for nothing.
+warning: The resource http://127.0.0.1:8400/slidev-stem/watches/embed/assets/modules/shiki-Cy-co8t4.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it wasn't preloaded for nothing.
+warning: The resource http://127.0.0.1:8400/slidev-stem/watches/embed/assets/rolldown-runtime-BLXQ4ufn.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it wasn't preloaded for nothing.
+warning: The resource http://127.0.0.1:8400/slidev-stem/watches/embed/assets/modules/vue-Bs3M0SQ_.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it wasn't preloaded for nothing.
+warning: The resource http://127.0.0.1:8400/slidev-stem/watches/embed/assets/index-cthCHWEg.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it wasn't preloaded for nothing.
+turned after a drag: 1 figure(s)
+after a press: Play all figures

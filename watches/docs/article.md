@@ -9,11 +9,12 @@ article text, its markers, and how it places the figures; asides; pull quotes; a
 slide's title for the article; what a figure shows, and why; the sliders, the
 buttons, the playing figure, and Part 2's story figures; how a page is checked
 on a phone; how the code is split between the addon and the talk; how a reader
-turns a figure of the watch; one figure alone, for an iframe in another page;
-how to build the static page, and where it can go; how to export its text, and
-count its words. **Read before** you review a slide's article text, or change it
-(only when the user asks), add a click to a slide that has article text, add a
-part or a slide for every page, give a slide a title for the article, change
+turns a figure of the watch; one figure alone, for an iframe in another page; a
+part's figures in another page, with one copy of the deck (the embed build); how
+to build the static page, and where it can go; how to export its text, and count
+its words. **Read before** you review a slide's article text, or change it (only
+when the user asks), add a click to a slide that has article text, add a part or
+a slide for every page, give a slide a title for the article, change
 `addons/article/`, the figure layer (`components/FigureLayer.vue`,
 `webgl/shared.ts`, `watch/article.ts`) or the phone check (`art/phone-check.ts`,
 `art/phone.ts`), or build the article, export its text or count its words.
@@ -32,7 +33,9 @@ Android),
 [`tasks/2026-11-20-article-turning/`](../tasks/2026-11-20-article-turning/PLAN.md)
 (turning a figure: the rotation, the limit, the traps),
 [`tasks/2026-12-08-wordpress-article/`](../tasks/2026-12-08-wordpress-article/PLAN.md)
-(Part 2 as a WordPress post, with iframes of single figures).
+(Part 2 as a WordPress post, with iframes of single figures),
+[`tasks/2026-12-08-wordpress-part-1/`](../tasks/2026-12-08-wordpress-part-1/PLAN.md)
+(Part 1 as a WordPress post, with one copy of the deck: the embed build).
 
 ## The pages
 
@@ -777,6 +780,55 @@ line that says so.
 
 The WordPress post of Part 2 uses it:
 [`tasks/2026-12-08-wordpress-article/`](../tasks/2026-12-08-wordpress-article/PLAN.md).
+An iframe runs a copy of the deck for each figure, so a part with many live
+figures uses the next section instead.
+
+## The figures in another page
+
+**The embed build draws a part's figures into another page,** such as a blog
+post, with one copy of the deck for all of them: one app, one renderer, one
+WebGL context, as on the article's own page. The post holds the text, and a box
+for each live figure, with the figure's still in it. Not iframes: each iframe
+runs its own copy of the deck, and Part 1 has 29 live figures, past the
+browser's limit of about 16 WebGL contexts (the
+[task](../tasks/2026-12-08-wordpress-part-1/PLAN.md)).
+
+- **The build:** `ARTICLE_EMBED=1 slidev build --base <URL> --out DIR`. Its base
+  is an absolute URL, the address of its files, because its code runs in the
+  post's page. It uses Slidev's memory router, which does not read the page's
+  address, and puts all its CSS in one file (`addons/article/vite.config.ts`).
+  The prerender makes it at `dist/embed/` when it has the site's origin ("Build
+  the static page", below), so GitHub Pages publishes it beside the deck.
+- **The post's boxes:** `[data-article-figure="<id>"]` for a figure, with its
+  still in it, and `[data-article-pause-all]` for "Pause all figures" (WCAG
+  2.2.2). The page (`views/ArticlePage.vue`) draws each figure into its box with
+  Vue's `Teleport`, as wide as the box, and hides the still. The post's own
+  `<figure>` around the box has the figure's id, for a link to it; the live
+  figure has none (`inPost` in `components/ArticleFigure.vue`).
+- **The post's loader** (a script in the post) fetches the build's `index.html`,
+  makes `<div id="app" hidden>` with the classes `deck-scope` and those of the
+  build's `<html>` (the palette's), the part (`data-article-part`) and the
+  build's style sheets (`data-article-styles`), and imports the build's script.
+  So a new build needs no new post.
+- **Before the app mounts** (`addons/article/setup/main.ts`), the build goes to
+  the part's page, stops Slidev's head manager from writing the post's `<title>`
+  and `<html>`, and adds its CSS to the page, scoped.
+- **The CSS is scoped to the boxes** (`addons/article/scope-css.ts`): each rule
+  applies only in an element with the class `deck-scope` (`#app` and each box),
+  so the deck's reset does not restyle the post. A rule on `html`, `:root` or
+  `body` applies to the box, and keeps only what inherits (a font, a colour, a
+  variable): its height or background would size each box. The browser parses
+  the CSS, so this needs no parser; it reads each rule's own text, because a
+  shorthand with `var()` reads as empty, property by property.
+- **Code that probes the page's styles probes in `#app`,** not in `<body>`, and
+  reads the adopted style sheets too (`watch/palette.ts`): in the post, only
+  `#app` and the boxes have the deck's styles.
+
+Not a Shadow DOM for each box, though it isolates both ways: the talk's code
+finds its parts with `document.querySelector` (`watch/slide-state.ts`), which
+does not look into a shadow root, and some browsers ignore `@font-face` there.
+The post's theme can still style what is in a box; the task's checks found no
+such clash with Twenty Twenty-Five.
 
 ## Build the static page
 
@@ -801,10 +853,13 @@ and the Open Graph tags of a link's preview, in place of the deck's
 (`metaTags`). With `--origin URL` (the site's origin), it also has its own
 address and its first figure's still as the preview's image: they need absolute
 URLs, so a build without an origin leaves them out. The publish workflow and
-`tools/pages_preview.py` pass one. The page gives the prerender its title and
-description as data on `<main>`. A figure with steps is a still of its first
-step: the live figure shows that step too when it takes the still's place, so
-the page does not jump. So:
+`tools/pages_preview.py` pass one. With an origin, the prerender also makes the
+embed build at `dist/embed/`, with the base `<origin><base>embed/` ("The figures
+in another page", above): about as large as the deck, 36 MB with its source
+maps. The page gives the prerender its title and description as data on
+`<main>`. A figure with steps is a still of its first step: the live figure
+shows that step too when it takes the still's place, so the page does not jump.
+So:
 
 - the page reads with no JavaScript, and a search engine sees its text;
 - with JavaScript, the deck's code starts at `/article/<part>/`, and the live

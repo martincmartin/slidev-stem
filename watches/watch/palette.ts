@@ -163,6 +163,14 @@ export function srgbHex(computedColour: string): string {
     .join("")}`;
 }
 
+/** Where a probe goes: in #app, the deck's root. In the embed build, the
+ *  deck's CSS styles only #app and what is in it
+ *  (addons/article/scope-css.ts); in the deck, #app is in <body>, and a probe
+ *  there gets the same styles. */
+function probeParent(): HTMLElement {
+  return document.getElementById("app") ?? document.body;
+}
+
 /** Resolve a CSS recipe with computed style. Canvas reads can contain noise
  *  in private browsing, so they cannot give the theme's exact colours. */
 function browserHex(cssColour: string): string {
@@ -177,7 +185,7 @@ function browserHex(cssColour: string): string {
     probe.style.color !== "",
     `the theme's value ${cssColour} is not a colour`,
   );
-  document.body.append(probe);
+  probeParent().append(probe);
   try {
     return srgbHex(getComputedStyle(probe).color);
   } finally {
@@ -194,12 +202,20 @@ export function slidePalette(slideClass?: unknown): SlidePalette {
   const probe = document.createElement("div");
   probe.className = ["slidev-layout", ...slideClasses(slideClass)].join(" ");
   probe.hidden = true;
-  document.body.append(probe);
+  probeParent().append(probe);
   try {
     const style = getComputedStyle(probe);
     return {
       palette: readPalette(style, browserHex),
-      variables: readVariables(style, declaredRoles(document.styleSheets)),
+      // the adopted sheets: the embed build's CSS, scoped to its boxes
+      // (addons/article/setup/main.ts)
+      variables: readVariables(
+        style,
+        declaredRoles([
+          ...document.styleSheets,
+          ...document.adoptedStyleSheets,
+        ]),
+      ),
     };
   } finally {
     probe.remove();
