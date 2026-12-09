@@ -322,8 +322,7 @@ async function main(): Promise<void> {
     blocks.filter((block): block is FigureBlock => block.kind === "figure");
   const page = pageOf(slides);
   const figures = figuresOf(page);
-  // the excerpt and Jetpack's SEO fields, from the part's section slide, as
-  // the article page's head has them
+  // the excerpt and Jetpack's SEO fields, from the part's section slide
   const section = partSection(slides, watch, part);
   const excerpt = section?.description ?? null;
   if (excerpt === null)

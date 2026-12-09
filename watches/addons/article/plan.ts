@@ -40,11 +40,9 @@ const POST_KEY = "articlePost";
 /** The frontmatter key for a section's line under its page's title
  *  (../../docs/article.md, "The pages"). */
 const SUBTITLE_KEY = "articleSubtitle";
-/** The frontmatter key that leaves a slide out of the article, and the one
- *  that keeps a section's page unlinked (../../docs/article.md, "The
- *  pages"). */
+/** The frontmatter key that leaves a slide out of the article
+ *  (../../docs/article.md, "The pages"). */
 const HIDDEN_KEY = "articleHidden";
-const LINKED_KEY = "articleLinked";
 /** The frontmatter key that puts a slide at the end of a part's page, as an
  *  appendix (../../docs/article.md, "The pages"). */
 const APPENDIX_KEY = "articleAppendix";
@@ -108,9 +106,6 @@ export interface PagedSlide {
   /** `true`: the slide is in the talk, but not in the article
    *  (`articleHidden`). */
   readonly hidden: boolean;
-  /** `false` on a section whose page no other page links to yet
-   *  (`articleLinked: false`). */
-  readonly linked: boolean;
   /** A section's page's description (`articleDescription`), or `null`. */
   readonly description: string | null;
   /** The address of a section's page's post on the blog (`articlePost`),
@@ -152,7 +147,6 @@ function pagedSlide(slide: {
     documentTitle: frontmatterText(frontmatter, DOCUMENT_TITLE_KEY),
     layout: typeof layout === "string" ? layout : null,
     hidden: frontmatter[HIDDEN_KEY] === true,
-    linked: frontmatter[LINKED_KEY] !== false,
     description: frontmatterText(frontmatter, DESCRIPTION_KEY),
     post: postOf(frontmatter),
     appendix: appendixOf(frontmatter),

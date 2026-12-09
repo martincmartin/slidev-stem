@@ -31,7 +31,6 @@ function slide(overrides: Partial<SlideInput>): SlideInput {
     defaults: [],
     keyOf: (clicks) => `escapement ${String(clicks)}`,
     hidden: false,
-    linked: true,
     description: null,
     post: null,
     subtitle: null,
@@ -571,12 +570,12 @@ test("each section starts a page; the cover is on page 1, whole", () => {
   ]);
 });
 
-test("a hidden slide is on no page; an unlinked part has its page", () => {
+test("a hidden slide is on no page", () => {
   const slides = [
     slide({ no: 1, title: "Part One", layout: "section" }),
     slide({ no: 2, title: "Part Two", layout: "section" }),
     slide({ no: 3, title: "Longitude" }),
-    slide({ no: 4, title: "Part Three", layout: "section", linked: false }),
+    slide({ no: 4, title: "Part Three", layout: "section" }),
     slide({ no: 5, title: "Questions?", hidden: true }),
   ];
   assert.deepEqual(pageTitles(slides), [
@@ -584,10 +583,6 @@ test("a hidden slide is on no page; an unlinked part has its page", () => {
     ["Part Two", "Longitude"],
     ["Part Three"],
   ]);
-  assert.deepEqual(
-    articlePages(slides).map((page) => page.section?.linked),
-    [true, true, false],
-  );
   // and the whole article as one page leaves it out too
   assert.ok(
     !outline(pagePlan(slides)).includes("heading Questions?"),
@@ -637,15 +632,14 @@ test("a talk with no section is one page", () => {
   );
 });
 
-test("slideInput reads the keys for hidden slides and for links", () => {
+test("slideInput reads the keys for hidden slides and for posts", () => {
   const read = (frontmatter: Record<string, unknown>) =>
     slideInput(
       { no: 1, title: "Credits", frontmatter, parts: null },
       DEFAULT_HOOKS,
     );
-  assert.deepEqual([read({}).hidden, read({}).linked], [false, true]);
+  assert.equal(read({}).hidden, false);
   assert.equal(read({ articleHidden: true }).hidden, true);
-  assert.equal(read({ articleLinked: false }).linked, false);
   assert.equal(read({}).description, null);
   assert.equal(
     read({ articleDescription: " How it ticks. " }).description,

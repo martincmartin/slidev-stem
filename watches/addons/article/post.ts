@@ -1,9 +1,9 @@
 // The post: a part of the article as WordPress blocks, with the post's own
 // CSS. The one layout of the article (../../tasks/2026-12-09-one-format/):
-// the post's tool writes it to the blog, and the article page shows it on
-// the dev server (views/ArticlePage.vue). It takes the page model with its
-// text in HTML (./render.ts), so it needs no Markdown renderer, and runs in
-// Node and in the browser. The deck draws each live figure into its box
+// the post's tool writes it to the blog (../../wordpress/draft.ts), and the
+// dev server shows it (views/ArticlePage.vue, ./dev-post.ts). It takes the
+// page model with its text in HTML (./render.ts), so it needs no Markdown
+// renderer, and runs in Node and in the browser. The deck draws each live figure into its box
 // (`[data-article-figure]`).
 import type { FigureBlock, PageBlock } from "./plan.ts";
 import { SCOPE_CLASS } from "./scope-css.ts";
@@ -29,12 +29,11 @@ export interface PostColours {
   readonly ink: string;
 }
 
-/** The post's own CSS, as the article page's (views/ArticlePage.vue,
- *  components/ArticleFigure.vue): a figure and a pull quote are wide, up to
- *  the deck's width, and an aside is a sidenote in the right margin on a
- *  wide window, else a box after its paragraph. A pull quote's lines are
- *  each a line, its italics are the accent (components/ArticleQuote.vue),
- *  and a talk's class gives its type (`.script-1714`, as in style.css). The
+/** The post's own CSS: a figure and a pull quote are wide, up to the
+ *  deck's width (980 px), and an aside is a sidenote in the right margin on
+ *  a wide window, else a box after its paragraph. A pull quote's lines are
+ *  each a line (`postScript` fits them), its italics are the accent, and a
+ *  talk's class gives its type (`.script-1714`, as in style.css). The
  *  theme's layout must allow wide blocks (a block theme's "wide width").
  *  The page's background is the palette's paper, on the post's own page
  *  only: a page of one post that has the article's figures. */
@@ -42,8 +41,8 @@ export function postStyle(colours: PostColours): string {
   return `<style>
 body.single:has(.article-wide) { background-color: ${colours.paper}; }
 /* the article's type, on the talk's posts only: the text in IBM Plex Sans,
-   as the figures' labels are, and the title and headings in Fraunces, as on
-   the article page (the house theme). Both are in the site's Font Library. */
+   as the figures' labels are, and the title and headings in Fraunces, as in
+   the house theme. Both are in the site's Font Library. */
 body.single:has(.article-wide) .wp-block-post-content { font-family: "IBM Plex Sans", sans-serif; }
 body.single:has(.article-wide) :is(.wp-block-post-title, .wp-block-post-content :is(h1, h2, h3, h4)) {
   font-family: Fraunces, serif;
@@ -71,8 +70,8 @@ body.single:has(.article-wide) :is(.wp-block-post-title, .wp-block-post-content 
   max-width: min(980px, var(--wp--style--global--wide-size, 980px)) !important;
   clear: both;
 }
-/* as the page's figures: at most 80% of the window's height
-   (FIGURE_HEIGHT_SHARE), so a tall picture is narrower, not cut off */
+/* as a live figure (FIGURE_HEIGHT_SHARE in views/ArticlePage.vue): at most
+   80% of the window's height, so a tall picture is narrower, not cut off */
 .wp-block-image.article-wide img {
   display: block;
   width: auto;
@@ -81,7 +80,10 @@ body.single:has(.article-wide) :is(.wp-block-post-title, .wp-block-post-content 
   margin-inline: auto;
 }
 .article-live-figure { margin-block: 2em; }
-.article-motion { font-size: 0.85em; }
+/* "Pause all figures": the deck draws its button here, and puts its own
+   scope on the line, so the deck's reset (\`p { margin: 0 }\`, scoped) reaches
+   it too: two classes, to win over it */
+.wp-block-post-content .article-motion { margin: 0.4em 0 1.6em; font-size: 0.85em; }
 .article-colophon { margin-top: 3em; font-size: 0.75em; }
 /* the top of the post: the content has the subtitle, the date and the
    first figure, so the theme's featured image and "Written by" line go */
@@ -106,7 +108,7 @@ body.single:has(.article-wide) :is(.wp-block-post-featured-image, .wp-block-grou
 /* "Source code" on the right */
 .article-meta > p { margin-left: auto !important; padding-left: 1em; }
 .article-meta a { color: inherit; }
-/* the contents, as the article page's (views/ArticlePage.vue) */
+/* the contents */
 .article-contents { margin: 2em 0; font-size: 0.9em; }
 .article-contents-title { margin: 0 0 0.3em; color: ${colours.muted}; }
 .article-contents ol { margin: 0; padding-left: 1.2em; list-style: none; }
@@ -350,7 +352,7 @@ export function postContent(
         )
       : imageBlock(figure, handling.media, figcaption);
   };
-  // the contents go before the first heading, as on the article page
+  // the contents go before the first heading
   const contentsAt = page.findIndex(
     (block) => block.kind === "part" || block.kind === "heading",
   );
@@ -494,9 +496,9 @@ export function withServerBlocks(
 }
 
 /** The post's script. It loads the deck from `deck`, for the post's live
- *  figures of part `part`. And it keeps each line of a pull quote on one line: where the widest would not
- *  fit, the quote's type shrinks until it does (components/ArticleQuote.vue).
- *  Without the script, a line that does not fit wraps. */
+ *  figures of part `part`. And it keeps each line of a pull quote on one
+ *  line: where the widest would not fit, the quote's type shrinks until it
+ *  does. Without the script, a line that does not fit wraps. */
 export function postScript(deck: string, part: number): string {
   const script = `<script>
 (function () {

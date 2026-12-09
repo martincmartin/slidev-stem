@@ -8,8 +8,6 @@ title: "Springs, Scurvy, and Style: How Mechanical Watches Work, Meant Life or D
 author: Martin C. Martin
 # The article's last line links to the talk's source (docs/article.md)
 articleSource: https://github.com/martincmartin/slidev-stem/tree/main/watches
-# The article's byline links to the author's page (docs/article.md)
-articleAuthorUrl: https://martincmartin.com/
 # The article, a page for each part at /article/1, /article/2 and so on: the
 # talk for readers, with its article text and live figures (docs/article.md).
 # "@/" is this talk's directory: a relative path would start at its parent.
@@ -3149,8 +3147,6 @@ Studying their bones: safe limit for radiation in body. Manhattan Project.
 # The cover's picture, as on Mechanical Marvels and Changed The World. The
 # Radium Girls slide before it shows no watch, so the camera jumps to the
 # cover's view and the watch fades in (docs/watch.md, "The one rule").
-# Its article page is not linked from the others until Part 3 is done
-# (docs/article.md, "The pages")
 layout: section
 side: left
 eyebrow: PART 3
@@ -3159,7 +3155,6 @@ artView: cover
 article:
   0:
     view: centred cover
-articleLinked: false
 articleDescription: "Why wear a mechanical watch today, when your phone keeps better time?"
 ---
 

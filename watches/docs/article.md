@@ -53,8 +53,8 @@ build only (`addons/article/setup/routes.ts`): readers get each part as its blog
 post ("A part as a blog post"), and the deck's published site has no article
 page ("The deck's site").
 
-**A page's address ends with a slash** (`/article/2/`), as the static host's
-does, where the page is `article/2/index.html`. The router sends `/article/2` to
+**A page's address ends with a slash** (`/article/2/`), as on the deck's site,
+where a part's page is `article/2/index.html`. The router sends `/article/2` to
 `/article/2/`, with its query and its `#anchor`
 (`addons/article/setup/routes.ts`), so the dev server and a host that does not
 add the slash give the same address. **In the article text, link to a part as
@@ -64,19 +64,17 @@ checks that each relative link goes to a part's page, and that its `#anchor`
 names a heading or a figure there (`watch/article.test.ts`).
 
 - **A page's title is its part's**: the section slide's title in the article
-  (its `articleTitle`, or its own), as the page's `<h1>`. The browser's tab and
-  a link's preview (`og:title`) use this title by default. Set
-  `articleDocumentTitle` on the section to give them a different title. Above
-  the `<h1>`, small, is the talk's title, the cover's, with the section's
-  eyebrow ("PART 1"): the series that the page is in. Under it is the section's
-  `articleSubtitle`, if it has one. The section has no heading of its own on its
-  page. Why: a reader follows a link for the part, so its title identifies the
-  page. A page with no section has the cover's title.
-- **A page after the first** starts with the cover's title, as the series, and
-  not the cover's article text or figure. Its section slide gets no figure by
-  default, as on any page: its article text's `[figure: …]` gives it one. The
-  Part 2 and Part 3 sections show the watch so, centred
-  (`article: 0: view: centred cover`).
+  (its `articleTitle`, or its own), as the post's title. The browser's tab and a
+  link's preview use this title by default. Set `articleDocumentTitle` on the
+  section to give them a different title (Jetpack's SEO title, "A part as a blog
+  post"). Under it is the section's `articleSubtitle`, if it has one. The
+  section has no heading of its own on its page. Why: a reader follows a link
+  for the part, so its title identifies the page. A page with no section has the
+  cover's title.
+- **A page after the first** does not start with the cover's article text or
+  figure. Its section slide gets no figure by default, as on any page: its
+  article text's `[figure: …]` gives it one. The Part 2 and Part 3 sections show
+  the watch so, centred (`article: 0: view: centred cover`).
 - **A slide with `articleHidden: true`** is in the talk, but on no page: the
   Questions slide. The article has no list of credits: each photo's credit is
   under its figure ("A photo's credit", below), so each page has the credits of
@@ -96,25 +94,25 @@ names a heading or a figure there (`watch/article.test.ts`).
   deck's site then forwards the part's address to the post, and other posts link
   to it ("The deck's site"; `PART_POSTS` in `wordpress/draft.ts`). An absolute
   http(s) address, in quotes; add it right after the post goes live.
-- **A section with `articleLinked: false`** has its page, but no other page
-  links to it: a part that is not done yet. Part 3, now. Remove the key to
-  launch the part.
-- **Each page links to the next part, and then to every part,** at its end. The
-  links load the page anew, so it starts with only its own figures. A page that
-  links to no other part has no list of parts.
-- **Last, small: "Source code" and "Third-party licenses".** The first goes to
-  the headmatter's `articleSource`, the talk's directory on GitHub; the second
-  to the build's `licenses.txt` (`../docs/talks.md`, "Publish a talk"). A reader
-  of Hacker News looks for the code; the browser's developer tools show it too,
-  from the source maps.
+- **A part links to another only in its article text** (`../2/`), and the link
+  is left out, with its text, until that part is published ("A part as a blog
+  post"). The post has no list of parts.
+- **"Source code" and "Third-party licenses".** The first, on the post's date
+  line, goes to the headmatter's `articleSource`, the talk's directory on
+  GitHub; the second, last and small, to the embed build's `licenses.txt`
+  (`../docs/talks.md`, "Publish a talk"). A reader of Hacker News looks for the
+  code; the browser's developer tools show it too, from the source maps.
 
 ## What a reader gets
 
-- The cover's title, the author, and "Pause all figures". The author's name
-  links to the headmatter's `articleAuthorUrl`, if it has one. It does not call
-  the figures slides: a reader may not know the talk. Keep this one button even
-  if a figure's own pause goes: WCAG 2.2.2 ("Pause, Stop, Hide") asks for a way
-  to pause motion that starts by itself and lasts more than 5 s, and the stills
+Each part is its blog post, in one layout, the post's (`addons/article/post.ts`;
+the [task](../tasks/2026-12-09-one-format/PLAN.md)):
+
+- The part's title, its subtitle, a line with the date, the category and "Source
+  code", the first figure, and "Pause all figures". It does not call the figures
+  slides: a reader may not know the talk. Keep this one button even if a
+  figure's own pause goes: WCAG 2.2.2 ("Pause, Stop, Hide") asks for a way to
+  pause motion that starts by itself and lasts more than 5 s, and the stills
   script pauses the post with it ("The stills").
 - A table of contents: the page's part (its section slide) and each slide's
   title, or its title for the article ("A title for the article", below).
@@ -132,20 +130,19 @@ names a heading or a figure there (`watch/article.test.ts`).
   one has none (`still` in `addons/article/figure.ts`).
 - A figure of the watch turns when the reader drags it ("Turning a figure",
   below).
-- At the end, a link to the next part and links to every part ("The pages",
-  above).
 - **A copy of the page is its prose**: the headings, the article text, the
   asides, the pull quotes and the captions. A figure's words (its labels, the
   diving board's sentence also where it has faded out, its controls) and the
-  "Pause them all" button cannot be selected (`user-select: none` in
+  "Pause all figures" button cannot be selected (`user-select: none` in
   `ArticleFigure.vue` and `ArticlePage.vue`). So a reader can paste the page
   into a spell checker, or quote it.
 
 `pnpm dev` prints the article's URL last, after Slidev's own list and its
-shortcuts (`addons/article/vite.config.ts`). Slidev has no hook to add a URL to
-its list.
+shortcuts (`addons/article/vite.config.ts`): the post page on the dev server
+("The post page on the dev server"). Slidev has no hook to add a URL to its
+list.
 
-The page works on a desktop and on a phone ("On a phone", below).
+The post works on a desktop and on a phone ("On a phone", below).
 
 ## The article text
 
@@ -220,10 +217,10 @@ marker, so give it one where it shows: `[figure: …]` at the start of its click
 part, or `[figure 6: …]`, with its click, for a click that has no part of its
 own. `watch/article.test.ts` fails on a figure with no alt text.
 
-**The page for a screen reader** (`views/ArticlePage.vue`,
+**The post for a screen reader** (`addons/article/post.ts`,
 `components/ArticleFigure.vue`):
 
-- A slide's heading is an `<h2>` under the page's `<h1>`, or an `<h3>` under a
+- A slide's heading is an `<h2>` under the post's `<h1>`, or an `<h3>` under a
   part's `<h2>` on a page with more than one part: the levels go down one at a
   time.
 - A caption is read out when the reader steps to it, but not while a figure
@@ -267,20 +264,20 @@ a figure, a pull quote or a credit, it could not show where it is written.
 article text writes it after. Not an oversight: on a wide window the aside
 floats into the margin, and a float can only go down the page. So to float
 beside its paragraph, it must come first. On a narrow window, CSS shows the
-paragraph first (`order`, in `views/ArticlePage.vue`). But a screen reader, the
-Tab key and a copy of the page follow the page's order, so they get the aside
-first.
+paragraph first (`order`, in `postStyle`, `addons/article/post.ts`). But a
+screen reader, the Tab key and a copy of the page follow the page's order, so
+they get the aside first.
 
 ### A pull quote
 
 **Words that are the picture are a pull quote, not a figure.** A quote block
 that starts `> [!quote]` is one: each line after it is a line of the quote, in
-large type, centered (`components/ArticleQuote.vue`). The names after the marker
-are the talk's CSS classes for it: `> [!quote script-1714]` gives the Isaac
-Newton slide's quote the slide's script (`style.css`, "THE 1714 SCRIPT"). A
-quote with no class is in the text's font, at twice its size. Give the click
-whose figure the quote replaces a `[nofigure]`. A pull quote is prose: a reader
-can select and copy it, and a screen reader reads its words, with no alt text.
+large type, centered (`addons/article/post.ts`). The names after the marker are
+the talk's CSS classes for it: `> [!quote script-1714]` gives the Isaac Newton
+slide's quote the slide's script (`style.css`, "THE 1714 SCRIPT"). A quote with
+no class is in the text's font, at twice its size. Give the click whose figure
+the quote replaces a `[nofigure]`. A pull quote is prose: a reader can select
+and copy it, and a screen reader reads its words, with no alt text.
 
 **A pull quote is as wide as a figure, wider than the text.** Not an oversight.
 A column of text is narrow so that the eye, back at the left, finds the next
@@ -290,8 +287,8 @@ longest has 53 characters), and the next line is easy to find.
 
 **Each line stays one line.** A line of the quote is a line of the original, and
 a break in it would read as one. So where the widest line does not fit, the
-quote's type shrinks until it does (`fit`). Without JavaScript, a line that does
-not fit wraps.
+quote's type shrinks until it does (`postScript` in `addons/article/post.ts`).
+Without JavaScript, a line that does not fit wraps.
 
 **Italics in a pull quote are its accent.** Write the words that the quote is
 for in italics (`> _such a Watch hath not yet been made._`), and the page shows
@@ -719,17 +716,17 @@ support".
 
 ## How the code is split
 
-| Where                                                         | What                                                                                                                                                                                                                                 |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `addons/article/` (a Slidev addon; the headmatter's `addons`) | the article text's parser, the preparser, the page model, the `/article/<part>` routes and their line in `pnpm dev`, the page, its figures and its pull quotes, the post's generator, the embed build. It knows nothing of the watch |
-| `wordpress/`                                                  | the posts: the WordPress tool, the frozen decks, the local posts, the stills, and the deck's site's pages that forward to the posts                                                                                                  |
-| `addons/article/figure.ts`                                    | what the addon and the talk say to each other: `FIGURE` (a figure's click, its time, controls, stillness) and `ARTICLE_HOOKS` (the talk's rules)                                                                                     |
-| `setup/main.ts`                                               | makes the page's art before the app mounts, with the globe only where the page shows it ("What a page loads"), and gives the article the talk's rules (`ARTICLE_HOOKS`)                                                              |
-| `watch/article.ts`                                            | the talk's rules: default figures, a picture's key and box, the camera's key, marks, the `article` settings, the controls' words                                                                                                     |
-| `addons/article/text.ts`                                      | the page plan as Markdown, for the text export                                                                                                                                                                                       |
-| `watch/article-text.ts`                                       | the text export (`pnpm article:text`, and its options in "Export the text") and its word count, and the page that the talk's tests check, from `slides.md`                                                                           |
-| `global-bottom.vue`, `components/FigureLayer.vue`             | in a figure, the layer is the figure's: the watch at the figure's click, the board, "tick" and "tock", the time scale                                                                                                                |
-| `webgl/shared.ts`, `watch/instance.ts`                        | one renderer, one WebGL context, for all the figures (`sharedStage`)                                                                                                                                                                 |
+| Where                                                         | What                                                                                                                                                                                                                                                                             |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `addons/article/` (a Slidev addon; the headmatter's `addons`) | the article text's parser, the preparser, the page model, the `/article/<part>` routes and their line in `pnpm dev`, the post's generator, the page that draws the figures into a post (the embed build, the dev server's post page), the figures. It knows nothing of the watch |
+| `wordpress/`                                                  | the posts: the WordPress tool, the frozen decks, the local posts, the stills, and the deck's site's pages that forward to the posts                                                                                                                                              |
+| `addons/article/figure.ts`                                    | what the addon and the talk say to each other: `FIGURE` (a figure's click, its time, controls, stillness) and `ARTICLE_HOOKS` (the talk's rules)                                                                                                                                 |
+| `setup/main.ts`                                               | makes the page's art before the app mounts, with the globe only where the page shows it ("What a page loads"), and gives the article the talk's rules (`ARTICLE_HOOKS`)                                                                                                          |
+| `watch/article.ts`                                            | the talk's rules: default figures, a picture's key and box, the camera's key, marks, the `article` settings, the controls' words                                                                                                                                                 |
+| `addons/article/text.ts`                                      | the page plan as Markdown, for the text export                                                                                                                                                                                                                                   |
+| `watch/article-text.ts`                                       | the text export (`pnpm article:text`, and its options in "Export the text") and its word count, and the page that the talk's tests check, from `slides.md`                                                                                                                       |
+| `global-bottom.vue`, `components/FigureLayer.vue`             | in a figure, the layer is the figure's: the watch at the figure's click, the board, "tick" and "tock", the time scale                                                                                                                                                            |
+| `webgl/shared.ts`, `watch/instance.ts`                        | one renderer, one WebGL context, for all the figures (`sharedStage`)                                                                                                                                                                                                             |
 
 **One renderer for the page.** A browser keeps about 16 WebGL contexts on a
 page. Each figure is a 2D canvas, with its own timeline and model, and the one
@@ -796,8 +793,7 @@ contexts (the [task](../tasks/2026-12-08-wordpress-part-1/PLAN.md); the iframes:
   Vue's `Teleport`, as wide as the box, and hides the still. A box whose id the
   deck has no figure for keeps its still, and the deck logs an error in the
   console: the post and its deck disagree. The post's own `<figure>` around the
-  box has the figure's id, for a link to it; the live figure has none (the
-  article page gives its figures their ids, `views/ArticlePage.vue`).
+  box has the figure's id, for a link to it; the live figure has none.
 - **The post's loader** (a script in the post) fetches the build's `index.html`,
   makes `<div id="app" hidden>` with the class `deck-scope` and those of the
   build's `<html>` (the palette's), the part (`data-article-part`) and the
@@ -839,11 +835,11 @@ own style does.
 
 ## The post page on the dev server
 
-**`/article/<part>/?post` shows the part as its blog post shows it,** on the dev
-server only (`pnpm dev`): the site's page of a post, with the part's title and
-content in it, and its figures live in their boxes, as the embed build draws
-them in the post. An edit of `slides.md` shows in it in well under a second,
-with no reload.
+**`/article/<part>/` shows the part as its blog post shows it,** on the dev
+server only (`pnpm dev`; `addons/article/views/ArticlePage.vue`): the site's
+page of a post, with the part's title and content in it, and its figures live in
+their boxes, as the embed build draws them in the post. An edit of `slides.md`
+shows in it in well under a second, with no reload.
 
 - **The content** comes from the same generator as the post's
   (`addons/article/post.ts`, `postContent`), from the page model with its text

@@ -1,4 +1,4 @@
-// The dev server's post page (views/ArticlePage.vue, `?post`): the deck's
+// The dev server's post page (views/ArticlePage.vue, ./dev-post.ts): the deck's
 // CSS scoped to its boxes, as the embed build scopes its files
 // (setup/main.ts), so that it does not style the theme's page. In dev, Vite
 // adds each CSS module as a `<style data-vite-dev-id>` element, and rewrites

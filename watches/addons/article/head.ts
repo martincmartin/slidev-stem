@@ -1,5 +1,5 @@
 // Slidev's head manager (unhead): it writes the page's <title> and <html>'s
-// attributes. The article page sets its title through it
+// attributes. The dev server's post page sets its title through it
 // (views/ArticlePage.vue), and the embed build stops its writes
 // (setup/main.ts). unhead provides itself under the key "usehead": not a
 // public API of Slidev's (../../docs/article.md, "How the code is split").

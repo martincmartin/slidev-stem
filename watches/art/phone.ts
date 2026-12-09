@@ -1,4 +1,4 @@
-// What makes an article page fail on a phone, from the boxes that the page
+// What makes a post fail on a phone, from the boxes that the page
 // measured: no Playwright and no DOM here, so the tests can use it
 // (phone-check.ts measures; ../docs/article.md, "On a phone").
 

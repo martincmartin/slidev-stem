@@ -22,8 +22,8 @@ two lists in step.
   quotes, a slide's title for the article, what a figure shows, the sliders and
   the buttons, the code, the Part 2 story figures, how a page is checked on a
   phone, a part's figures in another page (the embed build), the part as its
-  blog post on the dev server (`?post`, the copy of the site's page), a part as
-  a WordPress post (`wordpress/`) and its frozen deck, the stills, the deck's
+  blog post on the dev server (the copy of the site's page), a part as a
+  WordPress post (`wordpress/`) and its frozen deck, the stills, the deck's
   site's pages that forward to the posts, the text export and the word count
 - [measurements.md](measurements.md): what the timekeepers, the cover watch,
   balance rim motion, and the diving board measure at the back row

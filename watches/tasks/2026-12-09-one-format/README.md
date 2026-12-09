@@ -108,3 +108,19 @@ decisions and the steps: `PLAN.md`.
   build. Validation: talk 27 checks, root 12. `pages_preview.py` (now always
   with the prerender): build and prerender in about 10 s; `/article/` and
   `/article/1/` forward to post 800, `/article/2/` is a 404.
+- 2026-12-09, step 6: the deck's own article layout is gone.
+  `ArticlePage.vue` (910 lines before) keeps only drawing the figures into a
+  post: the embed build, and the dev server's post page, now at
+  `/article/<n>/` with no `?post`. Its page mode, the page's CSS and
+  `ArticleQuote.vue` are deleted, with the keys only the page read
+  (`articleLinked`, `articleAuthorUrl`; removed from `slides.md`'s
+  frontmatter). The deck's scoped reset (`p { margin: 0 }`) reached the
+  post's pause line once the page's two-class rule was gone, so the post's
+  own rule has two classes now. Checked against a baseline of the local
+  posts taken before the change: the same geometry in Chromium, Firefox and
+  WebKit, wide and on a phone, Parts 1 and 2, and 24 of 24 screenshots
+  byte-identical. The dev post page in three engines; an edit of
+  `slides.md` shows in 0.07–0.22 s with every box right (restored after).
+  The tool's dry run for Part 1 differs only by the pause line's rule and
+  CSS comments. Validation: 27 checks. The posts have no list of parts and
+  no byline, which the page had.

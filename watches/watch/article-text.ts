@@ -137,7 +137,7 @@ function partOf(
   return page;
 }
 
-/** Part `number`'s page (from 1) as the article page and the post have it:
+/** Part `number`'s page (from 1) as the post has it:
  *  its text in HTML, and a figure's alt text as plain text. Throws if the
  *  article has no such part. */
 export function htmlPartPage(

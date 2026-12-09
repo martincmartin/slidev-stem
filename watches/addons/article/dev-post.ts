@@ -1,4 +1,4 @@
-// The dev server's post page (views/ArticlePage.vue, `?post`): the part as
+// The dev server's post page (views/ArticlePage.vue): the part as
 // its blog post shows it. The page is a copy of the site's page of a post
 // (theme/: its header and footer in post.html, its styles in site.css, made
 // by theme/fetch.ts), with the post's title and content (post.ts) in place
