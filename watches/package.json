@@ -20,6 +20,7 @@
     "build": "slidev build",
     "article": "slidev build && pnpm prerender",
     "article:text": "node watch/article-text.ts",
+    "article:posts": "node wordpress/local-posts.ts",
     "prerender": "node addons/article/prerender.ts dist",
     "dev": "slidev",
     "export": "slidev export --with-clicks",

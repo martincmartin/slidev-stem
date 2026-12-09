@@ -6,6 +6,7 @@
 // Node and in the browser. The deck draws each live figure into its box
 // (`[data-article-figure]`).
 import type { FigureBlock, PageBlock } from "./plan.ts";
+import { SCOPE_CLASS } from "./scope-css.ts";
 
 /** `text` safe in an attribute's quotes, or in an element's text. */
 export function escapeHtml(text: string): string {
@@ -109,7 +110,9 @@ body.single:has(.article-wide) :is(.wp-block-post-featured-image, .wp-block-grou
 .article-contents { margin: 2em 0; font-size: 0.9em; }
 .article-contents-title { margin: 0 0 0.3em; color: ${colours.muted}; }
 .article-contents ol { margin: 0; padding-left: 1.2em; list-style: none; }
-.article-contents li { margin: 0; }
+/* a line apart that keeps each link a target of WCAG 2.5.8: the theme's
+   1.4 put them 23 px apart, and the link is 22 px tall */
+.article-contents li { margin: 0; line-height: 1.6; }
 .article-contents li.article-contents-part { margin-left: -1.2em; margin-top: 0.4em; }
 .article-contents a { color: inherit; }
 /* :not([hidden]): the deck hides the still when its live figure is there */
@@ -444,4 +447,129 @@ export function postContent(
     ),
   );
   return { title, content: blocks.join("\n\n") };
+}
+
+/** The category of the talks' posts, as the post's line shows it. */
+export const POST_CATEGORY = "STEM Talks";
+
+/** A still that shows nothing, for a page whose figures are all live (the
+ *  dev server's post page, the local posts): a transparent GIF of 1 px, at
+ *  the slide's size. */
+export const PLACEHOLDER_STILL: FigureHandling = {
+  kind: "live",
+  media: {
+    id: 0,
+    url: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  },
+  size: { width: 980, height: 552 },
+};
+
+/** `date` as the post's line shows it: "December 9, 2026". */
+export function postDate(date: Date): string {
+  return date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+/** `content` with stand-ins for the blocks that WordPress draws on its
+ *  server: the date (`date`, as `postDate` gives it) and the category. For
+ *  a copy of the post that WordPress does not serve. */
+export function withServerBlocks(
+  content: string,
+  category: string,
+  date: string,
+): string {
+  return content
+    .replace(
+      /<!-- wp:post-date \/-->/,
+      `<div class="wp-block-post-date"><time>${escapeHtml(date)}</time></div>`,
+    )
+    .replace(
+      /<!-- wp:post-terms \{[^}]*"prefix":"([^"]*)"\} \/-->/,
+      (_whole, prefix: string) =>
+        `<div class="taxonomy-category wp-block-post-terms"><span class="wp-block-post-terms__prefix">${prefix}</span><a href="#" rel="tag">${escapeHtml(category)}</a></div>`,
+    );
+}
+
+/** The post's script. It loads the deck from `deck`, for the post's live
+ *  figures of part `part`. And it keeps each line of a pull quote on one line: where the widest would not
+ *  fit, the quote's type shrinks until it does (components/ArticleQuote.vue).
+ *  Without the script, a line that does not fit wraps. */
+export function postScript(deck: string, part: number): string {
+  const script = `<script>
+(function () {
+  function fitQuote(quote) {
+    var lines = quote.querySelectorAll(".article-quote-line");
+    var room = quote.clientWidth;
+    if (room === 0) return;
+    quote.classList.add("article-quote-measure");
+    var widest = 0;
+    for (var index = 0; index < lines.length; index++) {
+      lines[index].style.fontSize = "";
+      widest = Math.max(widest, lines[index].getBoundingClientRect().width);
+    }
+    quote.classList.remove("article-quote-measure");
+    var fit = widest > 0 ? Math.min(1, (0.99 * room) / widest) : 1;
+    for (var each = 0; each < lines.length; each++) {
+      lines[each].style.fontSize = fit + "em";
+    }
+  }
+  var quotes = document.querySelectorAll(".article-quote-text");
+  function fitAll() {
+    for (var index = 0; index < quotes.length; index++) fitQuote(quotes[index]);
+  }
+  fitAll();
+  if (document.fonts) document.fonts.ready.then(fitAll);
+  window.addEventListener("resize", fitAll);
+
+  // THE LOADER: one copy of the deck, for every figure box in the post
+  var deck = ${JSON.stringify(deck)};
+  if (!document.querySelector("[data-article-figure]")) return;
+  fetch(deck + "index.html")
+    .then(function (response) {
+      if (!response.ok) throw new Error(deck + "index.html: " + response.status);
+      return response.text();
+    })
+    .then(function (html) {
+      var page = new DOMParser().parseFromString(html, "text/html");
+      var script = page.querySelector('script[type="module"][src]');
+      if (!script) throw new Error("no module script in " + deck + "index.html");
+      var styles = [];
+      page.querySelectorAll('link[rel="stylesheet"][href]').forEach(function (link) {
+        styles.push(new URL(link.getAttribute("href"), deck).href);
+      });
+      // the modules that the deck's script imports, fetched beside it, not
+      // after it
+      page.querySelectorAll('link[rel="modulepreload"][href]').forEach(function (link) {
+        var preload = document.createElement("link");
+        preload.rel = "modulepreload";
+        preload.crossOrigin = "anonymous";
+        preload.href = new URL(link.getAttribute("href"), deck).href;
+        document.head.appendChild(preload);
+      });
+      var app = document.createElement("div");
+      app.id = "app";
+      app.hidden = true;
+      app.className = ${JSON.stringify(SCOPE_CLASS)} + " " + page.documentElement.className;
+      app.setAttribute("data-article-part", ${JSON.stringify(String(part))});
+      app.setAttribute("data-article-styles", styles.join(" "));
+      document.body.appendChild(app);
+      var module = document.createElement("script");
+      module.type = "module";
+      module.crossOrigin = "anonymous";
+      module.src = new URL(script.getAttribute("src"), deck).href;
+      document.head.appendChild(module);
+    })
+    .catch(function (error) {
+      console.error("the article's figures:", error);
+    });
+})();
+</script>`;
+  // WordPress writes each "&" in a post as "&#038;", in a script too: "&&"
+  // becomes a syntax error, and no figure goes live
+  if (script.includes("&"))
+    throw new Error('the post\'s script has an "&": WordPress would break it');
+  return htmlBlock(script);
 }

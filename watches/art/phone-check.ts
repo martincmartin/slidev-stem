@@ -1,21 +1,23 @@
-// Does each page of the article read on a phone?
+// Does each part of the article, as its post, read on a phone?
 //
 //     node art/phone-check.ts DECK_DIR [--shots DIR]   # also `pnpm art:phone`
 //
-// DECK_DIR is the built deck. Each page loads in each engine at a phone's
-// size: WebKit as an iPhone, Chromium as an Android phone, and Firefox at the
+// DECK_DIR is the built deck, with its local posts (`pnpm article:posts
+// DECK_DIR`, wordpress/local-posts.ts): the site's page with the post in it,
+// as readers get it. Each post loads in each engine at a phone's size: WebKit as an iPhone, Chromium as an Android phone, and Firefox at the
 // Android phone's size (Playwright cannot make Firefox a phone: no mobile
 // viewport, no touch). It fails on a page error, an error that the page logs
 // (a production Vue build logs an error in a render, and goes on: the
 // figures of Chrome before 142 failed so), a request outside the deck,
-// a page that scrolls sideways, an element past the screen's edge, and a
-// small touch target (phone.ts). With --shots, it writes the top of each page
-// and each figure as a PNG to DIR, for a person to look at: the check cannot
+// a page that scrolls sideways, an element of the post's content past the
+// screen's edge, and a small touch target in it (phone.ts). The site's own
+// header, footer and comments are the theme's, not the talk's. With
+// --shots, it writes the top of each post and each figure as a PNG to DIR, for a person to look at: the check cannot
 // tell whether a figure reads well (../docs/article.md, "On a phone").
 // Emulation is not a phone: its GPU, memory and touch scrolling are the
 // computer's.
 
-import { mkdir } from "node:fs/promises";
+import { mkdir, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { devices } from "playwright-chromium";
@@ -68,15 +70,15 @@ async function measure(page: Page): Promise<PhonePage> {
         bottom: rect.bottom,
       };
     };
-    const main = document.querySelector("main");
-    const placed = [...(main?.querySelectorAll("*") ?? [])]
+    const content = document.querySelector(".wp-block-post-content");
+    const placed = [...(content?.querySelectorAll("*") ?? [])]
       .filter(
         (element) =>
           element.parentElement?.closest(".article-figure-frame") === null,
       )
       .map((element) => ({ name: name(element), box: box(element) }));
     const targets = [
-      ...(main?.querySelectorAll("button, input, select, nav a") ?? []),
+      ...(content?.querySelectorAll("button, input, select, nav a") ?? []),
     ]
       .map((element) => ({ name: name(element), box: box(element) }))
       .filter(({ box }) => box.right > box.left && box.bottom > box.top);
@@ -112,9 +114,20 @@ async function screenshots(
   }
 }
 
-/** The problems of every page on `phone`. */
+/** The number of local posts in `deck`: its post/<part>/ directories. */
+async function postCount(deck: string): Promise<number> {
+  const entries = await readdir(join(deck, "post"), {
+    withFileTypes: true,
+  }).catch(() => []);
+  return entries.filter(
+    (entry) => entry.isDirectory() && /^[1-9]\d*$/.test(entry.name),
+  ).length;
+}
+
+/** The problems of each of `parts` posts on `phone`. */
 async function checkPhone(
   deck: string,
+  parts: number,
   phone: Phone,
   shots: string | undefined,
 ): Promise<string[]> {
@@ -126,14 +139,18 @@ async function checkPhone(
         found.push(`logged error: ${message.text().split("\n")[0] ?? ""}`);
       }
     });
-    let pages = 1;
-    for (let part = 1; part <= pages; part++) {
-      await page.goto(`${ORIGIN}/article/${String(part)}/`);
-      await page.locator("header.article-header").waitFor();
+    for (let part = 1; part <= parts; part++) {
+      await page.goto(`${ORIGIN}/post/${String(part)}/`);
+      // every figure live in its box
+      await page.waitForFunction(() => {
+        const boxes = document.querySelectorAll("[data-article-figure]");
+        return (
+          document.querySelectorAll(
+            "[data-article-figure] > .article-host-figure",
+          ).length === boxes.length
+        );
+      });
       await page.waitForLoadState("networkidle");
-      pages = Number(
-        await page.locator("main").getAttribute("data-article-pages"),
-      );
       found.push(
         ...phoneProblems(await measure(page)).map(
           (problem) => `part ${String(part)}: ${problem}`,
@@ -158,20 +175,29 @@ if (import.meta.main) {
     process.exit(2);
   }
   requireDeck(deck);
+  const parts = await postCount(deck);
+  if (parts === 0) {
+    console.error(
+      `${deck} has no local posts: run \`pnpm article:posts ${deck}\` first`,
+    );
+    process.exit(2);
+  }
   if (values.shots !== undefined) {
     await mkdir(values.shots, { recursive: true });
   }
   const results = await Promise.all(
     PHONES.map(async (phone) => ({
       phone,
-      problems: await checkPhone(deck, phone, values.shots),
+      problems: await checkPhone(deck, parts, phone, values.shots),
     })),
   );
   for (const { phone, problems } of results) {
     for (const problem of problems)
       console.log(`FAIL ${phone.name}: ${problem}`);
     if (problems.length === 0) {
-      console.log(`ok ${phone.name}: every article page fits a phone`);
+      console.log(
+        `ok ${phone.name}: each of the ${String(parts)} posts fits a phone`,
+      );
     }
   }
   if (values.shots !== undefined) console.log(`screenshots: ${values.shots}`);

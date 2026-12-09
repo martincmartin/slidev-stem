@@ -2,7 +2,9 @@
 //
 //     node art/privacy-check.ts DECK_DIR    # also `pnpm art:privacy DECK_DIR`
 //
-// DECK_DIR is the built deck. Each engine starts in a fresh context, with no
+// DECK_DIR is the built deck, with its local posts (`pnpm article:posts
+// DECK_DIR`, wordpress/local-posts.ts): the voyage is in Part 2's post, as
+// readers get it. Each engine starts in a fresh context, with no
 // saved browser data, and 2D canvas pixel reads throw: that is the
 // restriction that once left a slide blank in Safari's private window, when
 // the palette was read from canvas pixels (../../docs/webgl.md, "Checks").
@@ -45,9 +47,9 @@ async function checkEngine(deck: string, engine: Engine): Promise<string[]> {
         undefined,
         { timeout: CHECK_TIMEOUT_MS },
       );
-      // the voyage is on Part 2's page
-      await page.goto(`${ORIGIN}/article/2/`);
-      await page.locator(".article-motion button").click();
+      // the voyage is in Part 2's post: all its figures paused
+      await page.goto(`${ORIGIN}/post/2/`);
+      await page.locator("[data-article-pause-all] button").click();
       const voyage = page.locator("#hunt-for-juan-fernandez-island-1741-1");
       await voyage.scrollIntoViewIfNeeded();
       await voyage

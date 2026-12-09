@@ -2283,7 +2283,8 @@ Do not use canvas pixel reads for this conversion. Safari's fingerprinting
 protection can change their colour and alpha values. This can stop the deck
 before it draws the first slide. Full validation blocks these reads in each
 supported browser engine. `pnpm art:privacy DECK` checks the cover and a paused
-article voyage. It checks that the live watch still starts in each engine. See
+voyage in Part 2's local post (`docs/article.md`, "The local posts"). It checks
+that the live watch still starts in each engine. See
 [browser support](../../docs/talks.md#browser-support) for the requirements and
 test limits.
 

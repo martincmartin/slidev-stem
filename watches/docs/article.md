@@ -443,14 +443,15 @@ step in a paused figure plays its move from the picture that shows, then the
 figure stands again: its time runs to the end of the step's change
 (`busyUntil`). The figure draws that exact endpoint before it stops, so a count
 includes its last day. Manual pauses keep their last picture.
-`pnpm art:privacy DECK` checks a paused voyage step in all three engines, with
-canvas pixel reads blocked. A slider's change shows at once; a let-go of the
-`twist` slider swings the hairspring back to rest, where it stands. **For a
-reader who asks for reduced motion, a step in a paused figure is a jump**: the
-new click at once, with no move and no flash. That reader starts with every
-figure paused (`ArticlePage.vue`), and WCAG 2.3.3 ("Animation from
-Interactions") asks that a reader can turn off the motion that a control starts.
-The options are in [the task](../tasks/2026-10-25-paused-figure-steps/PLAN.md).
+`pnpm art:privacy DECK` checks a paused voyage step in Part 2's local post ("The
+local posts"), in all three engines, with canvas pixel reads blocked. A slider's
+change shows at once; a let-go of the `twist` slider swings the hairspring back
+to rest, where it stands. **For a reader who asks for reduced motion, a step in
+a paused figure is a jump**: the new click at once, with no move and no flash.
+That reader starts with every figure paused (`ArticlePage.vue`), and WCAG 2.3.3
+("Animation from Interactions") asks that a reader can turn off the motion that
+a control starts. The options are in
+[the task](../tasks/2026-10-25-paused-figure-steps/PLAN.md).
 
 ### A slide's `article` settings
 
@@ -689,19 +690,24 @@ A page loads only what its figures need. The numbers before and after are in
 
 ## On a phone
 
-**The page works on a phone.** A figure is the column's width, and its labels do
+**The post works on a phone.** A figure is the column's width, and its labels do
 not grow: about 10 CSS px on a 393 px screen, small but sharp on a phone's 3×
 screen.
 
-**Full validation checks it** (`pnpm art:phone DECK`, `art/phone-check.ts`). It
-loads each page as an iPhone in WebKit and as an Android phone in Chromium, and
-at the Android phone's size in Firefox. It fails on a page error, an error that
-the page logs, a request outside the deck, a page that scrolls sideways, an
-element past the screen's edge (a figure's slide runs past its crop by design:
-the check skips a figure's contents), and a touch target that fails WCAG 2.5.8
+**Full validation checks it** (`pnpm art:phone DECK`, `art/phone-check.ts`), on
+the local posts ("The local posts"): the site's page with each part's post in
+it, as readers get it. It loads each post as an iPhone in WebKit and as an
+Android phone in Chromium, and at the Android phone's size in Firefox. It fails
+on a page error, an error that the page logs, a request outside the deck, a page
+that scrolls sideways, an element of the post's content past the screen's edge
+(a figure's slide runs past its crop by design: the check skips a figure's
+contents), and a touch target in the content that fails WCAG 2.5.8
 (`art/phone.ts`): a step dot is a 25 px button, with a smaller dot drawn in it.
-`--shots DIR` writes the top of each page and each figure as a PNG, for a person
-to look at: the check cannot tell whether a figure reads well.
+The site's header, footer and comments are the theme's, not the talk's: the
+check does not measure them. The contents' links are 22 px tall, so the post
+sets their lines 1.6 apart (`postStyle`); the theme's 1.4 failed. `--shots DIR`
+writes the top of each post and each figure as a PNG, for a person to look at:
+the check cannot tell whether a figure reads well.
 
 **Emulation is not a phone.** Its GPU, memory and touch scrolling are the
 computer's, and its browsers are the newest. Before a launch, look at the pages
@@ -920,6 +926,19 @@ refuses rsync, so the copy goes as a tar stream. The post is made from the
 working tree's `slides.md`: the tool refuses to write a post whose figures the
 frozen deck draws otherwise (`figureDrift`). Freeze a new copy then, and name it
 in `FROZEN_DECKS`.
+
+### The local posts
+
+**`pnpm article:posts DECK` writes each part as its post into a built deck**
+(`wordpress/local-posts.ts`): the copy of the site's page, the post's content
+from the same generator, and its loader, for an embed build that it makes in
+`DECK/embed/`. They are at `DECK/post/<part>/`. Full validation writes them
+after the build, and the phone and private-browsing checks read them: the layout
+and the production code that readers get, with nothing published. Every figure
+is live, with no still, as on the dev server's post page; the date is a fixed
+one, so that the files stay the same from day to day and validation can reuse a
+check of them. The checks' file server (`art/browser.ts`) serves a folder's
+`index.html`, as a static host does.
 
 ### Check a post before it goes live
 

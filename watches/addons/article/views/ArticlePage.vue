@@ -39,7 +39,7 @@ import ArticleQuote from "../components/ArticleQuote.vue";
 import { scopeDevStyles } from "../dev-scope.ts";
 import { postTemplate, showPostPage } from "../dev-post.ts";
 import { injectHead } from "../head.ts";
-import { postContent } from "../post.ts";
+import { PLACEHOLDER_STILL, POST_CATEGORY, postContent } from "../post.ts";
 import type { PostColours } from "../post.ts";
 import { SCOPE_CLASS } from "../scope-css.ts";
 import { ARTICLE_HOOKS, coveringBox, DEFAULT_HOOKS, union } from "../figure.ts";
@@ -385,15 +385,6 @@ const postColours = computed((): PostColours => {
   probe.remove();
   return colours;
 });
-const NO_STILL = {
-  kind: "live",
-  // a transparent GIF of 1 px
-  media: {
-    id: 0,
-    url: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
-  },
-  size: { width: 980, height: 552 },
-} as const;
 const postHtml = computed(() =>
   postContent(page.value, {
     pageUrl: new URL(
@@ -401,7 +392,7 @@ const postHtml = computed(() =>
       location.origin + baseUrl,
     ),
     colours: postColours.value,
-    handlingOf: () => NO_STILL,
+    handlingOf: () => PLACEHOLDER_STILL,
     source,
     postOf: (other) => pages.value[other - 1]?.section?.post ?? null,
     licenses: `${baseUrl}licenses.txt`,
@@ -415,7 +406,7 @@ if (postPage) {
       .getElementById("app")
       ?.classList.add(SCOPE_CLASS, ...document.documentElement.classList);
     stopScoping = scopeDevStyles();
-    const shown = showPostPage(await postTemplate(), "STEM Talks");
+    const shown = showPostPage(await postTemplate(), POST_CATEGORY);
     watch(
       postHtml,
       ({ title: text, content }) => {

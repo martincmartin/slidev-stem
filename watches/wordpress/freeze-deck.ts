@@ -23,6 +23,7 @@ import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { buildEmbed } from "../addons/article/embed.ts";
 
 const SSH_TARGET = "martincmartin.wordpress.com@ssh.wp.com";
 const SSH_OPTIONS = [
@@ -152,10 +153,7 @@ async function main(): Promise<void> {
     cwd: talk,
   });
   const out = join(work, "embed");
-  run("pnpm", ["exec", "slidev", "build", "--base", base, "--out", out], {
-    cwd: talk,
-    env: { ...process.env, ARTICLE_EMBED: "1" },
-  });
+  buildEmbed(talk, base, out);
   const local = await checksums(out);
 
   const part = `${serverDir}.part`;

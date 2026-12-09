@@ -150,6 +150,16 @@ export function htmlPartPage(
   );
 }
 
+/** Each part's page, as `htmlPartPage` gives one. */
+export function htmlPartPages(
+  slides: readonly DeckSlide[],
+  watch: Watch,
+): PageBlock[][] {
+  return articlePages(slideInputs(slides, watch, renderedPart)).map((page) =>
+    pageSlidesPlan(page.slides),
+  );
+}
+
 /** The section slide that starts part `number` (from 1), with its
  *  `articleDocumentTitle` and `articleDescription`; `null` for a talk with
  *  no section. Throws if the article has no such part. */

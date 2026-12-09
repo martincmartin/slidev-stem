@@ -13,7 +13,8 @@ The project comes from the nearest pyproject.toml. No run checks other talks.
 The house run checks Python and TypeScript, formatting, tests, documentation,
 Vue components, and palette gates. A talk run also checks its types, lint,
 tests, SVGs, generated art, spelling, and build.
-Scripts in package.json select optional scene, stills, and print checks.
+Scripts in package.json select optional scene, stills, print and phone checks,
+and the local posts that the art checks read.
 Legibility checks calculate the design-venue gate. Full reports remain available
 through barroom.py. Motion checks retain every sample in their original plans.
 
@@ -359,6 +360,21 @@ def print_checks(directory: Path, deck: Path) -> list[Check]:
     return [Check("print", directory, ("pnpm", "--silent", "art:print", str(deck)))]
 
 
+def post_checks(directory: Path, deck: Path) -> list[Check]:
+    """Write the talk's local posts into the built deck, if the talk supplies
+    a script for them (`article:posts`): pages that its art checks read. It
+    runs before them, and is never reused: the deck is new in each run."""
+    if "article:posts" not in scripts_of(directory):
+        return []
+    return [
+        Check(
+            "local posts",
+            directory,
+            ("pnpm", "--silent", "article:posts", str(deck)),
+        )
+    ]
+
+
 def privacy_checks(directory: Path, deck: Path) -> list[Check]:
     """Check live art startup with privacy restrictions, if the talk supplies a check."""
     if "art:privacy" not in scripts_of(directory):
@@ -487,6 +503,7 @@ def talk_phases(
     stills: list[Item] = [*still_checks(directory, work)]
     built_deck = [
         *build,
+        *post_checks(directory, deck),
         *map(printing, print_checks(directory, deck)),
         *map(reusable, privacy_checks(directory, deck)),
         *map(reusable, phone_checks(directory, deck)),

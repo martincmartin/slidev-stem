@@ -122,9 +122,10 @@ export async function withBrowser<T>(
   }
 }
 
-/** Answer the requests of `context` from `directory`: a file at its path, and
- *  index.html for a path that is not a file (a deck's routes: Slidev uses
- *  history routing). A request to any other host is aborted and recorded in
+/** Answer the requests of `context` from `directory`: a file at its path, a
+ *  directory's index.html, as a static host serves them, and the deck's
+ *  index.html for any other path (a deck's routes: Slidev uses history
+ *  routing). A request to any other host is aborted and recorded in
  *  `outside`, which the caller checks: the art must work offline. */
 async function serveFrom(
   context: BrowserContext,
@@ -144,11 +145,16 @@ async function serveFrom(
       await route.abort();
       return;
     }
-    const file = resolve(root, `.${decodeURIComponent(url.pathname)}`);
-    const served =
-      file.startsWith(root + sep) && (await isFile(file))
-        ? file
-        : join(root, "index.html");
+    const path = resolve(root, `.${decodeURIComponent(url.pathname)}`);
+    const inside = path === root || path.startsWith(root + sep);
+    const files = inside ? [path, join(path, "index.html")] : [];
+    let served = join(root, "index.html");
+    for (const file of files) {
+      if (await isFile(file)) {
+        served = file;
+        break;
+      }
+    }
     // Playwright gives the content type from the file's extension.
     await route.fulfill({ path: served });
   });

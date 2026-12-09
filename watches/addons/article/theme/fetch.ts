@@ -19,8 +19,8 @@ import {
   serializeOuter,
 } from "parse5";
 import type { DefaultTreeAdapterMap } from "parse5";
+import { attribute, elementsUnder, hasClass } from "./page.ts";
 
-type ParentNode = DefaultTreeAdapterMap["parentNode"];
 type Element = DefaultTreeAdapterMap["element"];
 
 const USAGE = "usage: node addons/article/theme/fetch.ts URL";
@@ -54,21 +54,6 @@ export type Sheet = { readonly media: string } & (
 export interface PageParts {
   readonly markup: string;
   readonly sheets: readonly Sheet[];
-}
-
-function attribute(element: Element, name: string): string | undefined {
-  return element.attrs.find((each) => each.name === name)?.value;
-}
-
-function hasClass(element: Element, name: string): boolean {
-  return (attribute(element, "class") ?? "").split(/\s+/).includes(name);
-}
-
-/** The elements under `parent`, in document order. */
-function elementsUnder(parent: ParentNode): Element[] {
-  return parent.childNodes.flatMap((child) =>
-    tree.isElementNode(child) ? [child, ...elementsUnder(child)] : [],
-  );
 }
 
 function textOf(element: Element): string {

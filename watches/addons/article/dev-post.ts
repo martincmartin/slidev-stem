@@ -8,6 +8,8 @@
 // WordPress draws some blocks on its server: here, the date and the category
 // get a stand-in of their own.
 
+import { postDate, withServerBlocks } from "./post.ts";
+
 /** The copy of the site's page. Not `new URL(…, import.meta.url)`: Vite
  *  would then copy the theme into the build. Here the dev server serves it
  *  as files, and nothing in the build refers to it. */
@@ -24,26 +26,6 @@ export async function postTemplate(): Promise<string> {
     throw new Error(`theme/post.html: ${String(response.status)}`);
   }
   return response.text();
-}
-
-/** `content` with WordPress's server-drawn blocks drawn: the date (today)
- *  and the category. */
-function serverBlocks(content: string, category: string): string {
-  const date = new Date().toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
-  return content
-    .replace(
-      /<!-- wp:post-date \/-->/,
-      `<div class="wp-block-post-date"><time>${date}</time></div>`,
-    )
-    .replace(
-      /<!-- wp:post-terms \{[^}]*"prefix":"([^"]*)"\} \/-->/,
-      (_whole, prefix: string) =>
-        `<div class="taxonomy-category wp-block-post-terms"><span class="wp-block-post-terms__prefix">${prefix}</span><a href="#" rel="tag">${category}</a></div>`,
-    );
 }
 
 /** The post page in the document: `set` puts a post's title and content in
@@ -79,7 +61,11 @@ export function showPostPage(template: string, category: string): PostPage {
   return {
     set(text, html) {
       title.textContent = text;
-      content.innerHTML = serverBlocks(html, category);
+      content.innerHTML = withServerBlocks(
+        html,
+        category,
+        postDate(new Date()),
+      );
     },
   };
 }

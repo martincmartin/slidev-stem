@@ -25,13 +25,14 @@
 // rules. Build the deck with Slidev's --base if it is not at the host's root.
 // docs/article.md has the rest.
 
-import { execFileSync } from "node:child_process";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, join, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { chromium } from "playwright-chromium";
 import type { Browser } from "playwright-chromium";
+import { buildEmbed, builtBase } from "./embed.ts";
 import { pngSize, redirectPage, staticPage } from "./static-page.ts";
 import type { PreviewImage } from "./static-page.ts";
 
@@ -74,9 +75,8 @@ const TYPES: Readonly<Record<string, string>> = {
 };
 
 const index = await readFile(join(dist, "index.html"), "utf8");
-/** The deck's base URL (Slidev's --base): where its entry script is. */
-const base = /src="([^"]*)assets\/index-[^"]*\.js"/.exec(index)?.[1];
-if (base === undefined) throw new Error("no entry script in index.html");
+/** The deck's base URL (Slidev's --base). */
+const base = builtBase(index);
 const server = createServer((request, response) => {
   const path = decodeURIComponent(
     new URL(request.url ?? "/", "http://localhost").pathname,
@@ -259,22 +259,9 @@ try {
 }
 
 if (origin !== null) {
-  // in the talk's directory: Slidev builds its slides.md
-  execFileSync(
-    "pnpm",
-    [
-      "exec",
-      "slidev",
-      "build",
-      "--base",
-      `${origin}${base}embed/`,
-      "--out",
-      join(dist, "embed"),
-    ],
-    {
-      cwd: new URL("../..", import.meta.url),
-      env: { ...process.env, ARTICLE_EMBED: "1" },
-      stdio: "inherit",
-    },
+  buildEmbed(
+    fileURLToPath(new URL("../..", import.meta.url)),
+    `${origin}${base}embed/`,
+    join(dist, "embed"),
   );
 }

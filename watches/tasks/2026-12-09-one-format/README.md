@@ -70,3 +70,22 @@ decisions and the steps: `PLAN.md`.
   hidden, a drag turns the watch, "Pause all figures" works, no page error,
   and the pause line in the palette's colours (`#736a60`, button `#2a2520`)
   with no rule.
+- 2026-12-09: step 4, the checks on the post. At the user's choice, built
+  local posts: `pnpm article:posts DECK` (`wordpress/local-posts.ts`) makes
+  the embed build in `DECK/embed/` and writes each part's post into the
+  site's copy at `DECK/post/<part>/`, every figure live with no still. Full
+  validation runs it after the build (`tools/validate.py`, `post_checks`,
+  for a talk with the script), and the phone and private-browsing checks
+  read the posts. The checks' file server now serves a folder's
+  index.html. Shared now: the loader (`postScript`), the stand-ins for the
+  server-drawn blocks and the placeholder still (`addons/article/post.ts`),
+  the embed build (`addons/article/embed.ts`, also for the prerender and
+  the freeze), the headmatter and palette (`wordpress/talk.ts`). The tool's
+  dry runs stayed byte-identical through the move. The phone check found
+  the post's contents links too close in Firefox (22 px tall, 23 px apart:
+  WCAG 2.5.8), which the deck's own page never showed; the post sets their
+  lines 1.6 apart, and the check passes on all three phones. Post 800 has
+  the old spacing until its next update. Times: local posts 5.7 s, phone
+  7.8 s, private browsing 12.0 s; the chain after the build grew by the
+  local posts' 5.7 s. A full run took 88 s with the print check, which ran
+  because `art/browser.ts` changed; without it, about 50 s, from about 45 s.

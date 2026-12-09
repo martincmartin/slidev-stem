@@ -16,15 +16,9 @@ import { mkdtempDisposable, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { load } from "@slidev/parser/fs";
 import type { FigureBlock, PageBlock } from "../addons/article/plan.ts";
-import { htmlBlock, postContent } from "../addons/article/post.ts";
-import type {
-  FigureHandling,
-  Media,
-  PostColours,
-} from "../addons/article/post.ts";
-import { SCOPE_CLASS } from "../addons/article/scope-css.ts";
+import { postContent, postScript } from "../addons/article/post.ts";
+import type { FigureHandling, Media } from "../addons/article/post.ts";
 import { pngSize } from "../addons/article/static-page.ts";
 import { makeGlobe } from "../globe/model.ts";
 import {
@@ -37,6 +31,7 @@ import { makeArt } from "../watch/art.ts";
 import { deckSlides, TALK } from "../watch/deck.ts";
 import type { DeckSlide } from "../watch/deck.ts";
 import { frozenDeck, SITE } from "./freeze-deck.ts";
+import { headmatter, paletteColours } from "./talk.ts";
 
 /** The deck as GitHub Pages publishes it: the base of the article text's
  *  relative links (a part's page is `article/<part>/` under it). */
@@ -69,129 +64,11 @@ interface SeoMeta {
 }
 /** The category of the talks' posts: `--create` puts a new draft in it. */
 const CATEGORY_SLUG = "stem-talks";
-/** The palette addon's colours that the post uses: the addon that the
- *  headmatter's `addons` names (`palette-<name>`). */
-async function paletteColours(
-  headmatter: Record<string, unknown>,
-): Promise<PostColours> {
-  const addons = headmatter["addons"];
-  const palettes = (Array.isArray(addons) ? addons : []).filter(
-    (addon): addon is string =>
-      typeof addon === "string" && addon.startsWith("palette-"),
-  );
-  const [palette] = palettes;
-  if (palettes.length !== 1 || palette === undefined) {
-    throw new Error(
-      `the headmatter's addons name ${String(palettes.length)} palettes, not one`,
-    );
-  }
-  const file = join(
-    TALK,
-    "node_modules",
-    `slidev-addon-${palette}`,
-    "palette.css",
-  );
-  const css = await readFile(file, "utf8");
-  const colour = (name: string): string => {
-    const match = new RegExp(
-      `--palette-${name}:\\s*(#[0-9a-fA-F]{6})\\s*;`,
-    ).exec(css);
-    if (!match?.[1]) throw new Error(`no --palette-${name} in ${file}`);
-    return match[1];
-  };
-  return {
-    paper: colour("background"),
-    accent: colour("accent"),
-    muted: colour("muted"),
-    ink: colour("ink"),
-  };
-}
 
 const USAGE = `usage: node wordpress/draft.ts (--dry-run [--stills URL] | --create | --post ID [--published])
        [--part N] [--deck URL] [--dist DIR]`;
 
 // ---- the blocks ------------------------------------------------------------
-
-/** The post's script. It loads the deck from `deck`, for the post's live
- *  figures of part `part`. And it keeps each line of a pull quote on one line: where the widest would not
- *  fit, the quote's type shrinks until it does (components/ArticleQuote.vue).
- *  Without the script, a line that does not fit wraps. */
-function postScript(deck: string, part: number): string {
-  const script = `<script>
-(function () {
-  function fitQuote(quote) {
-    var lines = quote.querySelectorAll(".article-quote-line");
-    var room = quote.clientWidth;
-    if (room === 0) return;
-    quote.classList.add("article-quote-measure");
-    var widest = 0;
-    for (var index = 0; index < lines.length; index++) {
-      lines[index].style.fontSize = "";
-      widest = Math.max(widest, lines[index].getBoundingClientRect().width);
-    }
-    quote.classList.remove("article-quote-measure");
-    var fit = widest > 0 ? Math.min(1, (0.99 * room) / widest) : 1;
-    for (var each = 0; each < lines.length; each++) {
-      lines[each].style.fontSize = fit + "em";
-    }
-  }
-  var quotes = document.querySelectorAll(".article-quote-text");
-  function fitAll() {
-    for (var index = 0; index < quotes.length; index++) fitQuote(quotes[index]);
-  }
-  fitAll();
-  if (document.fonts) document.fonts.ready.then(fitAll);
-  window.addEventListener("resize", fitAll);
-
-  // THE LOADER: one copy of the deck, for every figure box in the post
-  var deck = ${JSON.stringify(deck)};
-  if (!document.querySelector("[data-article-figure]")) return;
-  fetch(deck + "index.html")
-    .then(function (response) {
-      if (!response.ok) throw new Error(deck + "index.html: " + response.status);
-      return response.text();
-    })
-    .then(function (html) {
-      var page = new DOMParser().parseFromString(html, "text/html");
-      var script = page.querySelector('script[type="module"][src]');
-      if (!script) throw new Error("no module script in " + deck + "index.html");
-      var styles = [];
-      page.querySelectorAll('link[rel="stylesheet"][href]').forEach(function (link) {
-        styles.push(new URL(link.getAttribute("href"), deck).href);
-      });
-      // the modules that the deck's script imports, fetched beside it, not
-      // after it
-      page.querySelectorAll('link[rel="modulepreload"][href]').forEach(function (link) {
-        var preload = document.createElement("link");
-        preload.rel = "modulepreload";
-        preload.crossOrigin = "anonymous";
-        preload.href = new URL(link.getAttribute("href"), deck).href;
-        document.head.appendChild(preload);
-      });
-      var app = document.createElement("div");
-      app.id = "app";
-      app.hidden = true;
-      app.className = ${JSON.stringify(SCOPE_CLASS)} + " " + page.documentElement.className;
-      app.setAttribute("data-article-part", ${JSON.stringify(String(part))});
-      app.setAttribute("data-article-styles", styles.join(" "));
-      document.body.appendChild(app);
-      var module = document.createElement("script");
-      module.type = "module";
-      module.crossOrigin = "anonymous";
-      module.src = new URL(script.getAttribute("src"), deck).href;
-      document.head.appendChild(module);
-    })
-    .catch(function (error) {
-      console.error("the article's figures:", error);
-    });
-})();
-</script>`;
-  // WordPress writes each "&" in a post as "&#038;", in a script too: "&&"
-  // becomes a syntax error, and no figure goes live
-  if (script.includes("&"))
-    throw new Error('the post\'s script has an "&": WordPress would break it');
-  return htmlBlock(script);
-}
 
 // ---- the page --------------------------------------------------------------
 
@@ -262,17 +139,6 @@ async function slidesAt(commit: string): Promise<DeckSlide[]> {
   });
   await writeFile(join(dir.path, "slides.md"), markdown);
   return await deckSlides(dir.path);
-}
-
-/** The deck's headmatter. Not the first slide's frontmatter in
- *  `deckSlides()`: there, the first slide is the cover, and the headmatter
- *  (a block with no content) is not a slide. */
-async function headmatter(): Promise<Record<string, unknown>> {
-  const deck = await load(
-    { roots: [TALK], userRoot: TALK, allowedRoots: [TALK] },
-    `${TALK}/slides.md`,
-  );
-  return deck.headmatter;
 }
 
 // ---- the site --------------------------------------------------------------
