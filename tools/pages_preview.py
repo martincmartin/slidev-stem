@@ -14,15 +14,15 @@ The server does what GitHub Pages does, so that a page that works here works
 there: a path is a file; a directory is its `index.html`, after a redirect to
 the path with a final `/`; `/a` is `a.html` if there is no `a`; any other path
 gets the `404.html` at the root of the `gh-pages` branch (`/<repo>/404.html`),
-with status 404; and any site may load a talk's embed build
-(`/<repo>/<talk>/embed/`, with CORS's `Access-Control-Allow-Origin: *`), as a
-blog post does. Not an oversight: GitHub Pages lets any site load any file,
-but here only the embed build. The speaker serves the room's build with this,
-and its files hold the private content (docs/talks.md): a page in another tab
-must not read them.
-So a link to one slide (`/<repo>/<talk>/5`) works here only if
-it works on Pages. A plain static server, or `slidev dev`, gives the deck's
+with status 404. So a link to one slide (`/<repo>/<talk>/5`) works here only
+if it works on Pages. A plain static server, or `slidev dev`, gives the deck's
 `index.html` for every path, and hides a missing 404 page.
+
+Any site may load a talk's embed build (`/<repo>/<talk>/embed/`, with CORS's
+`Access-Control-Allow-Origin: *`), as a blog post does. Not an oversight:
+GitHub Pages lets any site load any file, but here only the embed build. The
+speaker serves the room's build with this, and its files hold the private
+content (docs/talks.md): a page in another tab must not read them.
 
 The repo's name comes from the `origin` remote. Needs the talk's
 `pnpm install`. See docs/talks.md, "Publish a talk".
@@ -59,10 +59,15 @@ def repo_name() -> str:
     return url.rstrip("/").rsplit("/", 1)[-1].removesuffix(".git")
 
 
+def url_parts(url_path: str) -> list[str]:
+    """The parts of `url_path`'s path, decoded, with no empty ones."""
+    return [part for part in unquote(urlsplit(url_path).path).split("/") if part]
+
+
 def resolve(root: pathlib.Path, url_path: str) -> pathlib.Path | None:
     """The file that GitHub Pages serves for `url_path` from the site `root`,
     or None: then it serves the 404 page."""
-    parts = [part for part in unquote(urlsplit(url_path).path).split("/") if part]
+    parts = url_parts(url_path)
     if any(part in {".", ".."} for part in parts):
         return None
     path = root.joinpath(*parts)
@@ -76,7 +81,7 @@ def resolve(root: pathlib.Path, url_path: str) -> pathlib.Path | None:
 def shared(url_path: str) -> bool:
     """Whether any site may load `url_path`: a file of a talk's embed build,
     `/<repo>/<talk>/embed/...`."""
-    parts = [part for part in unquote(urlsplit(url_path).path).split("/") if part]
+    parts = url_parts(url_path)
     return len(parts) > 3 and parts[2] == "embed"
 
 

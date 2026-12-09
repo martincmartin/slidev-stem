@@ -3,22 +3,14 @@
 // and none of its scripts (analytics, comments). Its style sheets stay: the
 // theme's, from the site.
 //
-//   node tasks/2026-12-08-wordpress-part-1/tools/mock-post.ts TEMPLATE CONTENT OUT [--featured URL]
-//
-// With --featured, the page has a featured image under its title, as the
-// theme's single template writes one (3:2, cropped).
+//   node tasks/2026-12-08-wordpress-part-1/tools/mock-post.ts TEMPLATE CONTENT OUT
 //
 // TEMPLATE: the HTML of a published post (curl its URL). CONTENT: the
 // draft, as `--dry-run` prints it (JSON). OUT: the mock page.
 import { readFile, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 
-const USAGE = "usage: node mock-post.ts TEMPLATE CONTENT OUT [--featured URL]";
-
-/** The theme's featured image block, as it renders, with the image at `url`. */
-export function featuredImage(url: string): string {
-  return `<figure style="aspect-ratio:3/2;" class="wp-block-post-featured-image"><img src="${url}" alt="" style="width:100%;height:100%;object-fit:cover;"/></figure>`;
-}
+const USAGE = "usage: node mock-post.ts TEMPLATE CONTENT OUT";
 
 /** The post's content element: Twenty Twenty-Five's. */
 const CONTENT_OPEN = /<div class="entry-content[^"]*wp-block-post-content[^"]*"[^>]*>/;
@@ -48,10 +40,7 @@ export function mockPost(html: string, content: string): string {
 }
 
 if (import.meta.main) {
-  const { positionals, values } = parseArgs({
-    allowPositionals: true,
-    options: { featured: { type: "string" } },
-  });
+  const { positionals } = parseArgs({ allowPositionals: true });
   const [template, content, out] = positionals;
   if (positionals.length !== 3 || !template || !content || !out) {
     console.error(USAGE);
@@ -61,14 +50,6 @@ if (import.meta.main) {
     if (typeof draft !== "object" || draft === null || !("content" in draft) || typeof draft.content !== "string") {
       throw new Error(`${content}: not the JSON of wordpress-draft.ts --dry-run`);
     }
-    const page = mockPost(await readFile(template, "utf8"), draft.content);
-    const title = /<h1 [^>]*wp-block-post-title[^>]*>[\s\S]*?<\/h1>/.exec(page);
-    if (values.featured !== undefined && !title) throw new Error("no post title in the template");
-    await writeFile(
-      out,
-      values.featured !== undefined && title
-        ? page.replace(title[0], title[0] + featuredImage(values.featured))
-        : page,
-    );
+    await writeFile(out, mockPost(await readFile(template, "utf8"), draft.content));
   }
 }

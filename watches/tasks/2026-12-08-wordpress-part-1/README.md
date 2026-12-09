@@ -12,7 +12,6 @@ choices: `PLAN.md`. How the embed build works now:
 - `tools/mock-post.ts`: a local mock of a post: a published post's page from
   the site, with its content replaced by the draft's, and its scripts
   removed.
-- `tools/serve.ts`: a static server with CORS open, as GitHub Pages serves.
 - `tools/mock-check.ts`: the mock post in each engine: page errors, what the
   deck put in the page, screenshots, a drag that turns a figure, and a press
   of "Pause all figures".
@@ -26,10 +25,10 @@ curl -s -o $S/post.html https://martincmartin.com/2023/10/17/easy-quantum-entang
 uv run ../tools/pages_preview.py watches --article     # at the repo root; serves :8400
 node tasks/2026-12-08-wordpress-part-1/tools/wordpress-draft.ts --dry-run --part 1 \
   --deck http://127.0.0.1:8400/slidev-stem/watches/embed/ \
-  --stills http://127.0.0.1:8400/slidev-stem/watches/ > $S/content.html
+  --stills http://127.0.0.1:8400/slidev-stem/watches/ > $S/content.json
 mkdir -p $S/wp && node tasks/2026-12-08-wordpress-part-1/tools/mock-post.ts \
-  $S/post.html $S/content.html $S/wp/index.html
-node tasks/2026-12-08-wordpress-part-1/tools/serve.ts $S/wp 8401 &
+  $S/post.html $S/content.json $S/wp/index.html
+python3 -m http.server 8401 --bind 127.0.0.1 --directory $S/wp &
 node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401/ OUT_DIR
 ```
 
@@ -201,3 +200,14 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   updated (`evidence/update-800-code-review-fixes.txt`), and checked live in
   the three engines (`evidence/live-check-code-review-fixes/`). The user
   accepted that the deck's `@font-face` rules share the post's font names.
+- 2026-12-09: fixes from the simplicity review, at the user's request.
+  `serve.ts` removed: `pages_preview.py` serves the embed build with CORS,
+  and the mock page needs none (`python3 -m http.server`, in "How to run the
+  mock"). `mock-post.ts --featured` removed: the posts hide the theme's
+  featured image. `mock-check.ts` starts each engine with the talk's
+  `withBrowser`. `wordpress-draft.ts` uses the talk's `escaped`,
+  `shownSlides` and `TALK`, and checks its usage in one place. Its
+  `--dry-run` output for Parts 1 and 2 is byte-identical before and after.
+  To do at Part 1's next freeze: remove the post's rule on
+  `[data-article-pause-all]` (the palette's colours), which only the frozen
+  deck of 2026-12-08 needs: a newer deck sets them itself.

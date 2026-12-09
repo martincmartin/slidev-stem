@@ -59,7 +59,7 @@ import { makeArt } from "./art.ts";
 import type { Watch } from "./generate.ts";
 
 /** The slides that the page shows: Slidev leaves the hidden ones out. */
-function shownSlides(slides: readonly DeckSlide[]): DeckSlide[] {
+export function shownSlides(slides: readonly DeckSlide[]): DeckSlide[] {
   return slides.filter((slide) => slide.frontmatter["hide"] !== true);
 }
 

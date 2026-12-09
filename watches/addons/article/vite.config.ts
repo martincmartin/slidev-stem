@@ -6,12 +6,13 @@ import { defineConfig } from "vite";
  *  build. Build it with an absolute `--base`, the URL of its files. */
 const EMBED = process.env["ARTICLE_EMBED"] === "1";
 
-// Slidev's dev server prints its own URLs and has no hook to add one. So print
-// the article's URL after them: Slidev prints its list in one step, right after
-// the server starts listening, and a timer runs after that step.
 export default defineConfig({
   define: { "import.meta.env.ARTICLE_EMBED": JSON.stringify(EMBED) },
   plugins: [
+    // Slidev's dev server prints its own URLs and has no hook to add one. So
+    // print the article's URL after them: Slidev prints its list in one step,
+    // right after the server starts listening, and a timer runs after that
+    // step.
     {
       name: "article:print-url",
       configureServer(server) {

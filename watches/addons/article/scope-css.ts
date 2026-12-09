@@ -237,7 +237,9 @@ export function scopeSelector(selector: string, scope: string): ScopedSelector {
     return { selector: `.${scope}${tail}${rest}`, root: rest.trim() === "" };
   }
   // before a pseudo-element, which ends a compound: at the top level, not
-  // in an attribute's value (`[data-x="a::b"]`)
+  // in an attribute's value (`[data-x="a::b"]`). The legacy one-colon
+  // forms (`:before`) need no case: the CSSOM gives them as `::before` in
+  // `selectorText`, in Chromium, Firefox and WebKit
   const at =
     splitTopLevel(
       first,

@@ -23,7 +23,7 @@ import { useNav } from "@slidev/client";
 import { CLICKS_MAX } from "@slidev/client/constants.ts";
 import { configs } from "@slidev/client/env.ts";
 import type { SlideRoute } from "@slidev/client";
-import { useWindowSize } from "@vueuse/core";
+import { createReusableTemplate, useWindowSize } from "@vueuse/core";
 import {
   computed,
   inject,
@@ -35,6 +35,7 @@ import {
 } from "vue";
 import ArticleFigure from "../components/ArticleFigure.vue";
 import ArticleQuote from "../components/ArticleQuote.vue";
+import { injectHead } from "../head.ts";
 import { ARTICLE_HOOKS, coveringBox, DEFAULT_HOOKS, union } from "../figure.ts";
 import type { Box } from "../figure.ts";
 import {
@@ -123,27 +124,8 @@ function partName(each: ArticlePage): string {
     : `Part ${String(each.number)}`;
 }
 
-/** What the page needs of Slidev's head manager (unhead), which writes the
- *  page's <title>, and would overwrite one set on `document`. */
-interface HeadManager {
-  push(input: { title: string }): {
-    patch(input: { title: string }): void;
-    dispose(): void;
-  };
-}
-function isHeadManager(value: unknown): value is HeadManager {
-  return (
-    typeof value === "object" &&
-    value !== null &&
-    "push" in value &&
-    typeof value.push === "function"
-  );
-}
-// unhead provides itself under this key: not a public API of Slidev's
-// (../../docs/article.md, "How the code is split")
-const head: unknown = inject("usehead", null);
-if (!isHeadManager(head)) throw new Error("no head manager (unhead) to inject");
-const titleEntry = head.push({ title: title.value });
+/** The page's title, through Slidev's head manager (../head.ts). */
+const titleEntry = injectHead().push({ title: title.value });
 watch(title, (text) => {
   titleEntry.patch({ title: text });
 });
@@ -393,6 +375,26 @@ const reducedMotion =
   typeof matchMedia === "function" &&
   matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pausedAll = ref(reducedMotion);
+/** "Pause all figures": under the byline on the page, in its box in a post. */
+const [DefinePauseAll, PauseAll] = createReusableTemplate();
+
+/** A figure's props, the same on the page and in a post: all but its
+ *  width. */
+function figureProps(figure: FigureBlock) {
+  return {
+    figure,
+    route: routeOfFigure(figure),
+    steps: stepsOf.value.get(figure) ?? figure.steps,
+    box: boxOf.value.get(figure) ?? null,
+    labels: labelsBoxOf.value.get(figure) ?? null,
+    height: figureHeight.value,
+    pausedByPage: pausedAll.value,
+    reducedMotion,
+    onLabels: (box: Box | null) => {
+      setLabels(figure, box);
+    },
+  };
+}
 
 onMounted(() => {
   if (host) return;
@@ -409,20 +411,21 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
+  <DefinePauseAll>
+    <button
+      type="button"
+      class="article-link-button"
+      :data-paused="pausedAll"
+      @click="pausedAll = !pausedAll"
+    >
+      {{ pausedAll ? "Play all figures" : "Pause all figures" }}
+    </button>
+  </DefinePauseAll>
   <template v-if="host">
     <Teleport v-if="hostPauseBox" :to="hostPauseBox">
       <!-- in a .slidev-layout, as each figure is: the palette's variables
            are set there -->
-      <span class="slidev-layout article-host-pause">
-        <button
-          type="button"
-          class="article-link-button"
-          :data-paused="pausedAll"
-          @click="pausedAll = !pausedAll"
-        >
-          {{ pausedAll ? "Play all figures" : "Pause all figures" }}
-        </button>
-      </span>
+      <span class="slidev-layout article-host-pause"><PauseAll /></span>
     </Teleport>
     <Teleport
       v-for="figure of hostFigures"
@@ -435,17 +438,9 @@ onBeforeUnmount(() => {
         :style="LAYOUT_STYLE"
       >
         <ArticleFigure
-          :figure="figure"
-          :route="routeOfFigure(figure)"
-          :steps="stepsOf.get(figure) ?? figure.steps"
-          :box="boxOf.get(figure) ?? null"
-          :labels="labelsBoxOf.get(figure) ?? null"
+          v-bind="figureProps(figure)"
           :width="hostWidths.get(figure.id) ?? 0"
-          :height="figureHeight"
-          :paused-by-page="pausedAll"
-          :reduced-motion="reducedMotion"
           in-post
-          @labels="(box: Box | null) => setLabels(figure, box)"
           @vue:mounted="hideStill(figure.id)"
         />
       </div>
@@ -495,16 +490,7 @@ onBeforeUnmount(() => {
             <a v-if="authorUrl" :href="authorUrl">{{ configs.author }}</a>
             <template v-else>{{ configs.author }}</template>
           </p>
-          <p class="article-motion">
-            <button
-              type="button"
-              class="article-link-button"
-              :data-paused="pausedAll"
-              @click="pausedAll = !pausedAll"
-            >
-              {{ pausedAll ? "Play all figures" : "Pause all figures" }}
-            </button>
-          </p>
+          <p class="article-motion"><PauseAll /></p>
         </header>
         <h2
           v-else-if="block.kind === 'part'"
@@ -561,16 +547,8 @@ onBeforeUnmount(() => {
         />
         <ArticleFigure
           v-else-if="block.kind === 'figure'"
-          :figure="block"
-          :route="routeOfFigure(block)"
-          :steps="stepsOf.get(block) ?? block.steps"
-          :box="boxOf.get(block) ?? null"
-          :labels="labelsBoxOf.get(block) ?? null"
+          v-bind="figureProps(block)"
           :width="figureWidth"
-          :height="figureHeight"
-          :paused-by-page="pausedAll"
-          :reduced-motion="reducedMotion"
-          @labels="(box: Box | null) => setLabels(block, box)"
         />
       </template>
       <nav v-if="nextPart" class="article-next" aria-label="Next part">

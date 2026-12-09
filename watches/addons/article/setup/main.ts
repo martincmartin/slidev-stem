@@ -10,35 +10,14 @@
 //   the article page of the post's part, which the loader puts on #app
 //   (`data-article-part`). Not a route of its own for `/`: Slidev's `/`
 //   wins over it.
-// - THE HEAD. Slidev's head manager (unhead) writes the page's <title> and
-//   <html>'s attributes: in the post, they are the post's. This stops its
-//   writes.
+// - THE HEAD. Slidev's head manager (unhead, ../head.ts) writes the page's
+//   <title> and <html>'s attributes: in the post, they are the post's. This
+//   stops its writes.
 //
 // In any other build, it does nothing.
 import { defineAppSetup } from "@slidev/types";
-import { inject } from "vue";
+import { injectHead } from "../head.ts";
 import { SCOPE_CLASS, scopeRules } from "../scope-css.ts";
-
-/** What this needs of unhead: its hooks (hookable's `hook`). */
-interface HookableHead {
-  readonly hooks: {
-    hook(
-      name: "dom:beforeRender",
-      run: (context: { shouldRender: boolean }) => void,
-    ): unknown;
-  };
-}
-function isHookableHead(value: unknown): value is HookableHead {
-  if (typeof value !== "object" || value === null || !("hooks" in value))
-    return false;
-  const hooks: unknown = value.hooks;
-  return (
-    typeof hooks === "object" &&
-    hooks !== null &&
-    "hook" in hooks &&
-    typeof hooks.hook === "function"
-  );
-}
 
 /** A style sheet at `url`, scoped to the deck's boxes. */
 async function scopedSheet(url: string): Promise<CSSStyleSheet> {
@@ -61,10 +40,7 @@ export default defineAppSetup(async ({ app, router }) => {
   if (part === undefined || !/^\d+$/.test(part))
     throw new Error(`the post names no part on #app: ${String(part)}`);
   await router.replace(`/article/${part}/`);
-  // unhead provides itself under this key: not a public API of Slidev's
-  const head: unknown = app.runWithContext(() => inject("usehead", null));
-  if (!isHookableHead(head))
-    throw new Error("no head manager (unhead) to stop writing the page's head");
+  const head = app.runWithContext(injectHead);
   head.hooks.hook("dom:beforeRender", (context) => {
     context.shouldRender = false;
   });

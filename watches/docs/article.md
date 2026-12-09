@@ -751,8 +751,9 @@ types (`types/`). Move it to the house when a second talk uses it.
 `PrintSlideClick`, `useFixedNav`, `createFixedClicks`, `slideWidth`,
 `slideHeight` and `configs`; and the talk's `setup/main.ts` uses `slides`
 (`logic/slides.ts`), to find a page's slides before the app mounts. The page
-sets its `<title>` through Slidev's head manager, unhead, which it injects by
-unhead's key (`"usehead"`): unhead writes the title, and overwrites one set on
+sets its `<title>` through Slidev's head manager, unhead, and the embed build
+stops unhead's writes: both inject it by unhead's key (`"usehead"`), in
+`addons/article/head.ts`. unhead writes the title, and overwrites one set on
 `document`. An upgrade of Slidev can change them. After an upgrade, open
 `/article/1` and `/article/2` and look.
 

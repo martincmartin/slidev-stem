@@ -4,7 +4,8 @@
 import { fileURLToPath } from "node:url";
 import { load } from "@slidev/parser/fs";
 
-const TALK = fileURLToPath(new URL("..", import.meta.url));
+/** The talk's directory. */
+export const TALK = fileURLToPath(new URL("..", import.meta.url));
 
 export interface DeckSlide {
   title: string;

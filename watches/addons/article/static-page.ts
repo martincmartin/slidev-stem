@@ -53,7 +53,7 @@ export interface ArticleParts {
 }
 
 /** `text` safe in an attribute's quotes, or in an element's text. */
-function escaped(text: string): string {
+export function escaped(text: string): string {
   return text
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")

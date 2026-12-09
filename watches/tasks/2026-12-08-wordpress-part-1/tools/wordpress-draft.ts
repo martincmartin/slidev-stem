@@ -71,23 +71,20 @@ import { createHash } from "node:crypto";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { load } from "@slidev/parser/fs";
 import { MARKDOWN } from "../../../addons/article/comment.ts";
 import type { FigureBlock, PageBlock } from "../../../addons/article/plan.ts";
 import { SCOPE_CLASS } from "../../../addons/article/scope-css.ts";
-import { pngSize } from "../../../addons/article/static-page.ts";
+import { escaped as escapeHtml, pngSize } from "../../../addons/article/static-page.ts";
 import { makeGlobe } from "../../../globe/model.ts";
-import { markdownPage } from "../../../watch/article-text.ts";
+import { markdownPage, shownSlides } from "../../../watch/article-text.ts";
 import { pictureKey } from "../../../watch/article.ts";
 import { makeArt } from "../../../watch/art.ts";
-import { deckSlides } from "../../../watch/deck.ts";
+import { deckSlides, TALK } from "../../../watch/deck.ts";
 import type { DeckSlide } from "../../../watch/deck.ts";
 
 const SITE = "https://martincmartin.com";
-/** The talk's directory. */
-const TALK = fileURLToPath(new URL("../../..", import.meta.url));
 /** The deck as GitHub Pages publishes it: the base of the article text's
  *  relative links (a part's page is `article/<part>/` under it). */
 const PUBLISHED_DECK = "https://martincmartin.github.io/slidev-stem/watches/";
@@ -264,14 +261,6 @@ body.single:has(.article-wide) :is(.wp-block-post-featured-image, .wp-block-grou
 
 const USAGE = `usage: node tools/wordpress-draft.ts (--dry-run [--stills URL] | --create | --post ID [--published])
        [--part N] [--deck URL] [--dist DIR]`;
-
-function escapeHtml(text: string): string {
-  return text
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
 
 // ---- the blocks ------------------------------------------------------------
 
@@ -453,7 +442,7 @@ function isLive(figure: FigureBlock, slides: readonly DeckSlide[]): boolean {
 
 /** A figure's slide: its number counts the shown slides only. */
 function slideOf(figure: FigureBlock, slides: readonly DeckSlide[]): DeckSlide | undefined {
-  return slides.filter((slide) => slide.frontmatter["hide"] !== true)[figure.slide - 1];
+  return shownSlides(slides)[figure.slide - 1];
 }
 
 /** What a figure draws, as a deck sees it: its slide, its steps, whether it
@@ -508,7 +497,10 @@ function metaBlock(source: string | null): string {
   return `<!-- wp:group {"className":"article-meta"} -->\n<div class="wp-block-group article-meta"><!-- wp:post-date /-->\n\n<!-- wp:post-terms {"term":"category","prefix":", in "} /-->${link}</div>\n<!-- /wp:group -->`;
 }
 
-/** The talk's source code: the headmatter's `articleSource`, or `null`. */
+/** The talk's source code: the headmatter's `articleSource`, or `null`.
+ *  Not the first slide's frontmatter in `deckSlides()`: there, the first
+ *  slide is the cover, and the headmatter (a block with no content) is not
+ *  a slide. */
 async function articleSource(): Promise<string | null> {
   const deck = await load({ roots: [TALK], userRoot: TALK, allowedRoots: [TALK] }, `${TALK}/slides.md`);
   const value: unknown = deck.headmatter["articleSource"];
@@ -829,12 +821,11 @@ async function main(): Promise<void> {
   });
   const modes = [values["dry-run"], values.create, values.post !== undefined].filter(Boolean);
   const part = Number(values.part);
-  if (positionals.length > 0 || modes.length !== 1 || !Number.isInteger(part) || part < 1) {
-    console.error(USAGE);
-    process.exitCode = 2;
-    return;
-  }
   if (
+    positionals.length > 0 ||
+    modes.length !== 1 ||
+    !Number.isInteger(part) ||
+    part < 1 ||
     (values.stills !== undefined && !values["dry-run"]) ||
     (values.published && values.post === undefined)
   ) {

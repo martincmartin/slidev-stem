@@ -4,11 +4,12 @@
 //
 //   node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts URL OUT_DIR [ENGINE...]
 //
-// Serve the mock page and the embed build first (serve.ts), on two origins.
+// Serve the mock page and the embed build first, on two origins (README.md,
+// "How to run the mock").
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { ENGINES, isEngine } from "../../../art/browser.ts";
+import { ENGINES, isEngine, withBrowser } from "../../../art/browser.ts";
 
 const { positionals } = parseArgs({ allowPositionals: true });
 const [url, out, ...engines] = positionals;
@@ -16,13 +17,12 @@ if (!url || !out || !engines.every(isEngine)) {
   console.error("usage: node mock-check.ts URL OUT_DIR [ENGINE...]");
   process.exit(2);
 }
-const chosen = engines.length > 0 ? engines.filter(isEngine) : (["chromium", "firefox", "webkit"] as const);
+const chosen = engines.length > 0 ? engines.filter(isEngine) : Object.keys(ENGINES).filter(isEngine);
 
 for (const engine of chosen) {
   const dir = join(out, engine);
   await mkdir(dir, { recursive: true });
-  const browser = await ENGINES[engine].launch();
-  try {
+  await withBrowser(engine, async (browser) => {
     const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
     const log: string[] = [];
     page.on("pageerror", (error) => log.push(`pageerror: ${error.message}`));
@@ -88,7 +88,5 @@ for (const engine of chosen) {
     }
     await writeFile(join(dir, "log.txt"), `${log.join("\n")}\n`);
     console.log(`${engine}:\n${log.slice(0, 40).join("\n")}\n`);
-  } finally {
-    await browser.close();
-  }
+  });
 }
