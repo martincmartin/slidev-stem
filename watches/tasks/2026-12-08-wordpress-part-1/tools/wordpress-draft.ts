@@ -55,7 +55,8 @@
 // refuses a post that is not a draft, unless `--published` is given: then it
 // replaces a published post's content too (at the user's request only).
 // Neither sends a status: the user publishes by hand. `--dry-run` prints the
-// content, and touches nothing.
+// post as JSON, `{ title, excerpt, content }` (mock-post.ts reads it), and
+// touches nothing.
 //
 // The login is `WP_USER` and `WP_APP_PASSWORD`, for example from the
 // Keychain:
@@ -125,8 +126,10 @@ interface PostColours {
   readonly paper: string;
   /** `--palette-accent`: a pull quote's emphasis. */
   readonly accent: string;
-  /** `--palette-muted`: the contents' title. */
+  /** `--palette-muted`: the contents' title, the "Pause all" line. */
   readonly muted: string;
+  /** `--palette-ink`: the "Pause all" button. */
+  readonly ink: string;
 }
 
 async function paletteColours(): Promise<PostColours> {
@@ -136,7 +139,12 @@ async function paletteColours(): Promise<PostColours> {
     if (!match?.[1]) throw new Error(`no --palette-${name} in ${PALETTE_CSS.pathname}`);
     return match[1];
   };
-  return { paper: colour("background"), accent: colour("accent"), muted: colour("muted") };
+  return {
+    paper: colour("background"),
+    accent: colour("accent"),
+    muted: colour("muted"),
+    ink: colour("ink"),
+  };
 }
 
 /** The post's own CSS, as the article page's (views/ArticlePage.vue,
@@ -192,6 +200,10 @@ body.single:has(.article-wide) :is(.wp-block-post-title, .wp-block-post-content 
 }
 .article-live-figure { margin-block: 2em; }
 .article-motion { font-size: 0.85em; }
+/* the palette's colours for the deck's "Pause all figures": a deck frozen
+   before its button had a .slidev-layout around it (2026-12-09) sets none
+   there, and the line took the blog's colour */
+[data-article-pause-all] { --palette-muted: ${colours.muted}; --palette-ink: ${colours.ink}; }
 .article-colophon { margin-top: 3em; font-size: 0.75em; }
 /* the top of the post: the content has the subtitle, the date and the
    first figure, so the theme's featured image and "Written by" line go */
@@ -445,13 +457,21 @@ function slideOf(figure: FigureBlock, slides: readonly DeckSlide[]): DeckSlide |
 }
 
 /** What a figure draws, as a deck sees it: its slide, its steps, whether it
- *  plays, and its slide's frontmatter but the article's keys (which change
- *  the text, not the figure). */
+ *  plays, its step captions and its alt text (the live figure's label), and
+ *  its slide's frontmatter but the article's keys (which change the text,
+ *  not the figure). */
 function drawing(figure: FigureBlock, slides: readonly DeckSlide[]): string {
   const frontmatter = Object.entries(slideOf(figure, slides)?.frontmatter ?? {}).filter(
     ([key]) => !key.startsWith("article"),
   );
-  return JSON.stringify({ slide: figure.slide, steps: figure.steps, play: figure.play, frontmatter });
+  return JSON.stringify({
+    slide: figure.slide,
+    steps: figure.steps,
+    play: figure.play,
+    captions: figure.captions,
+    alt: figure.alt,
+    frontmatter,
+  });
 }
 
 /** The ids of the figures in `now` that the deck of `then` draws otherwise,
@@ -890,12 +910,12 @@ async function main(): Promise<void> {
     `${String(figures.length)} figures: ${String(live)} live, ${String(figures.length - live)} images; featured: ${featured?.id ?? "none"}`,
   );
   if (!site) {
-    console.log(`<!-- title: ${title} -->\n<!-- excerpt: ${excerpt} -->\n${content}`);
+    console.log(JSON.stringify({ title, excerpt, content }));
     return;
   }
   if (values.create) {
     const found = await site.request(`/wp/v2/categories?slug=${CATEGORY_SLUG}`);
-    const category = Array.isArray(found) ? idOf(found[0]) : null;
+    const category = Array.isArray(found) && found.length > 0 ? idOf(found[0]) : null;
     if (category === null) throw new Error(`no category "${CATEGORY_SLUG}" on the site`);
     const id = idOf(
       await site.json("/wp/v2/posts", "POST", {

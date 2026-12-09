@@ -1,5 +1,5 @@
 // A local mock of a WordPress post: a published post's page from the site,
-// with its content replaced by a draft's (`wordpress-draft.ts --dry-run`),
+// with its content replaced by a draft's (`wordpress-draft.ts --dry-run`, its JSON),
 // and none of its scripts (analytics, comments). Its style sheets stay: the
 // theme's, from the site.
 //
@@ -9,7 +9,7 @@
 // theme's single template writes one (3:2, cropped).
 //
 // TEMPLATE: the HTML of a published post (curl its URL). CONTENT: the
-// draft's content, as `--dry-run` prints it. OUT: the mock page.
+// draft, as `--dry-run` prints it (JSON). OUT: the mock page.
 import { readFile, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 
@@ -57,10 +57,11 @@ if (import.meta.main) {
     console.error(USAGE);
     process.exitCode = 2;
   } else {
-    const page = mockPost(
-      await readFile(template, "utf8"),
-      (await readFile(content, "utf8")).replace(/^<!-- title: .* -->\n/, ""),
-    );
+    const draft: unknown = JSON.parse(await readFile(content, "utf8"));
+    if (typeof draft !== "object" || draft === null || !("content" in draft) || typeof draft.content !== "string") {
+      throw new Error(`${content}: not the JSON of wordpress-draft.ts --dry-run`);
+    }
+    const page = mockPost(await readFile(template, "utf8"), draft.content);
     const title = /<h1 [^>]*wp-block-post-title[^>]*>[\s\S]*?<\/h1>/.exec(page);
     if (values.featured !== undefined && !title) throw new Error("no post title in the template");
     await writeFile(

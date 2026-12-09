@@ -187,3 +187,17 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   the media library, so that no still was uploaded again):
   `evidence/update-800-review-fixes.txt`; the live check in the three
   engines: `evidence/live-check-review-fixes/`.
+- 2026-12-09: fixes from the code review (`/code-review`), at the user's
+  request. The frozen-deck check compares each figure's step captions and
+  alt text too (the deck draws both). The post's CSS sets the palette's
+  colours for "Pause all figures": the frozen deck sets none there, and the
+  line took the blog's colour (the deck now puts the button in a
+  `.slidev-layout`). `--dry-run` prints JSON (`{ title, excerpt, content }`),
+  which `mock-post.ts` reads: the mock had kept the excerpt's comment. On a
+  site without the category, `--create` names it. The commands in "How to
+  run the mock" still work: `content.html` now holds the JSON. Mocks on the
+  new deck and on the frozen deck's code passed in Chromium, Firefox and
+  WebKit, and the pause line's colours are the palette's in both. Post 800
+  updated (`evidence/update-800-code-review-fixes.txt`), and checked live in
+  the three engines (`evidence/live-check-code-review-fixes/`). The user
+  accepted that the deck's `@font-face` rules share the post's font names.
