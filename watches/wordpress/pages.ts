@@ -11,10 +11,10 @@
 // the embed build at DECK/embed/: the deck that a post loads, at the
 // absolute URL <origin><base>embed/ (../docs/article.md, "The figures in
 // another page").
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { buildEmbed, builtBase, isOrigin } from "../addons/article/embed.ts";
+import { embedBeside, parseOrigin } from "../addons/article/embed.ts";
 import { escapeHtml } from "../addons/article/post.ts";
 import { requireDeck } from "../art/browser.ts";
 import { makeGlobe } from "../globe/model.ts";
@@ -77,12 +77,15 @@ if (import.meta.main) {
     options: { origin: { type: "string" } },
   });
   const [deck] = positionals;
-  const origin = values.origin?.replace(/\/+$/, "") ?? null;
+  const origin =
+    values.origin === undefined ? undefined : parseOrigin(values.origin);
   if (deck === undefined || positionals.length !== 1) {
     console.error(USAGE);
     process.exitCode = 2;
-  } else if (origin !== null && !isOrigin(origin)) {
-    console.error(`--origin: ${origin} is not an origin\n${USAGE}`);
+  } else if (origin === null) {
+    console.error(
+      `--origin: ${values.origin ?? ""} is not an origin\n${USAGE}`,
+    );
     process.exitCode = 2;
   } else {
     requireDeck(deck);
@@ -90,9 +93,6 @@ if (import.meta.main) {
     console.log(
       `pages that forward to a post: ${parts.length > 0 ? parts.map((part) => `article/${String(part)}/`).join(", ") : "none"}`,
     );
-    if (origin !== null) {
-      const base = builtBase(await readFile(join(deck, "index.html"), "utf8"));
-      buildEmbed(TALK, `${origin}${base}embed/`, join(deck, "embed"));
-    }
+    if (origin !== undefined) await embedBeside(TALK, deck, origin);
   }
 }

@@ -173,3 +173,15 @@ decisions and the steps: `PLAN.md`.
     task's copies stay as they were. The tool lived in
     `tasks/2026-12-08-wordpress-part-1/tools/` until step 3 moved it, and no
     commit after that changed the copy.
+- 2026-12-09: fixes from the simplicity review (`e5ee6076..3c3ce3e1`): the
+  site page's stand-ins for the date and category are drawn by `postPage`
+  and the dev page, not by each caller; the dead `ink` colour, the figure's
+  dead margin and `clear`, and `routeOfFigure` are gone; `embedBeside`,
+  `postSettings` and `stillsPath` each hold what two scripts wrote;
+  `FIGURE_HEIGHT_SHARE` and `PUBLISHED_DECK` are in `post.ts`, for the live
+  figures, the stills' CSS and the dev page's link to the licences (the dev
+  server has no `licenses.txt`). By the user's choice, the text export follows
+  the post: no series line, no "PART N:" in its headings. Checked: the dry
+  runs and local posts differ only in a CSS comment, the stills are
+  pixel-identical, and the local posts' geometry and 24 screenshots, in three
+  engines, wide and phone, are byte-identical.

@@ -550,8 +550,6 @@ watch(picture, measureSoon);
 
 <style>
 .article-figure {
-  margin: 2.2em 0;
-  clear: right;
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -86,18 +86,12 @@ export function articleMarkdown(
   for (const block of page) {
     switch (block.kind) {
       case "title":
-        if (block.series) {
-          chunks.push(
-            `_${block.series}${block.eyebrow ? ` · ${block.eyebrow}` : ""}_`,
-          );
-        }
+        // no series line, as in the post
         chunks.push(`# ${block.text}`);
         if (block.subtitle) chunks.push(`_${block.subtitle}_`);
         break;
       case "part":
-        chunks.push(
-          `## ${block.eyebrow ? `${block.eyebrow}: ` : ""}${block.text}`,
-        );
+        chunks.push(`## ${block.text}`);
         break;
       case "heading":
         chunks.push(`### ${block.text}`);

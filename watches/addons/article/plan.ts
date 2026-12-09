@@ -119,8 +119,6 @@ export interface PagedSlide {
 }
 
 export interface SlideInput extends PagedSlide {
-  /** A section slide's small line above its title ("PART 1"). */
-  readonly eyebrow: string | null;
   /** A section's line under its page's title (`articleSubtitle`), or
    *  `null`. */
   readonly subtitle: string | null;
@@ -220,7 +218,6 @@ export function slideInput(
   const total = Number(frontmatter["clicks"] ?? 0);
   return {
     ...pagedSlide(slide),
-    eyebrow: frontmatterText(frontmatter, "eyebrow"),
     subtitle: frontmatterText(frontmatter, SUBTITLE_KEY),
     history: historyOf(frontmatter),
     parts: slide.parts,
@@ -356,16 +353,11 @@ export type PageBlock =
        *  part. */
       readonly kind: "title";
       readonly text: string;
-      /** The talk's title, over a part's: the series that the page is in. */
-      readonly series: string | null;
-      /** The part's eyebrow ("PART 1"), with the series. */
-      readonly eyebrow: string | null;
       readonly subtitle: string | null;
     }
   | {
       readonly kind: "part";
       readonly id: string;
-      readonly eyebrow: string | null;
       readonly text: string;
     }
   | {
@@ -583,9 +575,9 @@ function slideBlocks(
 }
 
 /** The page: its title, then each slide's heading and blocks. On a page
- *  with the cover and a section, the section's title is the page's, under
- *  the cover's as the series, and the section has no heading of its own: a
- *  reader comes to the page for the part. */
+ *  with the cover and a section, the section's title is the page's, and the
+ *  section has no heading of its own: a reader comes to the page for the
+ *  part. */
 export function pagePlan(slides: readonly SlideInput[]): PageBlock[] {
   const used = new Map<string, number>();
   const idOf = (base: string): string => {
@@ -612,15 +604,11 @@ export function pagePlan(slides: readonly SlideInput[]): PageBlock[] {
           ? {
               kind: "title",
               text: part.title,
-              series: title,
-              eyebrow: part.eyebrow,
               subtitle: part.subtitle,
             }
           : {
               kind: "title",
               text: title,
-              series: null,
-              eyebrow: null,
               subtitle: slide.subtitle,
             },
       );
@@ -630,7 +618,6 @@ export function pagePlan(slides: readonly SlideInput[]): PageBlock[] {
       page.push({
         kind: "part",
         id: idOf(slug(title)),
-        eyebrow: slide.eyebrow,
         text: title,
       });
     } else if (title) {

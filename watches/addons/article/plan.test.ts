@@ -25,7 +25,6 @@ function slide(overrides: Partial<SlideInput>): SlideInput {
     title: "Escapement",
     documentTitle: null,
     layout: null,
-    eyebrow: null,
     history: null,
     parts: null,
     defaults: [],
@@ -83,7 +82,6 @@ test("the part's title is the page's, under the cover's; others are headings", (
       no: 2,
       title: "Mechanical Marvels",
       layout: "section",
-      eyebrow: "PART 1",
       subtitle: "Piece by piece",
     }),
     slide({ no: 3, title: "Hairspring" }),
@@ -97,8 +95,6 @@ test("the part's title is the page's, under the cover's; others are headings", (
   assert.deepEqual(page[0], {
     kind: "title",
     text: "Mechanical Marvels",
-    series: "Watches",
-    eyebrow: "PART 1",
     subtitle: "Piece by piece",
   });
 });
@@ -108,8 +104,6 @@ test("a page with no part has the cover's title; with no cover, a part", () => {
   assert.deepEqual(pagePlan([cover, slide({ no: 2, title: "Gears" })])[0], {
     kind: "title",
     text: "Watches",
-    series: null,
-    eyebrow: null,
     subtitle: null,
   });
   assert.deepEqual(

@@ -32,13 +32,14 @@ import {
 } from "vue";
 import ArticleFigure from "../components/ArticleFigure.vue";
 import { scopeDevStyles } from "../dev-scope.ts";
-import { postTemplate, showPostPage } from "../dev-post.ts";
+import { showPostPage } from "../dev-post.ts";
 import { injectHead } from "../head.ts";
 import {
+  FIGURE_HEIGHT_SHARE,
   FIT_QUOTES,
   PLACEHOLDER_STILL,
-  POST_CATEGORY,
   postContent,
+  PUBLISHED_DECK,
 } from "../post.ts";
 import { SCOPE_CLASS } from "../scope-css.ts";
 import { ARTICLE_HOOKS, coveringBox, DEFAULT_HOOKS, union } from "../figure.ts";
@@ -61,9 +62,6 @@ const props = defineProps<{
 
 const hooks = inject(ARTICLE_HOOKS, DEFAULT_HOOKS);
 const { slides } = useNav();
-
-/** The part of the window's height that a figure may take. */
-const FIGURE_HEIGHT_SHARE = 0.8;
 
 function inputOf(route: SlideRoute): SlideInput {
   const frontmatter = frontmatterOf(route);
@@ -114,14 +112,10 @@ function routeOfSlide(no: number): SlideRoute {
   return route;
 }
 
-function routeOfFigure(figure: FigureBlock): SlideRoute {
-  return routeOfSlide(figure.slide);
-}
-
 /** The picture's box over all of a figure's steps, or `null`: the whole
  *  slide. */
 function ownBoxOf(figure: FigureBlock): Box | null {
-  const frontmatter = frontmatterOf(routeOfFigure(figure));
+  const frontmatter = frontmatterOf(routeOfSlide(figure.slide));
   return coveringBox(figure.steps, (clicks) =>
     hooks.pictureBox(frontmatter, clicks),
   );
@@ -135,7 +129,7 @@ const figures = computed(() =>
 /** The figures that share each figure's crop (`cropGroups`). */
 const cropGroupOf = computed(() =>
   cropGroups(figures.value, (figure) => {
-    const frontmatter = frontmatterOf(routeOfFigure(figure));
+    const frontmatter = frontmatterOf(routeOfSlide(figure.slide));
     return figure.steps.flatMap(
       (clicks) => hooks.frameKey(frontmatter, clicks) ?? [],
     );
@@ -168,7 +162,7 @@ const stepsOf = computed(
     new Map(
       figures.value.map((figure) => {
         const clicksUnset =
-          frontmatterOf(routeOfFigure(figure))["clicks"] === undefined;
+          frontmatterOf(routeOfSlide(figure.slide))["clicks"] === undefined;
         const whole = boxOf.value.get(figure) === null;
         return [
           figure,
@@ -289,7 +283,9 @@ const postHtml = computed(() =>
         handlingOf: () => PLACEHOLDER_STILL,
         source,
         postOf: (other) => pages.value[other - 1]?.section?.post ?? null,
-        licenses: `${baseUrl}licenses.txt`,
+        // the dev server has no list: a build writes it; this is the list
+        // of the published embed build, as a post with no frozen deck links
+        licenses: new URL("embed/licenses.txt", PUBLISHED_DECK).href,
       })
     : {
         title: `No Part ${String(props.part)}`,
@@ -332,7 +328,7 @@ if (postPage) {
       .getElementById("app")
       ?.classList.add(SCOPE_CLASS, ...document.documentElement.classList);
     undo.push(scopeDevStyles());
-    const shown = await showPostPage(await postTemplate(), POST_CATEGORY);
+    const shown = await showPostPage();
     if (unmounted) {
       shown.remove();
       return;
@@ -404,11 +400,12 @@ const reducedMotion =
   typeof matchMedia === "function" &&
   matchMedia("(prefers-reduced-motion: reduce)").matches;
 const pausedAll = ref(reducedMotion);
-/** A figure's props: all but its width, which is its box's. */
+/** A figure's props: its width is its box's. */
 function figureProps(figure: FigureBlock) {
   return {
     figure,
-    route: routeOfFigure(figure),
+    route: routeOfSlide(figure.slide),
+    width: hostWidths.get(figure.id) ?? 0,
     steps: stepsOf.value.get(figure) ?? figure.steps,
     box: boxOf.value.get(figure) ?? null,
     labels: labelsBoxOf.value.get(figure) ?? null,
@@ -448,7 +445,6 @@ function figureProps(figure: FigureBlock) {
     >
       <ArticleFigure
         v-bind="figureProps(figure)"
-        :width="hostWidths.get(figure.id) ?? 0"
         @vue:mounted="figureMounted(figure.id)"
         @vue:unmounted="liveFigures.delete(figure.id)"
       />
@@ -467,9 +463,6 @@ function figureProps(figure: FigureBlock) {
   line-height: 1.6;
   color: var(--palette-ink);
   background: var(--palette-background);
-}
-.article-host-figure > .article-figure {
-  margin: 0;
 }
 /* "Pause all figures" in the post's line (.article-motion, ../post.ts):
    the post's type, in the line's colour */

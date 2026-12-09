@@ -11,11 +11,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import {
-  POST_CATEGORY,
-  postDate,
-  withServerBlocks,
-} from "../addons/article/post.ts";
 import { postPage } from "../addons/article/theme/page.ts";
 import { copyTheme } from "./local-posts.ts";
 
@@ -54,11 +49,8 @@ if (import.meta.main) {
       join(out, "index.html"),
       postPage(template, {
         title: draft.title,
-        content: withServerBlocks(
-          draft.content,
-          POST_CATEGORY,
-          postDate(new Date()),
-        ),
+        content: draft.content,
+        date: new Date(),
         stylesheet: "theme/site.css",
       }),
     );

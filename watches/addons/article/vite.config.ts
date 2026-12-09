@@ -1,5 +1,5 @@
 import { defineConfig } from "vite";
-import { headmatter, paletteColours } from "./talk.ts";
+import { postSettings } from "./talk.ts";
 
 /** `ARTICLE_EMBED=1` for the build that a blog post loads: the deck's
  *  figures drawn into the post's own page (../../docs/article.md, "The
@@ -18,7 +18,7 @@ export default defineConfig({
       name: "article:post-colours",
       async config(config) {
         const root = config.root ?? process.cwd();
-        const colours = await paletteColours(root, await headmatter(root));
+        const { colours } = await postSettings(root);
         return {
           define: {
             "import.meta.env.ARTICLE_POST_COLOURS": JSON.stringify(colours),

@@ -17,7 +17,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import type { FigureBlock, PageBlock } from "../addons/article/plan.ts";
-import { postContent, postScript } from "../addons/article/post.ts";
+import {
+  postContent,
+  postScript,
+  PUBLISHED_DECK,
+} from "../addons/article/post.ts";
 import type { FigureHandling, Media } from "../addons/article/post.ts";
 import { makeGlobe } from "../globe/model.ts";
 import {
@@ -31,12 +35,9 @@ import { makeArt } from "../watch/art.ts";
 import { deckSlides, TALK } from "../watch/deck.ts";
 import type { DeckSlide } from "../watch/deck.ts";
 import { frozenDeck, SITE } from "./freeze-deck.ts";
-import { pngSize, stillsDir } from "./stills.ts";
-import { headmatter, paletteColours } from "../addons/article/talk.ts";
+import { pngSize, stillsPath } from "./stills.ts";
+import { postSettings } from "../addons/article/talk.ts";
 
-/** The deck as GitHub Pages publishes it: the base of the article text's
- *  relative links (a part's page is `article/<part>/` under it). */
-const PUBLISHED_DECK = "https://martincmartin.github.io/slidev-stem/watches/";
 /** The embed build, as GitHub Pages publishes it: it changes with each push
  *  to main. For a part with no frozen copy. */
 const PUBLISHED_EMBED = new URL("embed/", PUBLISHED_DECK).href;
@@ -348,7 +349,7 @@ async function main(): Promise<void> {
 
   const stills = await Promise.all(
     figures.map(async (figure) => {
-      const path = join(stillsDir(values.dist, part), `${figure.id}.png`);
+      const path = join(values.dist, stillsPath(part), `${figure.id}.png`);
       const bytes = new Uint8Array(await readFile(path));
       const hash = createHash("sha256")
         .update(bytes)
@@ -369,10 +370,7 @@ async function main(): Promise<void> {
     const stillUrl =
       values.stills === undefined
         ? `(upload ${path})`
-        : new URL(
-            `post/${String(part)}/figures/${figure.id}.png`,
-            values.stills,
-          ).href;
+        : new URL(`${stillsPath(part)}${figure.id}.png`, values.stills).href;
     handling.set(figure, {
       kind: isLive(figure, slides) ? "live" : "image",
       size: pngSize(bytes, path),
@@ -393,14 +391,12 @@ async function main(): Promise<void> {
   // and is left out, its text kept, until it has one: the posts link to
   // WordPress.com, not to the deck's site (the user's decision)
   const posts = partPosts(slides, watch);
-  const head = await headmatter(TALK);
-  const colours = await paletteColours(TALK, head);
-  const source = head["articleSource"];
+  const { colours, source } = await postSettings(TALK);
   const post = postContent(page, {
     pageUrl: new URL(`article/${String(part)}/`, PUBLISHED_DECK),
     colours,
     handlingOf,
-    source: typeof source === "string" ? source : null,
+    source,
     postOf: (other) => posts[other - 1] ?? null,
     licenses: new URL("licenses.txt", deck).href,
   });

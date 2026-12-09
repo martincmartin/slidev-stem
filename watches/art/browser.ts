@@ -61,7 +61,7 @@ export function requireDeck(deck: string): void {
 
 /** The number of local posts in `deck` (../wordpress/local-posts.ts): its
  *  post/<part>/ directories. */
-export async function localPostCount(deck: string): Promise<number> {
+async function localPostCount(deck: string): Promise<number> {
   const entries = await readdir(join(deck, "post"), {
     withFileTypes: true,
   }).catch(() => []);
@@ -70,17 +70,20 @@ export async function localPostCount(deck: string): Promise<number> {
   ).length;
 }
 
-/** Exit with a message if `deck` has fewer than `parts` local posts. */
+/** The number of local posts in `deck`; exit with a message if it has
+ *  fewer than `parts`. */
 export async function requireLocalPosts(
   deck: string,
   parts: number,
-): Promise<void> {
-  if ((await localPostCount(deck)) < parts) {
+): Promise<number> {
+  const count = await localPostCount(deck);
+  if (count < parts) {
     console.error(
       `${deck} has no local posts: run \`pnpm article:posts ${deck}\` first`,
     );
     process.exit(2);
   }
+  return count;
 }
 
 /** An X server of its own, where there is no display: on Linux without one,

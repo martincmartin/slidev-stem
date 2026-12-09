@@ -2,11 +2,10 @@
 // /article/2/ and so on; /article goes to the first. It needs no change to
 // the talk's own routes: the slides stay at /1, /2, and so on.
 //
-// A page's address ends with a slash, as a part's address on the deck's site
-// does (article/<part>/index.html): the article text's relative links
-// (`../2/`) resolve against it. So the router sends /article/2 to
-// /article/2/, with its query and its #anchor (../../../docs/article.md, "The
-// pages").
+// A page's address ends with a slash, as the address that forwards to its
+// post on the deck's site does (article/<part>/index.html). So the router
+// sends /article/2 to /article/2/, with its query and its #anchor
+// (../../../docs/article.md, "The pages").
 import { defineRoutesSetup } from "@slidev/types";
 import type { RouteRecordRaw } from "vue-router";
 

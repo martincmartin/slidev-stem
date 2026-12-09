@@ -14,6 +14,7 @@ test("the post's title and content go into the page, with the site's styles", ()
     title: "A <b> title",
     content:
       "<!-- wp:html --><p>One</p><script>run()</script><!-- /wp:html -->",
+    date: new Date(2026, 0, 1),
     stylesheet: "../theme/site.css",
   });
   assert.match(page, /<title>A &lt;b&gt; title<\/title>/);
@@ -35,6 +36,7 @@ test("a page with no post content is an error", () => {
       postPage(TEMPLATE.replace("wp-block-post-content", "x"), {
         title: "T",
         content: "",
+        date: new Date(2026, 0, 1),
         stylesheet: "s.css",
       }),
     /no post content/,

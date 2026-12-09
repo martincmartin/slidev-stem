@@ -4,7 +4,8 @@
 //
 // DECK_DIR is the built deck, with its local posts (`pnpm article:posts
 // DECK_DIR`, wordpress/local-posts.ts): the site's page with the post in it,
-// as readers get it. Each post loads in each engine at a phone's size: WebKit as an iPhone, Chromium as an Android phone, and Firefox at the
+// as readers get it. Each post loads in each engine at a phone's size:
+// WebKit as an iPhone, Chromium as an Android phone, and Firefox at the
 // Android phone's size (Playwright cannot make Firefox a phone: no mobile
 // viewport, no touch). It fails on a page error, an error that the page logs
 // (a production Vue build logs an error in a render, and goes on: the
@@ -12,8 +13,9 @@
 // a page that scrolls sideways, an element of the post's content past the
 // screen's edge, and a small touch target in it (phone.ts). The site's own
 // header, footer and comments are the theme's, not the talk's. With
-// --shots, it writes the top of each post and each figure as a PNG to DIR, for a person to look at: the check cannot
-// tell whether a figure reads well (../docs/article.md, "On a phone").
+// --shots, it writes the top of each post and each figure as a PNG to DIR,
+// for a person to look at: the check cannot tell whether a figure reads
+// well (../docs/article.md, "On a phone").
 // Emulation is not a phone: its GPU, memory and touch scrolling are the
 // computer's.
 
@@ -23,7 +25,6 @@ import { parseArgs } from "node:util";
 import { devices } from "playwright-chromium";
 import type { BrowserContextOptions, Page } from "playwright-chromium";
 import {
-  localPostCount,
   openDeck,
   requireDeck,
   requireLocalPosts,
@@ -175,8 +176,7 @@ if (import.meta.main) {
     process.exit(2);
   }
   requireDeck(deck);
-  await requireLocalPosts(deck, 1);
-  const parts = await localPostCount(deck);
+  const parts = await requireLocalPosts(deck, 1);
   if (values.shots !== undefined) {
     await mkdir(values.shots, { recursive: true });
   }

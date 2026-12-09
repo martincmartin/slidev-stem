@@ -10,6 +10,7 @@ import {
   serialize,
 } from "parse5";
 import type { DefaultTreeAdapterMap } from "parse5";
+import { withServerBlocks } from "../post.ts";
 
 type ParentNode = DefaultTreeAdapterMap["parentNode"];
 type Element = DefaultTreeAdapterMap["element"];
@@ -32,14 +33,19 @@ export function elementsUnder(parent: ParentNode): Element[] {
 /** A post to put in the site's page. */
 export interface PagePost {
   readonly title: string;
-  /** The post's content, as WordPress serves it (`withServerBlocks`). */
+  /** The post's content, as the post's generator writes it
+   *  (`postContent`). */
   readonly content: string;
+  /** The date on the post: WordPress draws it, and the category, on its
+   *  server, and the page draws a stand-in of each (`withServerBlocks`). */
+  readonly date: Date;
   /** The address of the site's styles (site.css), from the page. */
   readonly stylesheet: string;
 }
 
 /** The site's page `template` (post.html) with `post` in it: its title in
- *  the page's and the post's, its content, and the site's styles. */
+ *  the page's and the post's, its content, as WordPress would serve it, and
+ *  the site's styles. */
 export function postPage(template: string, post: PagePost): string {
   const document = parse(template);
   const all = elementsUnder(document);
@@ -63,7 +69,8 @@ export function postPage(template: string, post: PagePost): string {
   }
   tree.insertText(pageTitle, post.title);
   tree.insertText(title, post.title);
-  for (const node of [...parseFragment(post.content).childNodes]) {
+  const served = withServerBlocks(post.content, post.date);
+  for (const node of [...parseFragment(served).childNodes]) {
     tree.detachNode(node);
     tree.appendChild(content, node);
   }

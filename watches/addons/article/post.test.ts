@@ -26,7 +26,7 @@ const LIVE: FigureHandling = {
 
 const OPTIONS: PostOptions = {
   pageUrl: new URL("https://example.org/deck/article/1/"),
-  colours: { paper: "#fff", accent: "#00f", muted: "#777", ink: "#000" },
+  colours: { paper: "#fff", accent: "#00f", muted: "#777" },
   handlingOf: () => LIVE,
   source: "https://example.org/source",
   postOf: (part) => (part === 2 ? "https://blog.example/part-2/" : null),
@@ -37,8 +37,6 @@ const PAGE: readonly PageBlock[] = [
   {
     kind: "title",
     text: "The Watch",
-    series: "Talk",
-    eyebrow: "PART 1",
     subtitle: "Piece by piece",
   },
   figure("cover-0", "The watch"),
@@ -75,8 +73,6 @@ test("the title, the subtitle, the date line, the lead figure, then the pause li
     [...order].sort((first, second) => first - second),
     order,
   );
-  // no series line under the title (the user's decision)
-  assert.doesNotMatch(content, /PART 1/);
 });
 
 test("a link in the part stays, another part's goes to its post or loses its link", () => {
@@ -93,7 +89,7 @@ test("a link in the part stays, another part's goes to its post or loses its lin
 
 test("a relative link to anything but a part's page is an error", () => {
   const page: PageBlock[] = [
-    { kind: "title", text: "T", series: null, eyebrow: null, subtitle: null },
+    { kind: "title", text: "T", subtitle: null },
     { kind: "prose", text: '<p><a href="../../5">a slide</a></p>', asides: [] },
   ];
   assert.throws(() => postContent(page, OPTIONS), /not a part of the article/);
@@ -122,7 +118,7 @@ test("a figure that is not live is an image block of its still", () => {
 
 test("the server's blocks get stand-ins: the date and the category", () => {
   const { content } = postContent(PAGE, OPTIONS);
-  const served = withServerBlocks(content, "STEM Talks", "January 1, 2026");
+  const served = withServerBlocks(content, new Date(2026, 0, 1));
   assert.match(served, /<time>January 1, 2026<\/time>/);
   assert.match(
     served,

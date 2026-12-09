@@ -15,13 +15,11 @@ import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { buildEmbed, builtBase, isOrigin } from "../addons/article/embed.ts";
+import { embedBeside, parseOrigin } from "../addons/article/embed.ts";
 import {
   PLACEHOLDER_STILL,
-  POST_CATEGORY,
   postContent,
   postScript,
-  withServerBlocks,
 } from "../addons/article/post.ts";
 import { postPage } from "../addons/article/theme/page.ts";
 import { ORIGIN } from "../art/browser.ts";
@@ -29,7 +27,7 @@ import { makeGlobe } from "../globe/model.ts";
 import { htmlPartPages } from "../watch/article-text.ts";
 import { makeArt } from "../watch/art.ts";
 import { deckSlides, TALK } from "../watch/deck.ts";
-import { headmatter, paletteColours } from "../addons/article/talk.ts";
+import { postSettings } from "../addons/article/talk.ts";
 
 const USAGE = "usage: node wordpress/local-posts.ts DECK [--origin URL]";
 
@@ -40,7 +38,7 @@ const THEME = fileURLToPath(
 
 /** The date on the local posts. Any date: a fixed one keeps their files the
  *  same from day to day, and validation reuses a check of the same files. */
-const DATE = "January 1, 2026";
+const DATE = new Date(2026, 0, 1);
 
 /** Copies the site's styles and fonts into `dir`, and returns the site's
  *  page of a post (post.html), for `postPage`. */
@@ -59,14 +57,10 @@ export async function writeLocalPosts(
   deck: string,
   origin: string,
 ): Promise<number> {
-  const site = `${origin}${builtBase(await readFile(join(deck, "index.html"), "utf8"))}`;
-  const embed = `${site}embed/`;
+  const { deck: site, embed } = await embedBeside(TALK, deck, origin);
   const posts = join(deck, "post");
-  buildEmbed(TALK, embed, join(deck, "embed"));
   const template = await copyTheme(join(posts, "theme"));
-  const head = await headmatter(TALK);
-  const colours = await paletteColours(TALK, head);
-  const source = head["articleSource"];
+  const { colours, source } = await postSettings(TALK);
   const pages = htmlPartPages(await deckSlides(), makeArt(makeGlobe).art);
   await Promise.all(
     pages.map(async (page, index) => {
@@ -75,22 +69,18 @@ export async function writeLocalPosts(
         pageUrl: new URL(`article/${String(part)}/`, site),
         colours,
         handlingOf: () => PLACEHOLDER_STILL,
-        source: typeof source === "string" ? source : null,
+        source,
         postOf: (other) => `${site}post/${String(other)}/`,
         licenses: `${embed}licenses.txt`,
       });
-      const content = withServerBlocks(
-        `${post.content}\n\n${postScript(embed, part)}`,
-        POST_CATEGORY,
-        DATE,
-      );
       const dir = join(posts, String(part));
       await mkdir(dir, { recursive: true });
       await writeFile(
         join(dir, "index.html"),
         postPage(template, {
           title: post.title,
-          content,
+          content: `${post.content}\n\n${postScript(embed, part)}`,
+          date: DATE,
           stylesheet: "../theme/site.css",
         }),
       );
@@ -108,12 +98,12 @@ if (import.meta.main) {
     options: { origin: { type: "string", default: ORIGIN } },
   });
   const [deck] = positionals;
-  const origin = values.origin.replace(/\/+$/, "");
+  const origin = parseOrigin(values.origin);
   if (positionals.length !== 1 || deck === undefined) {
     console.error(USAGE);
     process.exitCode = 2;
-  } else if (!isOrigin(origin)) {
-    console.error(`--origin: ${origin} is not an origin\n${USAGE}`);
+  } else if (origin === null) {
+    console.error(`--origin: ${values.origin} is not an origin\n${USAGE}`);
     process.exitCode = 2;
   } else {
     await writeLocalPosts(deck, origin);

@@ -2,12 +2,14 @@
 // part's figures in their boxes (../../docs/article.md, "The figures in
 // another page"). Node only.
 import { execFileSync } from "node:child_process";
-import { resolve } from "node:path";
+import { readFile } from "node:fs/promises";
+import { join, resolve } from "node:path";
 
-/** Whether `value` is an origin, such as `https://example.org`: no path,
- *  not even "/". */
-export function isOrigin(value: string): boolean {
-  return /^https?:\/\/[^/]+$/.test(value);
+/** `value` as an origin, such as `https://example.org`: without the "/"
+ *  at its end, if it has one. `null` if it is not an origin: it has a path. */
+export function parseOrigin(value: string): string | null {
+  const origin = value.replace(/\/+$/, "");
+  return /^https?:\/\/[^/]+$/.test(origin) ? origin : null;
 }
 
 /** Build the embed build of the talk in `talk` (a directory: Slidev builds
@@ -31,8 +33,31 @@ export function buildEmbed(talk: string, base: string, out: string): void {
 
 /** A built deck's base (Slidev's --base), from its index.html: where its
  *  entry script is. */
-export function builtBase(index: string): string {
+function builtBase(index: string): string {
   const base = /src="([^"]*)assets\/index-[^"]*\.js"/.exec(index)?.[1];
   if (base === undefined) throw new Error("no entry script in index.html");
   return base;
+}
+
+/** The addresses of a built deck that `origin` serves, and of the embed
+ *  build beside it. */
+export interface DeckSite {
+  /** The deck's: its origin and base, ending in "/". */
+  readonly deck: string;
+  /** The embed build's: `<deck>embed/`. */
+  readonly embed: string;
+}
+
+/** Build the embed build of the talk in `talk` beside the built deck `deck`
+ *  (a directory), at DECK/embed/, for `origin` (`parseOrigin`) to serve
+ *  with the deck. */
+export async function embedBeside(
+  talk: string,
+  deck: string,
+  origin: string,
+): Promise<DeckSite> {
+  const site = `${origin}${builtBase(await readFile(join(deck, "index.html"), "utf8"))}`;
+  const embed = `${site}embed/`;
+  buildEmbed(talk, embed, join(deck, "embed"));
+  return { deck: site, embed };
 }

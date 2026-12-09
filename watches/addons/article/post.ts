@@ -3,8 +3,8 @@
 // the post's tool writes it to the blog (../../wordpress/draft.ts), and the
 // dev server shows it (views/ArticlePage.vue, ./dev-post.ts). It takes the
 // page model with its text in HTML (./render.ts), so it needs no Markdown
-// renderer, and runs in Node and in the browser. The deck draws each live figure into its box
-// (`[data-article-figure]`).
+// renderer, and runs in Node and in the browser. The deck draws each live
+// figure into its box (`[data-article-figure]`).
 import type { FigureBlock, PageBlock } from "./plan.ts";
 import { SCOPE_CLASS } from "./scope-css.ts";
 
@@ -25,9 +25,18 @@ export interface PostColours {
   readonly accent: string;
   /** `--palette-muted`: the contents' title, the "Pause all" line. */
   readonly muted: string;
-  /** `--palette-ink`: the "Pause all" button. */
-  readonly ink: string;
 }
+
+/** The deck as GitHub Pages publishes it: the base of the article text's
+ *  relative links (a part's address is `article/<part>/` under it), and of
+ *  the embed build of a part with no frozen copy (`embed/`). */
+export const PUBLISHED_DECK =
+  "https://martincmartin.github.io/slidev-stem/watches/";
+
+/** The part of the window's height that a figure may take: a live figure
+ *  (views/ArticlePage.vue), and an image block's still in the post's CSS,
+ *  the same size. */
+export const FIGURE_HEIGHT_SHARE = 0.8;
 
 /** The post's own CSS: a figure and a pull quote are wide, up to the
  *  deck's width (980 px), and an aside is a sidenote in the right margin on
@@ -70,13 +79,13 @@ body.single:has(.article-wide) :is(.wp-block-post-title, .wp-block-post-content 
   max-width: min(980px, var(--wp--style--global--wide-size, 980px)) !important;
   clear: both;
 }
-/* as a live figure (FIGURE_HEIGHT_SHARE in views/ArticlePage.vue): at most
-   80% of the window's height, so a tall picture is narrower, not cut off */
+/* as a live figure (FIGURE_HEIGHT_SHARE): at most a share of the window's
+   height, so a tall picture is narrower, not cut off */
 .wp-block-image.article-wide img {
   display: block;
   width: auto;
   max-width: 100%;
-  max-height: 80vh;
+  max-height: ${String(FIGURE_HEIGHT_SHARE * 100)}vh;
   margin-inline: auto;
 }
 .article-live-figure { margin-block: 2em; }
@@ -181,7 +190,7 @@ const MORE_BLOCK = [
   "<!-- /wp:more -->",
 ].join("\n");
 
-export function htmlBlock(html: string): string {
+function htmlBlock(html: string): string {
   return ["<!-- wp:html -->", html, "<!-- /wp:html -->"].join("\n");
 }
 
@@ -453,7 +462,7 @@ export function postContent(
 }
 
 /** The category of the talks' posts, as the post's line shows it. */
-export const POST_CATEGORY = "STEM Talks";
+const POST_CATEGORY = "STEM Talks";
 
 /** A still that shows nothing, for a page whose figures are all live (the
  *  dev server's post page, the local posts): a transparent GIF of 1 px, at
@@ -468,7 +477,7 @@ export const PLACEHOLDER_STILL: FigureHandling = {
 };
 
 /** `date` as the post's line shows it: "December 9, 2026". */
-export function postDate(date: Date): string {
+function postDate(date: Date): string {
   return date.toLocaleDateString("en-US", {
     month: "long",
     day: "numeric",
@@ -477,22 +486,18 @@ export function postDate(date: Date): string {
 }
 
 /** `content` with stand-ins for the blocks that WordPress draws on its
- *  server: the date (`date`, as `postDate` gives it) and the category. For
- *  a copy of the post that WordPress does not serve. */
-export function withServerBlocks(
-  content: string,
-  category: string,
-  date: string,
-): string {
+ *  server: the date (`date`) and the category. For a copy of the post that
+ *  WordPress does not serve. */
+export function withServerBlocks(content: string, date: Date): string {
   return content
     .replace(
       /<!-- wp:post-date \/-->/,
-      `<div class="wp-block-post-date"><time>${escapeHtml(date)}</time></div>`,
+      `<div class="wp-block-post-date"><time>${escapeHtml(postDate(date))}</time></div>`,
     )
     .replace(
       /<!-- wp:post-terms \{[^}]*"prefix":"([^"]*)"\} \/-->/,
       (_whole, prefix: string) =>
-        `<div class="taxonomy-category wp-block-post-terms"><span class="wp-block-post-terms__prefix">${prefix}</span><a href="#" rel="tag">${escapeHtml(category)}</a></div>`,
+        `<div class="taxonomy-category wp-block-post-terms"><span class="wp-block-post-terms__prefix">${prefix}</span><a href="#" rel="tag">${escapeHtml(POST_CATEGORY)}</a></div>`,
     );
 }
 

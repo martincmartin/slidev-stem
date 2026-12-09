@@ -1,18 +1,35 @@
 // What a talk's posts take from the talk at `root`, its directory: its
-// headmatter and its palette's colours. Node only: the WordPress tool and the
-// local posts call it, and the addon's Vite config gives the colours to the
-// dev server's post page (vite.config.ts), so both have the same values.
+// palette's colours and its source code's address (`postSettings`). Node
+// only: the WordPress tool and the local posts call it, and the addon's Vite
+// config gives the colours to the dev server's post page (vite.config.ts), so
+// both have the same values.
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { load } from "@slidev/parser/fs";
 import type { PostColours } from "./post.ts";
 
+/** What a post takes from the talk: the palette's colours, and the
+ *  address of the talk's source code (the headmatter's `articleSource`), or
+ *  `null`. */
+export interface PostSettings {
+  readonly colours: PostColours;
+  readonly source: string | null;
+}
+
+/** The post settings of the talk in `root`. */
+export async function postSettings(root: string): Promise<PostSettings> {
+  const head = await headmatter(root);
+  const source = head["articleSource"];
+  return {
+    colours: await paletteColours(root, head),
+    source: typeof source === "string" ? source : null,
+  };
+}
+
 /** The deck's headmatter. Not the first slide's frontmatter in
  *  `deckSlides()`: there, the first slide is the cover, and the headmatter
  *  (a block with no content) is not a slide. */
-export async function headmatter(
-  root: string,
-): Promise<Record<string, unknown>> {
+async function headmatter(root: string): Promise<Record<string, unknown>> {
   const deck = await load(
     { roots: [root], userRoot: root, allowedRoots: [root] },
     join(root, "slides.md"),
@@ -22,7 +39,7 @@ export async function headmatter(
 
 /** The palette addon's colours that the post uses: the addon that the
  *  headmatter's `addons` names (`palette-<name>`). */
-export async function paletteColours(
+async function paletteColours(
   root: string,
   headmatter: Record<string, unknown>,
 ): Promise<PostColours> {
@@ -55,6 +72,5 @@ export async function paletteColours(
     paper: colour("background"),
     accent: colour("accent"),
     muted: colour("muted"),
-    ink: colour("ink"),
   };
 }

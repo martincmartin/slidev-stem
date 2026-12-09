@@ -29,11 +29,9 @@ test("headings, history lines, prose and asides, each after its paragraph", () =
     {
       kind: "title",
       text: "Marvels",
-      series: "Watches",
-      eyebrow: "PART 1",
       subtitle: "Piece by piece",
     },
-    { kind: "part", id: "a", eyebrow: "PART 2", text: "The World" },
+    { kind: "part", id: "a", text: "The World" },
     { kind: "heading", id: "b", text: "Gears", history: "c. 1670" },
     {
       kind: "prose",
@@ -48,10 +46,9 @@ test("headings, history lines, prose and asides, each after its paragraph", () =
   assert.equal(
     articleMarkdown(page, described()),
     [
-      "_Watches · PART 1_",
       "# Marvels",
       "_Piece by piece_",
-      "## PART 2: The World",
+      "## The World",
       "### Gears",
       "_c. 1670_",
       "A _pinion_ drives it.",
@@ -153,8 +150,6 @@ test("the words a reader reads, with the asides apart", () => {
     {
       kind: "title",
       text: "Marvels",
-      series: "Watches",
-      eyebrow: "PART 1",
       subtitle: "Piece by piece",
     },
     { kind: "heading", id: "b", text: "Gears", history: "c. 1670" },
@@ -172,6 +167,6 @@ test("the words a reader reads, with the asides apart", () => {
     }),
   ];
   // the title and subtitle 4, the heading and history 3, the prose 4, the
-  // quote 2, the captions 4; not the series, the credit or the alt text
+  // quote 2, the captions 4; not the credit or the alt text
   assert.deepEqual(pageWords(page), { body: 17, asides: 4 });
 });

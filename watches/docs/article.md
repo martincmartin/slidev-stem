@@ -53,15 +53,17 @@ build only (`addons/article/setup/routes.ts`): readers get each part as its blog
 post ("A part as a blog post"), and the deck's published site has no article
 page ("The deck's site").
 
-**A page's address ends with a slash** (`/article/2/`), as on the deck's site,
-where a part's page is `article/2/index.html`. The router sends `/article/2` to
-`/article/2/`, with its query and its `#anchor`
-(`addons/article/setup/routes.ts`), so the dev server and a host that does not
-add the slash give the same address. **In the article text, link to a part as
-`../2/`**: relative to the page's address, because the deck's base differs
-between hosts. Without the slash, `../2/` would go to the slide at `/2/`. A test
-checks that each relative link goes to a part's page, and that its `#anchor`
-names a heading or a figure there (`watch/article.test.ts`).
+**A page's address ends with a slash** (`/article/2/`), as the address that
+forwards to its post on the deck's site does (`article/2/index.html`). The
+router sends `/article/2` to `/article/2/`, with its query and its `#anchor`
+(`addons/article/setup/routes.ts`). **In the article text, link to a part as
+`../2/`**, and to a place in it as `../2/#anchor`. The post's generator
+(`withLinks` in `addons/article/post.ts`) resolves a relative link against the
+part's address, `article/<part>/`: a link into the same part becomes an anchor
+in the post, a link to another part goes to its post, and a link to anything
+else is an error. A test checks that each relative link goes to a part's page,
+and that its `#anchor` names a heading or a figure there
+(`watch/article.test.ts`).
 
 - **A page's title is its part's**: the section slide's title in the article
   (its `articleTitle`, or its own), as the post's title. The browser's tab and a
@@ -93,9 +95,9 @@ names a heading or a figure there (`watch/article.test.ts`).
   once the part is published there (`tasks/2026-12-08-wordpress-part-1/`). The
   deck's site then forwards the part's address to the post, and other posts link
   to it ("The deck's site"). It is the one record of which part has a post: the
-  dev server's post page and `wordpress/draft.ts` both read it. An absolute
-  http(s) address, in quotes; add it right after the post goes live, then update
-  the other parts' posts, so that they link to it.
+  dev server's post page, `wordpress/draft.ts` and `wordpress/pages.ts` read it.
+  An absolute http(s) address, in quotes; add it right after the post goes live,
+  then update the other parts' posts, so that they link to it.
 - **A part links to another only in its article text** (`../2/`), and the link
   is left out, with its text, until that part has an `articlePost` ("A part as a
   blog post"). The post has no list of parts.
@@ -981,9 +983,9 @@ each figure, as it shows in its box when it has settled:
 `dist/post/<part>/figures/<id>.png`, at a pixel density of `STILL_SCALE`. A
 figure is then as wide as a post makes one (`.article-wide` in
 `addons/article/post.ts`), and at most a share of the window's height
-(`FIGURE_HEIGHT_SHARE` in `addons/article/views/ArticlePage.vue`). It takes each
-still, and scrolls, with the post paused ("Pause all figures"): with no GPU, a
-frame takes up to 0.4 s, and a screenshot or a scroll waits for frames
+(`FIGURE_HEIGHT_SHARE` in `addons/article/post.ts`). It takes each still, and
+scrolls, with the post paused ("Pause all figures"): with no GPU, a frame takes
+up to 0.4 s, and a screenshot or a scroll waits for frames
 ([the task](../tasks/2026-10-22-article-prerender-speed/PLAN.md)). A figure with
 steps is a still of its first step: the live figure shows that step too when it
 takes the still's place, so the post does not jump. The stills are for the

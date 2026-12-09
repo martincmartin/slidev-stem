@@ -44,9 +44,10 @@ export function pngSize(
   return { width: header.getUint32(16), height: header.getUint32(20) };
 }
 
-/** The folder of part `part`'s stills in the built deck `deck`. */
-export function stillsDir(deck: string, part: number): string {
-  return join(deck, "post", String(part), "figures");
+/** The folder of part `part`'s stills, from a built deck's root, as the
+ *  path of a URL: `post/<part>/figures/`, beside its local post. */
+export function stillsPath(part: number): string {
+  return `post/${String(part)}/figures/`;
 }
 
 /** Writes the stills of each part's figures, and returns how many. */
@@ -81,7 +82,7 @@ async function writeStills(deck: string): Promise<number> {
             .waitFor({ state: "attached" });
         };
         await setPaused(true);
-        const out = stillsDir(deck, part);
+        const out = join(deck, stillsPath(part));
         await mkdir(out, { recursive: true });
         const boxes = page.locator("[data-article-figure]");
         const count = await boxes.count();
