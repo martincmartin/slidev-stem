@@ -65,3 +65,21 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   the watch (800: media 771; 743: media 802). Twenty Twenty-Five's single
   template shows it under the title, at the text's width, cropped to 3:2. No
   published post had a featured image.
+- 2026-12-08: at the user's request, the single template put back to the
+  theme's (the title, then the featured image); only the blog page has the
+  image above the title. The first figure of each part is now its featured
+  image, live on the post's own page: the loader makes the theme's featured
+  image that figure's box, and the content does not repeat it. Shown
+  uncropped there, so the live figure replaces the still with a jump of
+  about 36 px (its controls' row), not 260 px. Checked in a mock with a
+  featured image in Chromium, Firefox and WebKit (`evidence/hero-*.png`);
+  drafts 800 and 743 updated (`evidence/update-*-featured.txt`).
+- 2026-12-08: the tool writes WordPress's "More" block after the post's
+  first paragraph, at the user's request: the blog page showed each post in
+  full. Drafts 800 and 743 updated (`evidence/update-*-more.txt`). A change
+  of the site's list templates to excerpts (for all posts) is the user's
+  decision: not made.
+- 2026-12-08: the posts end with "Source code" (the headmatter's
+  `articleSource`) and "Third-party licenses" (the embed build's
+  `licenses.txt`), small, as the article page does. Drafts 800 and 743
+  updated (`evidence/update-*-colophon.txt`).

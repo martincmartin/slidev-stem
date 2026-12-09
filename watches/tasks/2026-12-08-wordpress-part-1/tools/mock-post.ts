@@ -3,14 +3,22 @@
 // and none of its scripts (analytics, comments). Its style sheets stay: the
 // theme's, from the site.
 //
-//   node tasks/2026-12-08-wordpress-part-1/tools/mock-post.ts TEMPLATE CONTENT OUT
+//   node tasks/2026-12-08-wordpress-part-1/tools/mock-post.ts TEMPLATE CONTENT OUT [--featured URL]
+//
+// With --featured, the page has a featured image under its title, as the
+// theme's single template writes one (3:2, cropped).
 //
 // TEMPLATE: the HTML of a published post (curl its URL). CONTENT: the
 // draft's content, as `--dry-run` prints it. OUT: the mock page.
 import { readFile, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
 
-const USAGE = "usage: node mock-post.ts TEMPLATE CONTENT OUT";
+const USAGE = "usage: node mock-post.ts TEMPLATE CONTENT OUT [--featured URL]";
+
+/** The theme's featured image block, as it renders, with the image at `url`. */
+export function featuredImage(url: string): string {
+  return `<figure style="aspect-ratio:3/2;" class="wp-block-post-featured-image"><img src="${url}" alt="" style="width:100%;height:100%;object-fit:cover;"/></figure>`;
+}
 
 /** The post's content element: Twenty Twenty-Five's. */
 const CONTENT_OPEN = /<div class="entry-content[^"]*wp-block-post-content[^"]*"[^>]*>/;
@@ -40,7 +48,10 @@ export function mockPost(html: string, content: string): string {
 }
 
 if (import.meta.main) {
-  const { positionals } = parseArgs({ allowPositionals: true });
+  const { positionals, values } = parseArgs({
+    allowPositionals: true,
+    options: { featured: { type: "string" } },
+  });
   const [template, content, out] = positionals;
   if (positionals.length !== 3 || !template || !content || !out) {
     console.error(USAGE);
@@ -50,6 +61,13 @@ if (import.meta.main) {
       await readFile(template, "utf8"),
       (await readFile(content, "utf8")).replace(/^<!-- title: .* -->\n/, ""),
     );
-    await writeFile(out, page);
+    const title = /<h1 [^>]*wp-block-post-title[^>]*>[\s\S]*?<\/h1>/.exec(page);
+    if (values.featured !== undefined && !title) throw new Error("no post title in the template");
+    await writeFile(
+      out,
+      values.featured !== undefined && title
+        ? page.replace(title[0], title[0] + featuredImage(values.featured))
+        : page,
+    );
   }
 }

@@ -14,6 +14,17 @@
 // (views/ArticlePage.vue, "THE FIGURES IN A POST"). Build the embed build
 // with `ARTICLE_EMBED=1 pnpm exec slidev build --base <deck URL> --out DIR`.
 //
+// THE FEATURED IMAGE. The post's first figure, if it is live, is its
+// featured image: the still, which the theme shows under the post's title,
+// and the blog page, the Reader, emails and link previews show. On the
+// post's own page, the loader makes the theme's featured image the box of
+// that figure, so the deck draws it live there; the content does not repeat
+// it. `--create` and `--post` set the post's featured image.
+//
+// THE MORE BLOCK. After the post's first paragraph: a list of posts (the
+// blog page) shows the post up to it, with a link to the rest. So a list
+// does not load the deck: the loader is at the post's end.
+//
 // `--dry-run --stills URL` names each still at URL (`article/<part>/figures/
 // <id>.png` under it) in place of uploading it: for a local mock of the post.
 //
@@ -41,7 +52,9 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { load } from "@slidev/parser/fs";
 import { MARKDOWN } from "../../../addons/article/comment.ts";
 import type { FigureBlock, PageBlock } from "../../../addons/article/plan.ts";
 import { makeGlobe } from "../../../globe/model.ts";
@@ -130,6 +143,16 @@ body.single:has(.article-wide) { background-color: ${colours.paper}; }
 }
 .article-live-figure { margin-block: 2em; }
 .article-motion { font-size: 0.85em; }
+.article-colophon { margin-top: 3em; font-size: 0.75em; }
+/* the featured image, on the post's own page: the first figure's still,
+   uncropped, so the live figure takes its place with no jump. The blog page
+   keeps the theme's 3:2 crop. */
+body.single:has(.article-figure-box) .wp-block-post-featured-image { aspect-ratio: auto !important; }
+body.single:has(.article-figure-box) .wp-block-post-featured-image img {
+  aspect-ratio: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
 /* the contents, as the article page's (views/ArticlePage.vue) */
 .article-contents { margin: 2em 0; font-size: 0.9em; }
 .article-contents-title { margin: 0 0 0.3em; color: ${colours.muted}; }
@@ -199,6 +222,9 @@ function paragraphBlock(inner: string): string {
   );
 }
 
+/** WordPress's "More": a list of posts shows the post up to it. */
+const MORE_BLOCK = ["<!-- wp:more -->", "<!--more-->", "<!-- /wp:more -->"].join("\n");
+
 function htmlBlock(html: string): string {
   return ["<!-- wp:html -->", html, "<!-- /wp:html -->"].join("\n");
 }
@@ -257,10 +283,11 @@ function liveBlock(figure: FigureBlock, still: Media, caption: string | null): s
 }
 
 /** The post's script. It loads the deck from `deck`, for the post's live
- *  figures of part `part`. And it keeps each line of a pull quote on one line: where the widest would not
+ *  figures of part `part`, and for `featured`, if not `null`, in the theme's
+ *  featured image on the post's own page. And it keeps each line of a pull quote on one line: where the widest would not
  *  fit, the quote's type shrinks until it does (components/ArticleQuote.vue).
  *  Without the script, a line that does not fit wraps. */
-function postScript(deck: string, part: number): string {
+function postScript(deck: string, part: number, featured: string | null): string {
   return htmlBlock(`<script>
 (function () {
   function fitQuote(quote) {
@@ -289,6 +316,9 @@ function postScript(deck: string, part: number): string {
 
   // THE LOADER: one copy of the deck, for every figure box in the post
   var deck = ${JSON.stringify(deck)};
+  var featured = ${JSON.stringify(featured)};
+  var hero = featured && document.querySelector("body.single .wp-block-post-featured-image");
+  if (hero) hero.setAttribute("data-article-figure", featured);
   if (!document.querySelector("[data-article-figure]")) return;
   fetch(deck + "index.html")
     .then(function (response) {
@@ -337,6 +367,14 @@ function isLive(figure: FigureBlock, slides: readonly DeckSlide[]): boolean {
   return figure.steps.some((clicks) => pictureKey(frontmatter, clicks) !== null);
 }
 
+/** The talk's source code: the headmatter's `articleSource`, or `null`. */
+async function articleSource(): Promise<string | null> {
+  const talk = fileURLToPath(new URL("../../..", import.meta.url));
+  const deck = await load({ roots: [talk], userRoot: talk, allowedRoots: [talk] }, `${talk}/slides.md`);
+  const value: unknown = deck.headmatter["articleSource"];
+  return typeof value === "string" ? value : null;
+}
+
 /** A figure's alt text on one line, as an attribute needs it. */
 function altOf(figure: FigureBlock, fallback: string): string {
   return (figure.alt ?? fallback).replaceAll(/\s+/g, " ").trim();
@@ -371,6 +409,8 @@ function postContent(
   figureDeck: string,
   colours: PostColours,
   handlingOf: (figure: FigureBlock) => FigureHandling,
+  featured: FigureBlock | null,
+  source: string | null,
 ): { title: string; content: string } {
   const render = (markdown: string): string =>
     withLinks(MARKDOWN.render(markdown), part, PUBLISHED_DECK);
@@ -381,6 +421,10 @@ function postContent(
   const blocks: string[] = [htmlBlock(postStyle(colours))];
   // the contents go before the first heading, as on the article page
   const contentsAt = page.findIndex((block) => block.kind === "part" || block.kind === "heading");
+  // "More" after the first paragraph, or before the contents if no paragraph
+  // comes first
+  const firstProse = page.findIndex((block) => block.kind === "prose");
+  const moreAfter = firstProse !== -1 && (contentsAt === -1 || firstProse < contentsAt) ? firstProse : contentsAt - 1;
   for (const [index, block] of page.entries()) {
     if (index === contentsAt) blocks.push(contentsBlock(page));
     switch (block.kind) {
@@ -444,6 +488,8 @@ function postContent(
         break;
       }
       case "figure": {
+        // the featured image shows it, under the title
+        if (block === featured) break;
         const next = page[index + 1];
         const caption = next?.kind === "credit" ? renderInline(next.text) : null;
         const handling = handlingOf(block);
@@ -455,8 +501,16 @@ function postContent(
         break;
       }
     }
+    if (index === moreAfter) blocks.push(MORE_BLOCK);
   }
-  blocks.push(postScript(figureDeck, part));
+  // last, small, as on the article page: the talk's code, and the licences
+  // of the third-party code that the post runs (the embed build's)
+  const colophon = [
+    ...(source === null ? [] : [`<a href="${escapeHtml(source)}">Source code</a>`]),
+    `<a href="${escapeHtml(new URL("licenses.txt", figureDeck).href)}">Third-party licenses</a>`,
+  ].join(" · ");
+  blocks.push(htmlBlock(`<p class="article-colophon">${colophon}</p>`));
+  blocks.push(postScript(figureDeck, part, featured?.id ?? null));
   return { title, content: blocks.join("\n\n") };
 }
 
@@ -642,20 +696,34 @@ async function main(): Promise<void> {
     });
   }
 
-  const { title, content } = postContent(page, part, deck, await paletteColours(), (figure) => {
+  const handlingOf = (figure: FigureBlock): FigureHandling => {
     const each = handling.get(figure);
     if (!each) throw new Error(`no handling for figure ${figure.id}`);
     return each;
-  });
+  };
+  const first = figures[0];
+  const featured = first && handlingOf(first).kind === "live" ? first : null;
+  const { title, content } = postContent(
+    page,
+    part,
+    deck,
+    await paletteColours(),
+    handlingOf,
+    featured,
+    await articleSource(),
+  );
+  const featuredMedia = featured ? handlingOf(featured).media.id : 0;
 
   const live = [...handling.values()].filter((each) => each.kind === "live").length;
-  console.error(`${String(figures.length)} figures: ${String(live)} live, ${String(figures.length - live)} images`);
+  console.error(
+    `${String(figures.length)} figures: ${String(live)} live, ${String(figures.length - live)} images; featured: ${featured?.id ?? "none"}`,
+  );
   if (!site) {
     console.log(`<!-- title: ${title} -->\n${content}`);
     return;
   }
   if (values.create) {
-    const id = idOf(await site.json("/wp/v2/posts", "POST", { title, content, status: "draft" }));
+    const id = idOf(await site.json("/wp/v2/posts", "POST", { title, content, status: "draft", featured_media: featuredMedia }));
     console.log(`created draft ${String(id)}: ${SITE}/?p=${String(id)}&preview=true`);
     return;
   }
@@ -664,7 +732,7 @@ async function main(): Promise<void> {
   if (status !== "draft") {
     throw new Error(`post ${String(id)} is "${status}", not a draft: not changed`);
   }
-  await site.json(`/wp/v2/posts/${String(id)}`, "POST", { content });
+  await site.json(`/wp/v2/posts/${String(id)}`, "POST", { content, featured_media: featuredMedia });
   console.log(`updated draft ${String(id)}: ${SITE}/?p=${String(id)}&preview=true`);
 }
 

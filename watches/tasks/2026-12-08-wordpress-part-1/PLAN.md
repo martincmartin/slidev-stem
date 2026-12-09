@@ -90,3 +90,19 @@ A local mock of the post: the HTML of a published post of the site, with its
 content replaced by the part's blocks, served from one origin, and the embed
 build from another. Then a draft on martincmartin.com, in Safari, Chrome and
 Firefox, and on a phone.
+
+## Before Part 1 is published (decided 2026-12-08)
+
+- **Links between parts are written into the posts,** not fetched when the
+  page loads. A post links to each part already out, and to the next part
+  once it is. Publishing a part: first update the parts already out (the
+  tool's `--published` flag, to be added, used only at the user's request),
+  then the user publishes the new part. The user accepts dead links for a
+  few minutes in either order: readers come when a post is shared.
+- Still to do: the excerpt from `articleDescription`; the links to the
+  source code and the licences; the GitHub Pages article pointing to the
+  posts (`rel=canonical`); checks on an iPhone, Safari and an older Android
+  phone, and with the deck blocked; drafts written again from the text that
+  is to be published.
+- Later: one layout (WordPress's) for the dev server too; then the deck's
+  files on WordPress.com, before a launch with heavy traffic.
