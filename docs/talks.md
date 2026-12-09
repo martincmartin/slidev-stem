@@ -408,10 +408,9 @@ at its run in the repository's Actions tab. A talk is published when:
   again unless it changes the talk too.
 
 **Look before you push.** At the root, run
-`uv run tools/pages_preview.py <talk> --article`, and open the URL that it
-prints. It builds the talk as the workflow does. Click through the slides, open
-a link to one slide, and read the article: `slidev dev` can show a page right
-that a build shows wrong.
+`uv run tools/pages_preview.py <talk>`, and open the URL that it prints. It
+builds the talk as the workflow does. Click through the slides, and open a link
+to one slide: `slidev dev` can show a page right that a build shows wrong.
 
 **Publish the version that you give.** Tag the talk, as in "Tag, rebuild or
 retire a talk": the checks first, then `git tag -a given/<talk>/<YYYY-MM-DD>`.

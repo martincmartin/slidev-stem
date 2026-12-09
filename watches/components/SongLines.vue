@@ -5,7 +5,8 @@
 // the first screen each time the slide starts. Off the current slide (a printed
 // page, a preview), the first screen stands still. The song lines are in a file
 // beside the worktrees, not in this repo: with no such file, as on the publish
-// run, the glob finds nothing, and the titles show.
+// run, the glob finds nothing, and the titles show. The embed build never has
+// them: a blog post loads it, and any site may read its files.
 import { useNav, useSlideContext } from "@slidev/client";
 import {
   computed,
@@ -19,12 +20,14 @@ import { fadeFrames, songScreens, titleScreens } from "../watch/songs.ts";
 
 const props = defineProps<{ titles: unknown; secondsATitle: unknown }>();
 
-const [songs] = Object.values(
-  import.meta.glob<unknown>("../../../stem-private/watches/songs.json", {
-    eager: true,
-    import: "default",
-  }),
-);
+const [songs] = import.meta.env.ARTICLE_EMBED
+  ? []
+  : Object.values(
+      import.meta.glob<unknown>("../../../stem-private/watches/songs.json", {
+        eager: true,
+        import: "default",
+      }),
+    );
 const screens =
   songs === undefined
     ? titleScreens(props.titles, props.secondsATitle)

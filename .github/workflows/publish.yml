@@ -113,7 +113,7 @@ jobs:
           TALKS: ${{ steps.choose.outputs.talks }}
           REPO: ${{ github.event.repository.name }}
           # The packages' own downloads would fetch every engine that a talk's
-          # checks use; the build and the prerender need only Chromium.
+          # checks use; the build and the prerender need none.
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
         run: |
           set -uo pipefail
@@ -124,11 +124,9 @@ jobs:
                 cd "$TALK"
                 npm install --global "pnpm@$(jq -r .devEngines.packageManager.version package.json)"
                 pnpm install --frozen-lockfile
-                # Chromium, and the system libraries that it needs.
-                pnpm exec playwright install --with-deps chromium
                 pnpm build --base "/$REPO/$TALK/"
-                # The origin of the site: the preview image of the article
-                # needs an absolute URL. A Pages host is the name of the
+                # The origin of the site: a blog post loads the embed build
+                # from an absolute URL. A Pages host is the name of the
                 # owner, in lower case. No apostrophe here: this script is
                 # in single quotes.
                 pnpm run --if-present prerender --origin "https://${GITHUB_REPOSITORY_OWNER,,}.github.io"

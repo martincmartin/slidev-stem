@@ -11,15 +11,15 @@ buttons, the playing figure, and Part 2's story figures; how a page is checked
 on a phone; how the code is split between the addon and the talk; how a reader
 turns a figure of the watch; a part's figures in another page, with one copy of
 the deck (the embed build); the part as its blog post, on the dev server; how a
-part becomes a WordPress post, and its frozen deck; how to build the static
-page, and where it can go; how to export its text, and count its words. **Read
-before** you review a slide's article text, or change it (only when the user
-asks), add a click to a slide that has article text, add a part or a slide for
-every page, give a slide a title for the article, change `addons/article/`, the
-figure layer (`components/FigureLayer.vue`, `webgl/shared.ts`,
-`watch/article.ts`) or the phone check (`art/phone-check.ts`, `art/phone.ts`),
-or build the article, write a part as a blog post or freeze its deck
-(`wordpress/`), export its text or count its words. **Tasks:**
+part becomes a WordPress post, and its frozen deck; its stills; what the deck's
+own site has of it; how to export its text, and count its words. **Read before**
+you review a slide's article text, or change it (only when the user asks), add a
+click to a slide that has article text, add a part or a slide for every page,
+give a slide a title for the article, change `addons/article/`, the figure layer
+(`components/FigureLayer.vue`, `webgl/shared.ts`, `watch/article.ts`) or the
+phone check (`art/phone-check.ts`, `art/phone.ts`), or build the article, write
+a part as a blog post or freeze its deck (`wordpress/`), export its text or
+count its words. **Tasks:**
 [`tasks/2026-10-03-narrated-export/`](../../tasks/2026-10-03-narrated-export/README.md)
 (the forms, the measurements, and the page's design in its `page-design.md`),
 [`tasks/2026-10-22-article-prerender-speed/`](../tasks/2026-10-22-article-prerender-speed/PLAN.md)
@@ -46,10 +46,12 @@ layout for the article, the blog post's: under way).
 **Each part of the talk is a page**, at `article/<part>/`: a section slide
 starts a part, and its page holds the slides up to the next section
 (`articlePages` in `addons/article/plan.ts`). The slides before the first
-section, the cover, are on page 1. `/article` goes to `/article/1/`: the router
-redirects it, and the prerender writes a static page that does. Why: one page
-for the whole talk was too long, and each page loads only what its figures need
-(the task's `PLAN.md`).
+section, the cover, are on page 1. `/article` goes to `/article/1/`. Why: one
+page for the whole talk was too long, and each page loads only what its figures
+need (the task's `PLAN.md`). The pages are on the dev server and in the embed
+build only (`addons/article/setup/routes.ts`): readers get each part as its blog
+post ("A part as a blog post"), and the deck's published site has no article
+page ("The deck's site").
 
 **A page's address ends with a slash** (`/article/2/`), as the static host's
 does, where the page is `article/2/index.html`. The router sends `/article/2` to
@@ -87,13 +89,13 @@ names a heading or a figure there (`watch/article.test.ts`).
   talk does not have stops the page with an error.
 - **A section's `articleDescription`** is its page's description: what a link's
   preview (Slack, Mastodon, a chat) and a search engine show under the title.
-  One or two sentences, in quotes; the spell check reads it. The preview's image
-  is the page's first figure's still ("Build the static page", below).
+  One or two sentences, in quotes; the spell check reads it. It is the post's
+  excerpt ("A part as a blog post", below).
 - **A section's `articlePost`** is the address of its part's post on the blog,
   once the part is published there (`tasks/2026-12-08-wordpress-part-1/`). The
-  static page then names the post as the original (`<link rel="canonical">`),
-  and a link's preview goes to it (`og:url`). An absolute http(s) address, in
-  quotes; add it right after the post goes live.
+  deck's site then forwards the part's address to the post, and other posts link
+  to it ("The deck's site"; `PART_POSTS` in `wordpress/draft.ts`). An absolute
+  http(s) address, in quotes; add it right after the post goes live.
 - **A section with `articleLinked: false`** has its page, but no other page
   links to it: a part that is not done yet. Part 3, now. Remove the key to
   launch the part.
@@ -112,8 +114,8 @@ names a heading or a figure there (`watch/article.test.ts`).
   links to the headmatter's `articleAuthorUrl`, if it has one. It does not call
   the figures slides: a reader may not know the talk. Keep this one button even
   if a figure's own pause goes: WCAG 2.2.2 ("Pause, Stop, Hide") asks for a way
-  to pause motion that starts by itself and lasts more than 5 s, and the
-  prerender pauses the page with it.
+  to pause motion that starts by itself and lasts more than 5 s, and the stills
+  script pauses the post with it ("The stills").
 - A table of contents: the page's part (its section slide) and each slide's
   title, or its title for the article ("A title for the article", below).
 - Under a slide's heading, its history line, if it has one
@@ -634,8 +636,7 @@ stays near the top.
 
 The article owns the drag, the button and the fade (`ArticleFigure.vue`); the
 talk's layer owns the turn and its limit (`FigureTurner` in
-`addons/article/figure.ts`, and `FigureLayer.vue`). A still in the static page
-does not turn.
+`addons/article/figure.ts`, and `FigureLayer.vue`). A still does not turn.
 
 ## Part 2's story figures
 
@@ -649,11 +650,11 @@ figure. Then the Hunt for Juan Fernández slide has two figures with steps
 latitude, and the search, from there to the anchorage. Readers step the ship
 forward or back. The death count follows the day dots. The punchline's click has
 no figure: if the article needs the punchline, a pull quote says it, not a
-figure. The static article shows the search's first step only ("Build the static
-page"), so the prose tells how the search ends. `watch/article.test.ts` checks
-that a reader can step to each leg of each shown voyage, and that no voyage
-plays by itself. The article text explains that the daily count illustrates the
-reported rate; it is not a record of each day's deaths.
+figure. A still shows the search's first step only ("The stills"), so the prose
+tells how the search ends. `watch/article.test.ts` checks that a reader can step
+to each leg of each shown voyage, and that no voyage plays by itself. The
+article text explains that the daily count illustrates the reported rate; it is
+not a record of each day's deaths.
 
 The gusts loop while that figure runs. A pause stops them. The page's pause
 control still lets readers step the voyage; reduced motion makes those steps
@@ -665,8 +666,7 @@ A page loads only what its figures need. The numbers before and after are in
 [the task](../tasks/2026-11-20-article-parts/PLAN.md), section 7.
 
 - **The art.** The app's setup (`setup/main.ts`) makes the page's art before the
-  app mounts, so the static page shows until the live one can take its place. An
-  article page makes the globe only if one of its slides shows it
+  app mounts. An article page makes the globe only if one of its slides shows it
   ([globe.md](globe.md), "The globe in the deck"): Part 2. So the talk's rules
   (`ARTICLE_HOOKS`) must run only for the page's own slides: the page finds them
   from the frontmatter alone (`pagedSlide`, `articlePages`), and a slide of
@@ -675,9 +675,9 @@ A page loads only what its figures need. The numbers before and after are in
   `board` key, and the page fetches `diving-board.svg` once (`boardMarkup` in
   `components/DivingBoard.vue`): 751 KB, and an element for each of its parts in
   the page.
-- **The stills.** The static page's stills load lazily (`loading="lazy"`): a
-  reader with JavaScript gets the live figures, so a still loads only near the
-  screen, before they take its place.
+- **The stills.** A post's stills load lazily (`loading="lazy"`), all but the
+  first figure's: a reader with JavaScript gets the live figures, so a still
+  loads only near the screen, before they take its place.
 - **The photos.** A page loads only the photos that it shows.
   `preloadImages: false` in the headmatter turns off Slidev's preload of every
   slide's images, which it puts in `index.html`, and so in each page's head.
@@ -719,16 +719,17 @@ support".
 
 ## How the code is split
 
-| Where                                                         | What                                                                                                                                                                                                         |
-| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `addons/article/` (a Slidev addon; the headmatter's `addons`) | the article text's parser, the preparser, the page model, the `/article/<part>` routes and their line in `pnpm dev`, the page, its figures and its pull quotes, the prerender. It knows nothing of the watch |
-| `addons/article/figure.ts`                                    | what the addon and the talk say to each other: `FIGURE` (a figure's click, its time, controls, stillness) and `ARTICLE_HOOKS` (the talk's rules)                                                             |
-| `setup/main.ts`                                               | makes the page's art before the app mounts, with the globe only where the page shows it ("What a page loads"), and gives the article the talk's rules (`ARTICLE_HOOKS`)                                      |
-| `watch/article.ts`                                            | the talk's rules: default figures, a picture's key and box, the camera's key, marks, the `article` settings, the controls' words                                                                             |
-| `addons/article/text.ts`                                      | the page plan as Markdown, for the text export                                                                                                                                                               |
-| `watch/article-text.ts`                                       | the text export (`pnpm article:text`, and its options in "Export the text") and its word count, and the page that the talk's tests check, from `slides.md`                                                   |
-| `global-bottom.vue`, `components/FigureLayer.vue`             | in a figure, the layer is the figure's: the watch at the figure's click, the board, "tick" and "tock", the time scale                                                                                        |
-| `webgl/shared.ts`, `watch/instance.ts`                        | one renderer, one WebGL context, for all the figures (`sharedStage`)                                                                                                                                         |
+| Where                                                         | What                                                                                                                                                                                                                                 |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `addons/article/` (a Slidev addon; the headmatter's `addons`) | the article text's parser, the preparser, the page model, the `/article/<part>` routes and their line in `pnpm dev`, the page, its figures and its pull quotes, the post's generator, the embed build. It knows nothing of the watch |
+| `wordpress/`                                                  | the posts: the WordPress tool, the frozen decks, the local posts, the stills, and the deck's site's pages that forward to the posts                                                                                                  |
+| `addons/article/figure.ts`                                    | what the addon and the talk say to each other: `FIGURE` (a figure's click, its time, controls, stillness) and `ARTICLE_HOOKS` (the talk's rules)                                                                                     |
+| `setup/main.ts`                                               | makes the page's art before the app mounts, with the globe only where the page shows it ("What a page loads"), and gives the article the talk's rules (`ARTICLE_HOOKS`)                                                              |
+| `watch/article.ts`                                            | the talk's rules: default figures, a picture's key and box, the camera's key, marks, the `article` settings, the controls' words                                                                                                     |
+| `addons/article/text.ts`                                      | the page plan as Markdown, for the text export                                                                                                                                                                                       |
+| `watch/article-text.ts`                                       | the text export (`pnpm article:text`, and its options in "Export the text") and its word count, and the page that the talk's tests check, from `slides.md`                                                                           |
+| `global-bottom.vue`, `components/FigureLayer.vue`             | in a figure, the layer is the figure's: the watch at the figure's click, the board, "tick" and "tock", the time scale                                                                                                                |
+| `webgl/shared.ts`, `watch/instance.ts`                        | one renderer, one WebGL context, for all the figures (`sharedStage`)                                                                                                                                                                 |
 
 **One renderer for the page.** A browser keeps about 16 WebGL contexts on a
 page. Each figure is a 2D canvas, with its own timeline and model, and the one
@@ -786,8 +787,8 @@ contexts (the [task](../tasks/2026-12-08-wordpress-part-1/PLAN.md); the iframes:
   `1`: any other value, `0` too, is the ordinary build). Its base is an absolute
   URL, the address of its files, because its code runs in the post's page. It
   uses Slidev's memory router, which does not read the page's address, and puts
-  all its CSS in one file (`addons/article/vite.config.ts`). The prerender makes
-  it at `dist/embed/` when it has the site's origin ("Build the static page",
+  all its CSS in one file (`addons/article/vite.config.ts`). `pnpm prerender`
+  makes it at `dist/embed/` when it has the site's origin ("The deck's site",
   below), so GitHub Pages publishes it beside the deck.
 - **The post's boxes:** `[data-article-figure="<id>"]` for a figure, with its
   still in it, and `[data-article-pause-all]` for "Pause all figures" (WCAG
@@ -873,9 +874,8 @@ with no reload.
 **`wordpress/draft.ts` writes a part as a post on martincmartin.com,** through
 the site's REST API, with the generator of the dev server's post page
 (`addons/article/post.ts`): what the dev page shows is what the post gets. Run
-it in the talk's directory after `pnpm article` (or
-`../tools/pages_preview.py watches --article`): it uploads the stills that the
-prerender wrote (`dist/article/<part>/figures/<id>.png`).
+it in the talk's directory after `pnpm article`: it uploads the stills
+(`dist/post/<part>/figures/<id>.png`, "The stills").
 
 ```bash
 node wordpress/draft.ts --part 2 --dry-run      # the post as JSON: { title, excerpt, meta, content }
@@ -894,7 +894,7 @@ Back up a published post before you replace it, outside the repo.
 - **A live figure** (one that shows the watch, plays or has steps) is a box with
   its still in it; any other figure is an image block of its still. Each still
   is uploaded once: its name has a hash of its bytes, and a still with that name
-  in the media library is used again. A new prerender can make stills that
+  in the media library is used again. A new `pnpm article` can make stills that
   differ by a few bytes; to keep the uploaded ones, download them, check each
   hash and copy them into `dist/` first.
 - **The top of the post:** the theme's title, then the content's subtitle, a
@@ -943,16 +943,20 @@ check of them. The checks' file server (`art/browser.ts`) serves a folder's
 ### Check a post before it goes live
 
 A mock of the post: a published post's page with the draft's content, served on
-one origin, and the embed build on another, as on the site.
+one origin, and the embed build on another, as on the site. Start the preview
+first: it builds `dist/` and serves a copy, and `pnpm article` then builds
+`dist/` again, with the stills.
 
 ```bash
 S=<a scratch directory>
 curl -s -o $S/post.html https://martincmartin.com/2023/10/17/easy-quantum-entanglement/
-uv run ../tools/pages_preview.py watches --article     # at the repo root; serves :8400
+uv run ../tools/pages_preview.py watches     # at the repo root; serves :8400
+pnpm article                                 # in another shell, once it serves
 node wordpress/draft.ts --dry-run --part 1 \
   --deck http://127.0.0.1:8400/slidev-stem/watches/embed/ \
-  --stills http://127.0.0.1:8400/slidev-stem/watches/ > $S/content.json
+  --stills http://127.0.0.1:8401/ > $S/content.json
 mkdir -p $S/wp && node wordpress/mock-post.ts $S/post.html $S/content.json $S/wp/index.html
+cp -R dist/post $S/wp/post
 python3 -m http.server 8401 --bind 127.0.0.1 --directory $S/wp &
 node wordpress/mock-check.ts http://127.0.0.1:8401/ OUT_DIR
 ```
@@ -963,66 +967,51 @@ screenshots. Give it a live post's address to check the post after an update.
 The frozen decks send no CORS header, so a mock on another origin cannot load
 one: check the frozen commit's code on the local embed build instead.
 
-## Build the static page
+## The stills
 
 ```bash
-pnpm article   # slidev build, then pnpm prerender: node addons/article/prerender.ts dist
+pnpm article   # slidev build, then node wordpress/stills.ts dist
 ```
 
-`prerender.ts` serves the built deck, opens each page (`/article/1`,
-`/article/2`, ...) in Chromium, and takes a still of each figure, as it shows
-when it has settled. The page says how many parts there are
-(`data-article-pages`). It takes each still, and scrolls, with the page paused
-("Pause all figures"): with no GPU, a frame takes up to 0.4 s, and a screenshot
-or a scroll waits for frames. This made it 3.7× faster (64 s here); the settles
-are most of what is left
-([the task](../tasks/2026-10-22-article-prerender-speed/PLAN.md)). It writes
-`dist/article/<part>/index.html`: the deck's `index.html`, with the page's text
-in it as HTML and each figure a still (`dist/article/<part>/figures/`, about 6
-MB in all at twice the pixel density). `dist/article/index.html` sends a reader
-to `1/` (`redirectPage` in `addons/article/static-page.ts`): a static host has
-no redirect rules. **Each page's head is its own:** its title, its description,
-and the Open Graph tags of a link's preview, in place of the deck's
-(`metaTags`). With `--origin URL` (the site's origin), it also has its own
-address and its first figure's still as the preview's image: they need absolute
-URLs, so a build without an origin leaves them out. The publish workflow and
-`tools/pages_preview.py` pass one. With an origin, the prerender also makes the
-embed build at `dist/embed/`, with the base `<origin><base>embed/` ("The figures
-in another page", above): about as large as the deck itself (for example, 13 MB,
-of which 5 MB are source maps). The page gives the prerender its title and
-description as data on `<main>`. A figure with steps is a still of its first
-step: the live figure shows that step too when it takes the still's place, so
-the page does not jump. So:
+`wordpress/stills.ts` writes the local posts ("The local posts"), opens each in
+Chromium at 1440 × 900 CSS px, and takes a still of each figure, as it shows in
+its box when it has settled: `dist/post/<part>/figures/<id>.png`, at twice the
+pixel density. A figure is then as wide as a post makes one, 980 px
+(`.article-wide` in `addons/article/post.ts`), and at most 80% of the window's
+height. It takes each still, and scrolls, with the post paused ("Pause all
+figures"): with no GPU, a frame takes up to 0.4 s, and a screenshot or a scroll
+waits for frames
+([the task](../tasks/2026-10-22-article-prerender-speed/PLAN.md)). A figure with
+steps is a still of its first step: the live figure shows that step too when it
+takes the still's place, so the post does not jump. The stills are for the
+WordPress tool ("A part as a blog post"): the deck's site does not publish them.
 
-- the page reads with no JavaScript, and a search engine sees its text;
-- with JavaScript, the deck's code starts at `/article/<part>/`, and the live
-  article takes the static one's place;
-- `dist/` works on any static host, at `/article/<part>/`, with no rewrite
-  rules. If the deck is not at the host's root, build it with Slidev's `--base`
-  (`pnpm exec slidev build --base /talks/watches/`, then the prerender). The
-  prerender reads the base from `index.html`. GitHub Pages builds it this way,
-  with `pnpm build --base …` and `pnpm prerender --origin …`
-  ([`docs/talks.md`](../../docs/talks.md), "Publish a talk").
+## The deck's site
+
+**The deck's site has no article page:** the article is its posts on the blog,
+in one layout (the user's decision,
+[`tasks/2026-12-09-one-format/`](../tasks/2026-12-09-one-format/PLAN.md)).
+`pnpm prerender` (`wordpress/pages.ts`) writes the article's files after the
+build; the publish workflow and `tools/pages_preview.py` run it, with the site's
+origin (`--origin`) ([`docs/talks.md`](../../docs/talks.md), "Publish a talk").
+It needs no browser.
+
+- **A part with a post** (`articlePost`) has `dist/article/<part>/index.html`, a
+  page that sends a reader to the post at once (`<meta http-equiv="refresh">`),
+  with a link for a browser that does not, and the post as its original
+  (`<link rel="canonical">`): a search engine takes it as a permanent redirect.
+  A static host has no redirect rules. `dist/article/index.html` goes to the
+  first part's post.
+- **A part with no post has no page.** Drafts are read on the dev server's post
+  page ("The post page on the dev server") and through WordPress's preview link.
+  The published deck has no article route, so GitHub Pages' 404 page loads the
+  deck, which shows its own page for an unknown path.
+- **With `--origin`,** the embed build at `dist/embed/`, with the base
+  `<origin><base>embed/` ("The figures in another page", above): about as large
+  as the deck itself (for example, 13 MB, of which 5 MB are source maps).
 
 A file that the talk's code fetches must be under the base:
 `${import.meta.env.BASE_URL}diving-board.svg`, not `/diving-board.svg`.
-
-**The static page keeps the palette's class on `<html>`.** The palette addon
-puts its class there
-([`themes/palettes/README.md`](../../themes/palettes/README.md)), and the page
-adds `article-mode` to it (`staticPage` in `addons/article/static-page.ts`). A
-second `class` attribute would be lost: the live article that takes the static
-one's place would then have no palette, and every figure would be blank. The
-live article in `pnpm dev` has no static page, so it does not show this: look at
-`uv run tools/pages_preview.py watches --article` at the root. `staticPage`
-fails if the page has an HTML parse error, as parse5 reports it: the tokenizer's
-errors, such as a duplicate attribute, but not a misnested tag.
-
-Tested on 2026-10-13: the static page with and without JavaScript, at the root
-and at `/talks/watches/`, and the live article in Chromium, Firefox and WebKit
-(the task's `experiments/page/`). Tested on 2026-10-27: the live article that
-starts from the static page, at `/slidev-stem/watches/article/`, in Playwright
-Chromium, Firefox, Firefox with private browsing, and WebKit.
 
 ## Export the text
 

@@ -171,6 +171,17 @@ export function partSection(
   return partOf(slideInputs(slides, watch), number).section;
 }
 
+/** Each part's post on the blog (its section's `articlePost`), or `null`
+ *  for a part that is not published, in order. */
+export function partPosts(
+  slides: readonly DeckSlide[],
+  watch: Watch,
+): (string | null)[] {
+  return articlePages(slideInputs(slides, watch)).map(
+    (page) => page.section?.post ?? null,
+  );
+}
+
 /** The plan of a page's slides, as the page plans them. */
 function pageSlidesPlan(
   pageSlides: readonly PageSlide<SlideInput>[],

@@ -19,7 +19,6 @@ import { parseArgs } from "node:util";
 import type { FigureBlock, PageBlock } from "../addons/article/plan.ts";
 import { postContent, postScript } from "../addons/article/post.ts";
 import type { FigureHandling, Media } from "../addons/article/post.ts";
-import { pngSize } from "../addons/article/static-page.ts";
 import { makeGlobe } from "../globe/model.ts";
 import {
   htmlPartPage,
@@ -31,6 +30,7 @@ import { makeArt } from "../watch/art.ts";
 import { deckSlides, TALK } from "../watch/deck.ts";
 import type { DeckSlide } from "../watch/deck.ts";
 import { frozenDeck, SITE } from "./freeze-deck.ts";
+import { pngSize, stillsDir } from "./stills.ts";
 import { headmatter, paletteColours } from "./talk.ts";
 
 /** The deck as GitHub Pages publishes it: the base of the article text's
@@ -355,13 +355,7 @@ async function main(): Promise<void> {
 
   const handling = new Map<FigureBlock, FigureHandling>();
   for (const figure of figures) {
-    const path = join(
-      values.dist,
-      "article",
-      String(part),
-      "figures",
-      `${figure.id}.png`,
-    );
+    const path = join(stillsDir(values.dist, part), `${figure.id}.png`);
     const bytes = new Uint8Array(await readFile(path));
     const hash = createHash("sha256").update(bytes).digest("hex").slice(0, 10);
     const name = `watches-${figure.id}-${hash}`;
@@ -369,7 +363,7 @@ async function main(): Promise<void> {
       values.stills === undefined
         ? `(upload ${path})`
         : new URL(
-            `article/${String(part)}/figures/${figure.id}.png`,
+            `post/${String(part)}/figures/${figure.id}.png`,
             values.stills,
           ).href;
     handling.set(figure, {

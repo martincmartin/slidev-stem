@@ -15,6 +15,7 @@ import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import type { Page } from "playwright-chromium";
 import { buildEmbed, builtBase } from "../addons/article/embed.ts";
 import {
   PLACEHOLDER_STILL,
@@ -42,7 +43,12 @@ const THEME = fileURLToPath(
  *  same from day to day, and validation reuses a check of the same files. */
 const DATE = "January 1, 2026";
 
-async function writeLocalPosts(deck: string, origin: string): Promise<void> {
+/** Writes the local posts into `deck`, a built deck that `origin` serves,
+ *  and returns how many there are: one for each part. */
+export async function writeLocalPosts(
+  deck: string,
+  origin: string,
+): Promise<number> {
   const site = `${origin}${builtBase(await readFile(join(deck, "index.html"), "utf8"))}`;
   const embed = `${site}embed/`;
   const posts = join(deck, "post");
@@ -90,6 +96,22 @@ async function writeLocalPosts(deck: string, origin: string): Promise<void> {
   console.log(
     `${String(pages.length)} local posts: ${site}post/1/ to ${site}post/${String(pages.length)}/`,
   );
+  return pages.length;
+}
+
+/** Goes to part `part`'s local post in `page`, served at the checks' origin
+ *  (art/browser.ts), and waits until each of its figures is live in its box,
+ *  and the page loads nothing more. */
+export async function showLocalPost(page: Page, part: number): Promise<void> {
+  await page.goto(`${ORIGIN}/post/${String(part)}/`);
+  await page.waitForFunction(() => {
+    const boxes = document.querySelectorAll("[data-article-figure]");
+    return (
+      document.querySelectorAll("[data-article-figure] > .article-host-figure")
+        .length === boxes.length
+    );
+  });
+  await page.waitForLoadState("networkidle");
 }
 
 if (import.meta.main) {

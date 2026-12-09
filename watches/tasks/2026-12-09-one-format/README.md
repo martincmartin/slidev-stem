@@ -89,3 +89,22 @@ decisions and the steps: `PLAN.md`.
   7.8 s, private browsing 12.0 s; the chain after the build grew by the
   local posts' 5.7 s. A full run took 88 s with the print check, which ran
   because `art/browser.ts` changed; without it, about 50 s, from about 45 s.
+- 2026-12-09: post 800 updated live with step 4's contents spacing, at the
+  user's request (backup outside the repo). Its content changed by that one
+  CSS rule; the 29 stills were the live ones, so nothing was uploaded. In
+  Chromium, Firefox and WebKit: 29 of 29 figures live, a drag turns the watch,
+  the pause button works, and the contents links are 21.4–22 px tall and
+  26.3 px apart on a 390 px phone.
+- 2026-12-09, step 5: the deck's site has no article page. `pnpm prerender` is
+  now `wordpress/pages.ts`: a page that forwards to the post for each part with
+  an `articlePost` (Part 1), and the embed build; it needs no browser, so the
+  publish run installs none. The published deck has no article route (only
+  dev and the embed build). The stills come from the local posts
+  (`wordpress/stills.ts`, `pnpm article`, 2 min 12 s here): the same 43, each
+  within 2 CSS px of the old size, and they look the same. `static-page.ts`
+  and the old prerender are deleted, and the watchlist's static-page entry
+  with them. The embed build no longer has the private song lines (from the
+  security review): 0 of the 28 private strings, against 28 in the room's
+  build. Validation: talk 27 checks, root 12. `pages_preview.py` (now always
+  with the prerender): build and prerender in about 10 s; `/article/` and
+  `/article/1/` forward to post 800, `/article/2/` is a 404.

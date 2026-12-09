@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Build a talk as GitHub Pages does, and serve it as GitHub Pages does.
 
-    uv run tools/pages_preview.py watches             # the slides, and the live article
-    uv run tools/pages_preview.py watches --article   # ... and the static article (slow)
+    uv run tools/pages_preview.py watches
 
 It runs the publish workflow's build commands in the talk
-(`.github/workflows/publish.yml`): `pnpm build --base /<repo>/<talk>/`, and
-with `--article` the talk's `prerender` script. It puts the talk's `dist/` at
+(`.github/workflows/publish.yml`): `pnpm build --base /<repo>/<talk>/`, then
+the talk's `prerender` script, if it has one. It puts the talk's `dist/` at
 `/<repo>/<talk>/`, beside the site's own pages from `site/`, and serves them
 on localhost until you stop it (Ctrl-C).
 
@@ -22,7 +21,8 @@ Any site may load a talk's embed build (`/<repo>/<talk>/embed/`, with CORS's
 `Access-Control-Allow-Origin: *`), as a blog post does. Not an oversight:
 GitHub Pages lets any site load any file, but here only the embed build. The
 speaker serves the room's build with this, and its files hold the private
-content (docs/talks.md): a page in another tab must not read them.
+content (docs/talks.md): a page in another tab must not read them. The embed
+build has none of it (watches/components/SongLines.vue).
 
 The repo's name comes from the `origin` remote. Needs the talk's
 `pnpm install`. See docs/talks.md, "Publish a talk".
@@ -125,26 +125,21 @@ class PagesHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def build(talk: pathlib.Path, base: str, article: bool, origin: str) -> None:
+def build(talk: pathlib.Path, base: str, origin: str) -> None:
     """The publish workflow's build commands, in the talk. `origin` is the
-    site's, for the article's absolute URLs (its preview image)."""
+    site's, for the absolute URLs of the talk's files (a blog post loads its
+    embed build from them)."""
     subprocess.run(["pnpm", "build", "--base", base], cwd=talk, check=True)
-    if article:
-        subprocess.run(
-            ["pnpm", "run", "--if-present", "prerender", "--origin", origin],
-            cwd=talk,
-            check=True,
-        )
+    subprocess.run(
+        ["pnpm", "run", "--if-present", "prerender", "--origin", origin],
+        cwd=talk,
+        check=True,
+    )
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     parser.add_argument("talk", type=pathlib.Path, help="the talk's directory")
-    parser.add_argument(
-        "--article",
-        action="store_true",
-        help="also run the talk's prerender: the article for readers without JavaScript",
-    )
     parser.add_argument("--port", type=int, default=8400)
     arguments = parser.parse_args()
     talk: pathlib.Path = arguments.talk.resolve()
@@ -154,7 +149,6 @@ def main() -> int:
     build(
         talk,
         f"/{repo}/{talk.name}/",
-        arguments.article,
         f"http://127.0.0.1:{arguments.port}",
     )
     with tempfile.TemporaryDirectory() as directory:

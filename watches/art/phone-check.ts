@@ -22,7 +22,8 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { devices } from "playwright-chromium";
 import type { BrowserContextOptions, Page } from "playwright-chromium";
-import { ORIGIN, openDeck, requireDeck, withBrowser } from "./browser.ts";
+import { showLocalPost } from "../wordpress/local-posts.ts";
+import { openDeck, requireDeck, withBrowser } from "./browser.ts";
 import type { Engine } from "./browser.ts";
 import { phoneProblems } from "./phone.ts";
 import type { PhonePage } from "./phone.ts";
@@ -140,17 +141,7 @@ async function checkPhone(
       }
     });
     for (let part = 1; part <= parts; part++) {
-      await page.goto(`${ORIGIN}/post/${String(part)}/`);
-      // every figure live in its box
-      await page.waitForFunction(() => {
-        const boxes = document.querySelectorAll("[data-article-figure]");
-        return (
-          document.querySelectorAll(
-            "[data-article-figure] > .article-host-figure",
-          ).length === boxes.length
-        );
-      });
-      await page.waitForLoadState("networkidle");
+      await showLocalPost(page, part);
       found.push(
         ...phoneProblems(await measure(page)).map(
           (problem) => `part ${String(part)}: ${problem}`,

@@ -101,7 +101,6 @@ uv run tools/validate.py --fix                          # ... after ruff formats
 (cd watches && uv run ../tools/validate.py --no-reuse)  # run print and smoke navigation again
 (cd watches && uv run ../tools/validate.py --print)     # run print even if no print input changed
 uv run tools/pages_preview.py watches        # the talk, built and served as on GitHub Pages
-uv run tools/pages_preview.py watches --article  # ... with the static article (about a minute more)
 uv run tools/lib.py                          # the framework, as numbers
 uv run tools/palette.py                      # every gate, pass/fail
 uv run tools/palette.py --talk watches       # only: does this talk set it outside a slide class?

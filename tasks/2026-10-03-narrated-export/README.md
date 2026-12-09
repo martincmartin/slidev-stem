@@ -18,6 +18,9 @@ over a few slides, and may change the marks (M1) and the italics (T1).
 - 2026-10-13: moved to the project: the article (`watches/addons/narration/`
   and the talk's figure layer), the narration of Part 1, and the house rule
   that a talk freezes when it is retired, not when it is given (`AGENTS.md`).
+- 2026-12-09: the static page is gone. Readers get each part as a blog post,
+  in the post's layout, and the deck's site forwards each published part to
+  its post (`watches/tasks/2026-12-09-one-format/`).
 
 The rest of this section is the state of 2026-10-04.
 
