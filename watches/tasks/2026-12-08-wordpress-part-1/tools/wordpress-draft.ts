@@ -298,7 +298,7 @@ function liveBlock(figure: FigureBlock, still: Media, caption: string | null): s
  *  fit, the quote's type shrinks until it does (components/ArticleQuote.vue).
  *  Without the script, a line that does not fit wraps. */
 function postScript(deck: string, part: number, featured: string | null): string {
-  return htmlBlock(`<script>
+  const script = `<script>
 (function () {
   function fitQuote(quote) {
     var lines = quote.querySelectorAll(".article-quote-line");
@@ -327,8 +327,10 @@ function postScript(deck: string, part: number, featured: string | null): string
   // THE LOADER: one copy of the deck, for every figure box in the post
   var deck = ${JSON.stringify(deck)};
   var featured = ${JSON.stringify(featured)};
-  var hero = featured && document.querySelector("body.single .wp-block-post-featured-image");
-  if (hero) hero.setAttribute("data-article-figure", featured);
+  if (featured) {
+    var hero = document.querySelector("body.single .wp-block-post-featured-image");
+    if (hero) hero.setAttribute("data-article-figure", featured);
+  }
   if (!document.querySelector("[data-article-figure]")) return;
   fetch(deck + "index.html")
     .then(function (response) {
@@ -360,7 +362,11 @@ function postScript(deck: string, part: number, featured: string | null): string
       console.error("the article's figures:", error);
     });
 })();
-</script>`);
+</script>`;
+  // WordPress writes each "&" in a post as "&#038;", in a script too: "&&"
+  // becomes a syntax error, and no figure goes live
+  if (script.includes("&")) throw new Error("the post's script has an \"&\": WordPress would break it");
+  return htmlBlock(script);
 }
 
 // ---- the page --------------------------------------------------------------

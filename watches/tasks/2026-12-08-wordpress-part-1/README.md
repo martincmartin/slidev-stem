@@ -105,3 +105,16 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   gone from the posts, at the user's request: under the post's title it
   read as the title's subtitle. Drafts 800 and 743 updated
   (`evidence/update-*-no-series.txt`).
+- 2026-12-08: a fault, found by the user: on the site, no figure was live
+  (the featured image was a still). WordPress writes each `&` in a post as
+  `&#038;`, also in a script: the loader's `&&` (since the live featured
+  image) became a syntax error, so the script never ran. The mock does not
+  apply WordPress's filters, so it did not show the fault. The loader now has
+  no `&`, and the tool refuses a script with one. Drafts 800 and 743 updated
+  (`evidence/update-*-script-fix.txt`); in Chrome, logged in, all 29 figures
+  of Part 1 and all 5 of Part 2 live, the featured image too. Draft 800 has
+  a public preview link (Public Post Preview).
+- 2026-12-08: draft 800, through its public preview link, on an older
+  iPhone (the user's friend's), iOS 27.2.1: "it looks good", in the user's
+  words, and a drag turns the watch in 3D. An old phone, but a current iOS:
+  it does not test an iOS before 16.4 (no adopted style sheets).
