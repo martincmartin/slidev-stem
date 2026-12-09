@@ -2911,27 +2911,26 @@ clicks: 2
 
 <!-- article
 
-[figure: A wristwatch in the dark: only its case, crown and strap show, faint
-shapes barely lighter than the night around them. Its face shows no hands and no
-hour marks.]
+[nofigure]
 
 [click]
 
-World War I pioneered synchronized assaults, coining the phrase "synchronize
-watches." Soldiers needed time at a glance, pushing watches out of pockets and
-onto wrists. But in a dark trench at night, striking a match invited a sniper's
-bullet.
+World War I made the synchronized assault routine, helping to popularize the
+phrase "synchronize watches." Soldiers needed to tell time at a glance, pushing
+watches out of pockets and onto wrists. But in a dark trench at night, striking
+a match invited a sniper's bullet.
 
 [click]
 
-[figure: The same watch in the dark. Its hour marks and the hour and minute
-hands glow a pale green, and they show the time.]
+[figure: A wristwatch in the dark: its case, crown and strap show, faint shapes
+barely lighter than the night around them. Its hour marks and the hour and
+minute hands glow a pale green, and they show the time.]
 
-The answer was a paint that glowed by itself. Its secret was _radium_, an
-element that Marie and Pierre Curie had discovered in 1898. A company later
-named U.S. Radium sold its paint as _Undark_. On a watch's hands and hour marks,
-it showed the time all night, without needing light to charge it first. Demand
-for luminous watches and instruments surged in the war.
+The answer was a paint that glowed by itself. Its secret was _radium_, a
+radioactive element that Marie and Pierre Curie had discovered in 1898. A
+company later named U.S. Radium sold its paint as _Undark_. On a watch's hands
+and hour marks, it showed the time all night, without needing light to charge it
+first. Demand for glowing watches and instruments surged in the war.
 
 -->
 
@@ -2993,11 +2992,10 @@ clicks: 3
 
 <!-- article
 
-Across the United States and Canada, thousands of young women were hired to
-paint those tiny dials by hand. It was considered an elite factory job. The work
-was clean, and it paid well.
+Across North America, thousands of young women were hired to paint those dials.
+The work was better than other factory jobs, it was clean and paid well.
 
-[figure 3: A dial painter in Britain, 1932: a young woman paints the numbers on
+[figure 3: A dial painter in Britain, 1932. A young woman paints the numbers on
 an alarm clock's dial with a fine brush, beside tins of dials and small vials of
 paint. Two more painters work behind her.]
 
@@ -3006,34 +3004,30 @@ paint. Two more painters work behind her.]
 > Archive, Science Museum Group,
 > [© Mirrorpix/SMG Images](https://collection.sciencemuseumgroup.org.uk/objects/co8801010/daily-herald-photograph-clock-making).
 
-At the time, people thought small doses of radium were actually good for you.
-Doctors administered it, and people drank radium water for health the way we
+At the time, people believed small amounts of radium were good for you. Doctors
+sometimes prescribed it, and people drank radium water for health, the way we
 drink mineral water today.
 
-So the women were told the paint was harmless. Some even painted their nails and
-their teeth with it, for fun, to glow in the dark after work.
+[click:3]
 
-[click]
+So the dial painters were told the paint was harmless. Some of the women even
+painted their nails and teeth for fun, since they would glow in the dark after
+work. Supervisors taught them to shape the brush to a fine point with their
+lips, a routine called _lip, dip, paint_. Each time, the women swallowed a
+little more radium.
 
-Supervisors taught the women to reshape their brushes by wetting the bristles
-between their lips: _lip, dip, paint_. Every day, each worker swallowed a little
-more radium.
+After a few years, they started to get sick. The human body mistakes radium for
+calcium and puts it in bone. Their teeth ached and came loose, their jaws
+rotted, and their hips and ankles shattered under their own weight. Dozens died
+of severe anemia or bone cancer.
 
-[click]
-
-Within a few years, the women began to sicken. The human body mistakes radium
-for calcium and builds it straight into bone. First their teeth ached and came
-loose. Then their jaws rotted, their hips and ankles shattered under their own
-weight, and dozens died of severe anemia and bone cancer.
-
-[click]
-
-At first, U.S. Radium refused to believe its prized paint was to blame. It paid
-a Harvard team to study the plant, and the team found radium was the cause. So
-the company sent the state a doctored copy of the report, which said that every
-girl was in "perfect condition." It blamed the women's deaths on syphilis, even
-after its own chief chemist died of radium poisoning. (In 1928, _Undark_'s
-inventor, Sabin von Sochocky, also died from the radium he had worked with.)
+At first, U.S. Radium refused to believe the paint was to blame. It paid a team
+of Harvard specialists to study the factory, but the team concluded that radium
+really was the problem. So the company sent state regulators a doctored report,
+which claimed that every woman was in "perfect condition." It blamed the deaths
+on syphilis to smear the women's reputations, even after its own chief chemist
+died of radium poisoning. In 1928, _Undark_'s inventor, Sabin von Sochocky, died
+of it too.
 
 -->
 
