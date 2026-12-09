@@ -233,7 +233,8 @@ function contentsBlock(page: readonly PageBlock[]): string {
 
 /** A live figure: its box, with its still, which the deck replaces. The
  *  still has its size, so the page keeps its place before the still loads;
- *  and it loads only near the screen if `lazy`, as on the static page. */
+ *  and it loads only near the screen if `lazy`: a reader with JavaScript
+ *  gets the live figure. */
 function liveBlock(
   figure: FigureBlock,
   still: Media,

@@ -31,7 +31,7 @@ import { deckSlides, TALK } from "../watch/deck.ts";
 import type { DeckSlide } from "../watch/deck.ts";
 import { frozenDeck, SITE } from "./freeze-deck.ts";
 import { pngSize, stillsDir } from "./stills.ts";
-import { headmatter, paletteColours } from "./talk.ts";
+import { headmatter, paletteColours } from "../addons/article/talk.ts";
 
 /** The deck as GitHub Pages publishes it: the base of the article text's
  *  relative links (a part's page is `article/<part>/` under it). */
@@ -67,8 +67,6 @@ const CATEGORY_SLUG = "stem-talks";
 
 const USAGE = `usage: node wordpress/draft.ts (--dry-run [--stills URL] | --create | --post ID [--published])
        [--part N] [--deck URL] [--dist DIR]`;
-
-// ---- the blocks ------------------------------------------------------------
 
 // ---- the page --------------------------------------------------------------
 
@@ -303,7 +301,9 @@ function siteLogin(): Login {
   const user = process.env["WP_USER"];
   const password = process.env["WP_APP_PASSWORD"];
   if (!user || !password)
-    throw new Error("set WP_USER and WP_APP_PASSWORD (the header says how)");
+    throw new Error(
+      'set WP_USER and WP_APP_PASSWORD (docs/article.md, "A part as a blog post", says how)',
+    );
   return { user, password };
 }
 
@@ -424,8 +424,8 @@ async function main(): Promise<void> {
   const published = site
     ? await publishedParts(site, part)
     : new Map<number, string>();
-  const head = await headmatter();
-  const colours = await paletteColours(head);
+  const head = await headmatter(TALK);
+  const colours = await paletteColours(TALK, head);
   const source = head["articleSource"];
   const post = postContent(page, {
     pageUrl: new URL(`article/${String(part)}/`, PUBLISHED_DECK),

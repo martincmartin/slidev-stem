@@ -1,5 +1,6 @@
 // The site's page of a post (post.html) with a post in it, as a file: the
-// local posts (wordpress/local-posts.ts). Node only. The dev server's post
+// local posts and the mock post (wordpress/local-posts.ts,
+// wordpress/mock-post.ts). Node only. The dev server's post
 // page does the same in its document (../dev-post.ts).
 import {
   defaultTreeAdapter as tree,

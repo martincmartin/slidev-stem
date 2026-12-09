@@ -15,7 +15,6 @@ import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import type { Page } from "playwright-chromium";
 import { buildEmbed, builtBase } from "../addons/article/embed.ts";
 import {
   PLACEHOLDER_STILL,
@@ -30,7 +29,7 @@ import { makeGlobe } from "../globe/model.ts";
 import { htmlPartPages } from "../watch/article-text.ts";
 import { makeArt } from "../watch/art.ts";
 import { deckSlides, TALK } from "../watch/deck.ts";
-import { headmatter, paletteColours } from "./talk.ts";
+import { headmatter, paletteColours } from "../addons/article/talk.ts";
 
 const USAGE = "usage: node wordpress/local-posts.ts DECK [--origin URL]";
 
@@ -43,6 +42,17 @@ const THEME = fileURLToPath(
  *  same from day to day, and validation reuses a check of the same files. */
 const DATE = "January 1, 2026";
 
+/** Copies the site's styles and fonts into `dir`, and returns the site's
+ *  page of a post (post.html), for `postPage`. */
+export async function copyTheme(dir: string): Promise<string> {
+  await mkdir(dir, { recursive: true });
+  await Promise.all([
+    cp(join(THEME, "site.css"), join(dir, "site.css")),
+    cp(join(THEME, "assets"), join(dir, "assets"), { recursive: true }),
+  ]);
+  return readFile(join(THEME, "post.html"), "utf8");
+}
+
 /** Writes the local posts into `deck`, a built deck that `origin` serves,
  *  and returns how many there are: one for each part. */
 export async function writeLocalPosts(
@@ -53,16 +63,9 @@ export async function writeLocalPosts(
   const embed = `${site}embed/`;
   const posts = join(deck, "post");
   buildEmbed(TALK, embed, join(deck, "embed"));
-  await mkdir(join(posts, "theme"), { recursive: true });
-  await Promise.all([
-    cp(join(THEME, "site.css"), join(posts, "theme", "site.css")),
-    cp(join(THEME, "assets"), join(posts, "theme", "assets"), {
-      recursive: true,
-    }),
-  ]);
-  const template = await readFile(join(THEME, "post.html"), "utf8");
-  const head = await headmatter();
-  const colours = await paletteColours(head);
+  const template = await copyTheme(join(posts, "theme"));
+  const head = await headmatter(TALK);
+  const colours = await paletteColours(TALK, head);
   const source = head["articleSource"];
   const pages = htmlPartPages(await deckSlides(), makeArt(makeGlobe).art);
   await Promise.all(
@@ -97,21 +100,6 @@ export async function writeLocalPosts(
     `${String(pages.length)} local posts: ${site}post/1/ to ${site}post/${String(pages.length)}/`,
   );
   return pages.length;
-}
-
-/** Goes to part `part`'s local post in `page`, served at the checks' origin
- *  (art/browser.ts), and waits until each of its figures is live in its box,
- *  and the page loads nothing more. */
-export async function showLocalPost(page: Page, part: number): Promise<void> {
-  await page.goto(`${ORIGIN}/post/${String(part)}/`);
-  await page.waitForFunction(() => {
-    const boxes = document.querySelectorAll("[data-article-figure]");
-    return (
-      document.querySelectorAll("[data-article-figure] > .article-host-figure")
-        .length === boxes.length
-    );
-  });
-  await page.waitForLoadState("networkidle");
 }
 
 if (import.meta.main) {

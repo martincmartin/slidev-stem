@@ -6,10 +6,11 @@ theme: house
 colorSchema: light
 title: "Springs, Scurvy, and Style: How Mechanical Watches Work, Meant Life or Death, and Look Good"
 author: Martin C. Martin
-# The article's last line links to the talk's source (docs/article.md)
+# A post's date line links to the talk's source (docs/article.md)
 articleSource: https://github.com/martincmartin/slidev-stem/tree/main/watches
-# The article, a page for each part at /article/1, /article/2 and so on: the
-# talk for readers, with its article text and live figures (docs/article.md).
+# The article: the talk for readers, a blog post for each part, with its
+# article text and live figures; on the dev server at /article/1, /article/2
+# and so on (docs/article.md).
 # "@/" is this talk's directory: a relative path would start at its parent.
 addons:
   - palette-ledger

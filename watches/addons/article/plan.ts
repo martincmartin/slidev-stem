@@ -28,14 +28,15 @@ import type { EndCaptionsMarker, FigureMarker, QuoteBlock } from "./comment.ts";
  *  title on the screen, or `false` for none (../../docs/article.md, "A title
  *  for the article"). */
 const ARTICLE_TITLE_KEY = "articleTitle";
-/** An optional title for the browser's tab and the static page's preview. */
+/** An optional title for the browser's tab and a link's preview: the post's
+ *  SEO title. */
 const DOCUMENT_TITLE_KEY = "articleDocumentTitle";
 /** The frontmatter key for a section's page's description: what a link's
  *  preview and a search engine show (../../docs/article.md, "The pages"). */
 const DESCRIPTION_KEY = "articleDescription";
 /** The frontmatter key for the address of a section's page's post on the
- *  blog, once it is published: the static page names it as the original
- *  (../../docs/article.md, "The pages"). */
+ *  blog, once it is published: the deck's site forwards the part to it, and
+ *  other posts link to it (../../docs/article.md, "The pages"). */
 const POST_KEY = "articlePost";
 /** The frontmatter key for a section's line under its page's title
  *  (../../docs/article.md, "The pages"). */

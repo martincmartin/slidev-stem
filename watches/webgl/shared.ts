@@ -76,7 +76,8 @@ export class SharedView<ModelState> {
   /** Whether the view's time stands: it keeps its picture until a change
    *  (`redraw`). Its last frame may be up to a frame before the time stood:
    *  it is not drawn again, as a frame can take 0.4 s without a GPU, and
-   *  the prerender pauses all the figures before each still. */
+   *  the stills script pauses all the figures before each still
+   *  (wordpress/stills.ts). */
   paused = false;
   /** Whether the view must be drawn although its time stands. */
   private changed = true;

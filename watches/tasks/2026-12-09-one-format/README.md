@@ -135,3 +135,19 @@ decisions and the steps: `PLAN.md`.
   `ArticleFigure.vue` would move about 30 lines and add the risk of a blank
   first frame, a resize loop and changed stills, for no second mechanism
   removed. The one-format plan is otherwise done.
+- 2026-12-09: fixes from the general review of `e5ee6076..aca667f6`. The dev
+  post page undoes what it changed when Vue's hot update starts it again (an
+  edit of `post.ts` or `ArticlePage.vue`): before, the post showed twice and
+  old styles won. The deck's scoped copies in dev are adopted style sheets,
+  after the site's and the post's, as in the post. Checked in Chromium,
+  Firefox and WebKit on a dev server: after an edit of `post.ts`, of the
+  page's CSS, and the revert, one post and one copy for each deck style,
+  each change shown; the dev page's geometry matches the earlier one. The
+  local post wait moved into `art/browser.ts` (validation's reuse key covers
+  it), and fails at the first page error. `post.test.ts` tests the post's
+  generator. The dev page takes the palette's colours from the tool's own
+  reader (`addons/article/talk.ts`, through the addon's Vite config), not a
+  probe of its own. `mock-post.ts` puts the draft into the copy of the
+  site's page with `postPage`, as the local posts are made: no `curl` of a
+  live post. Checked end to end, across origins, in three engines: 29 of 29
+  figures live, drag and pause, no errors.

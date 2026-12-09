@@ -2,10 +2,9 @@
 // its article (addons/article).
 //
 // THE ART (watch/instance.ts). Slidev waits for this setup before it mounts
-// the app, so the art is there when the layers and the figures mount, and a
-// static article page stays on the screen until the live one can take its
-// place. The slides load the globe; an article page loads it only if one of
-// its slides shows it (docs/article.md, "What a page loads").
+// the app, so the art is there when the layers and the figures mount. The
+// slides load the globe; an article page loads it only if one of its slides
+// shows it (docs/article.md, "What a page loads").
 //
 // THE RULES: which clicks get a figure, a key for each click's picture, and
 // where the picture is, so that each figure is cropped to it, and its camera,

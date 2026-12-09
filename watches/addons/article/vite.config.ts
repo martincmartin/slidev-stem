@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import { headmatter, paletteColours } from "./talk.ts";
 
 /** `ARTICLE_EMBED=1` for the build that a blog post loads: the deck's
  *  figures drawn into the post's own page (../../docs/article.md, "The
@@ -9,6 +10,22 @@ const EMBED = process.env["ARTICLE_EMBED"] === "1";
 export default defineConfig({
   define: { "import.meta.env.ARTICLE_EMBED": JSON.stringify(EMBED) },
   plugins: [
+    // The palette's colours that the post's CSS uses, for the dev server's
+    // post page (views/ArticlePage.vue): the WordPress tool reads them from
+    // the same file, in the same way (./talk.ts). The talk's directory is the
+    // config's root. A change of palette needs a new start of `pnpm dev`.
+    {
+      name: "article:post-colours",
+      async config(config) {
+        const root = config.root ?? process.cwd();
+        const colours = await paletteColours(root, await headmatter(root));
+        return {
+          define: {
+            "import.meta.env.ARTICLE_POST_COLOURS": JSON.stringify(colours),
+          },
+        };
+      },
+    },
     // Slidev's dev server prints its own URLs and has no hook to add one. So
     // print the article's URL after them: Slidev prints its list in one step,
     // right after the server starts listening, and a timer runs after that

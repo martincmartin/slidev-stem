@@ -386,8 +386,10 @@ lines showed.
 
 The talks are on GitHub Pages, at
 `https://martincmartin.github.io/slidev-stem/`. Each talk has its own directory
-there: `<talk>/` for the slides, and `<talk>/article/` if it has an article. The
-site's own pages are in `site/`: the root page `index.html`, and `404.html`.
+there: `<talk>/` for the slides, and what the talk's `prerender` script adds
+(for the watches talk, `article/` pages that forward to its blog posts, and the
+`embed/` build that the posts load). The site's own pages are in `site/`: the
+root page `index.html`, and `404.html`.
 
 **A push to `main` publishes each talk whose pages it can change.**
 `tools/publish_plan.py` chooses the talks; the workflow

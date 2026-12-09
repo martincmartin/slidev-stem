@@ -1,11 +1,12 @@
 # The site's page of a post
 
 A copy of the page of one post on martincmartin.com, for the dev server's post
-page (`../dev-post.ts`, `docs/article.md`, "The post page on the dev server").
-`fetch.ts` makes it from the address of a published post; the address is at the
-top of `post.html` and `site.css`. Each file but `fetch.ts` and this README is
-the site's, and keeps its own licence (`README.md` at the repo root, "License").
-Nothing in the deck's build refers to these files.
+page (`../dev-post.ts`, `docs/article.md`, "The post page on the dev server"),
+the local posts and the mock post (`wordpress/local-posts.ts`,
+`wordpress/mock-post.ts`). `fetch.ts` makes it from the address of a published
+post; the address is at the top of `post.html` and `site.css`. Each file but
+`fetch.ts` and this README is the site's, and keeps its own licence (`README.md`
+at the repo root, "License"). Nothing in the deck's build refers to these files.
 
 - `post.html`: the page's markup, with no scripts, frames or images, the post's
   content emptied, and forms that send nothing. The markup is WordPress's theme

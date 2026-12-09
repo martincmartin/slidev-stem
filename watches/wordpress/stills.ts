@@ -12,8 +12,14 @@
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { ORIGIN, openDeck, requireDeck, withBrowser } from "../art/browser.ts";
-import { showLocalPost, writeLocalPosts } from "./local-posts.ts";
+import {
+  ORIGIN,
+  openDeck,
+  requireDeck,
+  showLocalPost,
+  withBrowser,
+} from "../art/browser.ts";
+import { writeLocalPosts } from "./local-posts.ts";
 
 /** ms: after a figure scrolls into view, before its still: it draws, and a
  *  step's moves end. */

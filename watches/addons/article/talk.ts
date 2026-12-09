@@ -1,18 +1,21 @@
-// What the talk's posts take from the talk: its headmatter and its palette's
-// colours. Node only.
+// What a talk's posts take from the talk at `root`, its directory: its
+// headmatter and its palette's colours. Node only: the WordPress tool and the
+// local posts call it, and the addon's Vite config gives the colours to the
+// dev server's post page (vite.config.ts), so both have the same values.
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { load } from "@slidev/parser/fs";
-import type { PostColours } from "../addons/article/post.ts";
-import { TALK } from "../watch/deck.ts";
+import type { PostColours } from "./post.ts";
 
 /** The deck's headmatter. Not the first slide's frontmatter in
  *  `deckSlides()`: there, the first slide is the cover, and the headmatter
  *  (a block with no content) is not a slide. */
-export async function headmatter(): Promise<Record<string, unknown>> {
+export async function headmatter(
+  root: string,
+): Promise<Record<string, unknown>> {
   const deck = await load(
-    { roots: [TALK], userRoot: TALK, allowedRoots: [TALK] },
-    `${TALK}/slides.md`,
+    { roots: [root], userRoot: root, allowedRoots: [root] },
+    join(root, "slides.md"),
   );
   return deck.headmatter;
 }
@@ -20,6 +23,7 @@ export async function headmatter(): Promise<Record<string, unknown>> {
 /** The palette addon's colours that the post uses: the addon that the
  *  headmatter's `addons` names (`palette-<name>`). */
 export async function paletteColours(
+  root: string,
   headmatter: Record<string, unknown>,
 ): Promise<PostColours> {
   const addons = headmatter["addons"];
@@ -34,7 +38,7 @@ export async function paletteColours(
     );
   }
   const file = join(
-    TALK,
+    root,
     "node_modules",
     `slidev-addon-${palette}`,
     "palette.css",

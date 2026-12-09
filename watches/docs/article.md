@@ -39,7 +39,7 @@ replaced by the embed build),
 [`tasks/2026-12-08-wordpress-part-1/`](../tasks/2026-12-08-wordpress-part-1/PLAN.md)
 (Part 1 as a WordPress post, with one copy of the deck: the embed build),
 [`tasks/2026-12-09-one-format/`](../tasks/2026-12-09-one-format/PLAN.md) (one
-layout for the article, the blog post's: under way).
+layout for the article, the blog post's).
 
 ## The pages
 
@@ -773,8 +773,8 @@ keep their own routes. A page at `/reading/3` would not work (`docs/export.md`,
 
 **The embed build draws a part's figures into another page,** such as a blog
 post, with one copy of the deck for all of them: one app, one renderer, one
-WebGL context, as on the article's own page. The post holds the text, and a box
-for each live figure, with the figure's still in it. Not an iframe for each
+WebGL context, as on the dev server's post page. The post holds the text, and a
+box for each live figure, with the figure's still in it. Not an iframe for each
 figure, which was tried and removed: each iframe runs its own copy of the deck,
 and Part 1 has 29 live figures, past the browser's limit of about 16 WebGL
 contexts (the [task](../tasks/2026-12-08-wordpress-part-1/PLAN.md); the iframes:
@@ -939,20 +939,20 @@ check of them. The checks' file server (`art/browser.ts`) serves a folder's
 
 ### Check a post before it goes live
 
-A mock of the post: a published post's page with the draft's content, served on
-one origin, and the embed build on another, as on the site. Start the preview
-first: it builds `dist/` and serves a copy, and `pnpm article` then builds
-`dist/` again, with the stills.
+A mock of the post: the draft's content in the copy of the site's page, as the
+local posts are made (`wordpress/mock-post.ts`), served on one origin, and the
+embed build on another, as on the site. Start the preview first: it builds
+`dist/` and serves a copy, and `pnpm article` then builds `dist/` again, with
+the stills.
 
 ```bash
 S=<a scratch directory>
-curl -s -o $S/post.html https://martincmartin.com/2023/10/17/easy-quantum-entanglement/
 uv run ../tools/pages_preview.py watches     # at the repo root; serves :8400
 pnpm article                                 # in another shell, once it serves
 node wordpress/draft.ts --dry-run --part 1 \
   --deck http://127.0.0.1:8400/slidev-stem/watches/embed/ \
   --stills http://127.0.0.1:8401/ > $S/content.json
-mkdir -p $S/wp && node wordpress/mock-post.ts $S/post.html $S/content.json $S/wp/index.html
+node wordpress/mock-post.ts $S/content.json $S/wp
 cp -R dist/post $S/wp/post
 python3 -m http.server 8401 --bind 127.0.0.1 --directory $S/wp &
 node wordpress/mock-check.ts http://127.0.0.1:8401/ OUT_DIR

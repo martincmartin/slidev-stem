@@ -22,8 +22,12 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { devices } from "playwright-chromium";
 import type { BrowserContextOptions, Page } from "playwright-chromium";
-import { showLocalPost } from "../wordpress/local-posts.ts";
-import { openDeck, requireDeck, withBrowser } from "./browser.ts";
+import {
+  openDeck,
+  requireDeck,
+  showLocalPost,
+  withBrowser,
+} from "./browser.ts";
 import type { Engine } from "./browser.ts";
 import { phoneProblems } from "./phone.ts";
 import type { PhonePage } from "./phone.ts";

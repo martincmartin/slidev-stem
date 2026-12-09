@@ -35,7 +35,6 @@ import { scopeDevStyles } from "../dev-scope.ts";
 import { postTemplate, showPostPage } from "../dev-post.ts";
 import { injectHead } from "../head.ts";
 import { PLACEHOLDER_STILL, POST_CATEGORY, postContent } from "../post.ts";
-import type { PostColours } from "../post.ts";
 import { SCOPE_CLASS } from "../scope-css.ts";
 import { ARTICLE_HOOKS, coveringBox, DEFAULT_HOOKS, union } from "../figure.ts";
 import type { Box } from "../figure.ts";
@@ -273,30 +272,13 @@ onBeforeUnmount(() => {
 
 /** The post, as ../post.ts writes it for the blog: on the dev server's post
  *  page. Every figure is live there, with no still. */
-const postColours = computed((): PostColours => {
-  const probe = document.createElement("div");
-  probe.className = `${SCOPE_CLASS} ${document.documentElement.className}`;
-  probe.innerHTML = '<div class="slidev-layout"></div>';
-  document.body.append(probe);
-  const style = getComputedStyle(probe.firstElementChild ?? probe);
-  const colour = (name: string): string =>
-    style.getPropertyValue(`--palette-${name}`).trim();
-  const colours = {
-    paper: colour("background"),
-    accent: colour("accent"),
-    muted: colour("muted"),
-    ink: colour("ink"),
-  };
-  probe.remove();
-  return colours;
-});
 const postHtml = computed(() =>
   postContent(page.value, {
     pageUrl: new URL(
       `article/${String(props.part)}/`,
       location.origin + baseUrl,
     ),
-    colours: postColours.value,
+    colours: import.meta.env.ARTICLE_POST_COLOURS,
     handlingOf: () => PLACEHOLDER_STILL,
     source,
     postOf: (other) => pages.value[other - 1]?.section?.post ?? null,
@@ -310,25 +292,38 @@ if (postPage) {
   watch(postHtml, ({ title: text }) => {
     titleEntry.patch({ title: text });
   });
-  let stopScoping: (() => void) | undefined;
+  // What the post page changed in the document, undone when the page goes:
+  // a new copy of this component (Vue's hot update, after an edit of its
+  // code or of what it imports) makes a page of its own.
+  let unmounted = false;
+  const undo: (() => void)[] = [];
   onMounted(async () => {
     // the deck's own class, as the post's loader gives it to #app
     document
       .getElementById("app")
       ?.classList.add(SCOPE_CLASS, ...document.documentElement.classList);
-    stopScoping = scopeDevStyles();
-    const shown = showPostPage(await postTemplate(), POST_CATEGORY);
-    watch(
-      postHtml,
-      ({ title: text, content }) => {
-        shown.set(text, content);
-        findBoxes();
-      },
-      { immediate: true },
+    undo.push(scopeDevStyles());
+    const template = await postTemplate();
+    if (unmounted) return;
+    const shown = showPostPage(template, POST_CATEGORY);
+    undo.push(() => {
+      shown.remove();
+    });
+    // after the await: Vue does not stop this watcher with the component
+    undo.push(
+      watch(
+        postHtml,
+        ({ title: text, content }) => {
+          shown.set(text, content);
+          findBoxes();
+        },
+        { immediate: true },
+      ),
     );
   });
   onBeforeUnmount(() => {
-    stopScoping?.();
+    unmounted = true;
+    for (const each of undo.reverse()) each();
     titleEntry.dispose();
   });
 }

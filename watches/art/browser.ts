@@ -191,6 +191,41 @@ export async function openPage(
   };
 }
 
+/** Goes to part `part`'s local post (../wordpress/local-posts.ts) in `page`,
+ *  served at `ORIGIN`, and waits until each of its figures is live in its
+ *  box, and the page loads nothing more. A page error ends the wait at once,
+ *  with that error: a deck that fails to start fills no box. */
+export async function showLocalPost(page: Page, part: number): Promise<void> {
+  let onError: (error: Error) => void = () => undefined;
+  const failed = new Promise<never>((_resolve, reject) => {
+    onError = (error) => {
+      reject(
+        new Error(`part ${String(part)}'s post: page error: ${error.message}`),
+      );
+    };
+  });
+  page.on("pageerror", onError);
+  try {
+    await Promise.race([
+      (async () => {
+        await page.goto(`${ORIGIN}/post/${String(part)}/`);
+        await page.waitForFunction(() => {
+          const boxes = document.querySelectorAll("[data-article-figure]");
+          return (
+            document.querySelectorAll(
+              "[data-article-figure] > .article-host-figure",
+            ).length === boxes.length
+          );
+        });
+        await page.waitForLoadState("networkidle");
+      })(),
+      failed,
+    ]);
+  } finally {
+    page.off("pageerror", onError);
+  }
+}
+
 /** Open a page of the built deck in `deck`, as `openPage` does, with a
  *  screen wake lock that a headless browser cannot give
  *  (../../docs/talks.md, "Browser support"). */

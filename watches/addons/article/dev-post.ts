@@ -16,9 +16,6 @@ import { postDate, withServerBlocks } from "./post.ts";
 const MODULE_URL = import.meta.url;
 const THEME = new URL("theme/", MODULE_URL);
 
-/** The site's styles, added once. */
-const THEME_MARK = "articleTheme";
-
 /** The copy of the site's page of a post (theme/post.html). */
 export async function postTemplate(): Promise<string> {
   const response = await fetch(new URL("post.html", THEME));
@@ -29,9 +26,10 @@ export async function postTemplate(): Promise<string> {
 }
 
 /** The post page in the document: `set` puts a post's title and content in
- *  it. */
+ *  it, and `remove` gives the document back as it was. */
 export interface PostPage {
   set(title: string, content: string): void;
+  remove(): void;
 }
 
 /** Make the document the site's page of a post, from `template` (the HTML
@@ -39,13 +37,11 @@ export interface PostPage {
  *  hidden. */
 export function showPostPage(template: string, category: string): PostPage {
   const parsed = new DOMParser().parseFromString(template, "text/html");
-  if (!document.head.querySelector(`[data-${THEME_MARK}]`)) {
-    const sheet = document.createElement("link");
-    sheet.rel = "stylesheet";
-    sheet.href = new URL("site.css", THEME).href;
-    sheet.dataset[THEME_MARK] = "";
-    document.head.append(sheet);
-  }
+  const sheet = document.createElement("link");
+  sheet.rel = "stylesheet";
+  sheet.href = new URL("site.css", THEME).href;
+  document.head.append(sheet);
+  const bodyClass = document.body.className;
   document.body.className = parsed.body.className;
   const blocks = parsed.body.querySelector(".wp-site-blocks");
   const app = document.getElementById("app");
@@ -66,6 +62,12 @@ export function showPostPage(template: string, category: string): PostPage {
         category,
         postDate(new Date()),
       );
+    },
+    remove() {
+      page.remove();
+      sheet.remove();
+      document.body.className = bodyClass;
+      app.hidden = false;
     },
   };
 }

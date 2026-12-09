@@ -19,12 +19,12 @@ a person who did not see the talk. A form for readers shows the article text
 
 ## What exists
 
-- **The article** (the watches talk, 2026-10-13): one long page, `/article`,
+- **The article** (the watches talk): a blog post for each part of the talk,
   with the article text and the slides as live figures between the paragraphs,
   in the style of Bartosz Ciechanowski's "Mechanical Watch". A Slidev addon
-  makes it. Since 2026-12-09 readers get each part as a blog post, in the post's
-  layout, and the deck's site forwards to the posts. How it works and how to
-  write for it: [`watches/docs/article.md`](../watches/docs/article.md).
+  makes it; the deck's site forwards a published part to its post. How it works
+  and how to write for it:
+  [`watches/docs/article.md`](../watches/docs/article.md).
 - Slidev's own exports: a PDF, PNG images, and `--format md`. They have no
   article text. Without `--with-clicks`, a slide is one page at its last click.
   With it, a slide is one page for each click, and in `--format md` a slide's

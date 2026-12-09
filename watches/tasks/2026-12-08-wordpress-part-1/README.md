@@ -243,3 +243,8 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   to run them is now in `docs/article.md`, "A part as a blog post". Part 1's
   deck frozen again, `2026-12-09-a57c191190`, and post 800 updated: the to-do
   is done, and the pause line's colour rule is gone (`PAUSE_COLOURS_FROM`).
+- 2026-12-09: correction to the line above: `tools/wordpress-draft.ts` here
+  imports the talk's live `addons/article/post.ts` and
+  `addons/article/static-page.ts` (since a57c1911), and `static-page.ts` was
+  deleted in 8d34479f, so the copy no longer loads. The tool that works is
+  the talk's `wordpress/draft.ts` (`tasks/2026-12-09-one-format/`).
