@@ -22,8 +22,9 @@ two lists in step.
   quotes, a slide's title for the article, what a figure shows, the sliders and
   the buttons, the code, the Part 2 story figures, how a page is checked on a
   phone, a part's figures in another page (the embed build), the part as its
-  blog post on the dev server (`?post`, the copy of the site's page), the static
-  page, the text export and the word count
+  blog post on the dev server (`?post`, the copy of the site's page), a part as
+  a WordPress post (`wordpress/`) and its frozen deck, the static page, the text
+  export and the word count
 - [measurements.md](measurements.md): what the timekeepers, the cover watch,
   balance rim motion, and the diving board measure at the back row
 - [rough-slides.md](rough-slides.md): the talk's outline, as working notes.

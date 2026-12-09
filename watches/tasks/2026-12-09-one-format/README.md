@@ -53,3 +53,20 @@ decisions and the steps: `PLAN.md`.
   rule then goes. The dry runs differ from before by that rule only. On the
   dev post page, which runs the current deck, the line and its button keep
   the palette's colours (`#736a60`, `#2a2520`) with no rule.
+- 2026-12-09: step 3, the tool in the talk. `wordpress/draft.ts`,
+  `freeze-deck.ts`, `mock-post.ts` and `mock-check.ts`, copied from the
+  Part 1 task's tools; `draft.ts` reads the palette from the headmatter's
+  `addons`, not from a path that names it. Its dry runs for Parts 1 and 2
+  were byte-identical to the task tool's. The notes in the tool's header
+  moved to `docs/article.md`, "A part as a blog post". Part 1's deck frozen
+  again at a57c1911 (`2026-12-09-a57c191190`, 285 files, each checked by
+  SHA-256 on the server), and post 800 updated with the user's permission
+  (`evidence/update-800.txt`; backup outside the repo). Its content changed
+  from the live one by the deck's address, the loader's module preloads
+  (from /simplify) and the pause line's colour rule, gone; the text did not
+  change. The 29 live stills were downloaded, checked against their hashes
+  and used again: nothing was uploaded. The live post in Chromium, Firefox
+  and WebKit (`evidence/live-check-800/`): 29 of 29 figures live, the stills
+  hidden, a drag turns the watch, "Pause all figures" works, no page error,
+  and the pause line in the palette's colours (`#736a60`, button `#2a2520`)
+  with no rule.

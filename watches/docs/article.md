@@ -10,15 +10,16 @@ slide's title for the article; what a figure shows, and why; the sliders, the
 buttons, the playing figure, and Part 2's story figures; how a page is checked
 on a phone; how the code is split between the addon and the talk; how a reader
 turns a figure of the watch; a part's figures in another page, with one copy of
-the deck (the embed build); the part as its blog post, on the dev server; how to
-build the static page, and where it can go; how to export its text, and count
-its words. **Read before** you review a slide's article text, or change it (only
-when the user asks), add a click to a slide that has article text, add a part or
-a slide for every page, give a slide a title for the article, change
-`addons/article/`, the figure layer (`components/FigureLayer.vue`,
-`webgl/shared.ts`, `watch/article.ts`) or the phone check (`art/phone-check.ts`,
-`art/phone.ts`), or build the article, export its text or count its words.
-**Tasks:**
+the deck (the embed build); the part as its blog post, on the dev server; how a
+part becomes a WordPress post, and its frozen deck; how to build the static
+page, and where it can go; how to export its text, and count its words. **Read
+before** you review a slide's article text, or change it (only when the user
+asks), add a click to a slide that has article text, add a part or a slide for
+every page, give a slide a title for the article, change `addons/article/`, the
+figure layer (`components/FigureLayer.vue`, `webgl/shared.ts`,
+`watch/article.ts`) or the phone check (`art/phone-check.ts`, `art/phone.ts`),
+or build the article, write a part as a blog post or freeze its deck
+(`wordpress/`), export its text or count its words. **Tasks:**
 [`tasks/2026-10-03-narrated-export/`](../../tasks/2026-10-03-narrated-export/README.md)
 (the forms, the measurements, and the page's design in its `page-design.md`),
 [`tasks/2026-10-22-article-prerender-speed/`](../tasks/2026-10-22-article-prerender-speed/PLAN.md)
@@ -860,6 +861,88 @@ with no reload.
   another page"), which follows its changes.
 - **Every figure is live** on the dev page. The post shows some as stills that
   look the same (`FigureHandling` in `post.ts`).
+
+## A part as a blog post
+
+**`wordpress/draft.ts` writes a part as a post on martincmartin.com,** through
+the site's REST API, with the generator of the dev server's post page
+(`addons/article/post.ts`): what the dev page shows is what the post gets. Run
+it in the talk's directory after `pnpm article` (or
+`../tools/pages_preview.py watches --article`): it uploads the stills that the
+prerender wrote (`dist/article/<part>/figures/<id>.png`).
+
+```bash
+node wordpress/draft.ts --part 2 --dry-run      # the post as JSON: { title, excerpt, meta, content }
+node wordpress/draft.ts --part 2 --create       # a new draft, in the category STEM Talks
+node wordpress/draft.ts --part 2 --post 743     # a draft's content replaced
+node wordpress/draft.ts --part 1 --post 800 --published   # a published post's: at the user's request only
+```
+
+Neither `--create` nor `--post` sends a status: the user publishes by hand. The
+login is `WP_USER` and `WP_APP_PASSWORD`, from the Keychain:
+`WP_USER="$(security find-generic-password -s martincmartin.com-wordpress | sed -n 's/.*"acct"<blob>="\(.*\)"/\1/p')"`
+and
+`WP_APP_PASSWORD="$(security find-generic-password -s martincmartin.com-wordpress -w)"`.
+Back up a published post before you replace it, outside the repo.
+
+- **A live figure** (one that shows the watch, plays or has steps) is a box with
+  its still in it; any other figure is an image block of its still. Each still
+  is uploaded once: its name has a hash of its bytes, and a still with that name
+  in the media library is used again. A new prerender can make stills that
+  differ by a few bytes; to keep the uploaded ones, download them, check each
+  hash and copy them into `dist/` first.
+- **The top of the post:** the theme's title, then the content's subtitle, a
+  line with the date, the category and "Source code" (WordPress's Date and
+  Categories blocks), and the first figure. The post's style hides the theme's
+  featured image and "Written by" line on the talk's posts only: no template
+  changes (the user's decision).
+- **The featured image** is the first figure's still: the blog page, the Reader,
+  emails and link previews show it. **The excerpt** and Jetpack's SEO
+  description are the part's `articleDescription`; Jetpack's SEO title is its
+  `articleDocumentTitle` (empty: the post's title). Each write replaces a value
+  set by hand.
+- **The More block** follows the first paragraph: a list of posts shows the post
+  up to it. So a list does not load the deck: the loader is at the end.
+- **Links** to another part go to its post once it is published, and are left
+  out, with their text, until then (`PART_POSTS`). Links to the deck's own pages
+  go to GitHub Pages.
+- **The loader** refuses an `&`: WordPress writes each one as `&#038;`, in a
+  script too.
+
+**A published post uses a frozen copy of the embed build** on the site
+(`FROZEN_DECKS` in `wordpress/draft.ts`), so its figures depend on neither
+GitHub nor later changes; a draft uses GitHub Pages' embed build.
+`node wordpress/freeze-deck.ts COMMIT` builds the commit's deck (from
+`git archive`) and copies it over SSH to `/decks/watches/<date>-<hash>/`. It
+refuses a name that is there already, checks each file's SHA-256 on the server
+before the copy takes its address, and fetches `index.html` back. The server
+refuses rsync, so the copy goes as a tar stream. The post is made from the
+working tree's `slides.md`: the tool refuses to write a post whose figures the
+frozen deck draws otherwise (`figureDrift`). Freeze a new copy then, and name it
+in `FROZEN_DECKS`.
+
+### Check a post before it goes live
+
+A mock of the post: a published post's page with the draft's content, served on
+one origin, and the embed build on another, as on the site.
+
+```bash
+S=<a scratch directory>
+curl -s -o $S/post.html https://martincmartin.com/2023/10/17/easy-quantum-entanglement/
+uv run ../tools/pages_preview.py watches --article     # at the repo root; serves :8400
+node wordpress/draft.ts --dry-run --part 1 \
+  --deck http://127.0.0.1:8400/slidev-stem/watches/embed/ \
+  --stills http://127.0.0.1:8400/slidev-stem/watches/ > $S/content.json
+mkdir -p $S/wp && node wordpress/mock-post.ts $S/post.html $S/content.json $S/wp/index.html
+python3 -m http.server 8401 --bind 127.0.0.1 --directory $S/wp &
+node wordpress/mock-check.ts http://127.0.0.1:8401/ OUT_DIR
+```
+
+`mock-check.ts` loads a page in Chromium, Firefox and WebKit, and reports its
+errors, its boxes and live figures, a drag and "Pause all figures", with
+screenshots. Give it a live post's address to check the post after an update.
+The frozen decks send no CORS header, so a mock on another origin cannot load
+one: check the frozen commit's code on the local embed build instead.
 
 ## Build the static page
 

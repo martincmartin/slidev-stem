@@ -237,3 +237,9 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   palette check allows `--palette-*` in a slide class's rule only. Part 1's
   dry run keeps the rule; Part 2's, on the current deck, drops it. The to-do
   stands: delete `PAUSE_COLOURS_FROM` when Part 1 gets a new frozen deck.
+- 2026-12-09: the tools moved into the talk (`wordpress/`,
+  `tasks/2026-12-09-one-format/`): `wordpress/draft.ts`, `freeze-deck.ts`,
+  `mock-post.ts`, `mock-check.ts`; this task's copies stay as they were. How
+  to run them is now in `docs/article.md`, "A part as a blog post". Part 1's
+  deck frozen again, `2026-12-09-a57c191190`, and post 800 updated: the to-do
+  is done, and the pause line's colour rule is gone (`PAUSE_COLOURS_FROM`).

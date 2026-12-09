@@ -27,8 +27,9 @@ Before you…
   `articlePost`, or a photo's credit, add a part, hide a slide from the article
   or make it an appendix (`articleHidden`, `articleLinked`, `articleAppendix`),
   or change the article (`addons/article/`, `components/FigureLayer.vue`,
-  `watch/article.ts`), build it, export its text or count its words:
-  `docs/article.md`, and `../docs/export.md`.
+  `watch/article.ts`), build it, write a part as a blog post or freeze its deck
+  (`wordpress/`), export its text or count its words: `docs/article.md`, and
+  `../docs/export.md`.
 - change a drawing, or claim that one is legible: `docs/measurements.md`,
   `../docs/legibility.md`.
 - choose what the next slide says: `docs/rough-slides.md`.
