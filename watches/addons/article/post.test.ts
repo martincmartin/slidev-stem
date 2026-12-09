@@ -72,7 +72,7 @@ test("the title, the subtitle, the date line, the lead figure, then the pause li
     `all present: ${String(order)}`,
   );
   assert.deepEqual(
-    [...order].sort((a, b) => a - b),
+    [...order].sort((first, second) => first - second),
     order,
   );
   // no series line under the title (the user's decision)

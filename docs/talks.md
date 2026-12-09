@@ -435,8 +435,11 @@ How a run works, and why:
   and the lockfiles come from the ref. For each talk it runs
   `pnpm build --base /<repo>/<talk>/`, then the talk's `prerender` script if it
   has one, with the site's origin (`--origin`), and publishes the talk's
-  `dist/`. Each talk builds in a shell of its own: a talk that fails does not
-  stop the others, and the run fails after it publishes the rest.
+  `dist/`. Before a prerender it installs Chromium, unless the talk's
+  `package.json` says that its prerender needs no browser
+  (`"prerenderBrowser": false`): a tag from before that key can need one. Each
+  talk builds in a shell of its own: a talk that fails does not stop the others,
+  and the run fails after it publishes the rest.
 - **It changes only the directories of the talks that it builds.** The site is
   the `gh-pages` branch. A talk that a run does not build keeps the build that
   it was last published with.

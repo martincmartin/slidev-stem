@@ -316,7 +316,7 @@ export interface PostOptions {
   readonly handlingOf: (figure: FigureBlock) => FigureHandling;
   /** The talk's source code (`articleSource`), or `null`. */
   readonly source: string | null;
-  /** Another part's post, if it is published. */
+  /** Another part's post (its `articlePost`), or `null` if it has none. */
   readonly postOf: (part: number) => string | null;
   /** The third-party licences of the code that the post runs. */
   readonly licenses: string;
@@ -496,32 +496,41 @@ export function withServerBlocks(
     );
 }
 
+/** The fit of the pull quotes in `root`, as the post's script and the dev
+ *  server's post page run it: each line of a quote on one line, and where
+ *  the widest would not fit, the quote's type shrinks until it does. Plain
+ *  JavaScript: it runs as it is written, in the post's script. */
+export const FIT_QUOTES = `function fitQuotes(root) {
+    function fitQuote(quote) {
+      var lines = quote.querySelectorAll(".article-quote-line");
+      var room = quote.clientWidth;
+      if (room === 0) return;
+      quote.classList.add("article-quote-measure");
+      var widest = 0;
+      for (var index = 0; index < lines.length; index++) {
+        lines[index].style.fontSize = "";
+        widest = Math.max(widest, lines[index].getBoundingClientRect().width);
+      }
+      quote.classList.remove("article-quote-measure");
+      var fit = widest > 0 ? Math.min(1, (0.99 * room) / widest) : 1;
+      for (var each = 0; each < lines.length; each++) {
+        lines[each].style.fontSize = fit + "em";
+      }
+    }
+    var quotes = root.querySelectorAll(".article-quote-text");
+    for (var index = 0; index < quotes.length; index++) fitQuote(quotes[index]);
+  }`;
+
 /** The post's script. It loads the deck from `deck`, for the post's live
- *  figures of part `part`. And it keeps each line of a pull quote on one
- *  line: where the widest would not fit, the quote's type shrinks until it
- *  does. Without the script, a line that does not fit wraps. */
+ *  figures of part `part`. And it fits the pull quotes (`FIT_QUOTES`), when
+ *  the page loads, its fonts are ready and the window changes size. Without
+ *  the script, a line that does not fit wraps. */
 export function postScript(deck: string, part: number): string {
   const script = `<script>
 (function () {
-  function fitQuote(quote) {
-    var lines = quote.querySelectorAll(".article-quote-line");
-    var room = quote.clientWidth;
-    if (room === 0) return;
-    quote.classList.add("article-quote-measure");
-    var widest = 0;
-    for (var index = 0; index < lines.length; index++) {
-      lines[index].style.fontSize = "";
-      widest = Math.max(widest, lines[index].getBoundingClientRect().width);
-    }
-    quote.classList.remove("article-quote-measure");
-    var fit = widest > 0 ? Math.min(1, (0.99 * room) / widest) : 1;
-    for (var each = 0; each < lines.length; each++) {
-      lines[each].style.fontSize = fit + "em";
-    }
-  }
-  var quotes = document.querySelectorAll(".article-quote-text");
+  ${FIT_QUOTES}
   function fitAll() {
-    for (var index = 0; index < quotes.length; index++) fitQuote(quotes[index]);
+    fitQuotes(document);
   }
   fitAll();
   if (document.fonts) document.fonts.ready.then(fitAll);

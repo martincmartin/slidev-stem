@@ -14,7 +14,7 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { buildEmbed, builtBase } from "../addons/article/embed.ts";
+import { buildEmbed, builtBase, isOrigin } from "../addons/article/embed.ts";
 import { escapeHtml } from "../addons/article/post.ts";
 import { requireDeck } from "../art/browser.ts";
 import { makeGlobe } from "../globe/model.ts";
@@ -81,7 +81,7 @@ if (import.meta.main) {
   if (deck === undefined || positionals.length !== 1) {
     console.error(USAGE);
     process.exitCode = 2;
-  } else if (origin !== null && !/^https?:\/\/[^/]+$/.test(origin)) {
+  } else if (origin !== null && !isOrigin(origin)) {
     console.error(`--origin: ${origin} is not an origin\n${USAGE}`);
     process.exitCode = 2;
   } else {

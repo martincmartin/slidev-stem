@@ -151,3 +151,25 @@ decisions and the steps: `PLAN.md`.
   site's page with `postPage`, as the local posts are made: no `curl` of a
   live post. Checked end to end, across origins, in three engines: 29 of 29
   figures live, drag and pause, no errors.
+- 2026-12-09: fixes from a code review (`/code-review e5ee6076..main`):
+  - the copy of the site's page lost its `<meta name="viewport">` (step 4), so
+    the phone check laid the posts out 980 px wide in Chromium and WebKit, and
+    tested a phone layout only in Firefox. `fetch.ts` keeps it now, and the
+    phone check passes in all three engines;
+  - the publish run installs Chromium again for a prerender that does not say
+    it needs no browser (`"prerenderBrowser": false`): a tag from before step 5
+    needs one;
+  - the dev page fits the pull quotes with the post's own code
+    (`FIT_QUOTES` in `post.ts`), after the site's styles have loaded; it scrolls
+    to the address's fragment, and says so for a part that the talk does not
+    have;
+  - the posts' links to other parts come from `articlePost`, the one record;
+    `PART_POSTS` in `draft.ts` is gone. Part 1's dry run is byte-identical;
+    Part 2's links to Part 1's post, as the site's lookup did;
+  - the embed build goes where a relative `--out` names, from the caller's
+    directory; a post that fails is a problem of its phone, not the end of the
+    check; the privacy check asks for the local posts first.
+  - Not changed: the review's finding that a57c1911 broke the rule that a
+    task's copies stay as they were. The tool lived in
+    `tasks/2026-12-08-wordpress-part-1/tools/` until step 3 moved it, and no
+    commit after that changed the copy.

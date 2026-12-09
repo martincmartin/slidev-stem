@@ -5,7 +5,7 @@
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { existsSync } from "node:fs";
-import { stat } from "node:fs/promises";
+import { readdir, stat } from "node:fs/promises";
 import { join, resolve, sep } from "node:path";
 import { Readable } from "node:stream";
 import { chromium } from "playwright-chromium";
@@ -55,6 +55,30 @@ async function isFile(path: string): Promise<boolean> {
 export function requireDeck(deck: string): void {
   if (!existsSync(join(deck, "index.html"))) {
     console.error(`${deck} has no index.html: build the deck first`);
+    process.exit(2);
+  }
+}
+
+/** The number of local posts in `deck` (../wordpress/local-posts.ts): its
+ *  post/<part>/ directories. */
+export async function localPostCount(deck: string): Promise<number> {
+  const entries = await readdir(join(deck, "post"), {
+    withFileTypes: true,
+  }).catch(() => []);
+  return entries.filter(
+    (entry) => entry.isDirectory() && /^[1-9]\d*$/.test(entry.name),
+  ).length;
+}
+
+/** Exit with a message if `deck` has fewer than `parts` local posts. */
+export async function requireLocalPosts(
+  deck: string,
+  parts: number,
+): Promise<void> {
+  if ((await localPostCount(deck)) < parts) {
+    console.error(
+      `${deck} has no local posts: run \`pnpm article:posts ${deck}\` first`,
+    );
     process.exit(2);
   }
 }
@@ -204,6 +228,8 @@ export async function showLocalPost(page: Page, part: number): Promise<void> {
       );
     };
   });
+  // a page error after the race is over is not this wait's
+  failed.catch(() => undefined);
   page.on("pageerror", onError);
   try {
     await Promise.race([

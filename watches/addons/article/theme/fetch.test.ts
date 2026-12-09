@@ -7,6 +7,7 @@ import { localUrls, pageParts, sheetBody } from "./fetch.ts";
 const PAGE = new URL("https://example.com/2026/12/08/a-post/");
 
 const page = (blocks: string): string => `<!doctype html><html><head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/a.css" media="all">
 <style id="first">p { color: red }</style>
 <script src="/x.js"></script>
@@ -76,6 +77,19 @@ test("a file that would still load is an error", () => {
   );
 });
 
+test("the markup keeps the page's viewport", () => {
+  const { markup } = pageParts(page(CONTENT), PAGE);
+  assert.match(
+    markup,
+    /<meta name="viewport" content="width=device-width, initial-scale=1">/,
+  );
+  assert.throws(
+    () =>
+      pageParts(page(CONTENT).replace(/<meta name="viewport"[^>]*>/, ""), PAGE),
+    /no <meta name="viewport">/,
+  );
+});
+
 test("a page with no post content is an error", () => {
   assert.throws(
     () => pageParts(page("<p>No post</p>"), PAGE),
@@ -83,10 +97,10 @@ test("a page with no post content is an error", () => {
   );
 });
 
-test("each url() but data: points at the local copy, with its fragment", () => {
+test("each url() but data: or #id points at the local copy, with its fragment", () => {
   const named: string[] = [];
   const css = localUrls(
-    `a { b: url("../fonts/x.eot?v=1#iefix") } c { d: url('/e.woff2') } f { g: url(h.png) } i { j: url("data:image/svg+xml;utf8,<svg a='1'/>") }`,
+    `a { b: url("../fonts/x.eot?v=1#iefix") } c { d: url('/e.woff2') } f { g: url(h.png) } i { j: url("data:image/svg+xml;utf8,<svg a='1'/>") } k { filter: url(#wp-duotone-l) }`,
     new URL("https://example.com/css/site.css"),
     (url) => {
       named.push(url.href);
@@ -95,7 +109,7 @@ test("each url() but data: points at the local copy, with its fragment", () => {
   );
   assert.equal(
     css,
-    `a { b: url("assets/x.eot#iefix") } c { d: url("assets/e.woff2") } f { g: url("assets/h.png") } i { j: url("data:image/svg+xml;utf8,<svg a='1'/>") }`,
+    `a { b: url("assets/x.eot#iefix") } c { d: url("assets/e.woff2") } f { g: url("assets/h.png") } i { j: url("data:image/svg+xml;utf8,<svg a='1'/>") } k { filter: url(#wp-duotone-l) }`,
   );
   assert.deepEqual(named, [
     "https://example.com/fonts/x.eot?v=1",

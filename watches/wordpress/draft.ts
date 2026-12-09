@@ -22,6 +22,7 @@ import type { FigureHandling, Media } from "../addons/article/post.ts";
 import { makeGlobe } from "../globe/model.ts";
 import {
   htmlPartPage,
+  partPosts,
   partSection,
   shownSlides,
 } from "../watch/article-text.ts";
@@ -36,13 +37,6 @@ import { headmatter, paletteColours } from "../addons/article/talk.ts";
 /** The deck as GitHub Pages publishes it: the base of the article text's
  *  relative links (a part's page is `article/<part>/` under it). */
 const PUBLISHED_DECK = "https://martincmartin.github.io/slidev-stem/watches/";
-/** Each part's post. A link to another part goes to its post once it is
- *  published, and is left out (its text stays) until then: the posts link to
- *  WordPress.com, not to the deck's article pages (the user's decision). */
-const PART_POSTS: ReadonlyMap<number, number> = new Map([
-  [1, 800],
-  [2, 743],
-]);
 /** The embed build, as GitHub Pages publishes it: it changes with each push
  *  to main. For a part with no frozen copy. */
 const PUBLISHED_EMBED = new URL("embed/", PUBLISHED_DECK).href;
@@ -256,32 +250,6 @@ function statusOf(value: unknown): string {
   throw new Error("the post has no status");
 }
 
-/** The address of each other part's post that is published. */
-async function publishedParts(
-  site: Site,
-  part: number,
-): Promise<Map<number, string>> {
-  const found = new Map<number, string>();
-  for (const [other, id] of PART_POSTS) {
-    if (other === part) continue;
-    const post: unknown = await site.request(
-      `/wp/v2/posts/${String(id)}?context=edit&_fields=status,link`,
-    );
-    if (statusOf(post) !== "publish") continue;
-    if (
-      typeof post === "object" &&
-      post !== null &&
-      "link" in post &&
-      typeof post.link === "string"
-    ) {
-      found.set(other, post.link);
-    } else {
-      throw new Error(`post ${String(id)} has no link`);
-    }
-  }
-  return found;
-}
-
 function idOf(value: unknown): number {
   if (
     typeof value === "object" &&
@@ -421,9 +389,10 @@ async function main(): Promise<void> {
     return each;
   };
   const featured = figures[0] ?? null;
-  const published = site
-    ? await publishedParts(site, part)
-    : new Map<number, string>();
+  // a link to another part goes to its post (its section's articlePost),
+  // and is left out, its text kept, until it has one: the posts link to
+  // WordPress.com, not to the deck's site (the user's decision)
+  const posts = partPosts(slides, watch);
   const head = await headmatter(TALK);
   const colours = await paletteColours(TALK, head);
   const source = head["articleSource"];
@@ -432,7 +401,7 @@ async function main(): Promise<void> {
     colours,
     handlingOf,
     source: typeof source === "string" ? source : null,
-    postOf: (other) => published.get(other) ?? null,
+    postOf: (other) => posts[other - 1] ?? null,
     licenses: new URL("licenses.txt", deck).href,
   });
   const title = post.title;

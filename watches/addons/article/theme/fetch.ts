@@ -123,11 +123,19 @@ export function pageParts(source: string, pageUrl: URL): PageParts {
       }
     }
   }
+  const viewport = all.find(
+    (element) =>
+      element.tagName === "meta" && attribute(element, "name") === "viewport",
+  );
+  const viewportContent = viewport ? attribute(viewport, "content") : null;
+  if (!viewportContent) {
+    throw new Error('the page has no <meta name="viewport">');
+  }
   const bodyClass = attribute(body, "class") ?? "";
   const markup = `<!doctype html>
 <!-- ${pageUrl.href}, copied by fetch.ts for the dev server's post page. Licences: README.md. -->
 <html lang="en">
-<head><meta charset="utf-8"><title>The site's page of a post</title></head>
+<head><meta charset="utf-8"><meta name="viewport" content="${viewportContent.replaceAll('"', "&quot;")}"><title>The site's page of a post</title></head>
 <body class="${bodyClass}">
 ${serializeOuter(blocks)}
 </body>
@@ -139,7 +147,8 @@ ${serializeOuter(blocks)}
 /** `url(…)` in CSS: double-quoted, single-quoted or bare. */
 const URL_FUNCTION = /url\(\s*(?:"([^"]*)"|'([^']*)'|([^)\s'"]*))\s*\)/g;
 
-/** `css` (from `base`) with each `url(…)` but a `data:` one replaced by
+/** `css` (from `base`) with each `url(…)` but a `data:` one or a fragment
+ *  (`#id`, an element of the page) replaced by
  *  `url(<nameOf(url)><its fragment>)`. */
 export function localUrls(
   css: string,
@@ -150,7 +159,7 @@ export function localUrls(
     URL_FUNCTION,
     (whole, double?: string, single?: string, bare?: string) => {
       const value = double ?? single ?? bare ?? "";
-      if (value.startsWith("data:")) return whole;
+      if (value.startsWith("data:") || value.startsWith("#")) return whole;
       const url = new URL(value, base);
       const fragment = url.hash;
       url.hash = "";

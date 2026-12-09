@@ -34,7 +34,12 @@ import ArticleFigure from "../components/ArticleFigure.vue";
 import { scopeDevStyles } from "../dev-scope.ts";
 import { postTemplate, showPostPage } from "../dev-post.ts";
 import { injectHead } from "../head.ts";
-import { PLACEHOLDER_STILL, POST_CATEGORY, postContent } from "../post.ts";
+import {
+  FIT_QUOTES,
+  PLACEHOLDER_STILL,
+  POST_CATEGORY,
+  postContent,
+} from "../post.ts";
 import { SCOPE_CLASS } from "../scope-css.ts";
 import { ARTICLE_HOOKS, coveringBox, DEFAULT_HOOKS, union } from "../figure.ts";
 import type { Box } from "../figure.ts";
@@ -271,20 +276,44 @@ onBeforeUnmount(() => {
 });
 
 /** The post, as ../post.ts writes it for the blog: on the dev server's post
- *  page. Every figure is live there, with no still. */
+ *  page. Every figure is live there, with no still. For a part that the
+ *  talk does not have, a line that says so. */
 const postHtml = computed(() =>
-  postContent(page.value, {
-    pageUrl: new URL(
-      `article/${String(props.part)}/`,
-      location.origin + baseUrl,
-    ),
-    colours: import.meta.env.ARTICLE_POST_COLOURS,
-    handlingOf: () => PLACEHOLDER_STILL,
-    source,
-    postOf: (other) => pages.value[other - 1]?.section?.post ?? null,
-    licenses: `${baseUrl}licenses.txt`,
-  }),
+  current.value
+    ? postContent(page.value, {
+        pageUrl: new URL(
+          `article/${String(props.part)}/`,
+          location.origin + baseUrl,
+        ),
+        colours: import.meta.env.ARTICLE_POST_COLOURS,
+        handlingOf: () => PLACEHOLDER_STILL,
+        source,
+        postOf: (other) => pages.value[other - 1]?.section?.post ?? null,
+        licenses: `${baseUrl}licenses.txt`,
+      })
+    : {
+        title: `No Part ${String(props.part)}`,
+        content: `<p>This talk has no Part ${String(props.part)}. <a href="${baseUrl}article/1/">Part 1</a></p>`,
+      },
 );
+/** The post script's fit of the pull quotes, made from its source
+ *  (`FIT_QUOTES`): the dev page runs the post's own code. */
+function postQuoteFit(): (root: ParentNode) => void {
+  // eslint-disable-next-line @typescript-eslint/no-implied-eval -- FIT_QUOTES is the post's own script, from ../post.ts, not data
+  const made: unknown = new Function(`return ${FIT_QUOTES}`)();
+  if (typeof made !== "function") throw new Error("FIT_QUOTES: no function");
+  return (root) => {
+    Reflect.apply(made, undefined, [root]);
+  };
+}
+/** Scroll to the element that the address's fragment names, as a browser
+ *  does for a page whose content is there when it loads. */
+function scrollToFragment(): void {
+  if (!location.hash) return;
+  document
+    .getElementById(decodeURIComponent(location.hash.slice(1)))
+    ?.scrollIntoView();
+}
 if (postPage) {
   /** The tab's title: the post's, through Slidev's head manager
    *  (../head.ts). */
@@ -303,12 +332,23 @@ if (postPage) {
       .getElementById("app")
       ?.classList.add(SCOPE_CLASS, ...document.documentElement.classList);
     undo.push(scopeDevStyles());
-    const template = await postTemplate();
-    if (unmounted) return;
-    const shown = showPostPage(template, POST_CATEGORY);
+    const shown = await showPostPage(await postTemplate(), POST_CATEGORY);
+    if (unmounted) {
+      shown.remove();
+      return;
+    }
     undo.push(() => {
       shown.remove();
     });
+    const fitQuotes = postQuoteFit();
+    const fitAll = (): void => {
+      fitQuotes(document);
+    };
+    window.addEventListener("resize", fitAll);
+    undo.push(() => {
+      window.removeEventListener("resize", fitAll);
+    });
+    let first = true;
     // after the await: Vue does not stop this watcher with the component
     undo.push(
       watch(
@@ -316,6 +356,14 @@ if (postPage) {
         ({ title: text, content }) => {
           shown.set(text, content);
           findBoxes();
+          fitAll();
+          // and again when the fonts are there: a quote's own font starts
+          // to load only once its text is in the page, as in the post
+          void document.fonts.ready.then(() => {
+            if (!unmounted) fitAll();
+          });
+          if (first) scrollToFragment();
+          first = false;
         },
         { immediate: true },
       ),

@@ -18,6 +18,7 @@ import {
   isEngine,
   openDeck,
   requireDeck,
+  requireLocalPosts,
   withBrowser,
 } from "./browser.ts";
 import type { Engine } from "./browser.ts";
@@ -81,6 +82,8 @@ if (deck === undefined || positionals.length > 1) {
   process.exit(2);
 }
 requireDeck(deck);
+// the voyage is in Part 2's post
+await requireLocalPosts(deck, 2);
 const results = await Promise.all(
   Object.keys(ENGINES)
     .filter(isEngine)

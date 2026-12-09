@@ -8,11 +8,11 @@ post; the address is at the top of `post.html` and `site.css`. Each file but
 `fetch.ts` and this README is the site's, and keeps its own licence (`README.md`
 at the repo root, "License"). Nothing in the deck's build refers to these files.
 
-- `post.html`: the page's markup, with no scripts, frames or images, the post's
-  content emptied, and forms that send nothing. The markup is WordPress's theme
-  Twenty Twenty-Five and its blocks (GPL-2.0-or-later). The site's own text in
-  it (its title, tagline, menus and the titles of its posts) is Martin C.
-  Martin's.
+- `post.html`: the page's markup, with its viewport but no scripts, frames or
+  images, the post's content emptied, and forms that send nothing. The markup is
+  WordPress's theme Twenty Twenty-Five and its blocks (GPL-2.0-or-later). The
+  site's own text in it (its title, tagline, menus and the titles of its posts)
+  is Martin C. Martin's.
 - `site.css`: the page's style sheets, in their order in the page, each with its
   source above it: WordPress, the Gutenberg plugin, Twenty Twenty-Five, Jetpack,
   WordPress.com's own plugins and Gravatar Enhanced, all GPL-2.0-or-later; and

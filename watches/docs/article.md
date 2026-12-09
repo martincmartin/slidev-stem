@@ -92,11 +92,13 @@ names a heading or a figure there (`watch/article.test.ts`).
 - **A section's `articlePost`** is the address of its part's post on the blog,
   once the part is published there (`tasks/2026-12-08-wordpress-part-1/`). The
   deck's site then forwards the part's address to the post, and other posts link
-  to it ("The deck's site"; `PART_POSTS` in `wordpress/draft.ts`). An absolute
-  http(s) address, in quotes; add it right after the post goes live.
+  to it ("The deck's site"). It is the one record of which part has a post: the
+  dev server's post page and `wordpress/draft.ts` both read it. An absolute
+  http(s) address, in quotes; add it right after the post goes live, then update
+  the other parts' posts, so that they link to it.
 - **A part links to another only in its article text** (`../2/`), and the link
-  is left out, with its text, until that part is published ("A part as a blog
-  post"). The post has no list of parts.
+  is left out, with its text, until that part has an `articlePost` ("A part as a
+  blog post"). The post has no list of parts.
 - **"Source code" and "Third-party licenses".** The first, on the post's date
   line, goes to the headmatter's `articleSource`, the talk's directory on
   GitHub; the second, last and small, to the embed build's `licenses.txt`
@@ -850,8 +852,11 @@ shows in it in well under a second, with no reload.
   it. WordPress draws the date and the category on its server: the dev page
   draws a stand-in of each, with today's date.
 - **The copy makes no request to the site,** so the page works offline: it has
-  no scripts, frames or images, and its forms send nothing. Make it again when
-  the site's theme, plugins, fonts or its own CSS change:
+  no scripts, frames or images, and its forms send nothing. It keeps the site's
+  `<meta name="viewport">`: without it, a phone lays the page out as a desktop
+  page, and the phone check ("On a phone") would check no phone layout in
+  Chromium or WebKit. Make it again when the site's theme, plugins, fonts or its
+  own CSS change:
   `node addons/article/theme/fetch.ts <the address of a published post>`. Its
   licences are in `addons/article/theme/README.md`. Prettier leaves `post.html`
   and `site.css` as `fetch.ts` writes them (`.prettierignore`).
@@ -906,9 +911,9 @@ Back up a published post before you replace it, outside the repo.
   set by hand.
 - **The More block** follows the first paragraph: a list of posts shows the post
   up to it. So a list does not load the deck: the loader is at the end.
-- **Links** to another part go to its post once it is published, and are left
-  out, with their text, until then (`PART_POSTS`). Links to the deck's own pages
-  go to GitHub Pages.
+- **Links** to another part go to its post (its `articlePost`), and are left
+  out, with their text, until it has one. Links to the deck's own pages go to
+  GitHub Pages.
 - **The loader** refuses an `&`: WordPress writes each one as `&#038;`, in a
   script too.
 
@@ -946,15 +951,15 @@ embed build on another, as on the site. Start the preview first: it builds
 the stills.
 
 ```bash
-S=<a scratch directory>
+SCRATCH=<a scratch directory>
 uv run ../tools/pages_preview.py watches     # at the repo root; serves :8400
 pnpm article                                 # in another shell, once it serves
 node wordpress/draft.ts --dry-run --part 1 \
   --deck http://127.0.0.1:8400/slidev-stem/watches/embed/ \
-  --stills http://127.0.0.1:8401/ > $S/content.json
-node wordpress/mock-post.ts $S/content.json $S/wp
-cp -R dist/post $S/wp/post
-python3 -m http.server 8401 --bind 127.0.0.1 --directory $S/wp &
+  --stills http://127.0.0.1:8401/ > $SCRATCH/content.json
+node wordpress/mock-post.ts $SCRATCH/content.json $SCRATCH/wp
+cp -R dist/post $SCRATCH/wp/post
+python3 -m http.server 8401 --bind 127.0.0.1 --directory $SCRATCH/wp &
 node wordpress/mock-check.ts http://127.0.0.1:8401/ OUT_DIR
 ```
 
@@ -971,13 +976,14 @@ pnpm article   # slidev build, then node wordpress/stills.ts dist
 ```
 
 `wordpress/stills.ts` writes the local posts ("The local posts"), opens each in
-Chromium at 1440 × 900 CSS px, and takes a still of each figure, as it shows in
-its box when it has settled: `dist/post/<part>/figures/<id>.png`, at twice the
-pixel density. A figure is then as wide as a post makes one, 980 px
-(`.article-wide` in `addons/article/post.ts`), and at most 80% of the window's
-height. It takes each still, and scrolls, with the post paused ("Pause all
-figures"): with no GPU, a frame takes up to 0.4 s, and a screenshot or a scroll
-waits for frames
+Chromium at a desktop window's size (`VIEWPORT` there), and takes a still of
+each figure, as it shows in its box when it has settled:
+`dist/post/<part>/figures/<id>.png`, at a pixel density of `STILL_SCALE`. A
+figure is then as wide as a post makes one (`.article-wide` in
+`addons/article/post.ts`), and at most a share of the window's height
+(`FIGURE_HEIGHT_SHARE` in `addons/article/views/ArticlePage.vue`). It takes each
+still, and scrolls, with the post paused ("Pause all figures"): with no GPU, a
+frame takes up to 0.4 s, and a screenshot or a scroll waits for frames
 ([the task](../tasks/2026-10-22-article-prerender-speed/PLAN.md)). A figure with
 steps is a still of its first step: the live figure shows that step too when it
 takes the still's place, so the post does not jump. The stills are for the
@@ -991,7 +997,8 @@ in one layout (the user's decision,
 `pnpm prerender` (`wordpress/pages.ts`) writes the article's files after the
 build; the publish workflow and `tools/pages_preview.py` run it, with the site's
 origin (`--origin`) ([`docs/talks.md`](../../docs/talks.md), "Publish a talk").
-It needs no browser.
+It needs no browser: `package.json` says so (`"prerenderBrowser": false`), and
+the workflow then installs none.
 
 - **A part with a post** (`articlePost`) has `dist/article/<part>/index.html`, a
   page that sends a reader to the post at once (`<meta http-equiv="refresh">`),

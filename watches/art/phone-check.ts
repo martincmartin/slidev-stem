@@ -17,14 +17,16 @@
 // Emulation is not a phone: its GPU, memory and touch scrolling are the
 // computer's.
 
-import { mkdir, readdir } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { devices } from "playwright-chromium";
 import type { BrowserContextOptions, Page } from "playwright-chromium";
 import {
+  localPostCount,
   openDeck,
   requireDeck,
+  requireLocalPosts,
   showLocalPost,
   withBrowser,
 } from "./browser.ts";
@@ -119,16 +121,6 @@ async function screenshots(
   }
 }
 
-/** The number of local posts in `deck`: its post/<part>/ directories. */
-async function postCount(deck: string): Promise<number> {
-  const entries = await readdir(join(deck, "post"), {
-    withFileTypes: true,
-  }).catch(() => []);
-  return entries.filter(
-    (entry) => entry.isDirectory() && /^[1-9]\d*$/.test(entry.name),
-  ).length;
-}
-
 /** The problems of each of `parts` posts on `phone`. */
 async function checkPhone(
   deck: string,
@@ -145,14 +137,27 @@ async function checkPhone(
       }
     });
     for (let part = 1; part <= parts; part++) {
-      await showLocalPost(page, part);
-      found.push(
-        ...phoneProblems(await measure(page)).map(
-          (problem) => `part ${String(part)}: ${problem}`,
-        ),
-      );
-      if (shots !== undefined) {
-        await screenshots(page, shots, `${phone.name}-part-${String(part)}`);
+      // a post that fails is a problem of this phone: the other posts and
+      // phones are still checked
+      try {
+        await showLocalPost(page, part);
+        found.push(
+          ...phoneProblems(await measure(page)).map(
+            (problem) => `part ${String(part)}: ${problem}`,
+          ),
+        );
+        if (shots !== undefined) {
+          await screenshots(page, shots, `${phone.name}-part-${String(part)}`);
+        }
+        // a font that the measure's scrolling asked for: the next post
+        // would cut its download off, and Firefox logs that as an error
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+        });
+        await page.waitForLoadState("networkidle");
+      } catch (error) {
+        const why = error instanceof Error ? error.message : String(error);
+        found.push(`part ${String(part)}: ${why.split("\n")[0] ?? why}`);
       }
     }
     return [...found, ...problems()];
@@ -170,13 +175,8 @@ if (import.meta.main) {
     process.exit(2);
   }
   requireDeck(deck);
-  const parts = await postCount(deck);
-  if (parts === 0) {
-    console.error(
-      `${deck} has no local posts: run \`pnpm article:posts ${deck}\` first`,
-    );
-    process.exit(2);
-  }
+  await requireLocalPosts(deck, 1);
+  const parts = await localPostCount(deck);
   if (values.shots !== undefined) {
     await mkdir(values.shots, { recursive: true });
   }

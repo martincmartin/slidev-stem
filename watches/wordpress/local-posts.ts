@@ -15,7 +15,7 @@ import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { buildEmbed, builtBase } from "../addons/article/embed.ts";
+import { buildEmbed, builtBase, isOrigin } from "../addons/article/embed.ts";
 import {
   PLACEHOLDER_STILL,
   POST_CATEGORY,
@@ -112,7 +112,7 @@ if (import.meta.main) {
   if (positionals.length !== 1 || deck === undefined) {
     console.error(USAGE);
     process.exitCode = 2;
-  } else if (!/^https?:\/\/[^/]+$/.test(origin)) {
+  } else if (!isOrigin(origin)) {
     console.error(`--origin: ${origin} is not an origin\n${USAGE}`);
     process.exitCode = 2;
   } else {
