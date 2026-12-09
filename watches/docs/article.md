@@ -10,14 +10,15 @@ slide's title for the article; what a figure shows, and why; the sliders, the
 buttons, the playing figure, and Part 2's story figures; how a page is checked
 on a phone; how the code is split between the addon and the talk; how a reader
 turns a figure of the watch; a part's figures in another page, with one copy of
-the deck (the embed build); how to build the static page, and where it can go;
-how to export its text, and count its words. **Read before** you review a
-slide's article text, or change it (only when the user asks), add a click to a
-slide that has article text, add a part or a slide for every page, give a slide
-a title for the article, change `addons/article/`, the figure layer
-(`components/FigureLayer.vue`, `webgl/shared.ts`, `watch/article.ts`) or the
-phone check (`art/phone-check.ts`, `art/phone.ts`), or build the article, export
-its text or count its words. **Tasks:**
+the deck (the embed build); the part as its blog post, on the dev server; how to
+build the static page, and where it can go; how to export its text, and count
+its words. **Read before** you review a slide's article text, or change it (only
+when the user asks), add a click to a slide that has article text, add a part or
+a slide for every page, give a slide a title for the article, change
+`addons/article/`, the figure layer (`components/FigureLayer.vue`,
+`webgl/shared.ts`, `watch/article.ts`) or the phone check (`art/phone-check.ts`,
+`art/phone.ts`), or build the article, export its text or count its words.
+**Tasks:**
 [`tasks/2026-10-03-narrated-export/`](../../tasks/2026-10-03-narrated-export/README.md)
 (the forms, the measurements, and the page's design in its `page-design.md`),
 [`tasks/2026-10-22-article-prerender-speed/`](../tasks/2026-10-22-article-prerender-speed/PLAN.md)
@@ -35,7 +36,9 @@ Android),
 (Part 2 as a WordPress post, with an iframe for each figure: tried, then
 replaced by the embed build),
 [`tasks/2026-12-08-wordpress-part-1/`](../tasks/2026-12-08-wordpress-part-1/PLAN.md)
-(Part 1 as a WordPress post, with one copy of the deck: the embed build).
+(Part 1 as a WordPress post, with one copy of the deck: the embed build),
+[`tasks/2026-12-09-one-format/`](../tasks/2026-12-09-one-format/PLAN.md) (one
+layout for the article, the blog post's: under way).
 
 ## The pages
 
@@ -825,6 +828,38 @@ which drew a black box around a slider that the reader had dragged, in Firefox.
 So a figure's control shows its focus to the keyboard only
 (`:focus:not(:focus-visible)` in `components/ArticleFigure.vue`), as a browser's
 own style does.
+
+## The post page on the dev server
+
+**`/article/<part>/?post` shows the part as its blog post shows it,** on the dev
+server only (`pnpm dev`): the site's page of a post, with the part's title and
+content in it, and its figures live in their boxes, as the embed build draws
+them in the post. An edit of `slides.md` shows in it in well under a second,
+with no reload.
+
+- **The content** comes from the same generator as the post's
+  (`addons/article/post.ts`, `postContent`), from the page model with its text
+  as HTML (`addons/article/render.ts`). The WordPress tool uses it too.
+- **The site's page** is a copy in `addons/article/theme/`: its markup
+  (`post.html`), its style sheets in one file (`site.css`) and their fonts
+  (`assets/`). `addons/article/dev-post.ts` puts the post's title and content in
+  it. WordPress draws the date and the category on its server: the dev page
+  draws a stand-in of each, with today's date.
+- **The copy makes no request to the site,** so the page works offline: it has
+  no scripts, frames or images, and its forms send nothing. Make it again when
+  the site's theme, plugins, fonts or its own CSS change:
+  `node addons/article/theme/fetch.ts <the address of a published post>`. Its
+  licences are in `addons/article/theme/README.md`. Prettier leaves `post.html`
+  and `site.css` as `fetch.ts` writes them (`.prettierignore`).
+- **The copy is not in the deck's build.** `dev-post.ts` loads it as files from
+  the dev server. Not an oversight that it does not write
+  `new URL(…, import.meta.url)`: Vite would then copy it into the build.
+- **The deck's CSS is scoped in dev too** (`addons/article/dev-scope.ts`). The
+  dev server adds the deck's CSS as `<style>` elements; each one is turned off
+  (`media="not all"`) and gets a scoped copy (`scopeRules`, "The figures in
+  another page"), which follows its changes.
+- **Every figure is live** on the dev page. The post shows some as stills that
+  look the same (`FigureHandling` in `post.ts`).
 
 ## Build the static page
 

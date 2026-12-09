@@ -1,0 +1,55 @@
+# One format for the article
+
+Started 2026-12-09. The request: `instructions.md`. The options, the
+decisions and the steps: `PLAN.md`.
+
+## Runs
+
+- 2026-12-09: step 1, the spike. The post's generator moved from the Part 1
+  task's tool into the addon (`addons/article/post.ts`), with the article
+  text in HTML (`addons/article/render.ts`, which the preparser uses too); the
+  tool's `--dry-run` output for Parts 1 and 2 is byte-identical. A figure's
+  alt text is now plain text on the page too (it had the Markdown's marks).
+  The dev server's `/article/<n>/?post` shows the part as its post: a copy
+  of the site's page of a post (`addons/article/theme/post.html`, its
+  styles still online), the post's title and content from the same
+  generator, and the deck as a guest that draws each figure into its box.
+  The deck's CSS is scoped in dev too (`addons/article/dev-scope.ts`: a
+  scoped copy of each of Vite's `<style>` elements, 52 on Part 1). Part 1:
+  29 of 29 figures live in Chromium, Firefox and WebKit, the theme's fonts
+  and the post's (Manrope; IBM Plex Sans in the content), the paper
+  background, "Pause all figures". Part 2: 13 of 13 live in Chromium. In
+  dev, every figure is live, with no still: the post shows 8 of Part 2's 13
+  as images.
+- 2026-12-09: the user's test of the dev post page: after an edit, a box
+  showed its still's alt text, a gap and then the live figure (Firefox, Part
+  2). Cause: an edit writes the post's HTML again, with new boxes and their
+  stills, and the live figures move into them without mounting again, so no
+  still was hidden; and the stand-in still was not a valid GIF. Now the page
+  hides the stills of the figures that are live each time it finds the
+  boxes. Checked by a script that edits `slides.md` under the open page and
+  puts it back: in Chromium, Firefox and WebKit, the edit shows in 50–230 ms
+  with no reload, and all 13 of Part 2's boxes have their still hidden and
+  the live figure filling the box, after the edit and after the revert.
+- 2026-12-09: step 2, the site's page offline. `addons/article/theme/fetch.ts`
+  copies a published post's page (Part 1's, post 800): its markup with no
+  scripts, frames or images, the post's content emptied and its forms
+  sending nothing (`post.html`, 20 KB, was 103 KB); its 43 style sheets in
+  their order in one file (`site.css`, 371 KB), but the post's own, which
+  the content brings; and the 10 files that they load (`assets/`: 8 fonts,
+  and Dashicons' EOT and TTF, which browsers do not load). The talk's posts'
+  fonts in the site's Font Library are the house theme's Fontsource files,
+  byte for byte; they are copied, not shared, so that the copy is the site's.
+  With every request to a host but localhost refused: Part 1 in Chromium,
+  Firefox and WebKit, and Part 2 in Firefox, make no such request, no font
+  fails, all boxes are live (29, 13), the site's title is in Manrope, the
+  post's title in Fraunces and its text in IBM Plex Sans; the screenshots
+  match the site.
+- 2026-12-09: full validation then failed the palette check: the post's rule
+  for the pause line's colours, in `addons/article/post.ts` since step 1,
+  sets `--palette-*` outside a slide class's rule. At the user's choice, the
+  rule went back to the tool, for posts on a deck frozen before 2026-12-09
+  only (`PAUSE_COLOURS_FROM`); Part 1 is to be frozen again at step 3, and the
+  rule then goes. The dry runs differ from before by that rule only. On the
+  dev post page, which runs the current deck, the line and its button keep
+  the palette's colours (`#736a60`, `#2a2520`) with no rule.

@@ -27,3 +27,9 @@ globe/earth.json
 # your work").
 .mypy_cache/
 .ruff_cache/
+
+# The copy of the site's page of a post, as addons/article/theme/fetch.ts
+# writes it (addons/article/theme/README.md): a new copy's diff then shows
+# only what the site changed.
+addons/article/theme/post.html
+addons/article/theme/site.css

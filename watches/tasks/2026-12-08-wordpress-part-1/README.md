@@ -230,3 +230,10 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   section slide (`partSection` in `watch/article-text.ts`), not from the
   built page's HTML; for Parts 1 and 2 the title, excerpt and content of
   `--dry-run` are unchanged.
+- 2026-12-09: the post CSS rule for the pause line's colours moved from the
+  post's style into a block of its own that `wordpress-draft.ts` adds only for
+  a post on a deck frozen before 2026-12-09 (`PAUSE_COLOURS_FROM`): the post's
+  generator moved into the talk (`tasks/2026-12-09-one-format/`), where the
+  palette check allows `--palette-*` in a slide class's rule only. Part 1's
+  dry run keeps the rule; Part 2's, on the current deck, drops it. The to-do
+  stands: delete `PAUSE_COLOURS_FROM` when Part 1 gets a new frozen deck.

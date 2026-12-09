@@ -23,6 +23,7 @@ import {
   articleCommentText,
   parseArticleText,
 } from "../addons/article/comment.ts";
+import type { ArticleTextPart } from "../addons/article/comment.ts";
 import {
   articlePages,
   pageInput,
@@ -35,8 +36,10 @@ import type {
   PageBlock,
   PageSlide,
   RenderedBlock,
+  RenderedPart,
   SlideInput,
 } from "../addons/article/plan.ts";
+import { renderedPart } from "../addons/article/render.ts";
 import {
   articleMarkdown,
   pageWords,
@@ -132,6 +135,19 @@ function partOf(
   const page = articlePages(inputs)[number - 1];
   if (!page) throw new Error(`the article has no part ${String(number)}`);
   return page;
+}
+
+/** Part `number`'s page (from 1) as the article page and the post have it:
+ *  its text in HTML, and a figure's alt text as plain text. Throws if the
+ *  article has no such part. */
+export function htmlPartPage(
+  slides: readonly DeckSlide[],
+  watch: Watch,
+  number: number,
+): PageBlock[] {
+  return pageSlidesPlan(
+    partOf(slideInputs(slides, watch, renderedPart), number).slides,
+  );
 }
 
 /** The section slide that starts part `number` (from 1), with its
@@ -245,23 +261,31 @@ function sectionSlide(
   );
 }
 
-/** The shown slides as the page reads them, with their text in Markdown. */
-function slideInputs(slides: readonly DeckSlide[], watch: Watch): SlideInput[] {
+/** A part of a slide's article text with its text in Markdown, as the text
+ *  export writes it. */
+function markdownPart(part: ArticleTextPart): RenderedPart {
+  return {
+    ...part,
+    blocks: part.blocks.map((block): RenderedBlock =>
+      block.kind === "figure" ||
+      block.kind === "quote" ||
+      block.kind === "endcaptions"
+        ? block
+        : { ...block, text: block.markdown },
+    ),
+  };
+}
+
+/** The shown slides as the page reads them, with their text in Markdown,
+ *  or in HTML with `render` (`renderedPart`, as the page has it). */
+function slideInputs(
+  slides: readonly DeckSlide[],
+  watch: Watch,
+  render: (part: ArticleTextPart) => RenderedPart = markdownPart,
+): SlideInput[] {
   return shownSlides(slides).map((slide, index) => {
     const text = articleCommentText(slide.content);
-    const parts =
-      text === null
-        ? null
-        : parseArticleText(text).map((part) => ({
-            ...part,
-            blocks: part.blocks.map((block): RenderedBlock =>
-              block.kind === "figure" ||
-              block.kind === "quote" ||
-              block.kind === "endcaptions"
-                ? block
-                : { ...block, text: block.markdown },
-            ),
-          }));
+    const parts = text === null ? null : parseArticleText(text).map(render);
     return slideInput(
       {
         no: index + 1,

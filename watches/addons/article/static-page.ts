@@ -4,6 +4,7 @@
 
 import { parse } from "parse5";
 import type { ParserError } from "parse5";
+import { escapeHtml } from "./post.ts";
 
 /** The class that ArticlePage.vue puts on <html>, here before any code runs. */
 const ARTICLE_CLASS = "article-mode";
@@ -53,15 +54,6 @@ export interface ArticleParts {
   readonly meta: PageMeta;
 }
 
-/** `text` safe in an attribute's quotes, or in an element's text. */
-export function escaped(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
 /** The page's `<meta>` tags: its description, and the Open Graph tags of a
  *  link's preview (https://ogp.me). */
 function metaTags(title: string, meta: PageMeta): string {
@@ -81,11 +73,11 @@ function metaTags(title: string, meta: PageMeta): string {
   const canonical =
     meta.post === null
       ? []
-      : [`<link rel="canonical" href="${escaped(meta.post)}">`];
+      : [`<link rel="canonical" href="${escapeHtml(meta.post)}">`];
   return [
     ...tags.map(
       ([kind, name, content]) =>
-        `<meta ${kind}="${name}" content="${escaped(content)}">`,
+        `<meta ${kind}="${name}" content="${escapeHtml(content)}">`,
     ),
     ...canonical,
   ].join("\n");
@@ -115,7 +107,7 @@ export function staticPage(index: string, parts: ArticleParts): string {
     .replace(tag, () => withClass(tag, ARTICLE_CLASS))
     .replace(
       /<title>[^<]*<\/title>/,
-      () => `<title>${escaped(parts.title)}</title>`,
+      () => `<title>${escapeHtml(parts.title)}</title>`,
     )
     .replace(/<meta (?:property="og:|name="description")[^>]*>\n?/g, "")
     .replace(

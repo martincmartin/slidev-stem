@@ -31,11 +31,17 @@ import {
   onMounted,
   reactive,
   ref,
+  shallowRef,
   watch,
 } from "vue";
 import ArticleFigure from "../components/ArticleFigure.vue";
 import ArticleQuote from "../components/ArticleQuote.vue";
+import { scopeDevStyles } from "../dev-scope.ts";
+import { postTemplate, showPostPage } from "../dev-post.ts";
 import { injectHead } from "../head.ts";
+import { postContent } from "../post.ts";
+import type { PostColours } from "../post.ts";
+import { SCOPE_CLASS } from "../scope-css.ts";
 import { ARTICLE_HOOKS, coveringBox, DEFAULT_HOOKS, union } from "../figure.ts";
 import type { Box } from "../figure.ts";
 import {
@@ -285,41 +291,47 @@ function setLabels(figure: FigureBlock, box: Box | null): void {
   else labelsOf.delete(figure.id);
 }
 
-/** The embed build: each figure goes into its box in the post. */
-const host = import.meta.env.ARTICLE_EMBED;
-/** The post's box for each figure, by its id: read once, before the app
- *  mounts. The post writes them, with the figure's still in each. */
-const hostBoxes = new Map(
-  host
-    ? [...document.querySelectorAll<HTMLElement>("[data-article-figure]")].map(
-        (box) => [box.dataset["articleFigure"] ?? "", box] as const,
-      )
-    : [],
-);
-/** The post's box for "Pause all figures", if it has one. */
-const hostPauseBox = host
-  ? document.querySelector<HTMLElement>("[data-article-pause-all]")
-  : null;
+/** The dev server's post page (`?post`, ../dev-post.ts): the part as its
+ *  post shows it, with the deck as a guest, as in the post. */
+const postPage =
+  import.meta.env.DEV && new URLSearchParams(location.search).has("post");
+/** The deck is a guest in a post's page: the embed build, in a post, or
+ *  the dev server's post page. Each figure goes into its box in the post. */
+const host = import.meta.env.ARTICLE_EMBED || postPage;
+/** The post's box for each figure, by its id, and its box for "Pause all
+ *  figures": read from the page (`findBoxes`). The post writes them, with
+ *  the figure's still in each. */
+const hostBoxes = shallowRef(new Map<string, HTMLElement>());
+const hostPauseBox = shallowRef<HTMLElement | null>(null);
 /** The page's figures that the post has a box for. */
 const hostFigures = computed(() =>
-  figures.value.filter((figure) => hostBoxes.has(figure.id)),
+  figures.value.filter((figure) => hostBoxes.value.has(figure.id)),
 );
 /** The width of each box, in px, as the post lays it out. */
 const hostWidths = reactive(new Map<string, number>());
 let hostResize: ResizeObserver | undefined;
-onMounted(() => {
-  if (!host) return;
+/** Find the post's boxes in the page, and follow their widths. */
+function findBoxes(): void {
+  hostBoxes.value = new Map(
+    [...document.querySelectorAll<HTMLElement>("[data-article-figure]")].map(
+      (box) => [box.dataset["articleFigure"] ?? "", box] as const,
+    ),
+  );
+  hostPauseBox.value = document.querySelector<HTMLElement>(
+    "[data-article-pause-all]",
+  );
   // a box with no figure of this deck keeps its still: the post and the
   // deck that draws it disagree (a figure's id changed, or a newer post on
   // an older frozen deck)
   const known = new Set(hostFigures.value.map((figure) => figure.id));
-  for (const id of hostBoxes.keys()) {
+  for (const id of hostBoxes.value.keys()) {
     if (!known.has(id))
       console.error(`the article's figures: no figure "${id}" in this deck`);
   }
   // the app's own classes (the scope, the palette: the post's loader puts
   // them on #app), for the deck's CSS in each box (../scope-css.ts)
   const scope = document.getElementById("app")?.classList ?? [];
+  hostResize?.disconnect();
   // A width changes the figure's height, and so the box's: set it at the
   // next frame, not in the observer, or the observer reports a loop
   // (WebKit: "ResizeObserver loop completed with undelivered
@@ -338,18 +350,95 @@ onMounted(() => {
       for (const [id, width] of widths) hostWidths.set(id, width);
     });
   });
-  for (const box of hostBoxes.values()) {
+  for (const box of hostBoxes.value.values()) {
     box.classList.add(...scope);
     hostResize.observe(box);
   }
-  hostPauseBox?.classList.add(...scope);
+  hostPauseBox.value?.classList.add(...scope);
+  // new boxes, with their stills, for figures that are live already (the
+  // dev server's post page, after an edit)
+  for (const id of liveFigures) hideStill(id);
+}
+onMounted(() => {
+  if (import.meta.env.ARTICLE_EMBED) findBoxes();
 });
 onBeforeUnmount(() => {
   hostResize?.disconnect();
 });
-/** Hide a box's still once its live figure is there. */
+
+/** The post, as ../post.ts writes it for the blog: on the dev server's post
+ *  page. Every figure is live there, with no still. */
+const postColours = computed((): PostColours => {
+  const probe = document.createElement("div");
+  probe.className = `${SCOPE_CLASS} ${document.documentElement.className}`;
+  probe.innerHTML = '<div class="slidev-layout"></div>';
+  document.body.append(probe);
+  const style = getComputedStyle(probe.firstElementChild ?? probe);
+  const colour = (name: string): string =>
+    style.getPropertyValue(`--palette-${name}`).trim();
+  const colours = {
+    paper: colour("background"),
+    accent: colour("accent"),
+    muted: colour("muted"),
+    ink: colour("ink"),
+  };
+  probe.remove();
+  return colours;
+});
+const NO_STILL = {
+  kind: "live",
+  // a transparent GIF of 1 px
+  media: {
+    id: 0,
+    url: "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7",
+  },
+  size: { width: 980, height: 552 },
+} as const;
+const postHtml = computed(() =>
+  postContent(page.value, {
+    pageUrl: new URL(
+      `article/${String(props.part)}/`,
+      location.origin + baseUrl,
+    ),
+    colours: postColours.value,
+    handlingOf: () => NO_STILL,
+    source,
+    postOf: (other) => pages.value[other - 1]?.section?.post ?? null,
+    licenses: `${baseUrl}licenses.txt`,
+  }),
+);
+if (postPage) {
+  let stopScoping: (() => void) | undefined;
+  onMounted(async () => {
+    // the deck's own class, as the post's loader gives it to #app
+    document
+      .getElementById("app")
+      ?.classList.add(SCOPE_CLASS, ...document.documentElement.classList);
+    stopScoping = scopeDevStyles();
+    const shown = showPostPage(await postTemplate(), "STEM Talks");
+    watch(
+      postHtml,
+      ({ title: text, content }) => {
+        shown.set(text, content);
+        findBoxes();
+      },
+      { immediate: true },
+    );
+  });
+  onBeforeUnmount(() => {
+    stopScoping?.();
+  });
+}
+/** The figures that are live in their boxes, by id. */
+const liveFigures = new Set<string>();
+/** A figure is live in its box: hide the box's still. */
+function figureMounted(id: string): void {
+  liveFigures.add(id);
+  hideStill(id);
+}
+/** Hide a box's still: its live figure is there. */
 function hideStill(id: string): void {
-  const box = hostBoxes.get(id);
+  const box = hostBoxes.value.get(id);
   if (!box) return;
   for (const child of box.children) {
     if (
@@ -437,7 +526,8 @@ onBeforeUnmount(() => {
         <ArticleFigure
           v-bind="figureProps(figure)"
           :width="hostWidths.get(figure.id) ?? 0"
-          @vue:mounted="hideStill(figure.id)"
+          @vue:mounted="figureMounted(figure.id)"
+          @vue:unmounted="liveFigures.delete(figure.id)"
         />
       </div>
     </Teleport>

@@ -1,0 +1,447 @@
+// The post: a part of the article as WordPress blocks, with the post's own
+// CSS. The one layout of the article (../../tasks/2026-12-09-one-format/):
+// the post's tool writes it to the blog, and the article page shows it on
+// the dev server (views/ArticlePage.vue). It takes the page model with its
+// text in HTML (./render.ts), so it needs no Markdown renderer, and runs in
+// Node and in the browser. The deck draws each live figure into its box
+// (`[data-article-figure]`).
+import type { FigureBlock, PageBlock } from "./plan.ts";
+
+/** `text` safe in an attribute's quotes, or in an element's text. */
+export function escapeHtml(text: string): string {
+  return text
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+/** The palette's colours that the post uses. */
+export interface PostColours {
+  /** `--palette-background`: the page's paper. */
+  readonly paper: string;
+  /** `--palette-accent`: a pull quote's emphasis. */
+  readonly accent: string;
+  /** `--palette-muted`: the contents' title, the "Pause all" line. */
+  readonly muted: string;
+  /** `--palette-ink`: the "Pause all" button. */
+  readonly ink: string;
+}
+
+/** The post's own CSS, as the article page's (views/ArticlePage.vue,
+ *  components/ArticleFigure.vue): a figure and a pull quote are wide, up to
+ *  the deck's width, and an aside is a sidenote in the right margin on a
+ *  wide window, else a box after its paragraph. A pull quote's lines are
+ *  each a line, its italics are the accent (components/ArticleQuote.vue),
+ *  and a talk's class gives its type (`.script-1714`, as in style.css). The
+ *  theme's layout must allow wide blocks (a block theme's "wide width").
+ *  The page's background is the palette's paper, on the post's own page
+ *  only: a page of one post that has the article's figures. */
+export function postStyle(colours: PostColours): string {
+  return `<style>
+body.single:has(.article-wide) { background-color: ${colours.paper}; }
+/* the article's type, on the talk's posts only: the text in IBM Plex Sans,
+   as the figures' labels are, and the title and headings in Fraunces, as on
+   the article page (the house theme). Both are in the site's Font Library. */
+body.single:has(.article-wide) .wp-block-post-content { font-family: "IBM Plex Sans", sans-serif; }
+body.single:has(.article-wide) :is(.wp-block-post-title, .wp-block-post-content :is(h1, h2, h3, h4)) {
+  font-family: Fraunces, serif;
+  font-weight: 600;
+}
+.article-quote { margin-block: 0.4em 0.8em; }
+.article-quote > blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 2em;
+  line-height: 1.3;
+  text-align: center;
+}
+.article-quote > blockquote.script-1714 {
+  font-family: Italianno, cursive;
+  font-size: 65px;
+  font-weight: 400;
+  -webkit-text-stroke: 0.7px;
+}
+.article-quote-line { display: block; }
+.article-quote-text :is(em, i) { font-style: normal; color: ${colours.accent}; }
+.article-quote-measure .article-quote-line { width: max-content; white-space: nowrap; }
+.article-wide {
+  max-width: min(980px, var(--wp--style--global--wide-size, 980px)) !important;
+  clear: both;
+}
+/* as the page's figures: at most 80% of the window's height
+   (FIGURE_HEIGHT_SHARE), so a tall picture is narrower, not cut off */
+.wp-block-image.article-wide img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 80vh;
+  margin-inline: auto;
+}
+.article-live-figure { margin-block: 2em; }
+.article-motion { font-size: 0.85em; }
+.article-colophon { margin-top: 3em; font-size: 0.75em; }
+/* the top of the post: the content has the subtitle, the date and the
+   first figure, so the theme's featured image and "Written by" line go */
+body.single:has(.article-wide) :is(.wp-block-post-featured-image, .wp-block-group:has(> .wp-block-post-author-name)) {
+  display: none;
+}
+.article-subtitle {
+  margin-top: 0.4em;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  font-style: italic;
+  color: ${colours.muted};
+}
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-size: var(--wp--preset--font-size--small, 0.875rem);
+  color: ${colours.muted};
+}
+.article-meta > * { margin: 0 !important; font-weight: inherit; }
+/* "Source code" on the right */
+.article-meta > p { margin-left: auto !important; padding-left: 1em; }
+.article-meta a { color: inherit; }
+/* the contents, as the article page's (views/ArticlePage.vue) */
+.article-contents { margin: 2em 0; font-size: 0.9em; }
+.article-contents-title { margin: 0 0 0.3em; color: ${colours.muted}; }
+.article-contents ol { margin: 0; padding-left: 1.2em; list-style: none; }
+.article-contents li { margin: 0; }
+.article-contents li.article-contents-part { margin-left: -1.2em; margin-top: 0.4em; }
+.article-contents a { color: inherit; }
+/* :not([hidden]): the deck hides the still when its live figure is there */
+.article-figure-box > img:not([hidden]) { display: block; width: 100%; height: auto; }
+.article-aside {
+  margin: 0 0 1em;
+  padding: 0.6em 0.9em;
+  border-left: 2px solid currentColor;
+  font-size: 0.8em;
+  line-height: 1.5;
+}
+.article-aside > p { margin: 0 0 0.5em; }
+.article-aside-title { font-weight: 600; }
+@media (width < 1280px) {
+  .article-with-asides { display: flex; flex-direction: column; }
+  .article-with-asides > .article-prose { order: -1; }
+}
+@media (min-width: 1280px) {
+  .article-aside {
+    float: right;
+    clear: right;
+    width: 250px;
+    margin: 0.3em -290px 1em 0;
+    padding: 0 0 0 0.9em;
+  }
+}
+</style>`;
+}
+
+// ---- the blocks ------------------------------------------------------------
+
+/** A block's comment attributes, or nothing. */
+function attributes(values: Record<string, unknown>): string {
+  const set = Object.fromEntries(
+    Object.entries(values).filter(([, value]) => value !== undefined),
+  );
+  return Object.keys(set).length > 0 ? ` ${JSON.stringify(set)}` : "";
+}
+
+function headingBlock(level: number, id: string, text: string): string {
+  const tag = `h${String(level)}`;
+  return [
+    `<!-- wp:heading${attributes({ level: level === 2 ? undefined : level, anchor: id })} -->`,
+    `<${tag} class="wp-block-heading" id="${escapeHtml(id)}">${escapeHtml(text)}</${tag}>`,
+    "<!-- /wp:heading -->",
+  ].join("\n");
+}
+
+/** A paragraph block, with a class if `className` is given. */
+function paragraphBlock(inner: string, className?: string): string {
+  const classAttribute =
+    className === undefined ? "" : ` class="${escapeHtml(className)}"`;
+  return [
+    `<!-- wp:paragraph${attributes({ className })} -->`,
+    `<p${classAttribute}>${inner}</p>`,
+    "<!-- /wp:paragraph -->",
+  ].join("\n");
+}
+
+/** WordPress's "More": a list of posts shows the post up to it. */
+const MORE_BLOCK = [
+  "<!-- wp:more -->",
+  "<!--more-->",
+  "<!-- /wp:more -->",
+].join("\n");
+
+export function htmlBlock(html: string): string {
+  return ["<!-- wp:html -->", html, "<!-- /wp:html -->"].join("\n");
+}
+
+/** A paragraph as a paragraph block; anything else (a table, a list, more
+ *  than one paragraph) as an HTML block. */
+function proseBlock(html: string): string {
+  const match = /^<p>([\s\S]*)<\/p>$/.exec(html.trim());
+  const inner = match?.[1];
+  return inner !== undefined && !inner.includes("<p>")
+    ? paragraphBlock(inner)
+    : htmlBlock(html.trim());
+}
+
+/** Media that the post shows: an uploaded still. */
+export interface Media {
+  readonly id: number;
+  readonly url: string;
+}
+
+/** A figure's still as an image block. `figcaption`: its caption's
+ *  element, or nothing. */
+function imageBlock(
+  figure: FigureBlock,
+  media: Media,
+  figcaption: string,
+): string {
+  return [
+    `<!-- wp:image${attributes({ id: media.id, sizeSlug: "full", linkDestination: "none", align: "wide", className: "article-wide", anchor: figure.id })} -->`,
+    `<figure class="wp-block-image alignwide size-full article-wide" id="${escapeHtml(figure.id)}"><img src="${escapeHtml(media.url)}" alt="${escapeHtml(altOf(figure, ""))}" class="wp-image-${String(media.id)}"/>${figcaption}</figure>`,
+    "<!-- /wp:image -->",
+  ].join("\n");
+}
+
+/** The contents: the page's parts and headings, as links to them. */
+function contentsBlock(page: readonly PageBlock[]): string {
+  const entries = page
+    .flatMap((block) =>
+      block.kind === "part" || block.kind === "heading" ? [block] : [],
+    )
+    .map(
+      (entry) =>
+        `<li${entry.kind === "part" ? ' class="article-contents-part"' : ""}><a href="#${escapeHtml(entry.id)}">${escapeHtml(entry.text)}</a></li>`,
+    )
+    .join("");
+  return htmlBlock(
+    `<nav class="article-contents" aria-label="Contents"><p class="article-contents-title">Contents</p><ol>${entries}</ol></nav>`,
+  );
+}
+
+/** A live figure: its box, with its still, which the deck replaces. The
+ *  still has its size, so the page keeps its place before the still loads;
+ *  and it loads only near the screen if `lazy`, as on the static page. */
+function liveBlock(
+  figure: FigureBlock,
+  still: Media,
+  size: StillSize,
+  figcaption: string,
+  lazy: boolean,
+): string {
+  const loading = lazy ? ' loading="lazy"' : "";
+  return htmlBlock(
+    `<figure class="alignwide article-wide article-live-figure" id="${escapeHtml(figure.id)}"><div class="article-figure-box" data-article-figure="${escapeHtml(figure.id)}"><img src="${escapeHtml(still.url)}" alt="${escapeHtml(altOf(figure, "A figure"))}" width="${String(size.width)}" height="${String(size.height)}"${loading} decoding="async"/></div>${figcaption}</figure>`,
+  );
+}
+
+/** The line under the subtitle: "December 8, 2026, in STEM Talks" on the
+ *  left, which WordPress draws (its Date and Categories blocks, in the
+ *  post's content: the post's own date and category), and "Source code" on
+ *  the right. */
+function metaBlock(source: string | null): string {
+  const link =
+    source === null
+      ? ""
+      : `\n\n${paragraphBlock(`<a href="${escapeHtml(source)}">Source code</a>`)}`;
+  return `<!-- wp:group {"className":"article-meta"} -->\n<div class="wp-block-group article-meta"><!-- wp:post-date /-->\n\n<!-- wp:post-terms {"term":"category","prefix":", in "} /-->${link}</div>\n<!-- /wp:group -->`;
+}
+
+/** A figure's alt text, or `fallback`. */
+function altOf(figure: FigureBlock, fallback: string): string {
+  return figure.alt ?? fallback;
+}
+
+/** `html` with each relative link resolved: to an anchor in the post, if
+ *  it is in part `part`; to another part's post, if `postOf` gives one;
+ *  else the link goes and its text stays. A relative link to anything but a
+ *  part's page is an error. */
+function withLinks(
+  html: string,
+  pageUrl: URL,
+  postOf: (part: number) => string | null,
+): string {
+  return html.replaceAll(
+    /<a href="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/g,
+    (whole, href: string, rest: string, text: string) => {
+      if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return whole;
+      const target = new URL(href, pageUrl);
+      if (target.pathname === pageUrl.pathname) {
+        return `<a href="${target.hash || "#"}"${rest}>${text}</a>`;
+      }
+      const other = /\/article\/(\d+)\/$/.exec(target.pathname);
+      if (!other)
+        throw new Error(`a link to ${target.href}: not a part of the article`);
+      const post = postOf(Number(other[1]));
+      return post === null
+        ? text
+        : `<a href="${escapeHtml(post + target.hash)}"${rest}>${text}</a>`;
+    },
+  );
+}
+
+/** A still's size, in px. */
+export interface StillSize {
+  readonly width: number;
+  readonly height: number;
+}
+
+/** What the post needs of each figure: whether it is live, and its still,
+ *  in the media library, and its size. */
+export interface FigureHandling {
+  readonly kind: "live" | "image";
+  readonly media: Media;
+  readonly size: StillSize;
+}
+
+/** What a post needs besides its page. */
+export interface PostOptions {
+  /** The address of the part's page on the published deck: the article
+   *  text's relative links (`../2/`) are relative to it. */
+  readonly pageUrl: URL;
+  readonly colours: PostColours;
+  readonly handlingOf: (figure: FigureBlock) => FigureHandling;
+  /** The talk's source code (`articleSource`), or `null`. */
+  readonly source: string | null;
+  /** Another part's post, if it is published. */
+  readonly postOf: (part: number) => string | null;
+  /** The third-party licences of the code that the post runs. */
+  readonly licenses: string;
+}
+
+/** The post's title and content, as blocks, for `page`: a part's page, with
+ *  its text in HTML. */
+export function postContent(
+  page: readonly PageBlock[],
+  { pageUrl, colours, handlingOf, source, postOf, licenses }: PostOptions,
+): { title: string; content: string } {
+  const links = (html: string): string => withLinks(html, pageUrl, postOf);
+  const headingLevel = page.some((block) => block.kind === "part") ? 3 : 2;
+  let title = "";
+  const blocks: string[] = [htmlBlock(postStyle(colours))];
+  // the first figure goes under the title, the subtitle and the date (the
+  // featured image's still)
+  const leadAt = page.findIndex((block) => block.kind === "figure");
+  const lead = page[leadAt];
+  const figureAt = (index: number, figure: FigureBlock): string => {
+    const next = page[index + 1];
+    const figcaption =
+      next?.kind === "credit"
+        ? `<figcaption class="wp-element-caption">${links(next.text)}</figcaption>`
+        : "";
+    const handling = handlingOf(figure);
+    return handling.kind === "live"
+      ? liveBlock(
+          figure,
+          handling.media,
+          handling.size,
+          figcaption,
+          index !== leadAt,
+        )
+      : imageBlock(figure, handling.media, figcaption);
+  };
+  // the contents go before the first heading, as on the article page
+  const contentsAt = page.findIndex(
+    (block) => block.kind === "part" || block.kind === "heading",
+  );
+  // "More" after the first paragraph, or before the contents if no paragraph
+  // comes first
+  const firstProse = page.findIndex((block) => block.kind === "prose");
+  const moreAfter =
+    firstProse !== -1 && (contentsAt === -1 || firstProse < contentsAt)
+      ? firstProse
+      : contentsAt - 1;
+  for (const [index, block] of page.entries()) {
+    if (index === contentsAt) blocks.push(contentsBlock(page));
+    switch (block.kind) {
+      case "title": {
+        title = block.text;
+        // no series line ("Springs, Scurvy, and Style · PART 1"): under the
+        // post's title it read as a subtitle of it (the user's decision)
+        if (block.subtitle) {
+          blocks.push(
+            paragraphBlock(escapeHtml(block.subtitle), "article-subtitle"),
+          );
+        }
+        blocks.push(metaBlock(source));
+        if (lead?.kind === "figure") blocks.push(figureAt(leadAt, lead));
+        // the deck puts "Pause all figures" here (WCAG 2.2.2)
+        blocks.push(
+          htmlBlock('<p class="article-motion" data-article-pause-all></p>'),
+        );
+        break;
+      }
+      case "part":
+        blocks.push(headingBlock(2, block.id, block.text));
+        break;
+      case "heading":
+        blocks.push(headingBlock(headingLevel, block.id, block.text));
+        if (block.history) {
+          blocks.push(
+            paragraphBlock(`<strong>${escapeHtml(block.history)}</strong>`),
+          );
+        }
+        break;
+      case "prose": {
+        if (block.asides.length === 0) {
+          blocks.push(proseBlock(links(block.text)));
+          break;
+        }
+        // the asides first, so that they float beside their paragraph: a
+        // float goes only down the page. A narrow window shows the
+        // paragraph first (postStyle).
+        const asides = block.asides
+          .map(
+            (aside) =>
+              `<aside class="article-aside"><p class="article-aside-title">${links(aside.title)}</p>${links(aside.text)}</aside>`,
+          )
+          .join("");
+        blocks.push(
+          htmlBlock(
+            `<div class="article-with-asides">${asides}<div class="article-prose">${links(block.text)}</div></div>`,
+          ),
+        );
+        break;
+      }
+      case "credit":
+        // a credit right after its figure is the figure's caption
+        if (page[index - 1]?.kind !== "figure") {
+          blocks.push(paragraphBlock(`<small>${links(block.text)}</small>`));
+        }
+        break;
+      case "quote": {
+        const classes = ["article-quote-text", ...block.classes].join(" ");
+        const lines = block.lines
+          .map(
+            (line) => `<span class="article-quote-line">${links(line)}</span>`,
+          )
+          .join("");
+        blocks.push(
+          htmlBlock(
+            `<figure class="alignwide article-wide article-quote"><blockquote class="${escapeHtml(classes)}">${lines}</blockquote></figure>`,
+          ),
+        );
+        break;
+      }
+      case "figure":
+        if (index !== leadAt) blocks.push(figureAt(index, block));
+        break;
+    }
+    if (index === moreAfter) blocks.push(MORE_BLOCK);
+  }
+  // last, small: the licences of the third-party code that the post runs
+  // (the embed build's)
+  blocks.push(
+    htmlBlock(
+      `<p class="article-colophon"><a href="${escapeHtml(licenses)}">Third-party licenses</a></p>`,
+    ),
+  );
+  return { title, content: blocks.join("\n\n") };
+}
