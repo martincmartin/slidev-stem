@@ -172,3 +172,18 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   live, a drag turns the watch, "Pause all figures" works
   (`evidence/live-check/`). The GitHub Pages article for Part 1 names the
   post as the original (`articlePost`, `<link rel="canonical">`).
+- 2026-12-08: fixes from the general review, at the user's request. The
+  live figures' stills have their size, and all but the first load lazily;
+  a still is hidden by `[hidden]`, not by the deck's reset only; alt text is
+  plain text (no Markdown marks). The tool refuses to write a post whose
+  figures differ from its frozen deck's commit (`figureDrift`), and the deck
+  logs an error for a box it has no figure for. `--published` added, and
+  the 1Password login removed (the Keychain gives `WP_USER` and
+  `WP_APP_PASSWORD`). `freeze-deck.ts` checks the copy before the rename,
+  refuses a leftover `.part`, and removes its build directory. Mocks on the
+  frozen deck's code and on the new code passed in Chromium, Firefox and
+  WebKit (29 of 29 live; a renamed box logs the error and keeps its still).
+  The published post 800 updated, with the stills it had (downloaded from
+  the media library, so that no still was uploaded again):
+  `evidence/update-800-review-fixes.txt`; the live check in the three
+  engines: `evidence/live-check-review-fixes/`.

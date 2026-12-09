@@ -9,13 +9,16 @@
 //   node tasks/2026-12-08-wordpress-part-1/tools/freeze-deck.ts COMMIT
 //
 // It builds from `git archive COMMIT`, not from the working tree, so the
-// copy is exactly the commit's. SSH logs in with the user's key
+// copy is exactly the commit's, in a temporary directory that it removes at
+// the end. SSH logs in with the user's key
 // (martincmartin.wordpress.com@ssh.wp.com). The server refuses rsync, so the
-// copy goes as a tar stream; then the script compares every file's SHA-256
-// on the server with the build's, and fetches index.html over HTTPS.
+// copy goes as a tar stream into `<name>.part`, a new directory beside the
+// address; the script compares every file's SHA-256 there with the build's,
+// then renames it to its address, and fetches index.html over HTTPS. A
+// `<name>.part` that a failed run left stops the next run: remove it by hand.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtemp, readFile, readdir } from "node:fs/promises";
+import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -70,59 +73,68 @@ async function main(): Promise<void> {
   }
 
   const work = await mkdtemp(join(tmpdir(), "freeze-deck-"));
-  console.error(`building ${hash} in ${work}`);
-  execFileSync("bash", ["-o", "pipefail", "-c", `git -C "$1" archive "$2" | tar -x -C "$3"`, "_", repo, hash, work], {
-    stdio: "inherit",
-  });
-  const talk = join(work, "watches");
-  run("pnpm", ["install", "--frozen-lockfile", "--prefer-offline"], { cwd: work });
-  run("pnpm", ["install", "--frozen-lockfile", "--prefer-offline"], { cwd: talk });
-  const out = join(work, "embed");
-  run("pnpm", ["exec", "slidev", "build", "--base", base, "--out", out], {
-    cwd: talk,
-    env: { ...process.env, ARTICLE_EMBED: "1" },
-  });
-  const local = await checksums(out);
+  try {
+    console.error(`building ${hash} in ${work}`);
+    execFileSync("bash", ["-o", "pipefail", "-c", `git -C "$1" archive "$2" | tar -x -C "$3"`, "_", repo, hash, work], {
+      stdio: "inherit",
+    });
+    const talk = join(work, "watches");
+    run("pnpm", ["install", "--frozen-lockfile", "--prefer-offline"], { cwd: work });
+    run("pnpm", ["install", "--frozen-lockfile", "--prefer-offline"], { cwd: talk });
+    const out = join(work, "embed");
+    run("pnpm", ["exec", "slidev", "build", "--base", base, "--out", out], {
+      cwd: talk,
+      env: { ...process.env, ARTICLE_EMBED: "1" },
+    });
+    const local = await checksums(out);
 
-  console.error(`copying ${String(local.size)} files to ${serverDir}`);
-  // into a new directory beside it, then renamed: no half copy at the address
-  execFileSync(
-    "bash",
-    [
-      "-o",
-      "pipefail",
-      "-c",
-      `COPYFILE_DISABLE=1 tar -C "$1" -cf - . | ssh ${SSH_OPTIONS.join(" ")} "$2" "mkdir -p '$3.part' && tar -xf - -C '$3.part' && mv '$3.part' '$3'"`,
-      "_",
-      out,
-      SSH_TARGET,
-      serverDir,
-    ],
-    { stdio: "inherit" },
-  );
+    const part = `${serverDir}.part`;
+    console.error(`copying ${String(local.size)} files to ${part}`);
+    // `mkdir` without -p: a `.part` left by a failed run is an error, not
+    // reused
+    execFileSync(
+      "bash",
+      [
+        "-o",
+        "pipefail",
+        "-c",
+        `COPYFILE_DISABLE=1 tar -C "$1" -cf - . | ssh ${SSH_OPTIONS.join(" ")} "$2" "mkdir '$3' && tar -xf - -C '$3'"`,
+        "_",
+        out,
+        SSH_TARGET,
+        part,
+      ],
+      { stdio: "inherit" },
+    );
 
-  const listed = remote(`cd '${serverDir}' && find . -type f -exec sha256sum {} +`);
-  const onServer = new Map(
-    listed
-      .trim()
-      .split("\n")
-      .map((line) => {
-        const [sum = "", path = ""] = line.split(/\s+/, 2);
-        return [path.replace(/^\.\//, ""), sum] as const;
-      }),
-  );
-  const wrong = [...local].filter(([path, sum]) => onServer.get(path) !== sum).map(([path]) => path);
-  const extra = [...onServer.keys()].filter((path) => !local.has(path));
-  if (wrong.length > 0 || extra.length > 0) {
-    throw new Error(`the copy differs: ${[...wrong, ...extra].slice(0, 10).join(", ")}`);
+    // checked before the rename: a bad copy never reaches the address
+    const listed = remote(`cd '${part}' && find . -type f -exec sha256sum {} +`);
+    const onServer = new Map(
+      listed
+        .trim()
+        .split("\n")
+        .map((line) => {
+          const [sum = "", path = ""] = line.split(/\s+/, 2);
+          return [path.replace(/^\.\//, ""), sum] as const;
+        }),
+    );
+    const wrong = [...local].filter(([path, sum]) => onServer.get(path) !== sum).map(([path]) => path);
+    const extra = [...onServer.keys()].filter((path) => !local.has(path));
+    if (wrong.length > 0 || extra.length > 0) {
+      throw new Error(`the copy in ${part} differs: ${[...wrong, ...extra].slice(0, 10).join(", ")}`);
+    }
+    remote(`test ! -e '${serverDir}' && mv '${part}' '${serverDir}'`);
+
+    const index = await fetch(`${base}index.html`);
+    const served = Buffer.from(await index.arrayBuffer());
+    if (!index.ok || !served.equals(await readFile(join(out, "index.html")))) {
+      throw new Error(`${base}index.html: HTTP ${String(index.status)}, not the build's`);
+    }
+    console.error(`${String(local.size)} files, each the build's (SHA-256), and index.html served`);
+    console.log(base);
+  } finally {
+    await rm(work, { recursive: true, force: true });
   }
-  const index = await fetch(`${base}index.html`);
-  const served = Buffer.from(await index.arrayBuffer());
-  if (!index.ok || !served.equals(await readFile(join(out, "index.html")))) {
-    throw new Error(`${base}index.html: HTTP ${String(index.status)}, not the build's`);
-  }
-  console.error(`${String(local.size)} files, each the build's (SHA-256), and index.html served`);
-  console.log(base);
 }
 
 if (import.meta.main) {
