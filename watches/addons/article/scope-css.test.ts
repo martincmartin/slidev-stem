@@ -116,3 +116,60 @@ test("a sheet's rules are scoped, split where a list mixes the root", () => {
       "@font-face { font-family: X; src: url(x.woff2); }",
   );
 });
+
+test("a selector's root and pseudo-element are found at its top level", () => {
+  assert.deepEqual(scopeSelector("html:not(.a .b) .c", "s"), {
+    selector: ".s:not(.a .b) .c",
+    root: false,
+  });
+  assert.deepEqual(scopeSelector("body:has(> .modal) .x", "s"), {
+    selector: ".s:has(> .modal) .x",
+    root: false,
+  });
+  assert.deepEqual(scopeSelector(":root:not(.dark)", "s"), {
+    selector: ".s:not(.dark)",
+    root: true,
+  });
+  assert.equal(
+    scopeSelector('[data-x="a::b"]::before', "s").selector,
+    '[data-x="a::b"]:is(.s,.s *)::before',
+  );
+  // a shadow root's host with a class: the post has none
+  assert.throws(() => scopeSelector(":host(.x) .y", "s"), /cannot scope/);
+});
+
+test("an at-rule that the scoper does not know is an error", () => {
+  // a CSSPageRule has a selectorText and a style, as a style rule does
+  const page = {
+    selectorText: "",
+    style: { cssText: "margin: 0px;" },
+    cssText: "@page { margin: 0px; }",
+  };
+  const layers = { cssText: "@layer base, slides;" };
+  assert.equal(scopeRules([page, layers], "s"), "@layer base, slides;");
+  const scoped = {
+    cssText: "@scope (.card) { p { margin: 0px; } }",
+    cssRules: [styleRule("p", "margin: 0px;")],
+  };
+  assert.throws(() => scopeRules([scoped], "s"), /cannot scope @scope/);
+});
+
+test("a rule nested in one on the root is an error; elsewhere it stays", () => {
+  const nestedIn = (selectorText: string) => ({
+    ...styleRule(selectorText, "color: red;"),
+    cssRules: [{ cssText: "& .x { color: blue; }" }],
+  });
+  assert.throws(() => scopeRules([nestedIn("html")], "s"), /nested in html/);
+  assert.throws(() => scopeRules([nestedIn("html, .a")], "s"), /nested/);
+  assert.equal(
+    scopeRules([nestedIn(".a")], "s"),
+    ".a:is(.s,.s *){color: red;& .x { color: blue; }}",
+  );
+});
+
+test("a root rule keeps an inherited property that the deck does not set yet", () => {
+  for (const property of ["accent-color", "caret-color", "fill", "text-wrap"]) {
+    assert.ok(inherits(property), property);
+  }
+  assert.ok(!inherits("margin"));
+});

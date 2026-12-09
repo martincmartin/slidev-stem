@@ -1,9 +1,10 @@
 import { defineConfig } from "vite";
 
-/** Set (to anything) for the build that a blog post loads: the deck's figures
- *  drawn into the post's own page (../../docs/article.md, "The figures in
- *  another page"). Build it with an absolute `--base`, the URL of its files. */
-const EMBED = process.env["ARTICLE_EMBED"] !== undefined;
+/** `ARTICLE_EMBED=1` for the build that a blog post loads: the deck's
+ *  figures drawn into the post's own page (../../docs/article.md, "The
+ *  figures in another page"). Any other value, `0` too, is the ordinary
+ *  build. Build it with an absolute `--base`, the URL of its files. */
+const EMBED = process.env["ARTICLE_EMBED"] === "1";
 
 // Slidev's dev server prints its own URLs and has no hook to add one. So print
 // the article's URL after them: Slidev prints its list in one step, right after

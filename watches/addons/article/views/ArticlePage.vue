@@ -411,14 +411,18 @@ onBeforeUnmount(() => {
 <template>
   <template v-if="host">
     <Teleport v-if="hostPauseBox" :to="hostPauseBox">
-      <button
-        type="button"
-        class="article-link-button"
-        :data-paused="pausedAll"
-        @click="pausedAll = !pausedAll"
-      >
-        {{ pausedAll ? "Play all figures" : "Pause all figures" }}
-      </button>
+      <!-- in a .slidev-layout, as each figure is: the palette's variables
+           are set there -->
+      <span class="slidev-layout article-host-pause">
+        <button
+          type="button"
+          class="article-link-button"
+          :data-paused="pausedAll"
+          @click="pausedAll = !pausedAll"
+        >
+          {{ pausedAll ? "Play all figures" : "Pause all figures" }}
+        </button>
+      </span>
     </Teleport>
     <Teleport
       v-for="figure of hostFigures"
@@ -616,6 +620,15 @@ html.article-mode #app {
 }
 .article-host-figure > .article-figure {
   margin: 0;
+}
+/* "Pause all figures" in a post's line: the post's type, in the line's
+   colour, as on the page (.article-motion) */
+.slidev-layout.article-host-pause {
+  height: auto;
+  padding: 0;
+  font-size: inherit;
+  background: none;
+  color: var(--palette-muted);
 }
 .article-column {
   max-width: 700px;

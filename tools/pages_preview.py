@@ -14,8 +14,12 @@ The server does what GitHub Pages does, so that a page that works here works
 there: a path is a file; a directory is its `index.html`, after a redirect to
 the path with a final `/`; `/a` is `a.html` if there is no `a`; any other path
 gets the `404.html` at the root of the `gh-pages` branch (`/<repo>/404.html`),
-with status 404; and any site may load a file (CORS's
-`Access-Control-Allow-Origin: *`), as a blog post loads a talk's embed build.
+with status 404; and any site may load a talk's embed build
+(`/<repo>/<talk>/embed/`, with CORS's `Access-Control-Allow-Origin: *`), as a
+blog post does. Not an oversight: GitHub Pages lets any site load any file,
+but here only the embed build. The speaker serves the room's build with this,
+and its files hold the private content (docs/talks.md): a page in another tab
+must not read them.
 So a link to one slide (`/<repo>/<talk>/5`) works here only if
 it works on Pages. A plain static server, or `slidev dev`, gives the deck's
 `index.html` for every path, and hides a missing 404 page.
@@ -69,6 +73,13 @@ def resolve(root: pathlib.Path, url_path: str) -> pathlib.Path | None:
     return path if path.is_file() else None
 
 
+def shared(url_path: str) -> bool:
+    """Whether any site may load `url_path`: a file of a talk's embed build,
+    `/<repo>/<talk>/embed/...`."""
+    parts = [part for part in unquote(urlsplit(url_path).path).split("/") if part]
+    return len(parts) > 3 and parts[2] == "embed"
+
+
 class PagesHandler(http.server.SimpleHTTPRequestHandler):
     """Serves the files in `directory` as GitHub Pages does, with
     `not_found` for a path that has none."""
@@ -97,9 +108,12 @@ class PagesHandler(http.server.SimpleHTTPRequestHandler):
         return None
 
     def end_headers(self) -> None:
-        # GitHub Pages lets any site load its files: a blog post loads a
-        # talk's embed build (watches/docs/article.md)
-        self.send_header("Access-Control-Allow-Origin", "*")
+        # a blog post loads a talk's embed build (watches/docs/article.md);
+        # nothing else (the module's docstring). `requestline` keeps the
+        # request's path: `send_head` rewrites `self.path`.
+        target = self.requestline.split(" ")[1:2]  # "GET /path HTTP/1.1"
+        if target and shared(target[0]):
+            self.send_header("Access-Control-Allow-Origin", "*")
         super().end_headers()
 
     def log_message(self, format: str, *args: Any) -> None:

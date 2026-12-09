@@ -771,12 +771,13 @@ and Part 1 has 29 live figures, past the browser's limit of about 16 WebGL
 contexts (the [task](../tasks/2026-12-08-wordpress-part-1/PLAN.md); the iframes:
 [`tasks/2026-12-08-wordpress-article/`](../tasks/2026-12-08-wordpress-article/PLAN.md)).
 
-- **The build:** `ARTICLE_EMBED=1 slidev build --base <URL> --out DIR`. Its base
-  is an absolute URL, the address of its files, because its code runs in the
-  post's page. It uses Slidev's memory router, which does not read the page's
-  address, and puts all its CSS in one file (`addons/article/vite.config.ts`).
-  The prerender makes it at `dist/embed/` when it has the site's origin ("Build
-  the static page", below), so GitHub Pages publishes it beside the deck.
+- **The build:** `ARTICLE_EMBED=1 slidev build --base <URL> --out DIR` (only
+  `1`: any other value, `0` too, is the ordinary build). Its base is an absolute
+  URL, the address of its files, because its code runs in the post's page. It
+  uses Slidev's memory router, which does not read the page's address, and puts
+  all its CSS in one file (`addons/article/vite.config.ts`). The prerender makes
+  it at `dist/embed/` when it has the site's origin ("Build the static page",
+  below), so GitHub Pages publishes it beside the deck.
 - **The post's boxes:** `[data-article-figure="<id>"]` for a figure, with its
   still in it, and `[data-article-pause-all]` for "Pause all figures" (WCAG
   2.2.2). The page (`views/ArticlePage.vue`) draws each figure into its box with
@@ -804,6 +805,12 @@ contexts (the [task](../tasks/2026-12-08-wordpress-part-1/PLAN.md); the iframes:
   each box. A rule on what is in them (`html.dark .panel`) keeps all. The
   browser parses the CSS, so this needs no parser; it reads each rule's own
   text, because a shorthand with `var()` reads as empty, property by property.
+  `@media`, `@supports`, `@layer`, `@container` and `@starting-style` are scoped
+  inside; `@font-face`, `@keyframes`, `@property` and the like are kept (they
+  style no element); `@page` is dropped. What it cannot scope is an error, so
+  the figures stay stills and the console says why: any other at-rule
+  (`@scope`), a rule nested in one on the root, and `:host(…)`. Check the post's
+  mock after the deck's CSS gains a new kind of rule.
 - **Code that probes the page's styles probes in `#app`,** not in `<body>`, and
   reads the adopted style sheets too (`watch/palette.ts`): in the post, only
   `#app` and the boxes have the deck's styles.

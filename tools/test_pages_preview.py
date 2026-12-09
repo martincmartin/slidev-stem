@@ -36,3 +36,12 @@ def test_a_route_of_the_deck_is_not_found(tmp_path: Path) -> None:
 def test_a_path_out_of_the_site_is_not_found(tmp_path: Path) -> None:
     root = site(tmp_path)
     assert pages_preview.resolve(root, "/r/../../etc/passwd") is None
+
+
+def test_only_the_embed_build_is_shared() -> None:
+    assert pages_preview.shared("/r/talk/embed/index.html")
+    assert pages_preview.shared("/r/talk/embed/assets/a.js?v=1")
+    assert not pages_preview.shared("/r/talk/embed/")
+    assert not pages_preview.shared("/r/talk/assets/a.js")
+    assert not pages_preview.shared("/r/embed/a.js")
+    assert not pages_preview.shared("/r/talk/article/embed/a.js")
