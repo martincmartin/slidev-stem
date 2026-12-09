@@ -118,3 +118,13 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   iPhone (the user's friend's), iOS 27.2.1: "it looks good", in the user's
   words, and a drag turns the watch in 3D. An old phone, but a current iOS:
   it does not test an iOS before 16.4 (no adopted style sheets).
+- 2026-12-08: the top of the posts, at the user's request (mockup A, with
+  changes): the title; the subtitle in italics; a line with "December 8,
+  2026, in STEM Talks" (WordPress's Date and Categories blocks, in the
+  content) and "Source code" on the right; then the first figure, live.
+  The post's style hides the theme's featured image and "Written by" line on
+  the talk's posts; no template changes. "Third-party licenses" stays at the
+  end. The featured image is still set (the first figure's still), for the
+  blog page and link previews; the loader no longer draws into it. Drafts
+  800 and 743 updated (`evidence/update-*-top.txt`), checked in Chrome,
+  logged in.

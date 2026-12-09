@@ -14,12 +14,16 @@
 // (views/ArticlePage.vue, "THE FIGURES IN A POST"). Build the embed build
 // with `ARTICLE_EMBED=1 pnpm exec slidev build --base <deck URL> --out DIR`.
 //
-// THE FEATURED IMAGE. The post's first figure, if it is live, is its
-// featured image: the still, which the theme shows under the post's title,
-// and the blog page, the Reader, emails and link previews show. On the
-// post's own page, the loader makes the theme's featured image the box of
-// that figure, so the deck draws it live there; the content does not repeat
-// it. `--create` and `--post` set the post's featured image.
+// THE TOP OF THE POST. The title (the theme's), then the content: the
+// subtitle, in italics; a line with the date, the category and "Source
+// code" (WordPress's Date and Categories blocks, which draw the post's own
+// date and category in its content); then the first figure, live. The
+// post's style hides the theme's featured image and its "Written by" line,
+// on the talk's posts only: no template changes (the user's decision).
+//
+// THE FEATURED IMAGE. The still of the post's first figure: the blog page,
+// the Reader, emails and link previews show it. `--create` and `--post` set
+// it.
 //
 // THE MORE BLOCK. After the post's first paragraph: a list of posts (the
 // blog page) shows the post up to it, with a link to the rest. So a list
@@ -154,15 +158,29 @@ body.single:has(.article-wide) :is(.wp-block-post-title, .wp-block-post-content 
 .article-live-figure { margin-block: 2em; }
 .article-motion { font-size: 0.85em; }
 .article-colophon { margin-top: 3em; font-size: 0.75em; }
-/* the featured image, on the post's own page: the first figure's still,
-   uncropped, so the live figure takes its place with no jump. The blog page
-   keeps the theme's 3:2 crop. */
-body.single:has(.article-figure-box) .wp-block-post-featured-image { aspect-ratio: auto !important; }
-body.single:has(.article-figure-box) .wp-block-post-featured-image img {
-  aspect-ratio: auto !important;
-  height: auto !important;
-  object-fit: contain !important;
+/* the top of the post: the content has the subtitle, the date and the
+   first figure, so the theme's featured image and "Written by" line go */
+body.single:has(.article-wide) :is(.wp-block-post-featured-image, .wp-block-group:has(> .wp-block-post-author-name)) {
+  display: none;
 }
+.article-subtitle {
+  margin-top: 0.4em;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  font-style: italic;
+  color: ${colours.muted};
+}
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font-size: var(--wp--preset--font-size--small, 0.875rem);
+  color: ${colours.muted};
+}
+.article-meta > * { margin: 0 !important; font-weight: inherit; }
+/* "Source code" on the right */
+.article-meta > p { margin-left: auto !important; padding-left: 1em; }
+.article-meta a { color: inherit; }
 /* the contents, as the article page's (views/ArticlePage.vue) */
 .article-contents { margin: 2em 0; font-size: 0.9em; }
 .article-contents-title { margin: 0 0 0.3em; color: ${colours.muted}; }
@@ -293,11 +311,10 @@ function liveBlock(figure: FigureBlock, still: Media, caption: string | null): s
 }
 
 /** The post's script. It loads the deck from `deck`, for the post's live
- *  figures of part `part`, and for `featured`, if not `null`, in the theme's
- *  featured image on the post's own page. And it keeps each line of a pull quote on one line: where the widest would not
+ *  figures of part `part`. And it keeps each line of a pull quote on one line: where the widest would not
  *  fit, the quote's type shrinks until it does (components/ArticleQuote.vue).
  *  Without the script, a line that does not fit wraps. */
-function postScript(deck: string, part: number, featured: string | null): string {
+function postScript(deck: string, part: number): string {
   const script = `<script>
 (function () {
   function fitQuote(quote) {
@@ -326,11 +343,6 @@ function postScript(deck: string, part: number, featured: string | null): string
 
   // THE LOADER: one copy of the deck, for every figure box in the post
   var deck = ${JSON.stringify(deck)};
-  var featured = ${JSON.stringify(featured)};
-  if (featured) {
-    var hero = document.querySelector("body.single .wp-block-post-featured-image");
-    if (hero) hero.setAttribute("data-article-figure", featured);
-  }
   if (!document.querySelector("[data-article-figure]")) return;
   fetch(deck + "index.html")
     .then(function (response) {
@@ -381,6 +393,18 @@ function isLive(figure: FigureBlock, slides: readonly DeckSlide[]): boolean {
   const art = frontmatter["art"];
   if (Array.isArray(art) && art.every((piece) => piece === "globe")) return false;
   return figure.steps.some((clicks) => pictureKey(frontmatter, clicks) !== null);
+}
+
+/** The line under the subtitle: "December 8, 2026, in STEM Talks" on the
+ *  left, which WordPress draws (its Date and Categories blocks, in the
+ *  post's content: the post's own date and category), and "Source code" on
+ *  the right. */
+function metaBlock(source: string | null): string {
+  const link =
+    source === null
+      ? ""
+      : `\n\n<!-- wp:paragraph -->\n<p><a href="${escapeHtml(source)}">Source code</a></p>\n<!-- /wp:paragraph -->`;
+  return `<!-- wp:group {"className":"article-meta"} -->\n<div class="wp-block-group article-meta"><!-- wp:post-date /-->\n\n<!-- wp:post-terms {"term":"category","prefix":", in "} /-->${link}</div>\n<!-- /wp:group -->`;
 }
 
 /** The talk's source code: the headmatter's `articleSource`, or `null`. */
@@ -439,7 +463,6 @@ function postContent(
   figureDeck: string,
   colours: PostColours,
   handlingOf: (figure: FigureBlock) => FigureHandling,
-  featured: FigureBlock | null,
   source: string | null,
 ): { title: string; content: string } {
   const render = (markdown: string): string =>
@@ -449,6 +472,18 @@ function postContent(
   const headingLevel = page.some((block) => block.kind === "part") ? 3 : 2;
   let title = "";
   const blocks: string[] = [htmlBlock(postStyle(colours))];
+  const figureAt = (index: number, figure: FigureBlock): string => {
+    const next = page[index + 1];
+    const caption = next?.kind === "credit" ? renderInline(next.text) : null;
+    const handling = handlingOf(figure);
+    return handling.kind === "live"
+      ? liveBlock(figure, handling.media, caption)
+      : imageBlock(figure, handling.media, caption);
+  };
+  // the first figure goes under the title, the subtitle and the date (the
+  // featured image's still)
+  const leadAt = page.findIndex((block) => block.kind === "figure");
+  const lead = page[leadAt];
   // the contents go before the first heading, as on the article page
   const contentsAt = page.findIndex((block) => block.kind === "part" || block.kind === "heading");
   // "More" after the first paragraph, or before the contents if no paragraph
@@ -463,8 +498,12 @@ function postContent(
         // no series line ("Springs, Scurvy, and Style · PART 1"): under the
         // post's title it read as a subtitle of it (the user's decision)
         if (block.subtitle) {
-          blocks.push(paragraphBlock(`<em>${escapeHtml(block.subtitle)}</em>`));
+          blocks.push(
+            `<!-- wp:paragraph {"className":"article-subtitle"} -->\n<p class="article-subtitle">${escapeHtml(block.subtitle)}</p>\n<!-- /wp:paragraph -->`,
+          );
         }
+        blocks.push(metaBlock(source));
+        if (lead?.kind === "figure") blocks.push(figureAt(leadAt, lead));
         // the deck puts "Pause all figures" here (WCAG 2.2.2)
         blocks.push(htmlBlock('<p class="article-motion" data-article-pause-all></p>'));
         break;
@@ -517,30 +556,20 @@ function postContent(
         );
         break;
       }
-      case "figure": {
-        // the featured image shows it, under the title
-        if (block === featured) break;
-        const next = page[index + 1];
-        const caption = next?.kind === "credit" ? renderInline(next.text) : null;
-        const handling = handlingOf(block);
-        blocks.push(
-          handling.kind === "live"
-            ? liveBlock(block, handling.media, caption)
-            : imageBlock(block, handling.media, caption),
-        );
+      case "figure":
+        if (index !== leadAt) blocks.push(figureAt(index, block));
         break;
-      }
     }
     if (index === moreAfter) blocks.push(MORE_BLOCK);
   }
-  // last, small, as on the article page: the talk's code, and the licences
-  // of the third-party code that the post runs (the embed build's)
-  const colophon = [
-    ...(source === null ? [] : [`<a href="${escapeHtml(source)}">Source code</a>`]),
-    `<a href="${escapeHtml(new URL("licenses.txt", figureDeck).href)}">Third-party licenses</a>`,
-  ].join(" · ");
-  blocks.push(htmlBlock(`<p class="article-colophon">${colophon}</p>`));
-  blocks.push(postScript(figureDeck, part, featured?.id ?? null));
+  // last, small: the licences of the third-party code that the post runs
+  // (the embed build's)
+  blocks.push(
+    htmlBlock(
+      `<p class="article-colophon"><a href="${escapeHtml(new URL("licenses.txt", figureDeck).href)}">Third-party licenses</a></p>`,
+    ),
+  );
+  blocks.push(postScript(figureDeck, part));
   return { title, content: blocks.join("\n\n") };
 }
 
@@ -731,17 +760,8 @@ async function main(): Promise<void> {
     if (!each) throw new Error(`no handling for figure ${figure.id}`);
     return each;
   };
-  const first = figures[0];
-  const featured = first && handlingOf(first).kind === "live" ? first : null;
-  const { title, content } = postContent(
-    page,
-    part,
-    deck,
-    await paletteColours(),
-    handlingOf,
-    featured,
-    await articleSource(),
-  );
+  const featured = figures[0] ?? null;
+  const { title, content } = postContent(page, part, deck, await paletteColours(), handlingOf, await articleSource());
   const featuredMedia = featured ? handlingOf(featured).media.id : 0;
   const excerpt = await partDescription(values.dist, part);
 
