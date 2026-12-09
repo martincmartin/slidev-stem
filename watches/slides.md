@@ -3099,40 +3099,32 @@ clicks: 3
 <!-- article
 
 Former dial painter Grace Fryer fought back. Wearing a steel brace because
-radium had crushed her spine, she and four co-workers, called the "Radium Girls"
-by the press, sued U.S. Radium in 1927.
+radium had weakened her spine, she and four co-workers sued U.S. Radium in 1927.
+The press dubbed them the "Radium Girls."
 
-[figure 3: Grace Fryer in a studio portrait: a young woman with short, dark,
+[figure 3: Grace Fryer in a studio portrait. A young woman with short, dark,
 waved hair and a pearl necklace.]
 
 > [!credit]
 > Photo by an unknown photographer, 1925.
 > [Public domain](https://commons.wikimedia.org/wiki/File:Grace_Fryer.jpg).
 
-[click]
+[click:3]
 
-By their first court appearance in 1928, all five were too weak to even raise
-their arms to take the oath. Public outrage forced the company to settle, paying
-each woman $10,000 (about $190,000 in 2026), medical costs, and a pension.
-
-[click]
+At their first court appearance in 1928, all five were too weak to raise their
+arms to take the oath. Public outrage forced the company to settle out of court.
+Each woman got $10,000 ($200,000 in 2026), as well as medical costs and a
+pension of $600 a year ($12,000 in 2026) for life.
 
 Grace Fryer died in 1933, age 34.
 
-[click]
+At the time, most states made companies liable for immediate accidents like a
+lost finger. Cases like the Radium Girls' caused states to pass laws to make
+companies liable for slow poisons as well.
 
-Their fight changed both law and science. Until then, the law paid workers for a
-lost finger, but not for a poison that took years to strike. Cases like theirs
-helped change that. And the radium in their bones set the first safe limit for
-radiation inside the body. The Manhattan Project set its limit for plutonium
-from it.
-
-> [!aside] What their bodies taught
->
-> For decades, hundreds of former dial painters let scientists at MIT, and later
-> at Argonne National Laboratory, measure the radium in their bodies and study
-> their bones after death. They are still the main human evidence for how
-> radioactive metals in bone cause cancer.
+Over a thousand former dial painters let scientists measure the radium in their
+bodies, or study their bones after they died. Those findings are still used to
+set safe limits of radioactive metals in bone.
 
 -->
 
