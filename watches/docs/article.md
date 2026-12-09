@@ -827,8 +827,12 @@ browser's limit of about 16 WebGL contexts (the
 Not a Shadow DOM for each box, though it isolates both ways: the talk's code
 finds its parts with `document.querySelector` (`watch/slide-state.ts`), which
 does not look into a shadow root, and some browsers ignore `@font-face` there.
-The post's theme can still style what is in a box; the task's checks found no
-such clash with Twenty Twenty-Five.
+The post's theme can still style what is in a box. Twenty Twenty-Five outlines
+any focused element, also after a click (`:where(.wp-site-blocks :focus)`),
+which drew a black box around a slider that the reader had dragged, in Firefox.
+So a figure's control shows its focus to the keyboard only
+(`:focus:not(:focus-visible)` in `components/ArticleFigure.vue`), as a browser's
+own style does.
 
 ## Build the static page
 

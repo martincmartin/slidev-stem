@@ -806,4 +806,12 @@ watch(picture, measureSoon);
   outline: 2px solid var(--palette-accent);
   outline-offset: 2px;
 }
+/* A control shows its focus to the keyboard only, as a browser's own style
+   does. A blog's theme may outline any focused element, also after a click
+   (Twenty Twenty-Five: `:where(.wp-site-blocks :focus)`), and drew a black
+   box around a slider that the reader had just dragged
+   (../../docs/article.md, "The figures in another page"). */
+.article-figure :focus:not(:focus-visible) {
+  outline: none;
+}
 </style>

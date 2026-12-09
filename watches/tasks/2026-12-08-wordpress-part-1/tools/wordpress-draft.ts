@@ -71,6 +71,8 @@ interface PostColours {
   readonly paper: string;
   /** `--palette-accent`: a pull quote's emphasis. */
   readonly accent: string;
+  /** `--palette-muted`: the contents' title. */
+  readonly muted: string;
 }
 
 async function paletteColours(): Promise<PostColours> {
@@ -80,7 +82,7 @@ async function paletteColours(): Promise<PostColours> {
     if (!match?.[1]) throw new Error(`no --palette-${name} in ${PALETTE_CSS.pathname}`);
     return match[1];
   };
-  return { paper: colour("background"), accent: colour("accent") };
+  return { paper: colour("background"), accent: colour("accent"), muted: colour("muted") };
 }
 
 /** The post's own CSS, as the article page's (views/ArticlePage.vue,
@@ -128,6 +130,13 @@ body.single:has(.article-wide) { background-color: ${colours.paper}; }
 }
 .article-live-figure { margin-block: 2em; }
 .article-motion { font-size: 0.85em; }
+/* the contents, as the article page's (views/ArticlePage.vue) */
+.article-contents { margin: 2em 0; font-size: 0.9em; }
+.article-contents-title { margin: 0 0 0.3em; color: ${colours.muted}; }
+.article-contents ol { margin: 0; padding-left: 1.2em; list-style: none; }
+.article-contents li { margin: 0; }
+.article-contents li.article-contents-part { margin-left: -1.2em; margin-top: 0.4em; }
+.article-contents a { color: inherit; }
 .article-figure-box > img { display: block; width: 100%; height: auto; }
 .article-aside {
   margin: 0 0 1em;
@@ -222,6 +231,20 @@ function imageBlock(
     `<figure class="wp-block-image alignwide size-full article-wide" id="${escapeHtml(figure.id)}"><img src="${escapeHtml(media.url)}" alt="${escapeHtml(altOf(figure, ""))}" class="wp-image-${String(media.id)}"/>${figcaption}</figure>`,
     "<!-- /wp:image -->",
   ].join("\n");
+}
+
+/** The contents: the page's parts and headings, as links to them. */
+function contentsBlock(page: readonly PageBlock[]): string {
+  const entries = page
+    .flatMap((block) => (block.kind === "part" || block.kind === "heading" ? [block] : []))
+    .map(
+      (entry) =>
+        `<li${entry.kind === "part" ? ' class="article-contents-part"' : ""}><a href="#${escapeHtml(entry.id)}">${escapeHtml(entry.text)}</a></li>`,
+    )
+    .join("");
+  return htmlBlock(
+    `<nav class="article-contents" aria-label="Contents"><p class="article-contents-title">Contents</p><ol>${entries}</ol></nav>`,
+  );
 }
 
 /** A live figure: its box, with its still, which the deck replaces. */
@@ -356,7 +379,10 @@ function postContent(
   const headingLevel = page.some((block) => block.kind === "part") ? 3 : 2;
   let title = "";
   const blocks: string[] = [htmlBlock(postStyle(colours))];
+  // the contents go before the first heading, as on the article page
+  const contentsAt = page.findIndex((block) => block.kind === "part" || block.kind === "heading");
   for (const [index, block] of page.entries()) {
+    if (index === contentsAt) blocks.push(contentsBlock(page));
     switch (block.kind) {
       case "title": {
         title = block.text;

@@ -45,3 +45,23 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   fonts unchanged, a drag turns the watch, and "Pause all figures" works. The
   figures match the article page's (compared by eye: the Hairspring slide's
   slider and the Escapement slide's "Pause").
+- 2026-12-08: the embed build published (commit `9ade8030`, at
+  `https://martincmartin.github.io/slidev-stem/watches/embed/`, with
+  `access-control-allow-origin: *`). `--create --part 1`: draft 800, 29
+  live figures, their stills uploaded to the media library
+  (`evidence/create-draft.txt`). WordPress kept the 29 boxes, the box for
+  "Pause all figures" and the loader script.
+- 2026-12-08: the user's test of draft 800: live figures and turning in
+  Firefox on a laptop, and on a Pixel 10 Pro (turning, smooth animation,
+  controls). Two faults: no table of contents in either post, and a black box
+  around a slider after a click, in Firefox (the theme's focus outline).
+  The tool now writes the contents, as the article page has them. Drafts
+  800 and 743 updated with it (`evidence/update-*.txt`); Part 2's draft now
+  uses the embed build too, in place of iframes: a Part 2 mock passed in the
+  three engines first (5 live figures, 8 images, the globe, the voyage's
+  steps). The focus fix is in `ArticleFigure.vue`.
+- 2026-12-08: at the user's request, an image to draw the eye at each post's
+  start: each draft's featured image is now the still of its first figure,
+  the watch (800: media 771; 743: media 802). Twenty Twenty-Five's single
+  template shows it under the title, at the text's width, cropped to 3:2. No
+  published post had a featured image.
