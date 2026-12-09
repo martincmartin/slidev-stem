@@ -890,7 +890,8 @@ Back up a published post before you replace it, outside the repo.
 - **A live figure** (one that shows the watch, plays or has steps) is a box with
   its still in it; any other figure is an image block of its still. Each still
   is uploaded once: its name has a hash of its bytes, and a still with that name
-  in the media library is used again. A new `pnpm article` can make stills that
+  in the media library is used again. The tool looks up all of a post's stills
+  in one request (`mediaBySlug`). A new `pnpm article` can make stills that
   differ by a few bytes; to keep the uploaded ones, download them, check each
   hash and copy them into `dist/` first.
 - **The top of the post:** the theme's title, then the content's subtitle, a

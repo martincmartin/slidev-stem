@@ -197,18 +197,44 @@ function mediaOf(value: unknown): Media {
   throw new Error(`not a media item: ${JSON.stringify(value).slice(0, 200)}`);
 }
 
-/** The still in the media library: found by its name, which has a hash of
- *  its bytes, or uploaded, with its alt text. */
-async function uploadedStill(
+/** The most items that WordPress gives in one answer. */
+const MEDIA_PAGE = 100;
+
+/** The media items whose slugs are `names`, by slug: one request for each
+ *  `MEDIA_PAGE` names. A still's name has a hash of its bytes, so an item
+ *  with its name is the same still. */
+async function mediaBySlug(
+  site: Site,
+  names: readonly string[],
+): Promise<Map<string, Media>> {
+  const found = new Map<string, Media>();
+  for (let start = 0; start < names.length; start += MEDIA_PAGE) {
+    const batch = names.slice(start, start + MEDIA_PAGE);
+    const items = await site.request(
+      `/wp/v2/media?per_page=${String(MEDIA_PAGE)}&slug=${batch.map(encodeURIComponent).join(",")}`,
+    );
+    if (!Array.isArray(items))
+      throw new Error("the media library's answer is not a list");
+    for (const item of items as unknown[]) {
+      if (
+        typeof item === "object" &&
+        item !== null &&
+        "slug" in item &&
+        typeof item.slug === "string"
+      )
+        found.set(item.slug, mediaOf(item));
+    }
+  }
+  return found;
+}
+
+/** Uploads a still to the media library as `name`, with its alt text. */
+async function uploadStill(
   site: Site,
   name: string,
   bytes: Uint8Array,
   alt: string,
 ): Promise<Media> {
-  const found = await site.request(
-    `/wp/v2/media?slug=${encodeURIComponent(name)}`,
-  );
-  if (Array.isArray(found) && found.length > 0) return mediaOf(found[0]);
   const media = mediaOf(
     await site.request("/wp/v2/media", {
       method: "POST",
@@ -352,12 +378,26 @@ async function main(): Promise<void> {
 
   const site = values["dry-run"] ? null : new Site(siteLogin());
 
+  const stills = await Promise.all(
+    figures.map(async (figure) => {
+      const path = join(stillsDir(values.dist, part), `${figure.id}.png`);
+      const bytes = new Uint8Array(await readFile(path));
+      const hash = createHash("sha256")
+        .update(bytes)
+        .digest("hex")
+        .slice(0, 10);
+      return { figure, path, bytes, name: `watches-${figure.id}-${hash}` };
+    }),
+  );
+  // the stills already in the media library, in one request
+  const inLibrary = site
+    ? await mediaBySlug(
+        site,
+        stills.map((still) => still.name),
+      )
+    : new Map<string, Media>();
   const handling = new Map<FigureBlock, FigureHandling>();
-  for (const figure of figures) {
-    const path = join(stillsDir(values.dist, part), `${figure.id}.png`);
-    const bytes = new Uint8Array(await readFile(path));
-    const hash = createHash("sha256").update(bytes).digest("hex").slice(0, 10);
-    const name = `watches-${figure.id}-${hash}`;
+  for (const { figure, path, bytes, name } of stills) {
     const stillUrl =
       values.stills === undefined
         ? `(upload ${path})`
@@ -369,7 +409,8 @@ async function main(): Promise<void> {
       kind: isLive(figure, slides) ? "live" : "image",
       size: pngSize(bytes, path),
       media: site
-        ? await uploadedStill(site, name, bytes, figure.alt ?? "")
+        ? (inLibrary.get(name) ??
+          (await uploadStill(site, name, bytes, figure.alt ?? "")))
         : { id: 0, url: stillUrl },
     });
   }

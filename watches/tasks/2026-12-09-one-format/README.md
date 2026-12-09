@@ -124,3 +124,14 @@ decisions and the steps: `PLAN.md`.
   The tool's dry run for Part 1 differs only by the pause line's rule and
   CSS comments. Validation: 27 checks. The posts have no list of parts and
   no byline, which the page had.
+- 2026-12-09, step 7: `draft.ts` looks up all of a post's stills in the media
+  library in one request (`mediaBySlug`, up to 100 names a request), then
+  uploads only the missing ones. Checked read-only on the live site: post
+  800's 29 names and one made-up name gave the 29 items, with the URLs that
+  the post uses, and not the made-up one, in 1.3 s.
+- 2026-12-09: not done, by the user's choice: a figure that measures its own
+  width. After step 6 the post's box is the only source of a figure's width
+  (one size watcher in `ArticlePage.vue`), so moving the watcher into
+  `ArticleFigure.vue` would move about 30 lines and add the risk of a blank
+  first frame, a resize loop and changed stills, for no second mechanism
+  removed. The one-format plan is otherwise done.
