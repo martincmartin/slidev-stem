@@ -99,10 +99,20 @@ Firefox, and on a phone.
   tool's `--published` flag, to be added, used only at the user's request),
   then the user publishes the new part. The user accepts dead links for a
   few minutes in either order: readers come when a post is shared.
-- Still to do: the excerpt from `articleDescription`; the links to the
-  source code and the licences; the GitHub Pages article pointing to the
+- Still to do: the GitHub Pages article pointing to the
   posts (`rel=canonical`); checks on an iPhone, Safari and an older Android
   phone, and with the deck blocked; drafts written again from the text that
   is to be published.
 - Later: one layout (WordPress's) for the dev server too; then the deck's
   files on WordPress.com, before a launch with heavy traffic.
+- **One layout works offline (decided 2026-12-08):** the dev server's
+  article (`localhost:3030/article/<n>`) shows the post's layout with a copy
+  of the site's styles in the repo, so the user can write the article with
+  no internet. The copy: the theme's and the block library's CSS, the site's
+  global styles (its colours, its spacing, the Font Library's `@font-face`
+  rules), and the font files: Manrope (the theme's), IBM Plex Sans and
+  Fraunces (the house theme's already), Italianno (the talk's already). A
+  script refreshes the copy from the live site. Twenty Twenty-Five and its
+  CSS are GPL-2.0-or-later and Manrope is OFL-1.1: their directory gets a
+  README with the licences (`../../README.md`, "License"). The slides never
+  load any of it.

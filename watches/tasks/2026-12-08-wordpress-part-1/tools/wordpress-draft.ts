@@ -72,6 +72,8 @@ const LOGIN_ITEM = { vault: "Private", title: "WordPress application password" }
 const PUBLISHED_DECK = "https://martincmartin.github.io/slidev-stem/watches/";
 /** The embed build, as GitHub Pages would publish it. */
 const PUBLISHED_EMBED = "https://martincmartin.github.io/slidev-stem/watches/embed/";
+/** The category of the talks' posts: `--create` puts a new draft in it. */
+const CATEGORY_SLUG = "stem-talks";
 /** The class that scopes the deck's CSS (addons/article/setup/main.ts). */
 const SCOPE_CLASS = "deck-scope";
 /** The palette that the deck uses (its headmatter's `palette-ledger`):
@@ -110,6 +112,14 @@ async function paletteColours(): Promise<PostColours> {
 function postStyle(colours: PostColours): string {
   return `<style>
 body.single:has(.article-wide) { background-color: ${colours.paper}; }
+/* the article's type, on the talk's posts only: the text in IBM Plex Sans,
+   as the figures' labels are, and the title and headings in Fraunces, as on
+   the article page (the house theme). Both are in the site's Font Library. */
+body.single:has(.article-wide) .wp-block-post-content { font-family: "IBM Plex Sans", sans-serif; }
+body.single:has(.article-wide) :is(.wp-block-post-title, .wp-block-post-content :is(h1, h2, h3, h4)) {
+  font-family: Fraunces, serif;
+  font-weight: 600;
+}
 .article-quote { margin-block: 0.4em 0.8em; }
 .article-quote > blockquote {
   margin: 0;
@@ -375,6 +385,20 @@ async function articleSource(): Promise<string | null> {
   return typeof value === "string" ? value : null;
 }
 
+/** The part's description, from its built page's `<meta name="description">`
+ *  (the part's `articleDescription`): the post's excerpt. */
+async function partDescription(dist: string, part: number): Promise<string> {
+  const page = await readFile(join(dist, "article", String(part), "index.html"), "utf8");
+  const meta = /<meta name="description" content="([^"]*)"/.exec(page);
+  if (!meta?.[1]) throw new Error(`part ${String(part)}'s page has no description (articleDescription)`);
+  return meta[1]
+    .replaceAll("&quot;", '"')
+    .replaceAll("&#39;", "'")
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&amp;", "&");
+}
+
 /** A figure's alt text on one line, as an attribute needs it. */
 function altOf(figure: FigureBlock, fallback: string): string {
   return (figure.alt ?? fallback).replaceAll(/\s+/g, " ").trim();
@@ -430,8 +454,8 @@ function postContent(
     switch (block.kind) {
       case "title": {
         title = block.text;
-        const series = [block.series, block.eyebrow].filter(Boolean).join(" · ");
-        if (series) blocks.push(paragraphBlock(`<small>${escapeHtml(series)}</small>`));
+        // no series line ("Springs, Scurvy, and Style · PART 1"): under the
+        // post's title it read as a subtitle of it (the user's decision)
         if (block.subtitle) {
           blocks.push(paragraphBlock(`<em>${escapeHtml(block.subtitle)}</em>`));
         }
@@ -713,17 +737,30 @@ async function main(): Promise<void> {
     await articleSource(),
   );
   const featuredMedia = featured ? handlingOf(featured).media.id : 0;
+  const excerpt = await partDescription(values.dist, part);
 
   const live = [...handling.values()].filter((each) => each.kind === "live").length;
   console.error(
     `${String(figures.length)} figures: ${String(live)} live, ${String(figures.length - live)} images; featured: ${featured?.id ?? "none"}`,
   );
   if (!site) {
-    console.log(`<!-- title: ${title} -->\n${content}`);
+    console.log(`<!-- title: ${title} -->\n<!-- excerpt: ${excerpt} -->\n${content}`);
     return;
   }
   if (values.create) {
-    const id = idOf(await site.json("/wp/v2/posts", "POST", { title, content, status: "draft", featured_media: featuredMedia }));
+    const found = await site.request(`/wp/v2/categories?slug=${CATEGORY_SLUG}`);
+    const category = Array.isArray(found) ? idOf(found[0]) : null;
+    if (category === null) throw new Error(`no category "${CATEGORY_SLUG}" on the site`);
+    const id = idOf(
+      await site.json("/wp/v2/posts", "POST", {
+        title,
+        content,
+        status: "draft",
+        excerpt,
+        featured_media: featuredMedia,
+        categories: [category],
+      }),
+    );
     console.log(`created draft ${String(id)}: ${SITE}/?p=${String(id)}&preview=true`);
     return;
   }
@@ -732,7 +769,7 @@ async function main(): Promise<void> {
   if (status !== "draft") {
     throw new Error(`post ${String(id)} is "${status}", not a draft: not changed`);
   }
-  await site.json(`/wp/v2/posts/${String(id)}`, "POST", { content, featured_media: featuredMedia });
+  await site.json(`/wp/v2/posts/${String(id)}`, "POST", { content, excerpt, featured_media: featuredMedia });
   console.log(`updated draft ${String(id)}: ${SITE}/?p=${String(id)}&preview=true`);
 }
 

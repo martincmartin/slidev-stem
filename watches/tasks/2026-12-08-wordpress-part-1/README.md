@@ -83,3 +83,25 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   `articleSource`) and "Third-party licenses" (the embed build's
   `licenses.txt`), small, as the article page does. Drafts 800 and 743
   updated (`evidence/update-*-colophon.txt`).
+- 2026-12-08: the category "STEM Talks" (`stem-talks`) made, at the user's
+  request, with drafts 800 and 743 in it in place of Uncategorized.
+  `--create` puts a new draft in it.
+- 2026-12-08: at the user's request, the talk posts' type is the article's:
+  IBM Plex Sans for the text, Fraunces 600 for the title and headings, from
+  the site's Font Library (the house theme's Fontsource files); the rest of
+  the site keeps Manrope. Drafts 800 and 743 updated
+  (`evidence/update-*-fonts.txt`, `evidence/fonts-chromium.png`). The
+  plugin Public Post Preview 3.1.2 installed, for a preview link that
+  anyone can open; it is turned on per post in the editor only.
+- 2026-12-08: at the user's request, the site's four list templates (home,
+  index, archive, search) show each post's excerpt and "Continue reading",
+  not its content: for all posts, old ones too (the first 55 words, as
+  WordPress makes them). The tool sets each post's excerpt to its part's
+  `articleDescription`, read from the built page's `<meta name="description">`:
+  the automatic one started with the series line. Drafts 800 and 743 updated
+  (`evidence/update-*-excerpt.txt`); the blog page:
+  `evidence/blog-excerpts.png`. The More block stays in the posts.
+- 2026-12-08: the series line ("Springs, Scurvy, and Style · PART 1") is
+  gone from the posts, at the user's request: under the post's title it
+  read as the title's subtitle. Drafts 800 and 743 updated
+  (`evidence/update-*-no-series.txt`).
