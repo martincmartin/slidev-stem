@@ -236,9 +236,7 @@ async function prerenderPart(browser: Browser, part: number): Promise<number> {
         article,
         head,
         title,
-        // a part on the blog: its post is the original, and a link's
-        // preview goes there
-        meta: { description, url: post ?? pageUrl, canonical: post, image },
+        meta: { description, url: pageUrl, post, image },
       }),
     );
     console.log(`${String(count)} figures; ${join(partOut, "index.html")}`);

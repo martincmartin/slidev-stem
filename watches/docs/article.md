@@ -785,8 +785,8 @@ contexts (the [task](../tasks/2026-12-08-wordpress-part-1/PLAN.md); the iframes:
   Vue's `Teleport`, as wide as the box, and hides the still. A box whose id the
   deck has no figure for keeps its still, and the deck logs an error in the
   console: the post and its deck disagree. The post's own `<figure>` around the
-  box has the figure's id, for a link to it; the live figure has none (`inPost`
-  in `components/ArticleFigure.vue`).
+  box has the figure's id, for a link to it; the live figure has none (the
+  article page gives its figures their ids, `views/ArticlePage.vue`).
 - **The post's loader** (a script in the post) fetches the build's `index.html`,
   makes `<div id="app" hidden>` with the class `deck-scope` and those of the
   build's `<html>` (the palette's), the part (`data-article-part`) and the

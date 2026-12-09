@@ -211,3 +211,14 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   To do at Part 1's next freeze: remove the post's rule on
   `[data-article-pause-all]` (the palette's colours), which only the frozen
   deck of 2026-12-08 needs: a newer deck sets them itself.
+- 2026-12-09: fixes from `/simplify`, at the user's request. The post's
+  loader adds the deck's `modulepreload` links, so the browser fetches the
+  deck's modules beside its script, not after it; the deck fetches its style
+  sheets while the router loads the page. Posts 800 and 743 get the new
+  loader at their next update. `wordpress-draft.ts` takes the frozen deck's
+  address from `freeze-deck.ts` (`frozenDeck`, `SITE`), builds each caption
+  and paragraph block in one place, and both tools remove their temporary
+  directories with `mkdtempDisposable`. The `--dry-run` output differs from
+  before only in the loader. The mock passed in Chromium, Firefox and WebKit
+  (29 of 29 live, drag, pause); WebKit's warnings about unused preloads went
+  from four of the deck's files to one, its script.

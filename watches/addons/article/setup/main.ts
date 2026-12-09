@@ -39,13 +39,16 @@ export default defineAppSetup(async ({ app, router }) => {
   const part = root?.dataset["articlePart"];
   if (part === undefined || !/^\d+$/.test(part))
     throw new Error(`the post names no part on #app: ${String(part)}`);
-  await router.replace(`/article/${part}/`);
+  const styles = root?.dataset["articleStyles"];
+  const urls = (styles ?? "").split(" ").filter((url) => url !== "");
+  // the style sheets load while the router loads the page's code
+  const [sheets] = await Promise.all([
+    Promise.all(urls.map(scopedSheet)),
+    router.replace(`/article/${part}/`),
+  ]);
   const head = app.runWithContext(injectHead);
   head.hooks.hook("dom:beforeRender", (context) => {
     context.shouldRender = false;
   });
-  const styles = root?.dataset["articleStyles"];
-  const urls = (styles ?? "").split(" ").filter((url) => url !== "");
-  const sheets = await Promise.all(urls.map(scopedSheet));
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, ...sheets];
 });

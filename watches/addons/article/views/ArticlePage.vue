@@ -325,20 +325,17 @@ onMounted(() => {
   // (WebKit: "ResizeObserver loop completed with undelivered
   // notifications").
   hostResize = new ResizeObserver((entries) => {
-    const widths = entries.flatMap((entry) =>
-      entry.target instanceof HTMLElement
-        ? [
-            [
-              entry.target.dataset["articleFigure"] ?? "",
-              Math.floor(entry.contentRect.width),
-            ] as const,
-          ]
-        : [],
-    );
+    const widths: [string, number][] = [];
+    for (const entry of entries) {
+      if (entry.target instanceof HTMLElement)
+        widths.push([
+          entry.target.dataset["articleFigure"] ?? "",
+          Math.floor(entry.contentRect.width),
+        ]);
+    }
+    // a reactive Map's `set` of the same width changes nothing
     requestAnimationFrame(() => {
-      for (const [id, width] of widths) {
-        if (hostWidths.get(id) !== width) hostWidths.set(id, width);
-      }
+      for (const [id, width] of widths) hostWidths.set(id, width);
     });
   });
   for (const box of hostBoxes.values()) {
@@ -440,7 +437,6 @@ onBeforeUnmount(() => {
         <ArticleFigure
           v-bind="figureProps(figure)"
           :width="hostWidths.get(figure.id) ?? 0"
-          in-post
           @vue:mounted="hideStill(figure.id)"
         />
       </div>
@@ -547,6 +543,7 @@ onBeforeUnmount(() => {
         />
         <ArticleFigure
           v-else-if="block.kind === 'figure'"
+          :id="block.id"
           v-bind="figureProps(block)"
           :width="figureWidth"
         />

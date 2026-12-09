@@ -88,9 +88,6 @@ const props = defineProps<{
   /** The labels' box, in slide px, over the figures that share this one's
    *  crop, or `null`: none measured yet. */
   labels: Box | null;
-  /** Whether the figure is in a blog post (views/ArticlePage.vue), whose
-   *  own box for it has its id, for a link to it: then it has none. */
-  inPost?: boolean;
 }>();
 const emit = defineEmits<{
   /** This figure's own labels' box, in slide px, once measured. */
@@ -401,7 +398,7 @@ watch(picture, measureSoon);
 </script>
 
 <template>
-  <figure :id="inPost ? undefined : figure.id" class="article-figure">
+  <figure class="article-figure">
     <div class="article-figure-view">
       <div
         ref="frame"

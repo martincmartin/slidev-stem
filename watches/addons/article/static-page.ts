@@ -35,10 +35,11 @@ export interface PreviewImage {
  *  is `null`, and the page has no such tag. */
 export interface PageMeta {
   readonly description: string | null;
+  /** The page's own address. */
   readonly url: string | null;
-  /** The page's original elsewhere (its part's post on the blog), for
-   *  search engines; `null` for none. */
-  readonly canonical: string | null;
+  /** The page's original elsewhere, its part's post on the blog, or `null`:
+   *  search engines and a link's preview go there. */
+  readonly post: string | null;
   readonly image: PreviewImage | null;
 }
 
@@ -70,16 +71,17 @@ function metaTags(title: string, meta: PageMeta): string {
     tags.push(["name", "description", meta.description]);
     tags.push(["property", "og:description", meta.description]);
   }
-  if (meta.url !== null) tags.push(["property", "og:url", meta.url]);
+  const url = meta.post ?? meta.url;
+  if (url !== null) tags.push(["property", "og:url", url]);
   if (meta.image !== null) {
     tags.push(["property", "og:image", meta.image.url]);
     tags.push(["property", "og:image:width", String(meta.image.width)]);
     tags.push(["property", "og:image:height", String(meta.image.height)]);
   }
   const canonical =
-    meta.canonical === null
+    meta.post === null
       ? []
-      : [`<link rel="canonical" href="${escaped(meta.canonical)}">`];
+      : [`<link rel="canonical" href="${escaped(meta.post)}">`];
   return [
     ...tags.map(
       ([kind, name, content]) =>

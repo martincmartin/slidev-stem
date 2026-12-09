@@ -68,7 +68,7 @@
 
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtempDisposable, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
@@ -83,8 +83,8 @@ import { pictureKey } from "../../../watch/article.ts";
 import { makeArt } from "../../../watch/art.ts";
 import { deckSlides, TALK } from "../../../watch/deck.ts";
 import type { DeckSlide } from "../../../watch/deck.ts";
+import { frozenDeck, SITE } from "./freeze-deck.ts";
 
-const SITE = "https://martincmartin.com";
 /** The deck as GitHub Pages publishes it: the base of the article text's
  *  relative links (a part's page is `article/<part>/` under it). */
 const PUBLISHED_DECK = "https://martincmartin.github.io/slidev-stem/watches/";
@@ -97,20 +97,11 @@ const PART_POSTS: ReadonlyMap<number, number> = new Map([
 ]);
 /** The embed build, as GitHub Pages publishes it: it changes with each push
  *  to main. For a part with no frozen copy. */
-const PUBLISHED_EMBED = "https://martincmartin.github.io/slidev-stem/watches/embed/";
+const PUBLISHED_EMBED = new URL("embed/", PUBLISHED_DECK).href;
 /** Each part's frozen copy of the embed build, on the site (freeze-deck.ts),
  *  by its name: its commit's date and hash. A published post's figures depend
  *  on neither GitHub nor later changes. */
 const FROZEN_DECKS: ReadonlyMap<number, string> = new Map([[1, "2026-12-08-37c1469470"]]);
-/** Where freeze-deck.ts puts a frozen copy, on the site. */
-const FROZEN_PATH = "/decks/watches/";
-
-/** A frozen copy's address and commit, from its name. */
-function frozenDeck(name: string): { url: string; commit: string } {
-  const commit = /^\d{4}-\d{2}-\d{2}-([0-9a-f]{10})$/.exec(name)?.[1];
-  if (commit === undefined) throw new Error(`${name}: not a frozen deck's name (date-hash)`);
-  return { url: `${SITE}${FROZEN_PATH}${name}/`, commit };
-}
 /** The category of the talks' posts: `--create` puts a new draft in it. */
 const CATEGORY_SLUG = "stem-talks";
 /** The palette that the deck uses (its headmatter's `palette-ledger`):
@@ -281,10 +272,14 @@ function headingBlock(level: number, id: string, text: string): string {
   ].join("\n");
 }
 
-function paragraphBlock(inner: string): string {
-  return ["<!-- wp:paragraph -->", `<p>${inner}</p>`, "<!-- /wp:paragraph -->"].join(
-    "\n",
-  );
+/** A paragraph block, with a class if `className` is given. */
+function paragraphBlock(inner: string, className?: string): string {
+  const classAttribute = className === undefined ? "" : ` class="${escapeHtml(className)}"`;
+  return [
+    `<!-- wp:paragraph${attributes({ className })} -->`,
+    `<p${classAttribute}>${inner}</p>`,
+    "<!-- /wp:paragraph -->",
+  ].join("\n");
 }
 
 /** WordPress's "More": a list of posts shows the post up to it. */
@@ -310,13 +305,9 @@ interface Media {
   readonly url: string;
 }
 
-function imageBlock(
-  figure: FigureBlock,
-  media: Media,
-  caption: string | null,
-): string {
-  const figcaption =
-    caption === null ? "" : `<figcaption class="wp-element-caption">${caption}</figcaption>`;
+/** A figure's still as an image block. `figcaption`: its caption's
+ *  element, or nothing. */
+function imageBlock(figure: FigureBlock, media: Media, figcaption: string): string {
   return [
     `<!-- wp:image${attributes({ id: media.id, sizeSlug: "full", linkDestination: "none", align: "wide", className: "article-wide", anchor: figure.id })} -->`,
     `<figure class="wp-block-image alignwide size-full article-wide" id="${escapeHtml(figure.id)}"><img src="${escapeHtml(media.url)}" alt="${escapeHtml(altOf(figure, ""))}" class="wp-image-${String(media.id)}"/>${figcaption}</figure>`,
@@ -345,11 +336,9 @@ function liveBlock(
   figure: FigureBlock,
   still: Media,
   size: StillSize,
-  caption: string | null,
+  figcaption: string,
   lazy: boolean,
 ): string {
-  const figcaption =
-    caption === null ? "" : `<figcaption class="wp-element-caption">${caption}</figcaption>`;
   const loading = lazy ? ' loading="lazy"' : "";
   return htmlBlock(
     `<figure class="alignwide article-wide article-live-figure" id="${escapeHtml(figure.id)}"><div class="article-figure-box" data-article-figure="${escapeHtml(figure.id)}"><img src="${escapeHtml(still.url)}" alt="${escapeHtml(altOf(figure, "A figure"))}" width="${String(size.width)}" height="${String(size.height)}"${loading} decoding="async"/></div>${figcaption}</figure>`,
@@ -402,6 +391,15 @@ function postScript(deck: string, part: number): string {
       var styles = [];
       page.querySelectorAll('link[rel="stylesheet"][href]').forEach(function (link) {
         styles.push(new URL(link.getAttribute("href"), deck).href);
+      });
+      // the modules that the deck's script imports, fetched beside it, not
+      // after it
+      page.querySelectorAll('link[rel="modulepreload"][href]').forEach(function (link) {
+        var preload = document.createElement("link");
+        preload.rel = "modulepreload";
+        preload.crossOrigin = "anonymous";
+        preload.href = new URL(link.getAttribute("href"), deck).href;
+        document.head.appendChild(preload);
       });
       var app = document.createElement("div");
       app.id = "app";
@@ -475,14 +473,10 @@ function figureDrift(now: readonly FigureBlock[], nowSlides: readonly DeckSlide[
 
 /** The slides of slides.md at `commit`. */
 async function slidesAt(commit: string): Promise<DeckSlide[]> {
-  const dir = await mkdtemp(join(tmpdir(), "wordpress-draft-slides-"));
-  try {
-    const markdown = execFileSync("git", ["show", `${commit}:./slides.md`], { cwd: TALK });
-    await writeFile(join(dir, "slides.md"), markdown);
-    return await deckSlides(dir);
-  } finally {
-    await rm(dir, { recursive: true, force: true });
-  }
+  await using dir = await mkdtempDisposable(join(tmpdir(), "wordpress-draft-slides-"));
+  const markdown = execFileSync("git", ["show", `${commit}:./slides.md`], { cwd: TALK });
+  await writeFile(join(dir.path, "slides.md"), markdown);
+  return await deckSlides(dir.path);
 }
 
 /** The line under the subtitle: "December 8, 2026, in STEM Talks" on the
@@ -493,7 +487,7 @@ function metaBlock(source: string | null): string {
   const link =
     source === null
       ? ""
-      : `\n\n<!-- wp:paragraph -->\n<p><a href="${escapeHtml(source)}">Source code</a></p>\n<!-- /wp:paragraph -->`;
+      : `\n\n${paragraphBlock(`<a href="${escapeHtml(source)}">Source code</a>`)}`;
   return `<!-- wp:group {"className":"article-meta"} -->\n<div class="wp-block-group article-meta"><!-- wp:post-date /-->\n\n<!-- wp:post-terms {"term":"category","prefix":", in "} /-->${link}</div>\n<!-- /wp:group -->`;
 }
 
@@ -595,11 +589,14 @@ function postContent(
   const lead = page[leadAt];
   const figureAt = (index: number, figure: FigureBlock): string => {
     const next = page[index + 1];
-    const caption = next?.kind === "credit" ? renderInline(next.text) : null;
+    const figcaption =
+      next?.kind === "credit"
+        ? `<figcaption class="wp-element-caption">${renderInline(next.text)}</figcaption>`
+        : "";
     const handling = handlingOf(figure);
     return handling.kind === "live"
-      ? liveBlock(figure, handling.media, handling.size, caption, index !== leadAt)
-      : imageBlock(figure, handling.media, caption);
+      ? liveBlock(figure, handling.media, handling.size, figcaption, index !== leadAt)
+      : imageBlock(figure, handling.media, figcaption);
   };
   // the contents go before the first heading, as on the article page
   const contentsAt = page.findIndex((block) => block.kind === "part" || block.kind === "heading");
@@ -615,9 +612,7 @@ function postContent(
         // no series line ("Springs, Scurvy, and Style · PART 1"): under the
         // post's title it read as a subtitle of it (the user's decision)
         if (block.subtitle) {
-          blocks.push(
-            `<!-- wp:paragraph {"className":"article-subtitle"} -->\n<p class="article-subtitle">${escapeHtml(block.subtitle)}</p>\n<!-- /wp:paragraph -->`,
-          );
+          blocks.push(paragraphBlock(escapeHtml(block.subtitle), "article-subtitle"));
         }
         blocks.push(metaBlock(source));
         if (lead?.kind === "figure") blocks.push(figureAt(leadAt, lead));
@@ -836,8 +831,12 @@ async function main(): Promise<void> {
 
   const slides = await deckSlides();
   const watch = makeArt(makeGlobe).art;
-  const page = markdownPage(slides, watch, { kind: "part", number: part });
-  const figures = page.filter((block): block is FigureBlock => block.kind === "figure");
+  const pageOf = (deck: readonly DeckSlide[]): PageBlock[] =>
+    markdownPage(deck, watch, { kind: "part", number: part });
+  const figuresOf = (blocks: readonly PageBlock[]): FigureBlock[] =>
+    blocks.filter((block): block is FigureBlock => block.kind === "figure");
+  const page = pageOf(slides);
+  const figures = figuresOf(page);
 
   const frozenName = values.deck === undefined ? FROZEN_DECKS.get(part) : undefined;
   const frozen = frozenName === undefined ? null : frozenDeck(frozenName);
@@ -845,9 +844,7 @@ async function main(): Promise<void> {
   const deck = chosen.endsWith("/") ? chosen : `${chosen}/`;
   if (frozen) {
     const thenSlides = await slidesAt(frozen.commit);
-    const then = markdownPage(thenSlides, watch, { kind: "part", number: part }).filter(
-      (block): block is FigureBlock => block.kind === "figure",
-    );
+    const then = figuresOf(pageOf(thenSlides));
     const drift = figureDrift(figures, slides, then, thenSlides);
     if (drift.length > 0) {
       throw new Error(
