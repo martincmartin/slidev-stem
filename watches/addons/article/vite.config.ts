@@ -28,7 +28,7 @@ export default defineConfig({
     },
     // The embed build: Slidev's memory router, which does not read the
     // page's address (the post's), and all the CSS in one file, which the
-    // app scopes to its boxes at start-up (setup/embed.ts). After Slidev's
+    // app scopes to its boxes at start-up (setup/main.ts). After Slidev's
     // own `define`, which this replaces.
     {
       name: "article:embed",

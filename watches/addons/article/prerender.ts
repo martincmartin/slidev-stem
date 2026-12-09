@@ -32,7 +32,7 @@ import { extname, join, resolve, sep } from "node:path";
 import { parseArgs } from "node:util";
 import { chromium } from "playwright-chromium";
 import type { Browser } from "playwright-chromium";
-import { redirectPage, staticPage } from "./static-page.ts";
+import { pngSize, redirectPage, staticPage } from "./static-page.ts";
 import type { PreviewImage } from "./static-page.ts";
 
 const { positionals, values } = parseArgs({
@@ -72,17 +72,6 @@ const TYPES: Readonly<Record<string, string>> = {
   ".woff": "font/woff",
   ".woff2": "font/woff2",
 };
-
-/** A PNG's width and height, from its header (its IHDR chunk). */
-async function pngSize(
-  path: string,
-): Promise<{ width: number; height: number }> {
-  const header = await readFile(path);
-  if (header.toString("latin1", 12, 16) !== "IHDR") {
-    throw new Error(`${path} is not a PNG`);
-  }
-  return { width: header.readUInt32BE(16), height: header.readUInt32BE(20) };
-}
 
 const index = await readFile(join(dist, "index.html"), "utf8");
 /** The deck's base URL (Slidev's --base): where its entry script is. */
@@ -238,7 +227,7 @@ async function prerenderPart(browser: Browser, part: number): Promise<number> {
       const still = join("figures", `${firstFigure}.png`);
       image = {
         url: `${pageUrl}${still}`,
-        ...(await pngSize(join(partOut, still))),
+        ...pngSize(await readFile(join(partOut, still)), still),
       };
     }
     await writeFile(

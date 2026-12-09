@@ -13,11 +13,6 @@
 // "Pause all" stops every figure. A reader who asks for reduced motion
 // starts with it on.
 //
-// THE FIGURE ALONE. With `?figure=<id>`, the page shows only that figure, as
-// wide as the window, for an iframe in another page (a blog post,
-// docs/article.md, "One figure in another page"). It tells the parent window
-// its height, so that the iframe can fit it.
-//
 // THE FIGURES IN A POST. In the embed build (`import.meta.env.ARTICLE_EMBED`),
 // the page is a guest in a blog post's page: it draws each figure into the
 // post's box for it (`[data-article-figure="<id>"]`), and "Pause all
@@ -36,7 +31,6 @@ import {
   onMounted,
   reactive,
   ref,
-  useTemplateRef,
   watch,
 } from "vue";
 import ArticleFigure from "../components/ArticleFigure.vue";
@@ -309,20 +303,6 @@ function setLabels(figure: FigureBlock, box: Box | null): void {
   else labelsOf.delete(figure.id);
 }
 
-/** `setLabels` for the figure that the page shows alone. */
-function setEmbedLabels(box: Box | null): void {
-  if (embedFigure.value) setLabels(embedFigure.value, box);
-}
-
-/** The figure that the page shows alone (`?figure=<id>`), or `null`: the
- *  whole page. Read once: an iframe's address does not change. */
-const embedId = new URLSearchParams(location.search).get("figure");
-const embedFigure = computed(() =>
-  embedId === null
-    ? null
-    : (figures.value.find((figure) => figure.id === embedId) ?? null),
-);
-
 /** The embed build: each figure goes into its box in the post. */
 const host = import.meta.env.ARTICLE_EMBED;
 /** The post's box for each figure, by its id: read once, before the app
@@ -347,6 +327,14 @@ const hostWidths = reactive(new Map<string, number>());
 let hostResize: ResizeObserver | undefined;
 onMounted(() => {
   if (!host) return;
+  // a box with no figure of this deck keeps its still: the post and the
+  // deck that draws it disagree (a figure's id changed, or a newer post on
+  // an older frozen deck)
+  const known = new Set(hostFigures.value.map((figure) => figure.id));
+  for (const id of hostBoxes.keys()) {
+    if (!known.has(id))
+      console.error(`the article's figures: no figure "${id}" in this deck`);
+  }
   // the app's own classes (the scope, the palette: the post's loader puts
   // them on #app), for the deck's CSS in each box (../scope-css.ts)
   const scope = document.getElementById("app")?.classList ?? [];
@@ -355,15 +343,19 @@ onMounted(() => {
   // (WebKit: "ResizeObserver loop completed with undelivered
   // notifications").
   hostResize = new ResizeObserver((entries) => {
-    const widths = entries.map(
-      (entry) => [entry.target, Math.floor(entry.contentRect.width)] as const,
+    const widths = entries.flatMap((entry) =>
+      entry.target instanceof HTMLElement
+        ? [
+            [
+              entry.target.dataset["articleFigure"] ?? "",
+              Math.floor(entry.contentRect.width),
+            ] as const,
+          ]
+        : [],
     );
     requestAnimationFrame(() => {
-      for (const [target, width] of widths) {
-        for (const [id, box] of hostBoxes) {
-          if (box === target && hostWidths.get(id) !== width)
-            hostWidths.set(id, width);
-        }
+      for (const [id, width] of widths) {
+        if (hostWidths.get(id) !== width) hostWidths.set(id, width);
       }
     });
   });
@@ -391,41 +383,11 @@ function hideStill(id: string): void {
 
 const windowSize = useWindowSize();
 const figureWidth = computed(() =>
-  embedId === null
-    ? Math.min(FIGURE_MAX_WIDTH, windowSize.width.value - 2 * GUTTER)
-    : Math.min(FIGURE_MAX_WIDTH, windowSize.width.value),
+  Math.min(FIGURE_MAX_WIDTH, windowSize.width.value - 2 * GUTTER),
 );
-/** Alone, the window is the iframe, whose height the figure sets: so the
- *  figure's limit is a part of the screen's height, not the window's. */
 const figureHeight = computed(
-  () =>
-    (embedId === null ? windowSize.height.value : screen.availHeight) *
-    FIGURE_HEIGHT_SHARE,
+  () => windowSize.height.value * FIGURE_HEIGHT_SHARE,
 );
-
-/** The message that tells the parent window the figure's height. */
-const EMBED_HEIGHT_MESSAGE = "article-figure-height";
-const embedMain = useTemplateRef<HTMLElement>("embedMain");
-let embedResize: ResizeObserver | undefined;
-onMounted(() => {
-  const main = embedMain.value;
-  if (!main || window.parent === window) return;
-  embedResize = new ResizeObserver(() => {
-    // the height is no secret: any parent may have it
-    window.parent.postMessage(
-      {
-        kind: EMBED_HEIGHT_MESSAGE,
-        figure: embedId,
-        height: Math.ceil(main.getBoundingClientRect().height),
-      },
-      "*",
-    );
-  });
-  embedResize.observe(main);
-});
-onBeforeUnmount(() => {
-  embedResize?.disconnect();
-});
 
 const reducedMotion =
   typeof matchMedia === "function" &&
@@ -465,7 +427,7 @@ onBeforeUnmount(() => {
     >
       <div
         v-if="(hostWidths.get(figure.id) ?? 0) > 0"
-        class="slidev-layout article-page article-embed article-host-figure"
+        class="slidev-layout article-page article-host-figure"
         :style="LAYOUT_STYLE"
       >
         <ArticleFigure
@@ -475,7 +437,7 @@ onBeforeUnmount(() => {
           :box="boxOf.get(figure) ?? null"
           :labels="labelsBoxOf.get(figure) ?? null"
           :width="hostWidths.get(figure.id) ?? 0"
-          :height="windowSize.height.value * FIGURE_HEIGHT_SHARE"
+          :height="figureHeight"
           :paused-by-page="pausedAll"
           :reduced-motion="reducedMotion"
           in-post
@@ -485,29 +447,6 @@ onBeforeUnmount(() => {
       </div>
     </Teleport>
   </template>
-  <main
-    v-else-if="embedId !== null"
-    ref="embedMain"
-    class="slidev-layout article-page article-embed"
-    :style="LAYOUT_STYLE"
-  >
-    <ArticleFigure
-      v-if="embedFigure"
-      :figure="embedFigure"
-      :route="routeOfFigure(embedFigure)"
-      :steps="stepsOf.get(embedFigure) ?? embedFigure.steps"
-      :box="boxOf.get(embedFigure) ?? null"
-      :labels="labelsBoxOf.get(embedFigure) ?? null"
-      :width="figureWidth"
-      :height="figureHeight"
-      :paused-by-page="reducedMotion"
-      :reduced-motion="reducedMotion"
-      @labels="setEmbedLabels"
-    />
-    <p v-else class="article-prose">
-      Part {{ part }} has no figure “{{ embedId }}”.
-    </p>
-  </main>
   <main
     v-else
     class="slidev-layout article-page"
@@ -670,13 +609,12 @@ html.article-mode #app {
   color: var(--palette-ink);
   background: var(--palette-background);
 }
-/* The figure alone: no room around it, and as tall as the figure, which the
-   parent's iframe takes as its height. */
-.slidev-layout.article-page.article-embed {
+/* A figure in a post's box: no room around it; the post places the box. */
+.slidev-layout.article-page.article-host-figure {
   min-height: 0;
   padding: 0;
 }
-.article-embed > .article-figure {
+.article-host-figure > .article-figure {
   margin: 0;
 }
 .article-column {

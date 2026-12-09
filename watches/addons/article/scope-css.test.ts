@@ -42,12 +42,21 @@ test("the page's root is the scope", () => {
     [":root", ".s"],
     ["body", ".s"],
     ["html.dark:root", ".s.dark"],
-    ["html:not(.dark) .shiki", ".s:not(.dark) .shiki"],
-    ["html>.katex-tag", ".s>.katex-tag"],
   ] as const) {
     assert.deepEqual(scopeSelector(selector, "s"), {
       selector: scoped,
       root: true,
+    });
+  }
+  // a rule on what is in the root styles that, not the root
+  for (const [selector, scoped] of [
+    ["html:not(.dark) .shiki", ".s:not(.dark) .shiki"],
+    ["html>.katex-tag", ".s>.katex-tag"],
+    ["body > .x", ".s > .x"],
+  ] as const) {
+    assert.deepEqual(scopeSelector(selector, "s"), {
+      selector: scoped,
+      root: false,
     });
   }
   // a name that starts with a root's is not a root
@@ -85,6 +94,7 @@ function styleRule(selectorText: string, cssText: string) {
 test("a sheet's rules are scoped, split where a list mixes the root", () => {
   const rules = [
     styleRule("html, body, #app", "height: 100vh; color: red;"),
+    styleRule("html.dark .panel", "background: black; color: white;"),
     {
       cssText: "@media (width < 10px) { .a { color: blue; } }",
       cssRules: [styleRule(".a", "color: blue;")],
@@ -100,6 +110,7 @@ test("a sheet's rules are scoped, split where a list mixes the root", () => {
     scopeRules(rules, "s"),
     "#app:is(.s,.s *){height: 100vh; color: red;}" +
       ".s{color: red}" +
+      ".s.dark .panel{background: black; color: white;}" +
       "@media (width < 10px) {.a:is(.s,.s *){color: blue;}}" +
       "@keyframes spin { 0% { rotate: 0deg; } }" +
       "@font-face { font-family: X; src: url(x.woff2); }",

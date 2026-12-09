@@ -2,7 +2,12 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseErrors, redirectPage, staticPage } from "./static-page.ts";
+import {
+  parseErrors,
+  pngSize,
+  redirectPage,
+  staticPage,
+} from "./static-page.ts";
 
 const PARTS = {
   article: "<main>The article</main>",
@@ -53,16 +58,6 @@ test("the page has the article, its title and its styles", () => {
   assert.match(page, /<title>The talk<\/title>/);
   assert.match(page, /<link rel="stylesheet" href="\/a.css">\n<\/head>/);
   assert.match(page, /<div id="app"><main>The article<\/main><\/div>/);
-});
-
-test("the page shows a figure alone when its address asks for one", () => {
-  const page = staticPage(index("<html>"), PARTS);
-  const head = page.slice(0, page.indexOf("</head>"));
-  assert.match(
-    head,
-    /new URLSearchParams\(location\.search\)\.get\("figure"\)/,
-  );
-  assert.match(head, /CSS\.escape\(id\)/);
 });
 
 test("the article's dollar signs are its own text", () => {
@@ -133,4 +128,40 @@ test("a page whose part is on the blog names its post as the original", () => {
   assert.equal(parseErrors(page).length, 0);
   assert.ok(page.includes(`<link rel="canonical" href="${post}">`));
   assert.ok(page.includes(`<meta property="og:url" content="${post}">`));
+});
+
+test("a PNG's size is in its header", () => {
+  // the signature, then the IHDR chunk's length and type, then 980 × 552
+  const png = Uint8Array.from([
+    0x89,
+    0x50,
+    0x4e,
+    0x47,
+    0x0d,
+    0x0a,
+    0x1a,
+    0x0a,
+    0,
+    0,
+    0,
+    13,
+    ...new TextEncoder().encode("IHDR"),
+    0,
+    0,
+    0x03,
+    0xd4,
+    0,
+    0,
+    0x02,
+    0x28,
+  ]);
+  assert.deepEqual(pngSize(png, "a.png"), { width: 980, height: 552 });
+  assert.throws(
+    () => pngSize(png.subarray(0, 20), "b.png"),
+    /b\.png is not a PNG/,
+  );
+  assert.throws(
+    () => pngSize(new Uint8Array(24), "c.png"),
+    /c\.png is not a PNG/,
+  );
 });

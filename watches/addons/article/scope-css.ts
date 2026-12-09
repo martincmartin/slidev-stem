@@ -8,9 +8,10 @@
 //   an element in it. So `:where(.palette-ledger) .slidev-layout` still
 //   matches with the palette's class on the scope itself.
 // - A compound of `html`, `:root`, `body` or `:host` is the scope: `html.dark`
-//   is `.scope.dark`. Such a rule keeps only the properties that inherit: the
-//   others (a height, a background, a margin) styled the page's own box, and
-//   would style each figure's box instead.
+//   is `.scope.dark`. A rule on the root itself keeps only the properties
+//   that inherit: the others (a height, a background, a margin) styled the
+//   page's own box, and would style each figure's box instead. A rule on what
+//   is in the root (`html.dark .panel`) keeps all.
 //
 // The browser parses the CSS (CSSOM), so this needs no parser of its own: it
 // walks the rules, and writes the scoped CSS as text.
@@ -99,6 +100,11 @@ function splitTopLevel(text: string, isSeparator: (at: number) => boolean) {
   return pieces;
 }
 
+/** The class of each element that the embed build's CSS styles, and of
+ *  what is in it: #app and the post's boxes. The post's loader gives it to
+ *  #app (the WordPress tool imports it from here). */
+export const SCOPE_CLASS = "deck-scope";
+
 /** A selector list's selectors: `a, b:is(c, d)` is `a` and `b:is(c, d)`. */
 export function selectorsOf(list: string): string[] {
   return splitTopLevel(list, (at) => list[at] === ",").map((each) =>
@@ -132,9 +138,11 @@ export function scopeSelector(selector: string, scope: string): ScopedSelector {
   const rest = selector.slice(end);
   const root = ROOT_COMPOUND.exec(first);
   if (root) {
-    // `html.dark:root` is the scope, with the class
+    // `html.dark:root` is the scope, with the class. The rule is on the
+    // root only if nothing follows: `html.dark .panel` styles the panel,
+    // and keeps all its declarations.
     const tail = (root[1] ?? "").replaceAll(/:root|:host/g, "");
-    return { selector: `.${scope}${tail}${rest}`, root: true };
+    return { selector: `.${scope}${tail}${rest}`, root: rest.trim() === "" };
   }
   // before a pseudo-element, which ends a compound
   const pseudo = first.indexOf("::");

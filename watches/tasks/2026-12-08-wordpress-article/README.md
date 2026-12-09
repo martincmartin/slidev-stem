@@ -43,3 +43,12 @@ and what WordPress.com allows: `PLAN.md`.
   figure's still with `?figure=` (`FIGURE_ALONE` in `static-page.ts`).
   `still-check.ts` loads three figures with the deck's scripts blocked: each
   shows its still alone (`evidence/still-check/`).
+- 2026-12-08: decision changed. Draft 743 now uses the embed build, one copy
+  of the deck for all of the post's figures, in place of an iframe for each
+  (`tasks/2026-12-08-wordpress-part-1/`: Part 1 has 29 live figures, past
+  the browser's limit of WebGL contexts). No post uses the figure-only view
+  now.
+- 2026-12-08: at the user's request, the figure-only view (`?figure=<id>`,
+  its height message and `FIGURE_ALONE`) removed from the talk: nothing used
+  it. This task's tools need it, so they no longer work on `main`; its
+  evidence stays.

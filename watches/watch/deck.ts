@@ -15,11 +15,12 @@ export interface DeckSlide {
   note: string;
 }
 
-/** Every slide of slides.md, hidden ones too, in order. */
-export async function deckSlides(): Promise<DeckSlide[]> {
+/** Every slide of `talk`'s slides.md (by default, this talk's), hidden ones
+ *  too, in order. */
+export async function deckSlides(talk: string = TALK): Promise<DeckSlide[]> {
   const deck = await load(
-    { roots: [TALK], userRoot: TALK, allowedRoots: [TALK] },
-    `${TALK}/slides.md`,
+    { roots: [talk], userRoot: talk, allowedRoots: [talk] },
+    `${talk}/slides.md`,
   );
   return deck.slides.map((slide) => ({
     title: slide.title ?? "",

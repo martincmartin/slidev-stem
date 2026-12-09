@@ -17,11 +17,7 @@
 // In any other build, it does nothing.
 import { defineAppSetup } from "@slidev/types";
 import { inject } from "vue";
-import { scopeRules } from "../scope-css.ts";
-
-/** The class of each element that the deck's CSS styles, and of what is in
- *  it: #app and the post's boxes. The post's loader gives it to #app. */
-export const SCOPE_CLASS = "deck-scope";
+import { SCOPE_CLASS, scopeRules } from "../scope-css.ts";
 
 /** What this needs of unhead: its hooks (hookable's `hook`). */
 interface HookableHead {
