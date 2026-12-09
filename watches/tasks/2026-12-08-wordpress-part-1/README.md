@@ -222,3 +222,11 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   before only in the loader. The mock passed in Chromium, Firefox and WebKit
   (29 of 29 live, drag, pause); WebKit's warnings about unused preloads went
   from four of the deck's files to one, its script.
+- 2026-12-09: the tool fills Jetpack's SEO fields, at the user's request:
+  the SEO title is the part's `articleDocumentTitle`, and the SEO
+  description its `articleDescription` (REST `meta`:
+  `jetpack_seo_html_title`, `advanced_seo_description`). Post 800 had both
+  set by hand, to the same values. The excerpt now comes from the same
+  section slide (`partSection` in `watch/article-text.ts`), not from the
+  built page's HTML; for Parts 1 and 2 the title, excerpt and content of
+  `--dry-run` are unchanged.

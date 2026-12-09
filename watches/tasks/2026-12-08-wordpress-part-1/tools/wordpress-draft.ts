@@ -25,6 +25,12 @@
 // the Reader, emails and link previews show it. `--create` and `--post` set
 // it.
 //
+// THE EXCERPT AND THE SEO FIELDS. From the part's section slide, as the
+// article page's head has them: the excerpt and Jetpack's SEO description
+// are its `articleDescription`, and Jetpack's SEO title is its
+// `articleDocumentTitle` (empty, the post's title, if it has none).
+// `--create` and `--post` set them, and replace a value set by hand.
+//
 // THE MORE BLOCK. After the post's first paragraph: a list of posts (the
 // blog page) shows the post up to it, with a link to the rest. So a list
 // does not load the deck: the loader is at the post's end.
@@ -55,7 +61,7 @@
 // refuses a post that is not a draft, unless `--published` is given: then it
 // replaces a published post's content too (at the user's request only).
 // Neither sends a status: the user publishes by hand. `--dry-run` prints the
-// post as JSON, `{ title, excerpt, content }` (mock-post.ts reads it), and
+// post as JSON, `{ title, excerpt, meta, content }` (mock-post.ts reads it), and
 // touches nothing.
 //
 // The login is `WP_USER` and `WP_APP_PASSWORD`, for example from the
@@ -78,7 +84,7 @@ import type { FigureBlock, PageBlock } from "../../../addons/article/plan.ts";
 import { SCOPE_CLASS } from "../../../addons/article/scope-css.ts";
 import { escaped as escapeHtml, pngSize } from "../../../addons/article/static-page.ts";
 import { makeGlobe } from "../../../globe/model.ts";
-import { markdownPage, shownSlides } from "../../../watch/article-text.ts";
+import { markdownPage, partSection, shownSlides } from "../../../watch/article-text.ts";
 import { pictureKey } from "../../../watch/article.ts";
 import { makeArt } from "../../../watch/art.ts";
 import { deckSlides, TALK } from "../../../watch/deck.ts";
@@ -102,6 +108,16 @@ const PUBLISHED_EMBED = new URL("embed/", PUBLISHED_DECK).href;
  *  by its name: its commit's date and hash. A published post's figures depend
  *  on neither GitHub nor later changes. */
 const FROZEN_DECKS: ReadonlyMap<number, string> = new Map([[1, "2026-12-08-37c1469470"]]);
+/** Jetpack's SEO fields of a post (its "SEO" panel), as the REST API's
+ *  `meta` has them. An empty title means the post's own. */
+interface SeoMeta {
+  /** The browser tab's title and a search result's: the part's
+   *  `articleDocumentTitle`. */
+  readonly jetpack_seo_html_title: string;
+  /** A search result's and a link preview's text: the part's
+   *  `articleDescription`. */
+  readonly advanced_seo_description: string;
+}
 /** The category of the talks' posts: `--create` puts a new draft in it. */
 const CATEGORY_SLUG = "stem-talks";
 /** The palette that the deck uses (its headmatter's `palette-ledger`):
@@ -501,15 +517,6 @@ async function articleSource(): Promise<string | null> {
   return typeof value === "string" ? value : null;
 }
 
-/** The part's description, from its built page's `<meta name="description">`
- *  (the part's `articleDescription`): the post's excerpt. */
-async function partDescription(dist: string, part: number): Promise<string> {
-  const page = await readFile(join(dist, "article", String(part), "index.html"), "utf8");
-  const meta = /<meta name="description" content="([^"]*)"/.exec(page);
-  if (!meta?.[1]) throw new Error(`part ${String(part)}'s page has no description (articleDescription)`);
-  return unescapeHtml(meta[1]);
-}
-
 /** HTML's text, with the entities that `escapeHtml` and the Markdown
  *  renderer write as characters. */
 function unescapeHtml(html: string): string {
@@ -837,6 +844,15 @@ async function main(): Promise<void> {
     blocks.filter((block): block is FigureBlock => block.kind === "figure");
   const page = pageOf(slides);
   const figures = figuresOf(page);
+  // the excerpt and Jetpack's SEO fields, from the part's section slide, as
+  // the article page's head has them
+  const section = partSection(slides, watch, part);
+  const excerpt = section?.description ?? null;
+  if (excerpt === null) throw new Error(`part ${String(part)} has no articleDescription: the post's excerpt`);
+  const meta: SeoMeta = {
+    jetpack_seo_html_title: section?.documentTitle ?? "",
+    advanced_seo_description: excerpt,
+  };
 
   const frozenName = values.deck === undefined ? FROZEN_DECKS.get(part) : undefined;
   const frozen = frozenName === undefined ? null : frozenDeck(frozenName);
@@ -891,14 +907,13 @@ async function main(): Promise<void> {
     (other) => published.get(other) ?? null,
   );
   const featuredMedia = featured ? handlingOf(featured).media.id : 0;
-  const excerpt = await partDescription(values.dist, part);
 
   const live = [...handling.values()].filter((each) => each.kind === "live").length;
   console.error(
     `${String(figures.length)} figures: ${String(live)} live, ${String(figures.length - live)} images; featured: ${featured?.id ?? "none"}`,
   );
   if (!site) {
-    console.log(JSON.stringify({ title, excerpt, content }));
+    console.log(JSON.stringify({ title, excerpt, meta, content }));
     return;
   }
   if (values.create) {
@@ -911,6 +926,7 @@ async function main(): Promise<void> {
         content,
         status: "draft",
         excerpt,
+        meta,
         featured_media: featuredMedia,
         categories: [category],
       }),
@@ -926,7 +942,7 @@ async function main(): Promise<void> {
       `post ${String(id)} is "${status}", not ${allowed.join(" or ")}: not changed${values.published ? "" : " (--published: a published post too)"}`,
     );
   }
-  await site.json(`/wp/v2/posts/${String(id)}`, "POST", { content, excerpt, featured_media: featuredMedia });
+  await site.json(`/wp/v2/posts/${String(id)}`, "POST", { content, excerpt, meta, featured_media: featuredMedia });
   console.log(`updated ${status === "draft" ? "draft" : "published post"} ${String(id)}: ${SITE}/?p=${String(id)}${status === "draft" ? "&preview=true" : ""}`);
 }
 

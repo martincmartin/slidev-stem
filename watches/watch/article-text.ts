@@ -30,6 +30,7 @@ import {
   slideInput,
 } from "../addons/article/plan.ts";
 import type {
+  ArticlePage,
   FigureBlock,
   PageBlock,
   PageSlide,
@@ -94,13 +95,8 @@ export function markdownPage(
   switch (extract.kind) {
     case "all":
       return pagePlan(inputs);
-    case "part": {
-      const page = articlePages(inputs)[extract.number - 1];
-      if (!page) {
-        throw new Error(`the article has no part ${String(extract.number)}`);
-      }
-      return pageSlidesPlan(page.slides);
-    }
+    case "part":
+      return pageSlidesPlan(partOf(inputs, extract.number).slides);
     case "sections": {
       const last = sectionSlide(slides, inputs, extract.last);
       if (extract.first === null) {
@@ -126,6 +122,27 @@ export function markdownPage(
       return pagePlan(article.slice(start, end + 1));
     }
   }
+}
+
+/** Part `number`'s page (from 1). Throws if the article has no such part. */
+function partOf(
+  inputs: readonly SlideInput[],
+  number: number,
+): ArticlePage<SlideInput> {
+  const page = articlePages(inputs)[number - 1];
+  if (!page) throw new Error(`the article has no part ${String(number)}`);
+  return page;
+}
+
+/** The section slide that starts part `number` (from 1), with its
+ *  `articleDocumentTitle` and `articleDescription`; `null` for a talk with
+ *  no section. Throws if the article has no such part. */
+export function partSection(
+  slides: readonly DeckSlide[],
+  watch: Watch,
+  number: number,
+): SlideInput | null {
+  return partOf(slideInputs(slides, watch), number).section;
 }
 
 /** The plan of a page's slides, as the page plans them. */
