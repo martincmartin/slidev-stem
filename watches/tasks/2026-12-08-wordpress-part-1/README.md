@@ -128,3 +128,39 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   blog page and link previews; the loader no longer draws into it. Drafts
   800 and 743 updated (`evidence/update-*-top.txt`), checked in Chrome,
   logged in.
+- 2026-12-08: phone checks of the mock (Part 1), the user's request. In
+  Playwright, WebKit as an iPhone 15 and Chromium as a Pixel 7: 29 of 29
+  figures live, nothing scrolls sideways, a touch drag turns the watch
+  (`evidence/phones/playwright-iphone-pixel.png`). In the Android emulator
+  (`Pixel_7a_API_35`, Chrome 130), cold-booted (its snapshot did not trust
+  this computer's adb key), with Chrome's first run turned off for testing
+  (`--disable-fre` in `/data/local/tmp/chrome-command-line`, Chrome as the
+  debug app: no terms accepted, no Google sign-in): the watch live, and a
+  swipe turns it (`evidence/phones/android-emulator-chrome130.png`). No iOS
+  Simulator: this computer has the Command Line Tools, not Xcode.
+- 2026-12-08: the posts link to WordPress.com only, at the user's request.
+  A link to another part goes to that part's post once it is published
+  (`PART_POSTS`), and until then the link goes and its text stays; a
+  relative link to anything else in the deck stops the tool. Drafts 800 and
+  743 updated (`evidence/update-*-links.txt`): neither links to the other
+  yet. "Third-party licenses" still points at GitHub Pages, until the
+  deck's copy is on WordPress.com; "Source code" stays on GitHub.
+- 2026-12-08: the deck frozen on WordPress.com, at the user's request
+  (SSH with the user's key, as `martincmartin.wordpress.com@ssh.wp.com`).
+  The server refuses rsync, so `tools/freeze-deck.ts` copies a tar stream:
+  it builds the embed build from `git archive COMMIT` with its base on the
+  site, copies it to `/srv/htdocs/decks/watches/<date>-<hash>/`, compares
+  every file's SHA-256 on the server, and refuses a name that is there
+  already. First test: the site serves HTML, CSS, JS, woff2, SVG and text
+  files from there unchanged, with the right types (the hashed files cached
+  a year). Frozen: commit 37c1469470, 285 files, at
+  `https://martincmartin.com/decks/watches/2026-12-08-37c1469470/`. The tool
+  uses a part's frozen copy (`FROZEN_DECKS`), else GitHub Pages' embed
+  build. Draft 800 updated (`evidence/update-800-frozen.txt`); in Chrome,
+  logged in: 29 of 29 figures live, 31 files from the frozen copy, none
+  from GitHub. "Third-party licenses" is the frozen copy's too.
+- 2026-12-08: Part 1 with the deck blocked (the mock, Chromium, every
+  request to `/decks/watches/` aborted): the text (69 paragraphs) and all 29
+  stills show; no page error; one console error, the loader's own ("the
+  article's figures: TypeError: Failed to fetch"). `evidence/deck-blocked.png`
+  (the mock's title is its template post's).

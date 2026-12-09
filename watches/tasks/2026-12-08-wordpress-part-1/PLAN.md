@@ -99,10 +99,18 @@ Firefox, and on a phone.
   tool's `--published` flag, to be added, used only at the user's request),
   then the user publishes the new part. The user accepts dead links for a
   few minutes in either order: readers come when a post is shared.
-- Still to do: the GitHub Pages article pointing to the
-  posts (`rel=canonical`); checks on an iPhone, Safari and an older Android
-  phone, and with the deck blocked; drafts written again from the text that
-  is to be published.
+- **The posts link to WordPress.com only (decided 2026-12-08):** a link to
+  another part goes to its post once it is published; until then the link
+  goes and its words stay. So Part 1 launches with no links to other parts.
+- **Each launch freezes the deck on the site (decided 2026-12-08):** a part's
+  post uses a copy of the embed build on WordPress.com, at
+  `/decks/watches/<date>-<hash>/`, copied over SSH (`tools/freeze-deck.ts`):
+  the figures depend on neither GitHub nor later pushes to main.
+- **A soft launch is a preview link (decided 2026-12-08):** Public Post
+  Preview gives anyone with the link a draft, with no email and no RSS; at
+  the real launch the link goes on to the published post.
+- Still to do: the GitHub Pages article pointing to the posts
+  (`rel=canonical`).
 - Later: one layout (WordPress's) for the dev server too; then the deck's
   files on WordPress.com, before a launch with heavy traffic.
 - **One layout works offline (decided 2026-12-08):** the dev server's

@@ -72,10 +72,24 @@ const SITE = "https://martincmartin.com";
 /** The 1Password item that holds the site's user name and application
  *  password, and its vault. */
 const LOGIN_ITEM = { vault: "Private", title: "WordPress application password" };
-/** The deck as GitHub Pages publishes it: the iframes' pages. */
+/** The deck as GitHub Pages publishes it: the base of the article text's
+ *  relative links (a part's page is `article/<part>/` under it). */
 const PUBLISHED_DECK = "https://martincmartin.github.io/slidev-stem/watches/";
-/** The embed build, as GitHub Pages would publish it. */
+/** Each part's post. A link to another part goes to its post once it is
+ *  published, and is left out (its text stays) until then: the posts link to
+ *  WordPress.com, not to the deck's article pages (the user's decision). */
+const PART_POSTS: ReadonlyMap<number, number> = new Map([
+  [1, 800],
+  [2, 743],
+]);
+/** The embed build, as GitHub Pages publishes it: it changes with each push
+ *  to main. For a part with no frozen copy. */
 const PUBLISHED_EMBED = "https://martincmartin.github.io/slidev-stem/watches/embed/";
+/** Each part's frozen copy of the embed build, on the site (freeze-deck.ts):
+ *  a published post's figures depend on neither GitHub nor later changes. */
+const FROZEN_DECKS: ReadonlyMap<number, string> = new Map([
+  [1, "https://martincmartin.com/decks/watches/2026-12-08-37c1469470/"],
+]);
 /** The category of the talks' posts: `--create` puts a new draft in it. */
 const CATEGORY_SLUG = "stem-talks";
 /** The class that scopes the deck's CSS (addons/article/setup/main.ts). */
@@ -434,18 +448,26 @@ function altOf(figure: FigureBlock, fallback: string): string {
   return (figure.alt ?? fallback).replaceAll(/\s+/g, " ").trim();
 }
 
-/** `html` with each relative link made absolute: to an anchor in the post,
- *  if it is in the post's part; else to the part's page on GitHub Pages. */
-function withLinks(html: string, part: number, deck: string): string {
-  const pageUrl = new URL(`article/${String(part)}/`, deck);
-  return html.replaceAll(/href="([^"]*)"/g, (whole, href: string) => {
-    if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return whole;
-    const target = new URL(href, pageUrl);
-    if (target.pathname === pageUrl.pathname) {
-      return `href="${target.hash || "#"}"`;
-    }
-    return `href="${escapeHtml(target.href)}"`;
-  });
+/** `html` with each relative link resolved: to an anchor in the post, if
+ *  it is in part `part`; to another part's post, if `postOf` gives one;
+ *  else the link goes and its text stays. A relative link to anything but a
+ *  part's page is an error. */
+function withLinks(html: string, part: number, postOf: (part: number) => string | null): string {
+  const pageUrl = new URL(`article/${String(part)}/`, PUBLISHED_DECK);
+  return html.replaceAll(
+    /<a href="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/g,
+    (whole, href: string, rest: string, text: string) => {
+      if (/^[a-z][a-z0-9+.-]*:/i.test(href)) return whole;
+      const target = new URL(href, pageUrl);
+      if (target.pathname === pageUrl.pathname) {
+        return `<a href="${target.hash || "#"}"${rest}>${text}</a>`;
+      }
+      const other = /\/article\/(\d+)\/$/.exec(target.pathname);
+      if (!other) throw new Error(`a link to ${target.href}: not a part of the article`);
+      const post = postOf(Number(other[1]));
+      return post === null ? text : `<a href="${escapeHtml(post + target.hash)}"${rest}>${text}</a>`;
+    },
+  );
 }
 
 /** What the post needs of each figure: a live one's still size, or an
@@ -464,11 +486,11 @@ function postContent(
   colours: PostColours,
   handlingOf: (figure: FigureBlock) => FigureHandling,
   source: string | null,
+  postOf: (part: number) => string | null,
 ): { title: string; content: string } {
-  const render = (markdown: string): string =>
-    withLinks(MARKDOWN.render(markdown), part, PUBLISHED_DECK);
+  const render = (markdown: string): string => withLinks(MARKDOWN.render(markdown), part, postOf);
   const renderInline = (markdown: string): string =>
-    withLinks(MARKDOWN.renderInline(markdown), part, PUBLISHED_DECK);
+    withLinks(MARKDOWN.renderInline(markdown), part, postOf);
   const headingLevel = page.some((block) => block.kind === "part") ? 3 : 2;
   let title = "";
   const blocks: string[] = [htmlBlock(postStyle(colours))];
@@ -655,6 +677,22 @@ function statusOf(value: unknown): string {
   throw new Error("the post has no status");
 }
 
+/** The address of each other part's post that is published. */
+async function publishedParts(site: Site, part: number): Promise<Map<number, string>> {
+  const found = new Map<number, string>();
+  for (const [other, id] of PART_POSTS) {
+    if (other === part) continue;
+    const post: unknown = await site.request(`/wp/v2/posts/${String(id)}?context=edit&_fields=status,link`);
+    if (statusOf(post) !== "publish") continue;
+    if (typeof post === "object" && post !== null && "link" in post && typeof post.link === "string") {
+      found.set(other, post.link);
+    } else {
+      throw new Error(`post ${String(id)} has no link`);
+    }
+  }
+  return found;
+}
+
 function idOf(value: unknown): number {
   if (typeof value === "object" && value !== null && "id" in value && typeof value.id === "number") {
     return value.id;
@@ -710,7 +748,7 @@ async function main(): Promise<void> {
       create: { type: "boolean", default: false },
       post: { type: "string" },
       part: { type: "string", default: "1" },
-      deck: { type: "string", default: PUBLISHED_EMBED },
+      deck: { type: "string" },
       stills: { type: "string" },
       dist: { type: "string", default: "dist" },
     },
@@ -723,7 +761,8 @@ async function main(): Promise<void> {
     process.exitCode = 2;
     return;
   }
-  const deck = values.deck.endsWith("/") ? values.deck : `${values.deck}/`;
+  const chosen = values.deck ?? FROZEN_DECKS.get(part) ?? PUBLISHED_EMBED;
+  const deck = chosen.endsWith("/") ? chosen : `${chosen}/`;
   if (values.stills !== undefined && !values["dry-run"]) {
     console.error(USAGE);
     process.exitCode = 2;
@@ -761,7 +800,16 @@ async function main(): Promise<void> {
     return each;
   };
   const featured = figures[0] ?? null;
-  const { title, content } = postContent(page, part, deck, await paletteColours(), handlingOf, await articleSource());
+  const published = site ? await publishedParts(site, part) : new Map<number, string>();
+  const { title, content } = postContent(
+    page,
+    part,
+    deck,
+    await paletteColours(),
+    handlingOf,
+    await articleSource(),
+    (other) => published.get(other) ?? null,
+  );
   const featuredMedia = featured ? handlingOf(featured).media.id : 0;
   const excerpt = await partDescription(values.dist, part);
 
