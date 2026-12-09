@@ -44,6 +44,9 @@ export interface PreviewImage {
 export interface PageMeta {
   readonly description: string | null;
   readonly url: string | null;
+  /** The page's original elsewhere (its part's post on the blog), for
+   *  search engines; `null` for none. */
+  readonly canonical: string | null;
   readonly image: PreviewImage | null;
 }
 
@@ -81,12 +84,17 @@ function metaTags(title: string, meta: PageMeta): string {
     tags.push(["property", "og:image:width", String(meta.image.width)]);
     tags.push(["property", "og:image:height", String(meta.image.height)]);
   }
-  return tags
-    .map(
+  const canonical =
+    meta.canonical === null
+      ? []
+      : [`<link rel="canonical" href="${escaped(meta.canonical)}">`];
+  return [
+    ...tags.map(
       ([kind, name, content]) =>
         `<meta ${kind}="${name}" content="${escaped(content)}">`,
-    )
-    .join("\n");
+    ),
+    ...canonical,
+  ].join("\n");
 }
 
 /** `tag` (`<html …>`) with `name` added to its classes. A palette addon puts

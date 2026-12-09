@@ -175,7 +175,7 @@ async function prerenderPart(browser: Browser, part: number): Promise<number> {
     }
     // the page as it shows, with a still in place of each figure, and no
     // controls: without the deck's code they do nothing
-    const { article, styles, title, description, firstFigure } =
+    const { article, styles, title, description, post, firstFigure } =
       await page.evaluate(() => {
         const main = document.querySelector("main.article-page");
         if (!main) throw new Error("no article");
@@ -218,6 +218,7 @@ async function prerenderPart(browser: Browser, part: number): Promise<number> {
           styles,
           title: main.getAttribute("data-article-title") ?? document.title,
           description: main.getAttribute("data-article-description"),
+          post: main.getAttribute("data-article-post"),
           firstFigure: copy.querySelector("figure.article-figure")?.id ?? null,
         };
       });
@@ -246,7 +247,9 @@ async function prerenderPart(browser: Browser, part: number): Promise<number> {
         article,
         head,
         title,
-        meta: { description, url: pageUrl, image },
+        // a part on the blog: its post is the original, and a link's
+        // preview goes there
+        meta: { description, url: post ?? pageUrl, canonical: post, image },
       }),
     );
     console.log(`${String(count)} figures; ${join(partOut, "index.html")}`);

@@ -1,0 +1,18 @@
+warning: [.WebGL-0x13c0084b000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x13c0084b000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning: [.WebGL-0x13c0084b000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+first live figure after 6993 ms
+warning: [.WebGL-0x13c0084b000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+{
+ "title": "How a Mechanical Watch Keeps Time (Interactive 3D)",
+ "htmlClass": "light",
+ "boxes": 29,
+ "live": 29,
+ "stillsHidden": 29,
+ "bodyFont": "Manrope, sans-serif",
+ "bodyHeight": "31484.1px",
+ "canvases": 29,
+ "pauseAll": "Pause all figures"
+}
+turned after a drag: 1 figure(s)
+after a press: Play all figures

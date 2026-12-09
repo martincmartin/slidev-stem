@@ -85,6 +85,11 @@ names a heading or a figure there (`watch/article.test.ts`).
   preview (Slack, Mastodon, a chat) and a search engine show under the title.
   One or two sentences, in quotes; the spell check reads it. The preview's image
   is the page's first figure's still ("Build the static page", below).
+- **A section's `articlePost`** is the address of its part's post on the blog,
+  once the part is published there (`tasks/2026-12-08-wordpress-part-1/`). The
+  static page then names the post as the original (`<link rel="canonical">`),
+  and a link's preview goes to it (`og:url`). An absolute http(s) address, in
+  quotes; add it right after the post goes live.
 - **A section with `articleLinked: false`** has its page, but no other page
   links to it: a part that is not done yet. Part 3, now. Remove the key to
   launch the part.

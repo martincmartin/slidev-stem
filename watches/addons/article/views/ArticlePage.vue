@@ -159,6 +159,9 @@ onBeforeUnmount(() => {
 /** The page's description, for a link's preview: its part's
  *  `articleDescription`. */
 const description = computed(() => current.value?.section?.description);
+/** The address of the part's post on the blog, once it is published: its
+ *  `articlePost`. The static page names it as the original. */
+const post = computed(() => current.value?.section?.post);
 
 /** The deck's base (Slidev's --base): the article's pages are under it. */
 const baseUrl = import.meta.env.BASE_URL;
@@ -512,6 +515,7 @@ onBeforeUnmount(() => {
     :data-article-pages="pages.length"
     :data-article-title="title"
     :data-article-description="description ?? undefined"
+    :data-article-post="post ?? undefined"
   >
     <article class="article-column">
       <p v-if="!current" class="article-prose">

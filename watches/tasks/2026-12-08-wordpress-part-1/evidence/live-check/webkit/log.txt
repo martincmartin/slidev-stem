@@ -1,0 +1,16 @@
+info: Successfully preconnected to https://c0.wp.com/
+info: Successfully preconnected to https://i0.wp.com/
+first live figure after 1852 ms
+{
+ "title": "How a Mechanical Watch Keeps Time (Interactive 3D)",
+ "htmlClass": "light",
+ "boxes": 29,
+ "live": 29,
+ "stillsHidden": 29,
+ "bodyFont": "Manrope, sans-serif",
+ "bodyHeight": "31534.734375px",
+ "canvases": 29,
+ "pauseAll": "Pause all figures"
+}
+turned after a drag: 1 figure(s)
+after a press: Play all figures

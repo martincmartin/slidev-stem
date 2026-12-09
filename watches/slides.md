@@ -92,6 +92,7 @@ articleTitle: "How a Mechanical Watch Keeps Time"
 articleSubtitle: "Piece by piece"
 articleDocumentTitle: "How a Mechanical Watch Keeps Time (Interactive 3D)"
 articleDescription: "How a mechanical watch keeps time, piece by piece: the hairspring, the balance wheel, the escapement and the gears, in live figures you can step through."
+articlePost: "https://martincmartin.com/2026/12/08/how-a-mechanical-watch-keeps-time/"
 ---
 
 # Mechanical Marvels

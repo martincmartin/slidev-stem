@@ -8,7 +8,7 @@ const PARTS = {
   article: "<main>The article</main>",
   head: '<link rel="stylesheet" href="/a.css">',
   title: "The talk",
-  meta: { description: null, url: null, image: null },
+  meta: { description: null, url: null, canonical: null, image: null },
 };
 
 function index(htmlTag: string): string {
@@ -97,6 +97,7 @@ test("the page's meta tags replace the deck's, with their text escaped", () => {
     meta: {
       description: 'How it "ticks"',
       url: "https://example.org/talk/article/1/",
+      canonical: null,
       image: {
         url: "https://example.org/talk/article/1/figures/cover.png",
         width: 1400,
@@ -120,5 +121,16 @@ test("the page's meta tags replace the deck's, with their text escaped", () => {
 test("a page with no description and no origin has no such tags", () => {
   const page = staticPage(index("<html>"), PARTS);
   assert.ok(page.includes('<meta property="og:title" content="The talk">'));
-  assert.ok(!/description|og:url|og:image/.test(page));
+  assert.ok(!/description|og:url|og:image|canonical/.test(page));
+});
+
+test("a page whose part is on the blog names its post as the original", () => {
+  const post = "https://example.org/2026/12/08/part-1/";
+  const page = staticPage(index("<html>"), {
+    ...PARTS,
+    meta: { description: null, url: post, canonical: post, image: null },
+  });
+  assert.equal(parseErrors(page).length, 0);
+  assert.ok(page.includes(`<link rel="canonical" href="${post}">`));
+  assert.ok(page.includes(`<meta property="og:url" content="${post}">`));
 });

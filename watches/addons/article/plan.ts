@@ -33,6 +33,10 @@ const DOCUMENT_TITLE_KEY = "articleDocumentTitle";
 /** The frontmatter key for a section's page's description: what a link's
  *  preview and a search engine show (../../docs/article.md, "The pages"). */
 const DESCRIPTION_KEY = "articleDescription";
+/** The frontmatter key for the address of a section's page's post on the
+ *  blog, once it is published: the static page names it as the original
+ *  (../../docs/article.md, "The pages"). */
+const POST_KEY = "articlePost";
 /** The frontmatter key for a section's line under its page's title
  *  (../../docs/article.md, "The pages"). */
 const SUBTITLE_KEY = "articleSubtitle";
@@ -109,6 +113,9 @@ export interface PagedSlide {
   readonly linked: boolean;
   /** A section's page's description (`articleDescription`), or `null`. */
   readonly description: string | null;
+  /** The address of a section's page's post on the blog (`articlePost`),
+   *  or `null`. */
+  readonly post: string | null;
   /** The part whose page has this slide at its end, as an appendix
    *  (`articleAppendix`), and not where the slide is in the talk; or
    *  `null`. */
@@ -147,8 +154,21 @@ function pagedSlide(slide: {
     hidden: frontmatter[HIDDEN_KEY] === true,
     linked: frontmatter[LINKED_KEY] !== false,
     description: frontmatterText(frontmatter, DESCRIPTION_KEY),
+    post: postOf(frontmatter),
     appendix: appendixOf(frontmatter),
   };
+}
+
+/** A section's `articlePost`: an absolute http(s) address, or `null`. */
+function postOf(frontmatter: Record<string, unknown>): string | null {
+  const text = frontmatterText(frontmatter, POST_KEY);
+  if (text === null) return null;
+  if (!/^https?:\/\/[^/\s]+\/\S*$/.test(text)) {
+    throw new Error(
+      `${POST_KEY}: "${text}" is not an absolute http(s) address`,
+    );
+  }
+  return text;
 }
 
 /** A slide's title in the article: its `articleTitle`, or its own; `null`

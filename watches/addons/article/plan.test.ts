@@ -33,6 +33,7 @@ function slide(overrides: Partial<SlideInput>): SlideInput {
     hidden: false,
     linked: true,
     description: null,
+    post: null,
     subtitle: null,
     appendix: null,
     ...overrides,
@@ -651,6 +652,14 @@ test("slideInput reads the keys for hidden slides and for links", () => {
     "How it ticks.",
   );
   assert.throws(() => read({ articleDescription: 1675 }), /articleDescription/);
+  assert.equal(read({}).post, null);
+  assert.equal(
+    read({ articlePost: "https://example.org/2026/12/08/part-1/" }).post,
+    "https://example.org/2026/12/08/part-1/",
+  );
+  for (const bad of ["/2026/12/08/part-1/", "example.org/part-1/", 1]) {
+    assert.throws(() => read({ articlePost: bad }), /articlePost/);
+  }
   assert.equal(read({}).appendix, null);
   assert.equal(read({ articleAppendix: 1 }).appendix, 1);
   for (const bad of [0, 1.5, "1", true]) {

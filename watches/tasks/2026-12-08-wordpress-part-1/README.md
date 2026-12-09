@@ -164,3 +164,11 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   stills show; no page error; one console error, the loader's own ("the
   article's figures: TypeError: Failed to fetch"). `evidence/deck-blocked.png`
   (the mock's title is its template post's).
+- 2026-12-08: Part 1 published by the user, at
+  `https://martincmartin.com/2026/12/08/how-a-mechanical-watch-keeps-time/`.
+  Logged out: its title, description, preview image and canonical address
+  right; the frozen deck; no GitHub link but "Source code"; in the RSS feed.
+  `mock-check.ts` on it in Chromium, Firefox and WebKit: 29 of 29 figures
+  live, a drag turns the watch, "Pause all figures" works
+  (`evidence/live-check/`). The GitHub Pages article for Part 1 names the
+  post as the original (`articlePost`, `<link rel="canonical">`).
