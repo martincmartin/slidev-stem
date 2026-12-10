@@ -4,11 +4,11 @@
 //
 // It checks the text of a talk's deck files that shows: the slides, the
 // speaker notes, the article text (the article, with each figure's alt text),
-// and the frontmatter's shown values (`SHOWN_KEYS`). It leaves out the rest:
-// the frontmatter's other values (piece names, settings), `<style>` and
-// `<script>`, code, HTML tags and their attributes, Vue expressions, the
-// comments that are neither the article text nor the speaker note, and the
-// article text's markers. The house rule is in ../AGENTS.md, "Writing for the room and the web".
+// the handout text, and the frontmatter's shown values (`SHOWN_KEYS`). It
+// leaves out the rest: the frontmatter's other values (piece names,
+// settings), `<style>` and `<script>`, code, HTML tags and their attributes,
+// Vue expressions, the comments that are none of these texts and not the
+// speaker note, and the markers of the article and the handout. The house rule is in ../AGENTS.md, "Writing for the room and the web".
 //
 // Two checkers read that text, and each finds what the other cannot:
 //
@@ -138,17 +138,20 @@ export function visibleText(
     for (const comment of comments) {
       const from = contentStart + comment.index;
       const to = from + comment[0].length;
-      const articleComment = /^<!--\s*article\s*\n/i.exec(comment[0]);
+      // the article text or the handout text (their first word)
+      const readerComment = /^<!--\s*(?:article|handout)\s*\n/i.exec(
+        comment[0],
+      );
       // Slidev's speaker note: the slide's last comment, with only space after
       const isNote =
         comment === last &&
-        articleComment === null &&
+        readerComment === null &&
         source.slice(to, end).trim() === "";
-      if (articleComment === null && !isNote) {
+      if (readerComment === null && !isNote) {
         blank(from, to);
         continue;
       }
-      blank(from, from + (articleComment?.[0].length ?? "<!--".length));
+      blank(from, from + (readerComment?.[0].length ?? "<!--".length));
       blank(to - "-->".length, to);
       blankMatches(
         from,

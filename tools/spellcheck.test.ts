@@ -85,6 +85,26 @@ test("the article text's word and its markers are found in any case", () => {
   assert.deepEqual(shownWords(source, 0), ["Start", "here.", "The", "barrel."]);
 });
 
+test("the handout text shows, but not its markers, in any case", () => {
+  const source = [
+    "<!-- Handout",
+    "- First point",
+    "",
+    "[Click:2]",
+    "",
+    "- Second point",
+    "-->",
+  ].join("\n");
+  assert.deepEqual(shownWords(source, 0), [
+    "-",
+    "First",
+    "point",
+    "-",
+    "Second",
+    "point",
+  ]);
+});
+
 test("a comment that is neither the article text nor the note does not show", () => {
   const source =
     "<!-- a colour for the code -->\n# Title\n<!-- The note. -->\nText\n";

@@ -4,9 +4,10 @@ The house rules for every STEM talk are in `../AGENTS.md` and `../docs/`. This
 talk's own docs are in `docs/`.
 
 This talk has two destinations, and the docs explain both: the talk, in the
-room, and the article, on the web (`/article/<part>/`, `docs/article.md`). Who
-reads each, and who writes the speaker notes and the article text:
-`../AGENTS.md`, "Two destinations: the room and the web".
+room, and the article, on the web (`/article/<part>/`, `docs/article.md`), with
+the handout, a PDF for the same readers (`docs/handout.md`). Who reads each, and
+who writes the speaker notes and the article text: `../AGENTS.md`, "Two
+destinations: the room and the web".
 
 ## Docs: read before you act
 
@@ -31,6 +32,9 @@ Before you…
   change its featured image (`wordpress/featured.ts`, `webgl/svg.ts`), test on
   the live site (martincmartin.com), export its text or count its words:
   `docs/article.md`, and `../docs/export.md`.
+- change a slide's handout text (only when the user asks), mark a slide
+  `handoutHidden`, change the handout's tool (`handout/`), or make a handout:
+  `docs/handout.md`, and `../docs/export.md`.
 - change a drawing, or claim that one is legible: `docs/measurements.md`,
   `../docs/legibility.md`.
 - choose what the next slide says: `docs/rough-slides.md`.

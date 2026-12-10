@@ -26,6 +26,9 @@ two lists in step.
   WordPress post (`wordpress/`) and its frozen deck, its featured image (an
   animated SVG), tests on the live site, the stills, the deck's site's pages
   that forward to the posts, the text export and the word count
+- [handout.md](handout.md): the handout, a PDF of a part with the bullet points
+  of each click beside the slide: the handout text and its markers, which slides
+  make a part (`handoutHidden`), how to make it (`pnpm handout`), and the page
 - [measurements.md](measurements.md): what the timekeepers, the cover watch,
   balance rim motion, and the diving board measure at the back row
 - [rough-slides.md](rough-slides.md): the talk's outline, as working notes.

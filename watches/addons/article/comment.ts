@@ -234,21 +234,33 @@ function partOf(clicks: number, text: string): ArticleTextPart {
   return { clicks, blocks, noFigure };
 }
 
-/** The parts of a slide's article text, in order of their clicks. A part with no text
- *  and no marker is left out. */
-export function parseArticleText(text: string): ArticleTextPart[] {
-  const parts: ArticleTextPart[] = [];
+/** A piece of a comment that is said from one click on. */
+export interface ClickPart {
+  /** The click from which the piece is said. */
+  readonly clicks: number;
+  readonly text: string;
+}
+
+/** `text` split at its `[click]` and `[click:N]` markers, as Slidev splits
+ *  the notes: each piece, empty ones too, in order. The article text and
+ *  the handout text (../../handout/text.ts) split so. */
+export function clickParts(text: string): ClickPart[] {
+  const parts: ClickPart[] = [];
   let clicks = 0;
   let start = 0;
-  const add = (end: number): void => {
-    const part = partOf(clicks, text.slice(start, end));
-    if (part.blocks.length > 0 || part.noFigure) parts.push(part);
-  };
   for (const match of text.matchAll(CLICK)) {
-    add(match.index);
+    parts.push({ clicks, text: text.slice(start, match.index) });
     clicks += Number(match[1] ?? 1);
     start = match.index + match[0].length;
   }
-  add(text.length);
+  parts.push({ clicks, text: text.slice(start) });
   return parts;
+}
+
+/** The parts of a slide's article text, in order of their clicks. A part with no text
+ *  and no marker is left out. */
+export function parseArticleText(text: string): ArticleTextPart[] {
+  return clickParts(text)
+    .map(({ clicks, text: partText }) => partOf(clicks, partText))
+    .filter((part) => part.blocks.length > 0 || part.noFigure);
 }

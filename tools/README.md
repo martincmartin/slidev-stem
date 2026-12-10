@@ -58,8 +58,9 @@ Each tool, with what it needs in brackets, and what it answers:
 - `prettier-slidev.ts` (prettier-plugin-slidev, the talk's Slidev parser): a
   Prettier plugin, not a script. `.prettierrc` loads it for each deck file: it
   reads the deck with the talk's own Slidev parser, refuses `*` in math too, and
-  wraps the prose of each slide's speaker notes and article text, as its option
-  `notesAndArticleWrap` says ([talks.md](../docs/talks.md), "Add a deck file")
+  wraps the prose of each slide's speaker notes, article text and handout text,
+  as its option `commentProseWrap` says ([talks.md](../docs/talks.md), "Add a
+  deck file")
 - `slidev-parser.ts` (the talk's Slidev parser): not a script. It loads the
   Slidev parser of the talk that holds a deck, for `prettier-slidev.ts` and
   `spellcheck.ts`
@@ -70,9 +71,9 @@ Each tool, with what it needs in brackets, and what it answers:
   element; is each lint disable in its template narrow (a block disable has its
   enable), named and explained
 - `spellcheck.ts` (cspell, codespell, the talk's Slidev parser): is the text
-  that the audience and the readers see (slides, speaker notes, article text)
-  free of unknown words and British spellings; a talk's own words are in its
-  `spelling-words.txt`
+  that the audience and the readers see (slides, speaker notes, article text,
+  handout text) free of unknown words and British spellings; a talk's own words
+  are in its `spelling-words.txt`
 - `check_python.py` (ruff, mypy, pyright): do these Python files pass the
   house's checks (default: every tool here)
 - `doccheck.py` (stdlib): do the docs' links and anchors resolve, does each

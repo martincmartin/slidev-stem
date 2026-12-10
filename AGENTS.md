@@ -30,12 +30,16 @@ user publishes it as a blog post, for example on Hacker News.
   room, the venue, its city or the evening.
 - **Text:** the article text, in a comment `<!-- article … -->` in each slide.
   How it works, in the watches talk: `watches/docs/article.md`.
+- **The handout:** a PDF for the same readers, with a page for each click of
+  each slide, and beside the slide the bullet points that a usual deck shows on
+  it. **Text:** the handout text, in a comment `<!-- handout … -->` in each
+  slide. How it works, in the watches talk: `watches/docs/handout.md`.
 
-**The speaker notes and the article text are the user's to write.** Do not write
-or change them in a deck file, unless the user explicitly asks for that edit. To
-plan a slide, you can draft what the speaker would say, and use it to decide
-what the slide shows. Put that draft in the chat or in a task, not in a deck
-file.
+**The speaker notes, the article text and the handout text are the user's to
+write.** Do not write or change them in a deck file, unless the user explicitly
+asks for that edit. To plan a slide, you can draft what the speaker would say,
+and use it to decide what the slide shows. Put that draft in the chat or in a
+task, not in a deck file.
 
 ## Writing for the room and the web
 
@@ -49,19 +53,19 @@ file.
   about the talk and the article. When you compare options for the user, still
   prefer data.)
 - Use American spelling and words in what the audience or a reader sees or
-  hears: the slides, the article text and the speaker notes. For example,
-  "color", "center", "forever", "counterclockwise" and "around", not "colour",
-  "centre", "for ever", "anticlockwise" and "round". The audience is American.
-  Code, its comments and the frontmatter's names keep their British spelling
-  ("colour", "centre wheel"): only the shown text changes. Validation checks the
-  shown text (`docs/talks.md`, "Check your work").
-- Write an en dash as `--` in a slide's Markdown and in its article text:
-  Markdown shows it as `–`. A range has no spaces: `4--6`. Where no Markdown
-  renders the text, type `–`. These places are a slide's title (the article
-  copies it as written), a line that starts with a component, frontmatter, alt
-  text and the speaker notes. Slidev's Markdown leaves a line that starts with a
-  component as HTML. The presenter view shows an article comment that ends its
-  slide as notes, with `--` as written.
+  hears: the slides, the article text, the handout text and the speaker notes.
+  For example, "color", "center", "forever", "counterclockwise" and "around",
+  not "colour", "centre", "for ever", "anticlockwise" and "round". The audience
+  is American. Code, its comments and the frontmatter's names keep their British
+  spelling ("colour", "centre wheel"): only the shown text changes. Validation
+  checks the shown text (`docs/talks.md`, "Check your work").
+- Write an en dash as `--` in a slide's Markdown, its article text and its
+  handout text: Markdown shows it as `–`. A range has no spaces: `4--6`. Where
+  no Markdown renders the text, type `–`. These places are a slide's title (the
+  article copies it as written), a line that starts with a component,
+  frontmatter, alt text and the speaker notes. Slidev's Markdown leaves a line
+  that starts with a component as HTML. The presenter view shows an article
+  comment that ends its slide as notes, with `--` as written.
 - Name a slide by its title, not its number, in docs, code and messages: "the
   Escapement slide", not "slide 4". A number changes when a slide is added,
   moved, hidden or previewed. A tool may number the slides of a walk.
@@ -123,8 +127,9 @@ Before you…
   deck file, change a house item, or change browser support: `docs/talks.md`.
 - add a file that you did not make (an image, a video, a font, some code):
   `README.md`, "License".
-- export a talk for readers, or change a talk's article text or speaker notes
-  (only when the user asks: "Two destinations", above): `docs/export.md`.
+- export a talk for readers, or change a talk's article text, handout text or
+  speaker notes (only when the user asks: "Two destinations", above):
+  `docs/export.md`.
 - place a picture or text on a slide, or choose the type of a slide's text:
   `docs/slide-layout.md`.
 - design how body text is placed, revealed, moved or styled on slides:
@@ -187,10 +192,10 @@ full validation for each changed project. If the project has not changed since
 its last successful full run, reuse that result. Relevant changes include shared
 tools, themes, dependencies, and configuration that the project uses. If all
 changes since that run are to docs only (`docs/`, `tasks/`, a README or an
-`AGENTS.md`), or to the prose of a slide's article text or speaker notes, a
-successful quick run is enough. What counts as prose is in `docs/talks.md`,
-"Check your work". See `docs/talks.md`, "Check your work", for what each run
-checks and its options.
+`AGENTS.md`), or to the prose of a slide's article text, handout text or speaker
+notes, a successful quick run is enough. What counts as prose is in
+`docs/talks.md`, "Check your work". See `docs/talks.md`, "Check your work", for
+what each run checks and its options.
 
 Run full mode in the project that you changed:
 

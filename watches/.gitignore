@@ -7,6 +7,9 @@ components.d.ts
 *.local
 # `pnpm export` writes the PDF here. Make it again before each talk.
 slides-export.pdf
+# `pnpm handout` writes its PDF here: handout.pdf, or handout-part-N.pdf
+# (docs/handout.md).
+handout*.pdf
 
 # --- Editor backups and autosaves ---
 # Emacs: `foo~` backups, `#foo#` autosaves, `.#foo` lock symlinks.

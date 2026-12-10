@@ -13,6 +13,7 @@ import type {
   Browser,
   BrowserContext,
   BrowserContextOptions,
+  Frame,
   Page,
 } from "playwright-chromium";
 import { firefox } from "playwright-firefox";
@@ -290,4 +291,49 @@ export async function openDeck(
     });
   });
   return served;
+}
+
+/** The selector of slide `slide`'s page. */
+export function slideSelector(slide: number): string {
+  return `[data-slidev-no="${String(slide)}"]`;
+}
+
+/** Let Vue apply its changes and the browser paint them, in `target`: a
+ *  page, or a frame in one. */
+export async function paint(target: Page | Frame): Promise<void> {
+  await target.evaluate(
+    () =>
+      new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      ),
+  );
+}
+
+/** Wait until `slide` is on the screen in `target` (a page, or a frame in
+ *  one) and settled: each `data-waitfor` of the slide has its target, and an
+ *  image target has loaded (as `slidev export` waits for them). In print
+ *  mode Slidev draws every slide, and only this one has a size. */
+export async function slideSettled(
+  target: Page | Frame,
+  slide: number,
+): Promise<void> {
+  const selector = slideSelector(slide);
+  await target.waitForSelector(selector, { state: "visible" });
+  await target.waitForFunction((selector) => {
+    const slide = document.querySelector(selector);
+    return (
+      slide !== null &&
+      [...slide.querySelectorAll<HTMLElement>("[data-waitfor]")].every(
+        (host) => {
+          const target = host.querySelector(host.dataset["waitfor"] ?? "");
+          return (
+            target !== null &&
+            (!(target instanceof HTMLImageElement) ||
+              (target.complete && target.naturalWidth > 0))
+          );
+        },
+      )
+    );
+  }, selector);
+  await paint(target);
 }

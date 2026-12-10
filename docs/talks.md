@@ -79,13 +79,13 @@ paragraph as emphasis, also inside `$…$`, and writes them as `_`, with no erro
 Write `\ast` instead. If you add an override with its own `plugins`, name the
 right one there too.
 
-`tools/prettier-slidev.ts` also wraps the prose of a slide's speaker notes and
-its article text (`<!-- article … -->`) at the print width. Its option
-`notesAndArticleWrap` says so in `.prettierrc`, beside the deck's `proseWrap`.
-Prettier copies any other HTML comment as it is. Both are Markdown, so the wrap
-changes the file, not what anyone sees. A quote block's marker line
-(`> [!aside] Title`, `> [!credit]`) stays as it is, and a pull quote
-(`> [!quote]`) keeps every line.
+`tools/prettier-slidev.ts` also wraps the prose of a slide's speaker notes, its
+article text (`<!-- article … -->`) and its handout text (`<!-- handout … -->`)
+at the print width. Its option `commentProseWrap` says so in `.prettierrc`,
+beside the deck's `proseWrap`. Prettier copies any other HTML comment as it is.
+Both are Markdown, so the wrap changes the file, not what anyone sees. A quote
+block's marker line (`> [!aside] Title`, `> [!credit]`) stays as it is, and a
+pull quote (`> [!quote]`) keeps every line.
 
 A wrap can move a word that is Markdown syntax to the start or the end of a
 line. For example, a spaced dash (`--`) alone on a line under text is a
@@ -578,14 +578,14 @@ exception. If all changes since the last successful full run are to docs only
 enough. No build and no check reads these files, except `doccheck` and Prettier,
 and quick mode runs both.
 
-The same holds for a change to the prose of a slide's article text or speaker
-notes: words inside the comment, which no slide shows. Quick mode builds the
-deck, runs the tests that read the article text, and checks the spelling. A
-changed line that is not prose needs a full run: a marker (`[click]`,
-`[figure …]`, `[nofigure]`, `[endcaptions]`), the first line of a `> [!aside]`,
-`> [!quote]` or `> [!credit]` block, or HTML. A mistake there shows only in a
-browser: the article's figures and controls. Check the diff, not your memory of
-it.
+The same holds for a change to the prose of a slide's article text, handout text
+or speaker notes: words inside the comment, which no slide shows. Quick mode
+builds the deck, runs the tests that read the article text, and checks the
+spelling. A changed line that is not prose needs a full run: a marker
+(`[click]`, `[figure …]`, `[nofigure]`, `[endcaptions]`), the first line of a
+`> [!aside]`, `> [!quote]` or `> [!credit]` block, or HTML. A mistake there
+shows only in a browser: the article's figures and controls. Check the diff, not
+your memory of it.
 
 Full validation runs every check and exits non-zero if any check fails:
 

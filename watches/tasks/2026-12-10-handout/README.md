@@ -1,0 +1,55 @@
+# The handout
+
+Started 2026-12-10. The request, the options and the decisions: `PLAN.md`.
+
+`tools/` holds the prototypes that gave the evidence, as they ran. They import
+the talk's code by absolute paths in the worktree where they ran
+(`/Users/martin/Develop/slidev/stem/work2/watches`), and take a built deck's
+directory as their argument:
+
+- `iframe-pdf.ts`: an iframe of `/4?print=clicks&clicks=1` beside a column,
+  printed by Chromium; and the try of the arrow keys on a printed page, which
+  did not step.
+- `walk-clicks.ts`: the walk of the live deck with the right arrow, which found
+  every slide's clicks in 4.0 s.
+- `iframe-fit.ts`: the slide's box in an iframe of each size.
+- `join-links.ts`: a page's link after pdf-lib joins the pages.
+
+## Runs
+
+- 2026-12-10: the prototype printed the slide in its iframe: the text as fonts
+  (Fraunces, IBM Plex Sans), the watch's still as one image. A built deck's
+  printed page does not step with the arrow keys (31 presses, no change of
+  address), so the clicks come from the live deck.
+- 2026-12-10: a dark hairline at the slide's left and right edges, in poppler
+  (grey) and in Ghostscript (white). Cause: Slidev's canvas is 980 × 552 (its
+  height rounded up), not 980 × 551.25, so in an iframe 551.25 px tall it fitted
+  the slide 978.2 px wide, 0.89 px from each side, over the iframe's white. An
+  iframe of 980 × 552, or 1960 × 1104, holds the slide exactly
+  (`iframe-fit.ts`). Fixed in `handout/page.ts`.
+- 2026-12-10: with `VITE_PUBLIC_BUILD=1`, 6 of the 42 strings of more than 12
+  characters in the private song lines are in the built deck's scripts, against
+  42 of 42 without it; all 6 are also in `slides.md` (the public song titles).
+- 2026-12-10: Part 2 (by a mistake in the split into parts, since fixed): 52
+  pages, 37 s, 10.7 MB, pages of 960 × 360 pt. Part 3, after the fix: 2 pages
+  (the section slide and Questions?, which shows the song titles, not the
+  lines), 5.9 s with the build, 0.2 MB. The watch's still, at a device scale of
+  2, is 1960 × 1104 px. A sample column (in a scratch script, not in
+  `slides.md`): the earlier parts muted, the newest in ink, italics, an en dash,
+  and a link that is still a link after the join (`join-links.ts`).
+- 2026-12-10: the whole talk is the default (`pnpm handout`), as the user
+  expects to use it most; `--part N` makes one part. The whole talk: 107 pages,
+  81 s, 24 MB. Of that, 16.5 MB is images (11.3 MB the watch's stills at 1960
+  px, 5.2 MB photos, each on every page of its slide's clicks) and the rest
+  mostly fonts: 545 embedded fonts, a set for each page. Of the 112 images, 62
+  differ (13.2 of 19.6 MB, as `pdfimages -all` extracts them).
+- 2026-12-10: the join keeps one copy of each repeated stream
+  (`handout/dedupe.ts`), the user's choice of the three options (the others:
+  print each slide's clicks as one PDF, so that its pages share their fonts,
+  about 12 MB estimated with the dedupe, with a risk of more than 16 WebGL
+  contexts in one page; or the watch's stills at the canvas's size, about 8 MB
+  less, but soft on a monitor). The whole talk: 12.8 MB, was 24.3 MB (-47%),
+  more than the 5–6 MB of repeated images alone: the font programs and colour
+  profiles that repeat went too. Each of the 107 pages, rendered by poppler at
+  60 dpi, is the same to the pixel before and after (ImageMagick `compare -metric
+  AE`: 0 on every page).

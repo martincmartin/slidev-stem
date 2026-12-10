@@ -1,13 +1,15 @@
 // A Prettier plugin for a Slidev deck: prettier-plugin-slidev's parser, but
 // it first refuses `*` in math (prettier-math.ts), and it wraps the prose of
-// the two comments that hold Markdown for people:
+// the comments that hold Markdown for people:
 //
 // - a slide's speaker notes: its last comment, when the comment ends the
 //   slide (Slidev's rule, and prettier-plugin-slidev's);
 // - a slide's article text, `<!-- article … -->`, which a talk's article shows
-//   (watches/docs/article.md).
+//   (watches/docs/article.md);
+// - a slide's handout text, `<!-- handout … -->`, which a talk's handout shows
+//   (watches/docs/handout.md).
 //
-// Its option `notesAndArticleWrap` says whether it wraps them
+// Its option `commentProseWrap` says whether it wraps them
 // (docs/talks.md, "Add a deck file").
 //
 // Prettier copies any other HTML comment as it is, and so it left these too.
@@ -29,14 +31,19 @@ import slidevPlugin from "prettier-plugin-slidev";
 import { refusingStarsInMath } from "./prettier-math.ts";
 import { slidevParserFor } from "./slidev-parser.ts";
 
-/** The first word of an article comment, as the plugin writes it. The
- *  article takes it in any case, so `<!-- Article` becomes this. */
-const ARTICLE_WORD = "article";
-/** An article comment in a slide's content, and its body after the word,
- *  as the article reads them (watches/addons/article/comment.ts). */
-const ARTICLE_COMMENT = /<!--\s*article\s*\n([\s\S]*?)-->/gi;
-/** A note that is the article comment: the comment that ends its slide. */
-const ARTICLE_NOTE = /^article\s*\n/i;
+/** The first words of the comments for readers: the article text and the
+ *  handout text. The plugin writes each in lower case; the article and the
+ *  handout take it in any case, so `<!-- Article` becomes `article`. */
+const READER_WORDS = "article|handout";
+/** A comment for readers in a slide's content, its first word, and its body
+ *  after the word, as the article and the handout read them
+ *  (watches/addons/article/comment.ts, watches/handout/text.ts). */
+const READER_COMMENT = new RegExp(
+  `<!--\\s*(${READER_WORDS})\\s*\\n([\\s\\S]*?)-->`,
+  "gi",
+);
+/** A note that is a comment for readers: the comment that ends its slide. */
+const READER_NOTE = new RegExp(`^(${READER_WORDS})\\s*\\n`, "i");
 
 /** A quote block whose first line is a marker, `> [!kind …]`, and the lines
  *  that quote after it. The marker line is syntax: the article reads an
@@ -179,7 +186,7 @@ async function prettierWrapped(
 ): Promise<string> {
   if (markdown.includes(HOLD)) {
     throw new Error(
-      "a note or an article comment has a FOUR-PER-EM SPACE (U+2005), which the wrap uses: write a space",
+      "a note or a comment for readers has a FOUR-PER-EM SPACE (U+2005), which the wrap uses: write a space",
     );
   }
   const held = (
@@ -241,39 +248,45 @@ export async function wrapped(
   );
 }
 
-/** An article comment's body (after its first word), wrapped, as a comment:
- *  the word on the first line, and a blank line before and after the text. */
-async function articleComment(
+/** A comment for readers, its first word `word` and its body after the
+ *  word, wrapped, as a comment: the word in lower case on the first line,
+ *  and a blank line before and after the text. */
+async function readerComment(
+  word: string,
   body: string,
   printWidth: number,
 ): Promise<string> {
   const text = await wrapped(body, printWidth);
-  return `<!-- ${ARTICLE_WORD}\n\n${text}\n\n-->`;
+  return `<!-- ${word.toLowerCase()}\n\n${text}\n\n-->`;
 }
 
-/** `content` with each article comment's prose wrapped. */
-export async function withArticleTextWrapped(
+/** `content` with the prose of each comment for readers wrapped. */
+export async function withReaderTextWrapped(
   content: string,
   printWidth: number,
 ): Promise<string> {
-  const comments = Array.from(content.matchAll(ARTICLE_COMMENT));
+  const comments = Array.from(content.matchAll(READER_COMMENT));
   const replacements = await Promise.all(
-    comments.map((match) => articleComment(match[1] ?? "", printWidth)),
+    comments.map((match) =>
+      readerComment(match[1] ?? "", match[2] ?? "", printWidth),
+    ),
   );
   let index = 0;
-  return content.replace(ARTICLE_COMMENT, () => replacements[index++] ?? "");
+  return content.replace(READER_COMMENT, () => replacements[index++] ?? "");
 }
 
-/** A note (the inside of a slide's last comment), wrapped. An article comment that
- *  ends its slide is the note, as Slidev reads it; it keeps its first word. */
+/** A note (the inside of a slide's last comment), wrapped. A comment for
+ *  readers that ends its slide is the note, as Slidev reads it; it keeps its
+ *  first word, in lower case. */
 export async function noteWrapped(
   note: string,
   printWidth: number,
 ): Promise<string> {
   const trimmed = note.trim();
-  if (ARTICLE_NOTE.test(trimmed)) {
-    const body = trimmed.slice(ARTICLE_WORD.length);
-    return `${ARTICLE_WORD}\n\n${await wrapped(body, printWidth)}`;
+  const word = READER_NOTE.exec(trimmed)?.[1];
+  if (word !== undefined) {
+    const body = trimmed.slice(word.length);
+    return `${word.toLowerCase()}\n\n${await wrapped(body, printWidth)}`;
   }
   return wrapped(trimmed, printWidth);
 }
@@ -309,9 +322,9 @@ function slideInfos(tree: unknown): SlideInfo[] {
   });
 }
 
-/** The option that says whether a deck's notes and article text are wrapped
- *  (docs/talks.md, "Add a deck file"). */
-const WRAP_OPTION = "notesAndArticleWrap";
+/** The option that says whether a deck's notes and its comments for
+ *  readers are wrapped (docs/talks.md, "Add a deck file"). */
+const WRAP_OPTION = "commentProseWrap";
 const WRAP = "always";
 const PRESERVE = "preserve";
 
@@ -321,7 +334,7 @@ export const options: SupportOptions = {
     category: "Slidev",
     default: WRAP,
     description:
-      "Wrap a slide's speaker notes and article text at the print width, whatever proseWrap says for the rest of the slide.",
+      "Wrap a slide's speaker notes, article text and handout text at the print width, whatever proseWrap says for the rest of the slide.",
     choices: [
       { value: WRAP, description: "Wrap them at the print width." },
       { value: PRESERVE, description: "Keep their lines as written." },
@@ -369,8 +382,8 @@ function withTalkParser(parser: Parser<unknown>): Parser<unknown> {
   };
 }
 
-/** `parser`, but its slides' notes and article text are wrapped, unless
- *  `WRAP_OPTION` is `PRESERVE`. */
+/** `parser`, but its slides' notes and comments for readers are wrapped,
+ *  unless `WRAP_OPTION` is `PRESERVE`. */
 function wrappingComments(parser: Parser<unknown>): Parser<unknown> {
   return {
     ...parser,
@@ -384,10 +397,7 @@ function wrappingComments(parser: Parser<unknown>): Parser<unknown> {
       const { printWidth } = formatOptions;
       await Promise.all(
         slideInfos(tree).map(async (info) => {
-          const content = await withArticleTextWrapped(
-            info.content,
-            printWidth,
-          );
+          const content = await withReaderTextWrapped(info.content, printWidth);
           const note =
             info.note === undefined
               ? undefined

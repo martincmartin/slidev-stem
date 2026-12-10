@@ -11,7 +11,7 @@
         "parser": "slidev",
         "plugins": ["prettier-plugin-slidev", "./tools/prettier-slidev.ts"],
         "proseWrap": "preserve",
-        "notesAndArticleWrap": "always"
+        "commentProseWrap": "always"
       }
     }
   ]

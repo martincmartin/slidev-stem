@@ -56,7 +56,10 @@ import {
   ORIGIN,
   isEngine,
   openDeck,
+  paint,
   requireDeck,
+  slideSelector,
+  slideSettled,
   withBrowser,
 } from "./browser.ts";
 import type { Engine, ServedPage } from "./browser.ts";
@@ -177,21 +180,6 @@ export function pageProblems(
   return { problems, withWatch };
 }
 
-/** The selector of slide `slide`'s page. */
-function slideSelector(slide: number): string {
-  return `[data-slidev-no="${String(slide)}"]`;
-}
-
-/** Let Vue apply its changes and the browser paint them. */
-async function paint(page: Page): Promise<void> {
-  await page.evaluate(
-    () =>
-      new Promise((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(resolve)),
-      ),
-  );
-}
-
 /** Go to `path` and wait until `slide` is on the screen and settled. In
  *  print mode Slidev draws every slide, and only this one has a size. */
 async function show(
@@ -200,25 +188,7 @@ async function show(
   slide: number,
 ): Promise<void> {
   await page.goto(`${ORIGIN}/${path}`);
-  const selector = slideSelector(slide);
-  await page.waitForSelector(selector, { state: "visible" });
-  await page.waitForFunction((selector) => {
-    const slide = document.querySelector(selector);
-    return (
-      slide !== null &&
-      [...slide.querySelectorAll<HTMLElement>("[data-waitfor]")].every(
-        (host) => {
-          const target = host.querySelector(host.dataset["waitfor"] ?? "");
-          return (
-            target !== null &&
-            (!(target instanceof HTMLImageElement) ||
-              (target.complete && target.naturalWidth > 0))
-          );
-        },
-      )
-    );
-  }, selector);
-  await paint(page);
+  await slideSettled(page, slide);
 }
 
 /** Wait until the live layers have loaded and settled; a story that runs

@@ -76,6 +76,25 @@ test("an article comment's first word, in any case, becomes lower case", async (
   assert.match(note, /<!--\s*article\s*\n\nThis sentence/);
 });
 
+test("a handout comment is wrapped as Markdown, with its word on the first line, and keeps its markers", async () => {
+  const once = await format(
+    deck(
+      `<!-- Handout\n- ${LONG}\n- Short.\n\n[click]\n\n- ${LONG}\n-->\n\n<!--\nNotes.\n-->`,
+    ),
+    OPTIONS,
+  );
+  assert.ok(fits(once), once);
+  assert.match(once, /<!-- handout\n\n- This sentence/);
+  assert.match(
+    once,
+    /\n {2}then once more\.\n- Short\.\n\n\[click\]\n\n- This/,
+  );
+  assert.equal(await format(once, OPTIONS), once);
+  const note = await format(deck(`<!-- handout\n- ${LONG}\n-->`), OPTIONS);
+  assert.ok(fits(note), note);
+  assert.match(note, /<!--\s*handout\s*\n\n- This sentence/);
+});
+
 test("another comment is left as it is", async () => {
   const kept = `<!-- A note for the editor:\n${LONG}\n  - a list\n  - as it was\n-->`;
   const once = await format(
@@ -206,13 +225,14 @@ test("Markdown with dashes wraps as Prettier wraps it: a table, a list, a quote,
   }
 });
 
-test("notesAndArticleWrap: preserve keeps the lines of the notes and the article text", async () => {
-  const body = `<!-- article\n${LONG}\n-->\n\n<!--\n${LONG}\n-->`;
+test("commentProseWrap: preserve keeps the lines of the notes and the comments for readers", async () => {
+  const body = `<!-- article\n${LONG}\n-->\n\n<!-- handout\n- ${LONG}\n-->\n\n<!--\n${LONG}\n-->`;
   const kept = await format(deck(body), {
     ...OPTIONS,
-    notesAndArticleWrap: "preserve",
+    commentProseWrap: "preserve",
   });
   assert.ok(kept.includes(`<!-- article\n${LONG}\n-->`), kept);
+  assert.ok(kept.includes(`<!-- handout\n- ${LONG}\n-->`), kept);
   assert.ok(kept.includes(`<!--\n${LONG}\n-->`), kept);
 });
 
@@ -242,7 +262,7 @@ test("with the root's config, a doc is wrapped, and a deck's slide keeps its lin
     filepath: slides,
   });
   assert.ok(deckOut.includes(markup), deckOut);
-  // its article text is wrapped all the same (notesAndArticleWrap)
+  // its article text is wrapped all the same (commentProseWrap)
   const articleText = await formattedArticle(LONG, {
     ...slidesConfig,
     filepath: slides,

@@ -407,7 +407,8 @@ such lines do not qualify a song.
 are in `watches/songs.json` of the private repo `stem-private`, beside the
 checkout (`docs/talks.md`, "Private files"). That repo's `README.md` gives the
 format. A local build or export holds the lines, so do not publish it or copy it
-into a task.
+into a task. The handout's build leaves them out (`VITE_PUBLIC_BUILD=1`,
+`handout.md`), as the embed build does.
 
 **With no such file, as on the publish run, the slide shows song titles,** one
 at a time (`songTitles` and `secondsATitle` in its frontmatter), with no writers

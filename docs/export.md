@@ -1,11 +1,11 @@
 # Exporting a talk for people who did not see it
 
-**Covers:** the forms of a talk for readers (the article, a reading mode, a PDF,
-a blog post, a video), which exist, the rules that hold for any talk, and the
-traps that you meet if you build one. True for any talk. **Read before** you
-export a talk (PDF, images, a web page for readers), change a talk's article
-text or a slide's speaker notes (only when the user asks), or plan a version of
-a talk for readers. **Tasks:**
+**Covers:** the forms of a talk for readers (the article, the handout, a reading
+mode, a PDF, a blog post, a video), which exist, the rules that hold for any
+talk, and the traps that you meet if you build one. True for any talk. **Read
+before** you export a talk (PDF, images, a web page for readers), change a
+talk's article text, handout text or a slide's speaker notes (only when the user
+asks), or plan a version of a talk for readers. **Tasks:**
 [`tasks/2026-10-03-narrated-export/`](../tasks/2026-10-03-narrated-export/README.md)
 (the forms, the prototype and its measurements; the article's design in
 `page-design.md`).
@@ -25,6 +25,10 @@ a person who did not see the talk. A form for readers shows the article text
   makes it; the deck's site forwards a published part to its post. How it works
   and how to write for it:
   [`watches/docs/article.md`](../watches/docs/article.md).
+- **The handout** (the watches talk): a PDF of the talk or of a part, with a
+  page for each click of each slide, and beside the slide the bullet points that
+  a usual deck shows on it: the handout text. How it works:
+  [`watches/docs/handout.md`](../watches/docs/handout.md).
 - Slidev's own exports: a PDF, PNG images, and `--format md`. They have no
   article text. Without `--with-clicks`, a slide is one page at its last click.
   With it, a slide is one page for each click, and in `--format md` a slide's
@@ -47,11 +51,13 @@ that reads the article text. The task's `PLAN.md` has their sizes.
 - **The article text is a comment before the speaker notes**:
   `<!-- article ... -->`, with the notes' `[click]` markers. So the article text
   shows neither in the presenter view nor on the slide (the `slidev-practices`
-  skill, "Speaker notes"). The notes become cues for the speaker.
-- **Prettier wraps the article text and the speaker notes**, as Markdown, at the
-  print width (`tools/prettier-slidev.ts`; [talks.md](talks.md), "Add a deck
-  file"). Write a paragraph at any width. A line break that must stay is a pull
-  quote's (`> [!quote]`) or a Markdown hard break.
+  skill, "Speaker notes"). The notes become cues for the speaker. The handout
+  text is a comment there too: `<!-- handout ... -->`.
+- **Prettier wraps the article text, the handout text and the speaker notes**,
+  as Markdown, at the print width (`tools/prettier-slidev.ts`;
+  [talks.md](talks.md), "Add a deck file"). Write a paragraph at any width. A
+  line break that must stay is a pull quote's (`> [!quote]`) or a Markdown hard
+  break.
 - **A given talk can still change.** Its tag keeps the version that you gave;
   the article text and the page can improve after the talk
   ([`../AGENTS.md`](../AGENTS.md), "Given talks, retired talks and versions").

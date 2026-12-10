@@ -3368,6 +3368,8 @@ Lose Yourself (Eminem).
 title: How the Hairspring Keeps Swinging
 class: keeps-swinging after-watch
 articleAppendix: 1
+# a backup: not in the handout (docs/handout.md)
+handoutHidden: true
 art:
   [
     escape wheel,

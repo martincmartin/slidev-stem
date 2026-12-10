@@ -39,6 +39,7 @@
     "addons/**/*.vue",
     "art/**/*.ts",
     "wordpress/**/*.ts",
+    "handout/**/*.ts",
     "setup/*.ts",
     "types/*.d.ts",
     "*.vue",

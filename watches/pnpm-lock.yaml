@@ -252,6 +252,9 @@ importers:
       parse5:
         specifier: ^8.1.1
         version: 8.1.1
+      pdf-lib:
+        specifier: ^1.17.1
+        version: 1.17.1
       playwright-chromium:
         specifier: 1.65.2
         version: 1.65.2
