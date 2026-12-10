@@ -282,8 +282,8 @@ means gravity hardly affects it, no matter what angle you hold your wrist.
 
 [click:2] What amazes me is how accurate a modern mechanical watch is. You don't
 need an expensive Swiss watch. Even a fine-tuned everyday Seiko or Citizen can
-keep time to 99.99% accuracy. A day has 86,400 seconds, so that's about nine
-seconds a day.
+keep time to 99.99% accuracy. A day has 86,400 seconds, so that's nine seconds a
+day.
 
 I'm not particularly handy with mechanical things. If I tried to build a table,
 it would be all wobbly and crooked because the cuts would be off. So it kind of
@@ -1706,9 +1706,9 @@ In April 1741, George Anson's squadron rounded Cape Horn and turned north into
 the Pacific. They estimated they were safely hundreds of miles from the coast.
 
 But around 1--2 a.m. on April 14, 1741, the weather suddenly cleared, and
-moonlight revealed cliffs only about two miles away. The ships were heading
-straight toward them. If the clouds had stayed, they could easily have wrecked
-on the rocks.
+moonlight revealed cliffs only two miles away. The ships were heading straight
+toward them. If the clouds had stayed, they could easily have wrecked on the
+rocks.
 
 [click:5]
 
@@ -2232,12 +2232,11 @@ rolls and pitches, making pendulums useless. A watch's _balance wheel_ swings on
 a _hairspring_ instead, but each roll still jostles it.
 
 Heat is worse. As a steel hairspring warms, it gets softer, and the watch loses
-about 6 seconds a day for each degree Fahrenheit. A temperature change of more
-than half a degree is past the prize's limit of 3 seconds a day. On a voyage
-from the tropics to the English cold, the animal and vegetable oils that
-lubricated the watch went rancid in the heat and thickened in the cold. Salt
-spray rusts ordinary steel, and stainless steel wasn't invented for another 200
-years.
+6 seconds a day for each degree Fahrenheit. A temperature change of more than
+half a degree is past the prize's limit of 3 seconds a day. On a voyage from the
+tropics to the English cold, the animal and vegetable oils that lubricated the
+watch went rancid in the heat and thickened in the cold. Salt spray rusts
+ordinary steel, and stainless steel wasn't invented for another 200 years.
 
 -->
 
@@ -2434,15 +2433,15 @@ function dimAt(clock) {
 
 [nofigure]
 
-In 1730, at about 37 years old, Harrison began work on a clock for the Longitude
+In 1730, at 37 years old, Harrison began work on a clock for the Longitude
 Prize, taking on Newton's obstacles. His first attempt took five years and, like
 his wooden clocks, needed no oil. To see two of its weights swing gently in
 mirror image, linked by a spring, watch this
 [30-second clip](https://www.youtube.com/watch?v=_mRTMZ3pTtM).
 
 In 1736, it was tested at sea on a voyage to Lisbon and back. It did poorly on
-the way out, but on the way home, the ship's navigator thought they were about
-70 miles east of their actual position, while Harrison's clock got the longitude
+the way out, but on the way home, the ship's navigator thought they were 70
+miles east of their actual position, while Harrison's clock got the longitude
 right. That was promising enough that, from 1737, the Board of Longitude paid
 him to build a better one. What started as a side project was now his day job.
 
@@ -2624,6 +2623,7 @@ Prize was never given to anyone.
 # reads as one more town. The facts and the choices are in
 # tasks/2026-11-08-railroad/PLAN.md
 class: story-map railroad
+articleTitle: "A Minute Was Life or Death, 1853"
 art: [globe]
 artView: new england
 globeMarks: [towns, route, scale]
@@ -2709,7 +2709,7 @@ clocks, so even nearby cities were a few minutes apart.
 [figure 2: A map of southern New England, with Boston, Worcester and Providence,
 and the state lines dashed. A railroad runs from Uxbridge, Massachusetts, down
 the Blackstone River to Providence, Rhode Island. A burst marks the crash, just
-south of Valley Falls, RI.]
+south of Valley Falls, Rhode Island.]
 
 On August 12, 1853, a train of the Providence and Worcester Railroad left
 Uxbridge, Massachusetts, heading south. Eight cars carrying 475 people to the
@@ -2816,9 +2816,9 @@ clicks: 3
 
 <!-- article
 
-A reliable watch, the kind railroads needed, cost $150, about $5,000 in 2026.
-Nearly every good watch was made by hand by a craftsman. If a part broke, a
-watchmaker had to make a new one, also by hand.
+A reliable watch, the kind railroads needed, cost $150 ($5,000 in 2026). Nearly
+every good watch was handmade by a craftsman. If a part broke, a watchmaker had
+to make a new one, also by hand.
 
 [click:3]
 
@@ -2832,14 +2832,13 @@ women at small machines, each driven by a belt from a pulley under the ceiling.]
 In the 1850s, the Waltham Watch Company pioneered the mass production of
 precision watches using machines and standardized parts. Steam engines turned
 long shafts under the ceilings, and belts from the shafts drove rows of machines
-that cut brass and steel finer than a hair. You could order replacement parts by
-number. By 1876, the factory made 2,200 watches a week.
+that cut brass and steel to tolerances finer than a hair. You could order
+replacement parts by number. By 1876, the factory made 2,200 watches a week.
 
 And the watches were good. Waltham's everyday watch, the P.S. Bartlett, kept
 time to within 10 to 15 seconds a day. Before, only a watch fitted by hand kept
-time that well. And the Bartlett was cheap, just $25, about $800 in 2026. An
-accurate watch became an everyday thing, for railroad workers, soldiers and the
-general public.
+time that well. It was also cheap, just $25 ($800 in 2026). An accurate watch
+became an everyday thing, for railroad workers, soldiers and the general public.
 
 > [!aside] Watch City
 >
@@ -2915,9 +2914,9 @@ clicks: 2
 [click]
 
 World War I made the synchronized assault routine, helping to popularize the
-phrase "synchronize watches." Soldiers needed to tell time at a glance, pushing
-watches out of pockets and onto wrists. But in a dark trench at night, striking
-a match invited a sniper's bullet.
+phrase "synchronize watches." Soldiers needed to tell time at a glance, which
+pushed watches out of pockets and onto wrists. But in a dark trench at night,
+striking a match invited a sniper's bullet.
 
 [click]
 
@@ -2925,11 +2924,11 @@ a match invited a sniper's bullet.
 barely lighter than the night around them. Its hour marks and the hour and
 minute hands glow a pale green, and they show the time.]
 
-The answer was a paint that glowed by itself. Its secret was _radium_, a
-radioactive element that Marie and Pierre Curie had discovered in 1898. A
-company later named U.S. Radium sold its paint as _Undark_. On a watch's hands
-and hour marks, it showed the time all night, without needing light to charge it
-first. Demand for glowing watches and instruments surged in the war.
+Watchmakers turned to self-glowing paint made with _radium_, a radioactive
+element that Marie and Pierre Curie had discovered in 1898. A company later
+named U.S. Radium sold its paint as _Undark_. On a watch's hands and hour marks,
+it showed the time all night, without needing light to charge it first. Demand
+for glowing watches and instruments surged during the war.
 
 -->
 
@@ -2991,8 +2990,8 @@ clicks: 3
 
 <!-- article
 
-Across North America, thousands of young women were hired to paint those dials.
-The work was better than other factory jobs, it was clean and paid well.
+Thousands of young women were hired to paint watch and instrument dials. The
+work was cleaner and better paid than most factory jobs.
 
 [figure 3: A dial painter in Britain, 1932. A young woman paints the numbers on
 an alarm clock's dial with a fine brush, beside tins of dials and small vials of
@@ -3011,22 +3010,22 @@ drink mineral water today.
 
 So the dial painters were told the paint was harmless. Some of the women even
 painted their nails and teeth for fun, since they would glow in the dark after
-work. Supervisors taught them to shape the brush to a fine point with their
-lips, a routine called _lip, dip, paint_. Each time, the women swallowed a
-little more radium.
+work. Supervisors taught them to shape the brush to a fine point with their lips
+before each stroke, a routine called _lip, dip, paint_. Each time, the women
+swallowed a little more radium.
 
 After a few years, they started to get sick. The human body mistakes radium for
-calcium and puts it in bone. Their teeth ached and came loose, their jaws
+calcium and builds it into bone. Their teeth ached and came loose, their jaws
 rotted, and their hips and ankles shattered under their own weight. Dozens died
 of severe anemia or bone cancer.
 
 At first, U.S. Radium refused to believe the paint was to blame. It paid a team
 of Harvard specialists to study the factory, but the team concluded that radium
-really was the problem. So the company sent state regulators a doctored report,
-which claimed that every woman was in "perfect condition." It blamed the deaths
-on syphilis to smear the women's reputations, even after its own chief chemist
-died of radium poisoning. In 1928, _Undark_'s inventor, Sabin von Sochocky, died
-of it too.
+really was the problem. So the company sent state regulators a doctored report
+claiming that every woman was in "perfect condition." It blamed the deaths on
+syphilis to smear the women's reputations, even after its own chief chemist died
+of radium poisoning. In 1928, Undark's inventor, Sabin von Sochocky, died of it
+too.
 
 -->
 
@@ -3099,8 +3098,8 @@ clicks: 3
 <!-- article
 
 Former dial painter Grace Fryer fought back. Wearing a steel brace because
-radium had weakened her spine, she and four co-workers sued U.S. Radium in 1927.
-The press dubbed them the "Radium Girls."
+radium had weakened her spine, she sued U.S. Radium in 1927 along with four
+co-workers. The press dubbed them the "Radium Girls."
 
 [figure 3: Grace Fryer in a studio portrait. A young woman with short, dark,
 waved hair and a pearl necklace.]
@@ -3119,12 +3118,12 @@ pension of $600 a year ($12,000 in 2026) for life.
 Grace Fryer died in 1933, age 34.
 
 At the time, most states made companies liable for immediate accidents like a
-lost finger. Cases like the Radium Girls' caused states to pass laws to make
+lost finger. Cases like the Radium Girls' pushed states to pass laws making
 companies liable for slow poisons as well.
 
 Over a thousand former dial painters let scientists measure the radium in their
 bodies, or study their bones after they died. Those findings are still used to
-set safe limits of radioactive metals in bone.
+set safe limits for radioactive metals in bone.
 
 -->
 
