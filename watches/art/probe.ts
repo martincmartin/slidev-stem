@@ -19,7 +19,7 @@ import { ORIGIN, openPage } from "./browser.ts";
 
 const PROBE = fileURLToPath(new URL("../webgl/probe/", import.meta.url));
 /** Device px for each CSS px: tools/barroom.py's. */
-const DEVICE_SCALE = 2;
+export const DEVICE_SCALE = 2;
 /** ms: the longest wait. Each frame is drawn in software. */
 const TIMEOUT_MS = 120_000;
 
@@ -43,6 +43,11 @@ export function frame(
     ],
     ...extra,
   };
+}
+
+/** The bytes of a `data:` URL in base64, as `toDataURL` makes. */
+export function dataUrlBytes(url: string): Buffer {
+  return Buffer.from(url.slice(url.indexOf(",") + 1), "base64");
 }
 
 /** Build the probe page, open it, and give `use` the page once it can draw.
@@ -104,7 +109,6 @@ export async function drawFrames(
       window.watchProbe.render(options);
       return canvas.toDataURL();
     }, options);
-    const png = Buffer.from(url.slice(url.indexOf(",") + 1), "base64");
-    await writeFile(join(out, name), png);
+    await writeFile(join(out, name), dataUrlBytes(url));
   }
 }

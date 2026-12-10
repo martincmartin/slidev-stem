@@ -140,3 +140,28 @@ export function transformNormal(turn: Float32Array, [x, y, z]: Vec3): Vec3 {
     at(turn, row) * x + at(turn, 3 + row) * y + at(turn, 6 + row) * z;
   return [output(0), output(1), output(2)];
 }
+
+/** A 4 x 4 matrix, column-major, for a turn by `degrees` about z, after a
+ *  move to (x, y). */
+export function turnAt(x: number, y: number, degrees: number): Float32Array {
+  const cosine = Math.cos(radians(degrees));
+  const sine = Math.sin(radians(degrees));
+  return Float32Array.from([
+    cosine,
+    sine,
+    0,
+    0,
+    -sine,
+    cosine,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    x,
+    y,
+    0,
+    1,
+  ]);
+}

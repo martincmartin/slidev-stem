@@ -28,8 +28,9 @@ Before you…
   or make it an appendix (`articleHidden`, `articleAppendix`), or change the
   article (`addons/article/`, `components/FigureLayer.vue`, `watch/article.ts`),
   build it, write a part as a blog post or freeze its deck (`wordpress/`),
-  export its text or count its words: `docs/article.md`, and
-  `../docs/export.md`.
+  change its featured image (`wordpress/featured.ts`, `webgl/svg.ts`), test on
+  the live site (martincmartin.com), export its text or count its words:
+  `docs/article.md`, and `../docs/export.md`.
 - change a drawing, or claim that one is legible: `docs/measurements.md`,
   `../docs/legibility.md`.
 - choose what the next slide says: `docs/rough-slides.md`.

@@ -1,0 +1,39 @@
+2026-12-10, macOS, Playwright Chromium 159, headless, a page with one <img>
+at the home page's size (645 x 430 CSS px, object-fit: cover), device scale 2.
+CPU: all the browser's processes over 10 s, after 2 s to settle (tools/cost.mjs).
+
+Software rendering (no flags):
+  PNG still (322 KB)                 CPU  0.1% of a core; memory 278 MB
+  SVG, animations removed            CPU  0.1% of a core; memory 262 MB
+  SVG, hairspring morph only         CPU 64.1% of a core; memory 270 MB
+  SVG, rotations only                CPU 66.1% of a core; memory 302 MB
+  SVG, all animations                CPU 64.7-66.4% of a core; memory 305 MB
+
+With the GPU flags of art/browser.ts (--use-angle=metal --enable-gpu
+--ignore-gpu-blocklist):
+  PNG still                          CPU  0.1% of a core; memory 277 MB
+  SVG, all animations                CPU 31.9% of a core; memory 320 MB
+  SVG, every animation discrete      CPU 31.8% of a core; memory 318 MB
+  SVG, below the fold (3000 px down) CPU  0.0% of a core; memory 258 MB
+
+So any running SMIL animation makes the browser draw the whole image again at
+each frame, whatever part moves and however often its value changes; an image
+out of view costs nothing.
+
+Thinning (after the plan refactor), GPU flags, same page (tools/thinning-variants.ts):
+  thin 0.05 px (default), 206,196 bytes   CPU 27.0% of a core
+  thin 0.25 px,           159,970 bytes   CPU 29.6% of a core
+  thin 0.5 px,            151,785 bytes   CPU 29.2% of a core
+  thin 0.5 px, 1 decimal, 127,135 bytes   CPU 29.4% of a core
+Fewer points do not lower the cost: it is in the pixels drawn at each frame.
+
+The article's live WebGL figures, for comparison (tools/cost-post.mjs): the
+published Part 1 post (martincmartin.com, post 800, frozen deck
+2026-12-09-a57c191190), 1440 x 900 CSS px at device scale 2, 10 s after load,
+then 10 s at each place (after 3 s to settle).
+  GPU flags:  top (first figure, the whole watch running) 39.1%; 25% down 44.6%;
+              50% down 41.5%; 75% down 76.6% of a core; memory 697-760 MB
+  software:   902%, 407%, 863%, 861% of a core (4 to 9 cores: WebGL in
+              SwiftShader); memory 777-1217 MB
+  The SVG at the post's figure width (980 CSS px), GPU flags: 29.7% of a core,
+  322 MB.

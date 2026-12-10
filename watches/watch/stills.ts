@@ -4,10 +4,11 @@
 
 import { Stills } from "../webgl/stills.ts";
 import type { PoseGroups } from "../webgl/stage.ts";
-import type { Palette } from "../webgl/scene.ts";
+import type { Group, Mesh, MeshGeometry, Palette } from "../webgl/scene.ts";
 import type { Timing } from "./design.ts";
 import type { Watch } from "./generate.ts";
 import { linePose, runningSpringPose, stagePose } from "./mainspring.ts";
+import type { MainspringPose } from "./mainspring.ts";
 import { Motion, escapeHandBeats, stillPose } from "./model.ts";
 import { stageState } from "./state.ts";
 import type { WatchState } from "./state.ts";
@@ -27,6 +28,49 @@ export function stillMoment(
   state: WatchState,
 ): { time: number; swing: number } {
   return stillPose(timing, state.settled, STILL_TIME, state.rocks, state.slow);
+}
+
+/** The mainspring's pose in a still of `state`, with the barrel at
+ *  `barrelAngle` degrees: a running spring is wound at the barrel's place. */
+function stillSpringPose(
+  state: WatchState,
+  barrelAngle: number,
+): MainspringPose {
+  if (state.unwind) return runningSpringPose(barrelAngle, barrelAngle);
+  return state.mainspring === null ? linePose(0) : stagePose(state.mainspring);
+}
+
+/** The mechanism of a still of `state` at `time`, with the balance at
+ *  `swing`: the matrices of its groups, and its springs' geometries. The
+ *  stills draw it at their moment (`stillMoment`); the featured SVG at each
+ *  moment of a loop (wordpress/featured.ts). */
+export function stillFrame(
+  watch: Watch,
+  motion: Motion,
+  state: WatchState,
+  time: number,
+  swing: number,
+): {
+  readonly groupMatrices: Map<Group, Float32Array>;
+  readonly geometries: Map<Mesh, MeshGeometry>;
+} {
+  const beats = motion.beats(time);
+  const spring = stillSpringPose(state, motion.barrelAngle(beats));
+  return {
+    groupMatrices: motion.matrices(
+      time,
+      swing,
+      beats,
+      spring.arbor,
+      state.escapeHand
+        ? escapeHandBeats(beats, beats - STILL_GHOST_BEATS)
+        : undefined,
+    ),
+    geometries: new Map<Mesh, MeshGeometry>([
+      [watch.spring, motion.springGeometry(swing)],
+      [watch.mainspring, motion.mainspringGeometry(spring)],
+    ]),
+  };
 }
 
 export class WatchStills {
@@ -80,33 +124,16 @@ export class WatchStills {
     return this.stills.of(key, palette, (renderer) => {
       const { time, swing } = stillMoment(design.timing, state);
       const stage = stageState(this.watch, state);
-      const beats = this.motion.beats(time);
-      const barrelAngle = this.motion.barrelAngle(beats);
-      // A running spring is wound at the posed barrel position.
-      const spring = state.unwind
-        ? runningSpringPose(barrelAngle, barrelAngle)
-        : state.mainspring === null
-          ? linePose(0)
-          : stagePose(state.mainspring);
-      renderer.updateMesh(this.watch.spring, this.motion.springGeometry(swing));
-      renderer.updateMesh(
-        this.watch.mainspring,
-        this.motion.mainspringGeometry(spring),
-      );
+      const frame = stillFrame(this.watch, this.motion, state, time, swing);
+      for (const [mesh, geometry] of frame.geometries) {
+        renderer.updateMesh(mesh, geometry);
+      }
       renderer.render({
         view: stage.view,
         tilt: stage.tilt,
         turn: stage.turn,
         groupMatrices: new Map([
-          ...this.motion.matrices(
-            time,
-            swing,
-            beats,
-            spring.arbor,
-            state.escapeHand
-              ? escapeHandBeats(beats, beats - STILL_GHOST_BEATS)
-              : undefined,
-          ),
+          ...frame.groupMatrices,
           ...this.poseGroups(stage),
         ]),
         keep: stage.shown,

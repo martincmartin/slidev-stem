@@ -3,8 +3,8 @@
 // watch knows a colour's value, so a theme change reaches the watch with no
 // other step.
 
-import { clamp } from "../webgl/math.ts";
-import { check } from "../webgl/checked.ts";
+import { at, check } from "../webgl/checked.ts";
+import { rgbHex } from "../webgl/scene.ts";
 import type { InkName, Palette } from "../webgl/scene.ts";
 
 /** The theme's variable that gives each ink its colour (docs/theme.md, "The
@@ -26,7 +26,7 @@ export const INK_VARIABLES: Readonly<Record<InkName, string>> = {
 export const PAPER_VARIABLE = INK_VARIABLES.paper;
 
 /** The start of the name of each of the theme's variables. */
-const ROLE_PREFIX = "--palette-";
+export const ROLE_PREFIX = "--palette-";
 
 /** What `getComputedStyle` gives. */
 export interface Variables {
@@ -154,13 +154,7 @@ export function srgbHex(computedColour: string): string {
     Number(match?.[2] ?? 1) === 1,
     `the theme's value ${computedColour} is not an opaque colour`,
   );
-  return `#${channels
-    .map((channel) =>
-      Math.round(clamp(channel) * 255)
-        .toString(16)
-        .padStart(2, "0"),
-    )
-    .join("")}`;
+  return rgbHex([at(channels, 0), at(channels, 1), at(channels, 2)]);
 }
 
 /** Where a probe goes: in #app, the deck's root. In the embed build, the

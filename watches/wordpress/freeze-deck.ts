@@ -24,17 +24,10 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { buildEmbed } from "../addons/article/embed.ts";
+import { remote, run, SERVER_ROOT, SSH_OPTIONS, SSH_TARGET } from "./server.ts";
 
-const SSH_TARGET = "martincmartin.wordpress.com@ssh.wp.com";
-const SSH_OPTIONS = [
-  "-o",
-  "BatchMode=yes",
-  "-o",
-  "StrictHostKeyChecking=accept-new",
-];
 export const SITE = "https://martincmartin.com";
 /** Where the frozen copies are, on the server and on the site. */
-const SERVER_ROOT = "/srv/htdocs";
 const DECKS_PATH = "/decks/watches/";
 
 /** A frozen copy's name, from its commit's date (YYYY-MM-DD) and hash (10
@@ -52,23 +45,6 @@ export function frozenDeck(name: string): { url: string; commit: string } {
 }
 
 const USAGE = "usage: node wordpress/freeze-deck.ts COMMIT";
-
-function run(
-  command: string,
-  args: readonly string[],
-  options: { cwd?: string; env?: NodeJS.ProcessEnv } = {},
-): string {
-  return execFileSync(command, args, {
-    ...options,
-    encoding: "utf8",
-    stdio: ["ignore", "pipe", "inherit"],
-  });
-}
-
-/** A command on the server; `script` must quote what it uses. */
-function remote(script: string): string {
-  return run("ssh", [...SSH_OPTIONS, SSH_TARGET, script]);
-}
 
 /** Each file under `dir`, by its path from `dir`, with its SHA-256. */
 async function checksums(dir: string): Promise<Map<string, string>> {

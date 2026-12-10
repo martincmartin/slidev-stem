@@ -1,5 +1,9 @@
 """The reference palette, Ledger, for the art scripts that write files.
 
+    uv run art/reference_palette.py --json [--css PALETTE.css]
+        # {role: "#RRGGBB"}, of Ledger or of the palette in PALETTE.css: for
+        # the TypeScript writers
+
 A palette sets each role as `--palette-<role>` in its CSS (stem/docs/theme.md):
 a #rrggbb colour, `var()` of another role, or `color-mix(in srgb, ...)` of
 those. A file has no browser to work out a recipe, so this does it, as the
@@ -8,6 +12,8 @@ in stem/tools/lib.py (`resolve`); the talk and the house are separate
 projects, so each has its own copy.
 """
 
+import argparse
+import json
 import pathlib
 import re
 
@@ -107,3 +113,26 @@ def reference_palette(css: pathlib.Path | None = None) -> dict[str, str]:
     for name in recipes:
         colour_of_role(name, ())
     return {name: palette[name] for name in recipes}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="The reference palette, Ledger, or another palette."
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        required=True,
+        help='print every role as {role: "#RRGGBB"}',
+    )
+    parser.add_argument(
+        "--css",
+        type=pathlib.Path,
+        help="a palette's CSS file, in place of Ledger's",
+    )
+    arguments = parser.parse_args()
+    print(json.dumps(reference_palette(arguments.css), indent=1, sort_keys=True))
+
+
+if __name__ == "__main__":
+    main()

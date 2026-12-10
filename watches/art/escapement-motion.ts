@@ -33,10 +33,12 @@ import { isDeepStrictEqual, parseArgs } from "node:util";
 import type { Point2 } from "../webgl/mesh.ts";
 import { near } from "../webgl/flight.ts";
 import { degrees } from "../webgl/math.ts";
+import { at } from "../webgl/checked.ts";
 import {
   contains,
   distanceToSegment,
   edgesOf,
+  keptSamples,
   placed,
 } from "../webgl/polygon.ts";
 import {
@@ -679,40 +681,19 @@ function simplify(
   tolerance: number,
   pinned: readonly number[] = [],
 ): Point2[] {
-  const keep = points.map(
-    (_, index) =>
-      index === 0 || index === points.length - 1 || pinned.includes(index),
+  const offset = (index: number, from: number, to: number): number => {
+    const [first, last, point] = [
+      at(points, from),
+      at(points, to),
+      at(points, index),
+    ];
+    const along =
+      last[0] === first[0] ? 0 : (point[0] - first[0]) / (last[0] - first[0]);
+    return Math.abs(point[1] - (first[1] + along * (last[1] - first[1])));
+  };
+  return keptSamples(points.length, offset, tolerance, pinned).map((index) =>
+    at(points, index),
   );
-  const kept = keep.flatMap((isKept, index) => (isKept ? [index] : []));
-  const stack = kept
-    .slice(1)
-    .map((to, index): [number, number] => [kept[index] ?? 0, to]);
-  while (stack.length > 0) {
-    const [from, to] = stack.pop() ?? [0, 0];
-    const first = points[from];
-    const last = points[to];
-    if (first === undefined || last === undefined) continue;
-    let worst = -1;
-    let worstAt = -1;
-    for (let index = from + 1; index < to; index++) {
-      const point = points[index];
-      if (point === undefined) continue;
-      const along =
-        last[0] === first[0] ? 0 : (point[0] - first[0]) / (last[0] - first[0]);
-      const off = Math.abs(
-        point[1] - (first[1] + along * (last[1] - first[1])),
-      );
-      if (off > worst) {
-        worst = off;
-        worstAt = index;
-      }
-    }
-    if (worst > tolerance) {
-      keep[worstAt] = true;
-      stack.push([from, worstAt], [worstAt, to]);
-    }
-  }
-  return points.filter((_, index) => keep[index]);
 }
 
 /** watch/escapement.json's content, rounded so that it reads well. */

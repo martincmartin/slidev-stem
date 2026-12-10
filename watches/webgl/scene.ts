@@ -10,6 +10,7 @@
 
 import type { Orbit } from "./orbit.ts";
 import { check, checkFinite } from "./checked.ts";
+import { clamp } from "./math.ts";
 
 export type Vec3 = readonly [number, number, number];
 
@@ -128,6 +129,14 @@ export interface MeshGeometry {
   readonly silhouetteEdges: readonly SilhouetteEdge[];
 }
 
+/** A mesh seen from straight above: the outlines of its top face, closed and
+ *  even-odd (as SVG fills them), at `height`, in its group's frame. The
+ *  renderer does not read it: a picture with no WebGL draws it (svg.ts). */
+export interface Plan {
+  readonly outlines: readonly (readonly (readonly [number, number])[])[];
+  readonly height: number;
+}
+
 export interface Mesh extends MeshGeometry {
   readonly name: string;
   /** The part's name, for reports only: the grouping of the 2D drawing that
@@ -149,6 +158,10 @@ export interface Mesh extends MeshGeometry {
   readonly overlay: boolean;
   /** `true` if `Renderer.updateMesh` may change its geometry. */
   readonly dynamic: boolean;
+  /** Its top face from above, if its top is one flat face that faces up: an
+   *  extrusion's, a holdout's. None for a ribbon, a decal, or a mesh moved
+   *  by `transformMesh` (the crown, on its side). */
+  readonly plan?: Plan;
   /** The view's scales at which the mesh is drawn: from the first, up to
    *  the second. A level of detail (a globe's coast at 1:110m, 1:50m or
    *  1:10m) is a mesh for each range. Default: every scale. */
@@ -274,6 +287,18 @@ export function hexRgb(hex: string): Vec3 {
   ];
 }
 
+/** A colour of three channels, 0 to 1, as `#rrggbb`: each rounded to 8
+ *  bits, after clamping. */
+export function rgbHex(rgb: Vec3): string {
+  return `#${rgb
+    .map((channel) =>
+      Math.round(clamp(channel) * 255)
+        .toString(16)
+        .padStart(2, "0"),
+    )
+    .join("")}`;
+}
+
 /** A holdout is flat (one height), has faces, has no fill and no lines, and
  *  is not dynamic: the renderer draws it in the paper's colour, and takes its
  *  exact depth from the plane of its own faces. */
@@ -342,6 +367,20 @@ export function checkGeometry(geometry: MeshGeometry, what: string): void {
   }
 }
 
+/** Throw unless `plan` has closed outlines of finite points, at a finite
+ *  height. */
+export function checkPlan(plan: Plan, what: string): void {
+  checkFinite([plan.height], `${what}'s plan height`);
+  check(plan.outlines.length > 0, `${what}: a plan with no outline`);
+  for (const outline of plan.outlines) {
+    check(
+      outline.length >= 3,
+      `${what}: a plan outline of ${String(outline.length)} points`,
+    );
+    for (const point of outline) checkFinite(point, `${what}'s plan`);
+  }
+}
+
 /** Throw unless the scene is what the renderer assumes. */
 export function checkScene(scene: Scene): void {
   const [width, height] = scene.slide;
@@ -377,6 +416,7 @@ export function checkScene(scene: Scene): void {
     }
     checkFinite([mesh.lineOrder], `${mesh.name}'s line order`);
     checkGeometry(mesh, mesh.name);
+    if (mesh.plan) checkPlan(mesh.plan, mesh.name);
   }
   // slides name the views and the pieces
   for (const [kind, named] of [

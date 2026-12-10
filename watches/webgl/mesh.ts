@@ -20,7 +20,7 @@ import {
   transformPoint,
 } from "./math.ts";
 import type { Matrix4 } from "./math.ts";
-import { contains } from "./polygon.ts";
+import { contains, signedArea } from "./polygon.ts";
 import type {
   Colour,
   Group,
@@ -28,6 +28,7 @@ import type {
   LineStyle,
   Mesh,
   MeshGeometry,
+  Plan,
   SilhouetteEdge,
   Vec3,
 } from "./scene.ts";
@@ -112,15 +113,6 @@ export function checkRing(ring: Ring): void {
       `a ring has a zero-length edge at point ${String(index)}, (${String(x0)}, ${String(y0)})`,
     );
   }
-}
-
-function signedArea(points: Point2[]): number {
-  let sum = 0;
-  for (const [index, [x0, y0]] of points.entries()) {
-    const [x1, y1] = at(points, (index + 1) % points.length);
-    sum += x0 * y1 - x1 * y0;
-  }
-  return sum / 2;
 }
 
 /** An outer outline and the holes in it. */
@@ -273,8 +265,14 @@ function ringLines(
   return result;
 }
 
-function makeMesh(info: MeshInfo, triangles: number[], lines: Lines): Mesh {
+function makeMesh(
+  info: MeshInfo,
+  triangles: number[],
+  lines: Lines,
+  plan: Plan | null = null,
+): Mesh {
   return {
+    ...(plan ? { plan } : {}),
     name: info.name,
     part: info.part,
     group: info.group,
@@ -331,7 +329,18 @@ export function extrude(
     append(lines.lines, made.lines);
     append(lines.silhouetteEdges, made.silhouetteEdges);
   }
-  return makeMesh(info, triangles, lines);
+  // from above, the top cap: the closed rings, even-odd, at the top
+  const capped = decal ? [] : rings.filter((ring) => ring.closed);
+  const plan: Plan | null =
+    capped.length === 0
+      ? null
+      : {
+          outlines: capped.map((ring) =>
+            ring.points.map(([x, y]): [number, number] => [x, y]),
+          ),
+          height: top,
+        };
+  return makeMesh(info, triangles, lines, plan);
 }
 
 /** An open outline with walls only (a spring): no caps. */
@@ -372,6 +381,10 @@ export function ribbonGeometry(
 export function transformMesh(mesh: Mesh, matrix: Matrix4): Mesh {
   checkAffine(matrix, "the mesh's matrix");
   const turn = normalMatrix(matrix);
+  // a moved mesh's top need not face up: it has no plan (svg.ts draws it
+  // from its triangles)
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- the rest is the mesh without its plan
+  const { plan, ...unplanned } = mesh;
   const triangles = new Float32Array(mesh.triangles.length);
   for (let index = 0; index < mesh.triangles.length; index += 3) {
     const moved = transformPoint(matrix, [
@@ -382,7 +395,7 @@ export function transformMesh(mesh: Mesh, matrix: Matrix4): Mesh {
     triangles.set(moved, index);
   }
   return {
-    ...mesh,
+    ...unplanned,
     triangles,
     lines: mesh.lines.map((line) => ({
       ...line,

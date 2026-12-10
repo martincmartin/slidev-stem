@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+  <style>
+    .css-spin { transform-box: view-box; transform-origin: 450px 160px; animation: spin 3s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+  <rect width="600" height="400" fill="#f6f1e7"/>
+  <g>
+    <rect x="90" y="90" width="140" height="140" fill="#cfe0f0" stroke="#1f4e79" stroke-width="6"/>
+    <animateTransform attributeName="transform" type="rotate" values="0 160 160;90 160 160;180 160 160" keyTimes="0;0.5;1" dur="4s" repeatCount="indefinite" accumulate="sum"/>
+  </g>
+  <polygon class="css-spin" points="450,80 520,200 380,200" fill="#f3d6c4" stroke="#8a3b12" stroke-width="6"/>
+  <path d="M 60 330 Q 300 270 540 330" fill="none" stroke="#2d6a2d" stroke-width="6">
+    <animate attributeName="d" values="M 60 330 Q 300 270 540 330;M 60 330 Q 300 390 540 330;M 60 330 Q 300 270 540 330" dur="2s" repeatCount="indefinite"/>
+  </path>
+</svg>

@@ -11,15 +11,17 @@ buttons, the playing figure, and Part 2's story figures; how a page is checked
 on a phone; how the code is split between the addon and the talk; how a reader
 turns a figure of the watch; a part's figures in another page, with one copy of
 the deck (the embed build); the part as its blog post, on the dev server; how a
-part becomes a WordPress post, and its frozen deck; its stills; what the deck's
-own site has of it; how to export its text, and count its words. **Read before**
-you review a slide's article text, or change it (only when the user asks), add a
-click to a slide that has article text, add a part or a slide for every page,
-give a slide a title for the article, change `addons/article/`, the figure layer
+part becomes a WordPress post, and its frozen deck; its featured image, an
+animated SVG; tests on the live site; its stills; what the deck's own site has
+of it; how to export its text, and count its words. **Read before** you review a
+slide's article text, or change it (only when the user asks), add a click to a
+slide that has article text, add a part or a slide for every page, give a slide
+a title for the article, change `addons/article/`, the figure layer
 (`components/FigureLayer.vue`, `webgl/shared.ts`, `watch/article.ts`) or the
 phone check (`art/phone-check.ts`, `art/phone.ts`), or build the article, write
-a part as a blog post or freeze its deck (`wordpress/`), export its text or
-count its words. **Tasks:**
+a part as a blog post or freeze its deck (`wordpress/`), change its featured
+image (`wordpress/featured.ts`), test on the live site, export its text or count
+its words. **Tasks:**
 [`tasks/2026-10-03-narrated-export/`](../../tasks/2026-10-03-narrated-export/README.md)
 (the forms, the measurements, and the page's design in its `page-design.md`),
 [`tasks/2026-10-22-article-prerender-speed/`](../tasks/2026-10-22-article-prerender-speed/PLAN.md)
@@ -39,7 +41,9 @@ replaced by the embed build),
 [`tasks/2026-12-08-wordpress-part-1/`](../tasks/2026-12-08-wordpress-part-1/PLAN.md)
 (Part 1 as a WordPress post, with one copy of the deck: the embed build),
 [`tasks/2026-12-09-one-format/`](../tasks/2026-12-09-one-format/PLAN.md) (one
-layout for the article, the blog post's).
+layout for the article, the blog post's),
+[`tasks/2026-10-10-svg-watch/`](../tasks/2026-10-10-svg-watch/PLAN.md) (the
+featured image as an animated SVG).
 
 ## The pages
 
@@ -723,7 +727,7 @@ support".
 | Where                                                         | What                                                                                                                                                                                                                                                                             |
 | ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `addons/article/` (a Slidev addon; the headmatter's `addons`) | the article text's parser, the preparser, the page model, the `/article/<part>` routes and their line in `pnpm dev`, the post's generator, the page that draws the figures into a post (the embed build, the dev server's post page), the figures. It knows nothing of the watch |
-| `wordpress/`                                                  | the posts: the WordPress tool, the frozen decks, the local posts, the stills, and the deck's site's pages that forward to the posts                                                                                                                                              |
+| `wordpress/`                                                  | the posts: the WordPress tool, the frozen decks, the local posts, the stills, the featured image (`featured.ts`), the server over SSH (`server.ts`), and the deck's site's pages that forward to the posts                                                                       |
 | `addons/article/figure.ts`                                    | what the addon and the talk say to each other: `FIGURE` (a figure's click, its time, controls, stillness) and `ARTICLE_HOOKS` (the talk's rules)                                                                                                                                 |
 | `setup/main.ts`                                               | makes the page's art before the app mounts, with the globe only where the page shows it ("What a page loads"), and gives the article the talk's rules (`ARTICLE_HOOKS`)                                                                                                          |
 | `watch/article.ts`                                            | the talk's rules: default figures, a picture's key and box, the camera's key, marks, the `article` settings, the controls' words                                                                                                                                                 |
@@ -894,6 +898,18 @@ and
 `WP_APP_PASSWORD="$(security find-generic-password -s martincmartin.com-wordpress -w)"`.
 Back up a published post before you replace it, outside the repo.
 
+- **Tests on the live site** are allowed if they are brief and reverted, and if
+  they send no email to subscribers, add nothing to the RSS feed and send no
+  other notification. Change only a post's meta (its featured image,
+  `_wpas_options`), attachments or drafts. Never publish or schedule a post, and
+  never change a published post's status or date: Jetpack's emails and social
+  shares run when a post's status changes. A draft does not show on the home
+  page; to test the home page, make a brief meta-only change to a published
+  post. In Chromium, WordPress.com's Likes iframe (`widgets.wp.com`) can throw
+  three uncaught errors ("[object Object]", "ready", "cookie-auth-missing" is
+  not valid JSON): a race in its `wpcom-proxy-request.js`, not the deck's code;
+  the Likes still work. A check of the live site ignores errors from that
+  iframe.
 - **A live figure** (one that shows the watch, plays or has steps) is a box with
   its still in it; any other figure is an image block of its still. Each still
   is uploaded once: its name has a hash of its bytes, and a still with that name
@@ -906,11 +922,11 @@ Back up a published post before you replace it, outside the repo.
   Categories blocks), and the first figure. The post's style hides the theme's
   featured image and "Written by" line on the talk's posts only: no template
   changes (the user's decision).
-- **The featured image** is the first figure's still: the blog page, the Reader,
-  emails and link previews show it. **The excerpt** and Jetpack's SEO
-  description are the part's `articleDescription`; Jetpack's SEO title is its
-  `articleDocumentTitle` (empty: the post's title). Each write replaces a value
-  set by hand.
+- **The featured image** is the first figure as an animated SVG, if the figure
+  can be one; else its still ("The featured image", below). The blog page shows
+  it. **The excerpt** and Jetpack's SEO description are the part's
+  `articleDescription`; Jetpack's SEO title is its `articleDocumentTitle`
+  (empty: the post's title). Each write replaces a value set by hand.
 - **The More block** follows the first paragraph: a list of posts shows the post
   up to it. So a list does not load the deck: the loader is at the end.
 - **Links** to another part go to its post (its `articlePost`), and are left
@@ -930,6 +946,59 @@ refuses rsync, so the copy goes as a tar stream. The post is made from the
 working tree's `slides.md`: the tool refuses to write a post whose figures the
 frozen deck draws otherwise (`figureDrift`). Freeze a new copy then, and name it
 in `FROZEN_DECKS`.
+
+### The featured image
+
+**The first figure of each part is an animated SVG on the blog's page** (its
+list of posts), with no WebGL and no script: the home page moves. The watch's
+own model draws it (`wordpress/featured.ts`, through `webgl/svg.ts`,
+[`../../docs/webgl.md`](../../docs/webgl.md), "When to use it"), so it cannot
+drift from the live figure. It starts at the moment of the figure's still, and
+loops each period of the balance; the train and the hands turn on in each loop.
+Only a figure that faces the reader, undimmed, with the watch running freely,
+can be one (`figurePicture` says why not, and `RUNS_FREELY` lists what a
+free-running watch is); any other part keeps its still. Its colours are the
+palette that the talk loads, as the post's are (`paletteCss`): an `<img>` has no
+`var()` to repaint it. A wheel that turns on is written to the decimals that
+keep it within 0.1 px for a day of loops (`SvgSettings.horizon`). The three
+parts start with the same picture, so they share one file.
+
+- **The upload.** WordPress refuses an SVG through the web and the REST API, but
+  shows an attachment of type `image/svg+xml` as an image. So `draft.ts` copies
+  the file over SSH (`scp`) into the uploads, checks its SHA-256 there, and
+  makes its attachment with WP-CLI (`wp eval-file -`). Its name has a hash of
+  its bytes, and an attachment with that name is used again. No plugin, and no
+  sanitizer: the SMIL stays as written.
+- **Safety.** An SVG opened by itself, as a page, runs script on the site's
+  origin: the reason that WordPress refuses them. `checkSafe` refuses a file
+  with an element or an attribute that `sceneSvg` does not write (a script, a
+  link, a `set`, an event handler, an `href`), an animation of anything but
+  `transform` and `d`, a `javascript:` address, a `url()`, an `@import`, or a
+  DOCTYPE, comment or processing instruction, before it is written or uploaded.
+- **Link previews keep the PNG.** Facebook, X, LinkedIn, Slack and iMessage show
+  no SVG. The SVG's attachment has no size in its metadata, so Jetpack does not
+  take it for `og:image`; and at each write `draft.ts` sets Jetpack Social's
+  attached media (`jetpack_social_options`, kept otherwise) to the PNG still,
+  which its Open Graph and Twitter tags take first, so no earlier still stays.
+  Gmail and Outlook show no SVG either: an email of a new post may lack the
+  picture (not tested). Publish a new post with its still as the featured image,
+  and change to the SVG after.
+- **It animates in an `<img>`** in Chromium, Firefox and WebKit: SMIL
+  (`animateTransform`, `accumulate="sum"`, and a morph of the hairspring's
+  curves). Tested on the live home page
+  ([the task](../tasks/2026-10-10-svg-watch/PLAN.md)).
+- **What it costs a reader.** About 200 KB (60 KB gzipped, served with Brotli),
+  against the PNG's 320 KB. But while it is on the screen, the browser draws the
+  whole image again at each frame: about a third of a core with a GPU, two
+  thirds without. Out of view, or in a background tab, nothing. It runs for ever
+  (the user's decision). Not an oversight: fewer points do not help (thinned to
+  0.5 px, the same cost), nor do discrete keyframes; the cost is in the pixels.
+- **Check it against the live watch** after a change to the watch or to
+  `webgl/svg.ts`: `pnpm art:featured OUT_DIR` (`art/featured-check.ts`) draws
+  the SVG, paused, in Chromium, Firefox and WebKit, and the renderer's frame of
+  the same moment, through the loop and 30 loops on, and fails if more than 0.2%
+  of a picture's pixels differ by more than a device px. It writes the pictures
+  side by side. `pnpm test` checks its parts.
 
 ### The local posts
 

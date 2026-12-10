@@ -43,12 +43,16 @@ async function headmatter(root: string): Promise<Record<string, unknown>> {
   return (await loadDeck(root)).headmatter;
 }
 
-/** The palette addon's colours that the post uses: the addon that the
- *  headmatter's `addons` names (`palette-<name>`). */
-async function paletteColours(
+/** The CSS file of the talk's palette: the addon that the headmatter's
+ *  `addons` names (`palette-<name>`). */
+export async function paletteCss(root: string): Promise<string> {
+  return paletteFile(root, await headmatter(root));
+}
+
+function paletteFile(
   root: string,
   headmatter: Record<string, unknown>,
-): Promise<PostColours> {
+): string {
   const addons = headmatter["addons"];
   const palettes = (Array.isArray(addons) ? addons : []).filter(
     (addon): addon is string =>
@@ -60,12 +64,15 @@ async function paletteColours(
       `the headmatter's addons name ${String(palettes.length)} palettes, not one`,
     );
   }
-  const file = join(
-    root,
-    "node_modules",
-    `slidev-addon-${palette}`,
-    "palette.css",
-  );
+  return join(root, "node_modules", `slidev-addon-${palette}`, "palette.css");
+}
+
+/** The palette's colours that the post uses. */
+async function paletteColours(
+  root: string,
+  headmatter: Record<string, unknown>,
+): Promise<PostColours> {
+  const file = paletteFile(root, headmatter);
   const css = await readFile(file, "utf8");
   const colour = (name: string): string => {
     const match = new RegExp(

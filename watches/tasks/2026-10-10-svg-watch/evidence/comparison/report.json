@@ -1,0 +1,182 @@
+[
+ {
+  "engine": "chromium",
+  "seconds": 0,
+  "differing": 0.00021414224952741022
+ },
+ {
+  "engine": "firefox",
+  "seconds": 0,
+  "differing": 0.00015999133585381222
+ },
+ {
+  "engine": "webkit",
+  "seconds": 0,
+  "differing": 0.00014358196807393405
+ },
+ {
+  "engine": "chromium",
+  "seconds": 0.13,
+  "differing": 0.00024203817475320312
+ },
+ {
+  "engine": "firefox",
+  "seconds": 0.13,
+  "differing": 0.00021086037597143457
+ },
+ {
+  "engine": "webkit",
+  "seconds": 0.13,
+  "differing": 0.0001501457151858853
+ },
+ {
+  "engine": "chromium",
+  "seconds": 0.5,
+  "differing": 0.0002034761604704894
+ },
+ {
+  "engine": "firefox",
+  "seconds": 0.5,
+  "differing": 0.0002239878701953371
+ },
+ {
+  "engine": "webkit",
+  "seconds": 0.5,
+  "differing": 0.00013045447385003151
+ },
+ {
+  "engine": "chromium",
+  "seconds": 1,
+  "differing": 0.00020265569208149548
+ },
+ {
+  "engine": "firefox",
+  "seconds": 1,
+  "differing": 0.0001846053875236295
+ },
+ {
+  "engine": "webkit",
+  "seconds": 1,
+  "differing": 0.00012799306868304977
+ },
+ {
+  "engine": "chromium",
+  "seconds": 1.13,
+  "differing": 0.00026090894770006303
+ },
+ {
+  "engine": "firefox",
+  "seconds": 1.13,
+  "differing": 0.00018132351396765386
+ },
+ {
+  "engine": "webkit",
+  "seconds": 1.13,
+  "differing": 0.00014522290485192188
+ },
+ {
+  "engine": "chromium",
+  "seconds": 1.5,
+  "differing": 0.00019773288174753203
+ },
+ {
+  "engine": "firefox",
+  "seconds": 1.5,
+  "differing": 0.00015178665196387313
+ },
+ {
+  "engine": "webkit",
+  "seconds": 1.5,
+  "differing": 0.00013291587901701323
+ },
+ {
+  "engine": "chromium",
+  "seconds": 2.13,
+  "differing": 0.00023957676958622138
+ },
+ {
+  "engine": "firefox",
+  "seconds": 2.13,
+  "differing": 0.0002034761604704894
+ },
+ {
+  "engine": "webkit",
+  "seconds": 2.13,
+  "differing": 0.0001501457151858853
+ },
+ {
+  "engine": "chromium",
+  "seconds": 3.13,
+  "differing": 0.00022316740180634322
+ },
+ {
+  "engine": "firefox",
+  "seconds": 3.13,
+  "differing": 0.00017147789329972695
+ },
+ {
+  "engine": "webkit",
+  "seconds": 3.13,
+  "differing": 0.00013701822096198277
+ },
+ {
+  "engine": "chromium",
+  "seconds": 30.13,
+  "differing": 0.00026254988447805085
+ },
+ {
+  "engine": "firefox",
+  "seconds": 30.13,
+  "differing": 0.00017065742491073304
+ },
+ {
+  "engine": "webkit",
+  "seconds": 30.13,
+  "differing": 0.0001854258559126234
+ },
+ {
+  "engine": "chromium",
+  "seconds": 31.13,
+  "differing": 0.00026254988447805085
+ },
+ {
+  "engine": "firefox",
+  "seconds": 31.13,
+  "differing": 0.0001960919449695442
+ },
+ {
+  "engine": "webkit",
+  "seconds": 31.13,
+  "differing": 0.0001567094622978366
+ },
+ {
+  "engine": "chromium",
+  "seconds": 60.13,
+  "differing": 0.00024778145347616046
+ },
+ {
+  "engine": "firefox",
+  "seconds": 60.13,
+  "differing": 0.00019116913463558077
+ },
+ {
+  "engine": "webkit",
+  "seconds": 60.13,
+  "differing": 0.00016573461457676958
+ },
+ {
+  "engine": "chromium",
+  "seconds": 61.13,
+  "differing": 0.0002239878701953371
+ },
+ {
+  "engine": "firefox",
+  "seconds": 61.13,
+  "differing": 0.00018870772946859903
+ },
+ {
+  "engine": "webkit",
+  "seconds": 61.13,
+  "differing": 0.00014522290485192188
+ }
+]

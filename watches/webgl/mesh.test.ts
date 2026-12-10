@@ -11,7 +11,7 @@ import {
 } from "./mesh.ts";
 import { at } from "./checked.ts";
 import type { MeshInfo, Point2, Ring } from "./mesh.ts";
-import { INKS } from "./scene.ts";
+import { INKS, checkPlan } from "./scene.ts";
 import type { LineStyle, Vec3 } from "./scene.ts";
 
 const STYLE: LineStyle = { ink: INKS.subject, opacity: 1, width: 2 };
@@ -277,4 +277,49 @@ test("transformMesh refuses a matrix that is not affine", () => {
     1, 0, 0, 0.5, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1,
   ]);
   assert.throws(() => transformMesh(mesh, projective), /not affine/);
+});
+
+test("an extrusion's plan is its closed rings at its top; others have none", () => {
+  const outer = square(0, 0, 10);
+  const hole = square(0, 0, 4);
+  const mesh = extrude(
+    [polygonRing(outer, STYLE), polygonRing(hole, STYLE)],
+    1,
+    3,
+    INFO,
+  );
+  assert.deepEqual(mesh.plan, { outlines: [outer, hole], height: 3 });
+  const decal = extrude([polygonRing(outer, STYLE)], 3, 3, INFO, {
+    decal: true,
+  });
+  assert.equal(decal.plan, undefined);
+  const spring = ribbon(smoothRing(outer, STYLE, false), 0, 1, INFO);
+  assert.equal(spring.plan, undefined);
+  // moved, its top need not face up
+  const moved = transformMesh(
+    mesh,
+    Float32Array.from([1, 0, 0, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 1]),
+  );
+  assert.equal(moved.plan, undefined);
+});
+
+test("checkPlan refuses an outline of two points, and a height of NaN", () => {
+  checkPlan({ outlines: [square(0, 0, 1)], height: 0 }, "good");
+  assert.throws(() => {
+    checkPlan(
+      {
+        outlines: [
+          [
+            [0, 0],
+            [1, 1],
+          ],
+        ],
+        height: 0,
+      },
+      "short",
+    );
+  }, /short: a plan outline of 2 points/);
+  assert.throws(() => {
+    checkPlan({ outlines: [square(0, 0, 1)], height: Number.NaN }, "high");
+  }, /high's plan height has NaN/);
 });

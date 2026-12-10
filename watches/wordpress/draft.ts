@@ -31,7 +31,10 @@ import { pictureKey } from "../watch/article.ts";
 import { makeArt } from "../watch/art.ts";
 import { deckSlides, TALK } from "../watch/deck.ts";
 import type { DeckSlide } from "../watch/deck.ts";
+import { isRecord } from "../webgl/checked.ts";
+import { figureSvg, talkPalette } from "./featured.ts";
 import { frozenDeck, SITE } from "./freeze-deck.ts";
+import { copyToServer, remote, SERVER_ROOT } from "./server.ts";
 import { pngSize, stillsPath } from "./stills.ts";
 import { postSettings } from "../addons/article/talk.ts";
 
@@ -236,6 +239,91 @@ async function uploadStill(
   return media;
 }
 
+/** The PHP that makes an SVG's attachment in the media library (`main`
+ *  first looks for one by its name, through REST, which lists SVG
+ *  attachments): WordPress refuses SVG uploads, but shows an attachment of
+ *  type image/svg+xml as an image. Its data comes as base64 JSON, so that no
+ *  shell quotes it. The attachment has no size in its metadata, so Jetpack
+ *  does not take it for a link preview (docs/article.md, "The featured
+ *  image"). */
+function attachmentScript(data: {
+  file: string;
+  name: string;
+  alt: string;
+}): string {
+  const encoded = Buffer.from(JSON.stringify(data)).toString("base64");
+  return `<?php
+$data = json_decode(base64_decode('${encoded}'), true);
+$id = wp_insert_attachment(['post_mime_type' => 'image/svg+xml', 'post_title' => $data['name'], 'post_name' => $data['name'], 'post_status' => 'inherit'], $data['file'], 0, true);
+if (is_wp_error($id)) { fwrite(STDERR, $id->get_error_message()); exit(1); }
+update_post_meta($id, '_wp_attachment_image_alt', $data['alt']);
+echo wp_json_encode(['id' => $id, 'source_url' => wp_get_attachment_url($id)]);
+`;
+}
+
+/** Copies an SVG to the media library's folder over SSH, as `name`.svg,
+ *  and makes its attachment: the web and the REST API refuse SVG uploads.
+ *  A file of that name must have the same bytes (its name has their
+ *  hash). */
+async function uploadSvg(
+  name: string,
+  svg: string,
+  alt: string,
+): Promise<Media> {
+  if (!/^[a-z0-9-]+$/.test(name)) throw new Error(`a bad file name: ${name}`);
+  const hash = createHash("sha256").update(svg).digest("hex");
+  const folder = remote("wp eval 'echo wp_upload_dir()[\"path\"];'").trim();
+  if (
+    !folder.startsWith(`${SERVER_ROOT}/wp-content/uploads/`) ||
+    !/^[\w/.-]+$/.test(folder)
+  ) {
+    throw new Error(`an unexpected uploads folder: ${folder}`);
+  }
+  const target = `${folder}/${name}.svg`;
+  const sumOf = (): string =>
+    remote(`sha256sum '${target}' 2>/dev/null || true`).split(" ")[0] ?? "";
+  const there = sumOf();
+  if (there === "") {
+    await using dir = await mkdtempDisposable(join(tmpdir(), "wordpress-svg-"));
+    const local = join(dir.path, `${name}.svg`);
+    await writeFile(local, svg);
+    copyToServer(local, target);
+    if (sumOf() !== hash) throw new Error(`${target}: the copy differs`);
+  } else if (there !== hash) {
+    throw new Error(`${target} is on the server with other bytes`);
+  }
+  return mediaOf(
+    JSON.parse(
+      remote("wp eval-file -", attachmentScript({ file: target, name, alt })),
+    ),
+  );
+}
+
+/** The Jetpack Social options of `post` (as the REST API gives it, with
+ *  `context=edit`), with `media` (the featured figure's PNG still) as its
+ *  image for link previews, or none if `null`: its attached media, which
+ *  Jetpack's Open Graph and Twitter tags take before the featured image.
+ *  Set at each write, so that no earlier still stays; the other options are
+ *  kept. */
+function previewOptions(
+  post: unknown,
+  media: Media | null,
+): Record<string, unknown> {
+  const meta = isRecord(post) && isRecord(post["meta"]) ? post["meta"] : {};
+  const options = meta["jetpack_social_options"];
+  return {
+    ...(isRecord(options) ? options : {}),
+    attached_media: media
+      ? [{ id: media.id, url: media.url, type: "image/png" }]
+      : [],
+  };
+}
+
+/** A short name for `bytes`: the start of their SHA-256, in hex. */
+function shortHash(bytes: string | Uint8Array): string {
+  return createHash("sha256").update(bytes).digest("hex").slice(0, 10);
+}
+
 function statusOf(value: unknown): string {
   if (typeof value === "object" && value !== null && "status" in value) {
     return String(value.status);
@@ -347,19 +435,34 @@ async function main(): Promise<void> {
     figures.map(async (figure) => {
       const path = join(values.dist, stillsPath(part), `${figure.id}.png`);
       const bytes = new Uint8Array(await readFile(path));
-      const hash = createHash("sha256")
-        .update(bytes)
-        .digest("hex")
-        .slice(0, 10);
-      return { figure, path, bytes, name: `watches-${figure.id}-${hash}` };
+      const name = `watches-${figure.id}-${shortHash(bytes)}`;
+      return { figure, path, bytes, name };
     }),
   );
-  // the stills already in the media library, in one request
+  // the featured image: the first figure, as an animated SVG if it can be
+  // one, and its PNG still for link previews; else the PNG
+  const featured = figures[0] ?? null;
+  const featuredSlide = featured ? slideOf(featured, slides) : undefined;
+  const animated =
+    featured && featuredSlide
+      ? figureSvg(
+          watch,
+          featuredSlide.frontmatter,
+          featured.steps[0] ?? 0,
+          await talkPalette(),
+        )
+      : { reason: "the figure has no slide" };
+  const svg =
+    typeof animated === "string"
+      ? // by its bytes alone: parts that start with the same picture share it
+        { text: animated, name: `watches-animated-${shortHash(animated)}` }
+      : animated;
+  // the stills and the SVG already in the media library, in one request
   const inLibrary = site
-    ? await mediaBySlug(
-        site,
-        stills.map((still) => still.name),
-      )
+    ? await mediaBySlug(site, [
+        ...stills.map((still) => still.name),
+        ...("reason" in svg ? [] : [svg.name]),
+      ])
     : new Map<string, Media>();
   const handling = new Map<FigureBlock, FigureHandling>();
   for (const { figure, path, bytes, name } of stills) {
@@ -382,7 +485,6 @@ async function main(): Promise<void> {
     if (!each) throw new Error(`no handling for figure ${figure.id}`);
     return each;
   };
-  const featured = figures[0] ?? null;
   // a link to another part goes to its post (its section's articlePost),
   // and is left out, its text kept, until it has one: the posts link to
   // WordPress.com, not to the deck's site (the user's decision)
@@ -398,7 +500,13 @@ async function main(): Promise<void> {
   });
   const title = post.title;
   const content = `${post.content}\n\n${postScript(deck, part)}`;
-  const featuredMedia = featured ? handlingOf(featured).media.id : 0;
+  const still = featured ? handlingOf(featured).media : null;
+  const svgMedia =
+    site && !("reason" in svg)
+      ? (inLibrary.get(svg.name) ??
+        (await uploadSvg(svg.name, svg.text, featured?.alt ?? "")))
+      : null;
+  const featuredMedia = svgMedia?.id ?? still?.id ?? 0;
 
   const live = [...handling.values()].filter(
     (each) => each.kind === "live",
@@ -406,6 +514,13 @@ async function main(): Promise<void> {
   console.error(
     `${String(figures.length)} figures: ${String(live)} live, ${String(figures.length - live)} images; featured: ${featured?.id ?? "none"}`,
   );
+  if (featured) {
+    console.error(
+      "reason" in svg
+        ? `featured image: its PNG still (no SVG: ${svg.reason})`
+        : `featured image: ${svg.name}.svg (${String(Buffer.byteLength(svg.text))} bytes); link previews: its PNG still`,
+    );
+  }
   if (!site) {
     console.log(JSON.stringify({ title, excerpt, meta, content }));
     return;
@@ -427,15 +542,19 @@ async function main(): Promise<void> {
         categories: [category],
       }),
     );
+    // a new post's options are Jetpack's defaults: read them to keep them
+    const made = await site.request(`/wp/v2/posts/${String(id)}?context=edit`);
+    await site.json(`/wp/v2/posts/${String(id)}`, "POST", {
+      meta: { jetpack_social_options: previewOptions(made, still) },
+    });
     console.log(
       `created draft ${String(id)}: ${SITE}/?p=${String(id)}&preview=true`,
     );
     return;
   }
   const id = Number(values.post);
-  const status = statusOf(
-    await site.request(`/wp/v2/posts/${String(id)}?context=edit`),
-  );
+  const before = await site.request(`/wp/v2/posts/${String(id)}?context=edit`);
+  const status = statusOf(before);
   const allowed = values.published ? ["draft", "publish"] : ["draft"];
   if (!allowed.includes(status)) {
     throw new Error(
@@ -445,7 +564,10 @@ async function main(): Promise<void> {
   await site.json(`/wp/v2/posts/${String(id)}`, "POST", {
     content,
     excerpt,
-    meta,
+    meta: {
+      ...meta,
+      jetpack_social_options: previewOptions(before, still),
+    },
     featured_media: featuredMedia,
   });
   console.log(

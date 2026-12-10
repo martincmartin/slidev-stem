@@ -30,12 +30,30 @@ watch, a train at relativistic speed, an interferometer, a lunar module. Draw a
 small, still or simply looping picture as an SVG
 ([illustrations.md](illustrations.md)): the timekeeper cards stay SVG.
 
-**Why live WebGL, with no SVG of the watch:** one 3D model is the only source
-and one renderer draws every view, so there are no two outputs to keep equal.
-The mechanism can run while the view tilts, lines keep the house widths exactly
-at every zoom, and a frame costs about 1 ms. The renderer lives in
+**Why live WebGL, with no drawn SVG of the watch:** one 3D model is the only
+source and one renderer draws every view, so there are no two outputs to keep
+equal. The mechanism can run while the view tilts, lines keep the house widths
+exactly at every zoom, and a frame costs about 1 ms. The renderer lives in
 `watches/webgl/` until a second talk needs it; then it moves to a house package
 in `stem/`.
+
+**A picture that must show with no WebGL** (a blog's featured image, in an
+`<img>`) is the same scene written as an SVG by `webgl/svg.ts`, never drawn by
+hand, so the model stays the one source. It draws face-on only (tilt 0, turn 0),
+in the painter's order by height, with each line after the faces that do not
+hide it, as the centre-line test has it. A face is its mesh's plan (`Mesh.plan`,
+which `extrude` keeps: its top's outlines, even-odd); a mesh with none, moved by
+`transformMesh` (a cylinder on its side), is the hull of its triangles, which
+must be a convex solid's. Not an oversight: no outline is rebuilt from the
+triangles; it was, and the plan is simpler and assumes nothing of the
+triangulation
+([`watches/tasks/2026-10-10-svg-watch/`](../watches/tasks/2026-10-10-svg-watch/PLAN.md)).
+It animates by SMIL alone, as an `<img>` runs no script: each group must turn
+about one point (a wheel may turn on by the same angle in each loop:
+`accumulate`), and a dynamic mesh must be lines alone (a spring: a morph of its
+curves). It checks these, and throws. While such an image shows, the browser
+draws all of it again at each frame (`watches/docs/article.md`, "The featured
+image").
 
 ## How it is built
 

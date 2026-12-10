@@ -6,7 +6,9 @@ what it gives, and why it waits. When you do one, delete its entry. When a
 review finds a new one that you do not do, add it. **Read before** you simplify,
 refactor or speed up the talk's code, or review it for any of these. **Tasks:**
 [`tasks/2026-11-21-simplify-served-code/`](../tasks/2026-11-21-simplify-served-code/README.md)
-has the review that found them, and the evidence.
+has the review that found them, and the evidence;
+[`tasks/2026-10-10-svg-watch/`](../tasks/2026-10-10-svg-watch/PLAN.md), section
+9, the reviews of the featured SVG.
 
 ## Check first
 
@@ -24,7 +26,8 @@ has the review that found them, and the evidence.
   `watch/stills.ts`) and `pictureKey` (`watch/article.ts`, which says when two
   figures show the same picture). The three lists differ, and each can be right
   for its use. A `pictureOf(state)` would serve all three, so it is worth more
-  than one list's fix.
+  than one list's fix. A fourth list is `RUNS_FREELY` (`wordpress/featured.ts`):
+  the keys that must have their free-running values for a figure to be an SVG.
 
 ## Larger refactors
 
@@ -54,6 +57,27 @@ has the review that found them, and the evidence.
   literal. A fetch at run time would load it only on a page that shows the
   globe, and parse it faster. Cost: an asynchronous load of the globe, and a
   still that waits for it.
+
+- **One frame of the mechanism, for the live figure and the SVG.** `Model.frame`
+  (`watch/model.ts`) poses the live watch at each frame. `stillFrame`
+  (`watch/stills.ts`) poses the stills and the featured SVG
+  (`wordpress/featured.ts`) with code of its own. So `art:featured` compares the
+  SVG with the probe's frames, not with `Model.frame`, and `RUNS_FREELY` refuses
+  each state that `stillFrame` cannot pose (a time-lapse, a spinning train, a
+  stage of the mainspring). One function that both call would give one source,
+  and an SVG of more figures. Cost: a change in the renderer's path at each
+  frame, and checks of the deck and the article in the three engines. It waits
+  because the one featured figure runs freely.
+- **One reader of a palette's CSS.** The post's colours (`paletteColours`,
+  `addons/article/talk.ts`) read three roles with a pattern that needs
+  `#rrggbb`. The featured SVG's colours (`talkPalette`, `wordpress/featured.ts`)
+  read every role through `art/reference_palette.py`, which also works out
+  `var()` and `color-mix()`. A palette that gives one of the three roles as a
+  recipe stops the post's build with an error. One reader would remove the
+  difference. Cost: the addon's Vite config must run Python, or a third copy of
+  the resolver in TypeScript (the house tools have one in `tools/lib.py`). It
+  waits because each palette gives the three roles as `#rrggbb`, and a mismatch
+  fails loudly.
 
 ## Small speed-ups
 

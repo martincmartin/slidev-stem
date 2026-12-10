@@ -1116,6 +1116,7 @@ function paperDiscMesh(
     lineOrder: height,
     overlay: false,
     dynamic: false,
+    plan: { outlines: [outline], height },
   };
 }
 

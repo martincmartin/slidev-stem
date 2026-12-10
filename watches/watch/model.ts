@@ -2,7 +2,7 @@
 // the springs. The springs' formula exists once, here.
 
 import { at, check } from "../webgl/checked.ts";
-import { clamp, mix, radians, smoothstep } from "../webgl/math.ts";
+import { clamp, mix, radians, smoothstep, turnAt } from "../webgl/math.ts";
 import { ribbonGeometry, smoothRing } from "../webgl/mesh.ts";
 import type { Point2 } from "../webgl/mesh.ts";
 import type { Renderer } from "../webgl/renderer.ts";
@@ -286,30 +286,6 @@ export function angleAt(keyframes: Keyframes, time: number): number {
 }
 
 // ---- the matrices -----------------------------------------------------------
-/** A 4 x 4 matrix, column-major, for a turn by `degrees` about z, after a
- *  move to (x, y). */
-function turnAt(x: number, y: number, degrees: number): Float32Array {
-  const cosine = Math.cos(radians(degrees));
-  const sine = Math.sin(radians(degrees));
-  return Float32Array.from([
-    cosine,
-    sine,
-    0,
-    0,
-    -sine,
-    cosine,
-    0,
-    0,
-    0,
-    0,
-    1,
-    0,
-    x,
-    y,
-    0,
-    1,
-  ]);
-}
 
 /** Where the escape wheel's hand and its ghost are, in beats of the escape
  *  wheel from 12 o'clock (docs/watch.md, "The hand on the escape wheel"). */
