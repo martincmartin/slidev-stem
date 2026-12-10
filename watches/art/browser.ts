@@ -59,6 +59,12 @@ export function requireDeck(deck: string): void {
   }
 }
 
+/** The path of part `part`'s local post (../wordpress/local-posts.ts), in
+ *  the deck: `post/<part>/`. */
+export function localPostPath(part: number): string {
+  return `post/${String(part)}/`;
+}
+
 /** The number of local posts in `deck` (../wordpress/local-posts.ts): its
  *  post/<part>/ directories. */
 async function localPostCount(deck: string): Promise<number> {
@@ -237,7 +243,7 @@ export async function showLocalPost(page: Page, part: number): Promise<void> {
   try {
     await Promise.race([
       (async () => {
-        await page.goto(`${ORIGIN}/post/${String(part)}/`);
+        await page.goto(`${ORIGIN}/${localPostPath(part)}`);
         await page.waitForFunction(() => {
           const boxes = document.querySelectorAll("[data-article-figure]");
           return (

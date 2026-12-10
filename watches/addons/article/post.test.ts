@@ -2,6 +2,7 @@
 // server's blocks, and its script's guard.
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { Script } from "node:vm";
 import type { FigureBlock, PageBlock } from "./plan.ts";
 import { postContent, postScript, withServerBlocks } from "./post.ts";
 import type { FigureHandling, PostOptions } from "./post.ts";
@@ -25,12 +26,13 @@ const LIVE: FigureHandling = {
 };
 
 const OPTIONS: PostOptions = {
-  pageUrl: new URL("https://example.org/deck/article/1/"),
+  part: 1,
+  deck: "https://example.org/deck/",
   colours: { paper: "#fff", accent: "#00f", muted: "#777" },
   handlingOf: () => LIVE,
   source: "https://example.org/source",
   postOf: (part) => (part === 2 ? "https://blog.example/part-2/" : null),
-  licenses: "https://example.org/licenses.txt",
+  embed: "https://example.org/deck/embed/",
 };
 
 const PAGE: readonly PageBlock[] = [
@@ -125,6 +127,15 @@ test("the server's blocks get stand-ins: the date and the category", () => {
     /<span class="wp-block-post-terms__prefix">, in <\/span><a href="#" rel="tag">STEM Talks<\/a>/,
   );
   assert.doesNotMatch(served, /<!-- wp:post-(date|terms)/);
+});
+
+test("the post's script is JavaScript: its quote fit's source, types stripped", () => {
+  const block = postScript("https://example.org/embed/", 1);
+  const script = /<script>([\s\S]*)<\/script>/.exec(block)?.[1];
+  assert.ok(script !== undefined);
+  assert.match(script, /function fitQuotes\(/);
+  // compiles, and does not run
+  new Script(script);
 });
 
 test("the post's script refuses an & (WordPress would break it)", () => {

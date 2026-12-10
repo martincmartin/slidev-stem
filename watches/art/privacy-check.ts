@@ -16,6 +16,7 @@ import {
   ENGINES,
   ORIGIN,
   isEngine,
+  localPostPath,
   openDeck,
   requireDeck,
   requireLocalPosts,
@@ -49,7 +50,7 @@ async function checkEngine(deck: string, engine: Engine): Promise<string[]> {
         { timeout: CHECK_TIMEOUT_MS },
       );
       // the voyage is in Part 2's post: all its figures paused
-      await page.goto(`${ORIGIN}/post/2/`);
+      await page.goto(`${ORIGIN}/${localPostPath(2)}`);
       await page.locator("[data-article-pause-all] button").click();
       const voyage = page.locator("#hunt-for-juan-fernandez-island-1741-1");
       await voyage.scrollIntoViewIfNeeded();

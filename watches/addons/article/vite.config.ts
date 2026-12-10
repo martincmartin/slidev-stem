@@ -10,18 +10,20 @@ const EMBED = process.env["ARTICLE_EMBED"] === "1";
 export default defineConfig({
   define: { "import.meta.env.ARTICLE_EMBED": JSON.stringify(EMBED) },
   plugins: [
-    // The palette's colours that the post's CSS uses, for the dev server's
-    // post page (views/ArticlePage.vue): the WordPress tool reads them from
-    // the same file, in the same way (./talk.ts). The talk's directory is the
-    // config's root. A change of palette needs a new start of `pnpm dev`.
+    // What the post takes from the talk (its palette's colours, its source
+    // code's address), for the dev server's post page (views/ArticlePage.vue):
+    // the WordPress tool reads them in the same way (./talk.ts). The talk's
+    // directory is the config's root. A change of palette or of the
+    // headmatter's `articleSource` needs a new start of `pnpm dev`.
     {
-      name: "article:post-colours",
+      name: "article:post-settings",
       async config(config) {
         const root = config.root ?? process.cwd();
-        const { colours } = await postSettings(root);
         return {
           define: {
-            "import.meta.env.ARTICLE_POST_COLOURS": JSON.stringify(colours),
+            "import.meta.env.ARTICLE_POST_SETTINGS": JSON.stringify(
+              await postSettings(root),
+            ),
           },
         };
       },

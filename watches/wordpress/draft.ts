@@ -16,20 +16,17 @@ import { mkdtempDisposable, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import type { FigureBlock, PageBlock } from "../addons/article/plan.ts";
+import type { FigureBlock } from "../addons/article/plan.ts";
 import {
   postContent,
   postScript,
   PUBLISHED_DECK,
+  PUBLISHED_EMBED,
 } from "../addons/article/post.ts";
 import type { FigureHandling, Media } from "../addons/article/post.ts";
 import { makeGlobe } from "../globe/model.ts";
-import {
-  htmlPartPage,
-  partPosts,
-  partSection,
-  shownSlides,
-} from "../watch/article-text.ts";
+import { htmlParts, shownSlides } from "../watch/article-text.ts";
+import type { HtmlPart } from "../watch/article-text.ts";
 import { pictureKey } from "../watch/article.ts";
 import { makeArt } from "../watch/art.ts";
 import { deckSlides, TALK } from "../watch/deck.ts";
@@ -38,9 +35,6 @@ import { frozenDeck, SITE } from "./freeze-deck.ts";
 import { pngSize, stillsPath } from "./stills.ts";
 import { postSettings } from "../addons/article/talk.ts";
 
-/** The embed build, as GitHub Pages publishes it: it changes with each push
- *  to main. For a part with no frozen copy. */
-const PUBLISHED_EMBED = new URL("embed/", PUBLISHED_DECK).href;
 /** Each part's frozen copy of the embed build, on the site (freeze-deck.ts),
  *  by its name: its commit's date and hash. A published post's figures depend
  *  on neither GitHub nor later changes. */
@@ -180,12 +174,10 @@ function mediaOf(value: unknown): Media {
   if (
     typeof value === "object" &&
     value !== null &&
-    "id" in value &&
-    typeof value.id === "number" &&
     "source_url" in value &&
     typeof value.source_url === "string"
   ) {
-    return { id: value.id, url: value.source_url };
+    return { id: idOf(value), url: value.source_url };
   }
   throw new Error(`not a media item: ${JSON.stringify(value).slice(0, 200)}`);
 }
@@ -311,14 +303,18 @@ async function main(): Promise<void> {
 
   const slides = await deckSlides();
   const watch = makeArt(makeGlobe).art;
-  const pageOf = (deck: readonly DeckSlide[]): PageBlock[] =>
-    htmlPartPage(deck, watch, part);
-  const figuresOf = (blocks: readonly PageBlock[]): FigureBlock[] =>
-    blocks.filter((block): block is FigureBlock => block.kind === "figure");
-  const page = pageOf(slides);
-  const figures = figuresOf(page);
+  const parts = htmlParts(slides, watch);
+  const partIn = (all: readonly HtmlPart[]): HtmlPart => {
+    const each = all[part - 1];
+    if (!each) throw new Error(`the article has no part ${String(part)}`);
+    return each;
+  };
+  const figuresOf = ({ page }: HtmlPart): FigureBlock[] =>
+    page.filter((block): block is FigureBlock => block.kind === "figure");
+  const current = partIn(parts);
+  const { page, section } = current;
+  const figures = figuresOf(current);
   // the excerpt and Jetpack's SEO fields, from the part's section slide
-  const section = partSection(slides, watch, part);
   const excerpt = section?.description ?? null;
   if (excerpt === null)
     throw new Error(
@@ -336,7 +332,7 @@ async function main(): Promise<void> {
   const deck = chosen.endsWith("/") ? chosen : `${chosen}/`;
   if (frozen) {
     const thenSlides = await slidesAt(frozen.commit);
-    const then = figuresOf(pageOf(thenSlides));
+    const then = figuresOf(partIn(htmlParts(thenSlides, watch)));
     const drift = figureDrift(figures, slides, then, thenSlides);
     if (drift.length > 0) {
       throw new Error(
@@ -390,15 +386,15 @@ async function main(): Promise<void> {
   // a link to another part goes to its post (its section's articlePost),
   // and is left out, its text kept, until it has one: the posts link to
   // WordPress.com, not to the deck's site (the user's decision)
-  const posts = partPosts(slides, watch);
   const { colours, source } = await postSettings(TALK);
   const post = postContent(page, {
-    pageUrl: new URL(`article/${String(part)}/`, PUBLISHED_DECK),
+    part,
+    deck: PUBLISHED_DECK,
     colours,
     handlingOf,
     source,
-    postOf: (other) => posts[other - 1] ?? null,
-    licenses: new URL("licenses.txt", deck).href,
+    postOf: (other) => parts[other - 1]?.section?.post ?? null,
+    embed: deck,
   });
   const title = post.title;
   const content = `${post.content}\n\n${postScript(deck, part)}`;

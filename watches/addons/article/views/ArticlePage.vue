@@ -17,7 +17,6 @@
 // reader who asks for reduced motion starts with it on.
 import { useNav } from "@slidev/client";
 import { CLICKS_MAX } from "@slidev/client/constants.ts";
-import { configs } from "@slidev/client/env.ts";
 import type { SlideRoute } from "@slidev/client";
 import { useWindowSize } from "@vueuse/core";
 import {
@@ -36,10 +35,10 @@ import { showPostPage } from "../dev-post.ts";
 import { injectHead } from "../head.ts";
 import {
   FIGURE_HEIGHT_SHARE,
-  FIT_QUOTES,
+  fitQuotes,
   PLACEHOLDER_STILL,
   postContent,
-  PUBLISHED_DECK,
+  PUBLISHED_EMBED,
 } from "../post.ts";
 import { SCOPE_CLASS } from "../scope-css.ts";
 import { ARTICLE_HOOKS, coveringBox, DEFAULT_HOOKS, union } from "../figure.ts";
@@ -95,17 +94,6 @@ const page = computed<PageBlock[]>(() =>
       )
     : [],
 );
-/** The deck's base (Slidev's --base): the article's pages are under it. */
-const baseUrl = import.meta.env.BASE_URL;
-/** A URL that the headmatter's `key` gives, or `null`. Slidev puts each
- *  headmatter key in `configs`, but its type names only Slidev's own. */
-function configUrl(key: string): string | null {
-  const value: unknown = Reflect.get(configs, key);
-  return typeof value === "string" ? value : null;
-}
-/** The talk's source code (`articleSource`): the post's top links to it. */
-const source = configUrl("articleSource");
-
 function routeOfSlide(no: number): SlideRoute {
   const route = routeOf.value.get(no);
   if (!route) throw new Error(`no slide ${String(no)}`);
@@ -226,7 +214,7 @@ function findBoxes(): void {
   // a box with no figure of this deck keeps its still: the post and the
   // deck that draws it disagree (a figure's id changed, or a newer post on
   // an older frozen deck)
-  const known = new Set(hostFigures.value.map((figure) => figure.id));
+  const known = new Set(figures.value.map((figure) => figure.id));
   for (const id of hostBoxes.value.keys()) {
     if (!known.has(id))
       console.error(`the article's figures: no figure "${id}" in this deck`);
@@ -269,39 +257,6 @@ onBeforeUnmount(() => {
   hostResize?.disconnect();
 });
 
-/** The post, as ../post.ts writes it for the blog: on the dev server's post
- *  page. Every figure is live there, with no still. For a part that the
- *  talk does not have, a line that says so. */
-const postHtml = computed(() =>
-  current.value
-    ? postContent(page.value, {
-        pageUrl: new URL(
-          `article/${String(props.part)}/`,
-          location.origin + baseUrl,
-        ),
-        colours: import.meta.env.ARTICLE_POST_COLOURS,
-        handlingOf: () => PLACEHOLDER_STILL,
-        source,
-        postOf: (other) => pages.value[other - 1]?.section?.post ?? null,
-        // the dev server has no list: a build writes it; this is the list
-        // of the published embed build, as a post with no frozen deck links
-        licenses: new URL("embed/licenses.txt", PUBLISHED_DECK).href,
-      })
-    : {
-        title: `No Part ${String(props.part)}`,
-        content: `<p>This talk has no Part ${String(props.part)}. <a href="${baseUrl}article/1/">Part 1</a></p>`,
-      },
-);
-/** The post script's fit of the pull quotes, made from its source
- *  (`FIT_QUOTES`): the dev page runs the post's own code. */
-function postQuoteFit(): (root: ParentNode) => void {
-  // eslint-disable-next-line @typescript-eslint/no-implied-eval -- FIT_QUOTES is the post's own script, from ../post.ts, not data
-  const made: unknown = new Function(`return ${FIT_QUOTES}`)();
-  if (typeof made !== "function") throw new Error("FIT_QUOTES: no function");
-  return (root) => {
-    Reflect.apply(made, undefined, [root]);
-  };
-}
 /** Scroll to the element that the address's fragment names, as a browser
  *  does for a page whose content is there when it loads. */
 function scrollToFragment(): void {
@@ -311,6 +266,30 @@ function scrollToFragment(): void {
     ?.scrollIntoView();
 }
 if (postPage) {
+  /** The deck's base (Slidev's --base): the article's pages are under it. */
+  const baseUrl = import.meta.env.BASE_URL;
+  /** The post, as ../post.ts writes it for the blog: on the dev server's
+   *  post page. Every figure is live there, with no still. For a part that
+   *  the talk does not have, a line that says so. In this block, so that the
+   *  embed build leaves out the post's generator. */
+  const postHtml = computed(() =>
+    current.value
+      ? postContent(page.value, {
+          part: props.part,
+          deck: location.origin + baseUrl,
+          colours: import.meta.env.ARTICLE_POST_SETTINGS.colours,
+          handlingOf: () => PLACEHOLDER_STILL,
+          source: import.meta.env.ARTICLE_POST_SETTINGS.source,
+          postOf: (other) => pages.value[other - 1]?.section?.post ?? null,
+          // the dev server has no licences list: a build writes it; this is
+          // the published embed build's, as a post with no frozen deck has
+          embed: PUBLISHED_EMBED,
+        })
+      : {
+          title: `No Part ${String(props.part)}`,
+          content: `<p>This talk has no Part ${String(props.part)}. <a href="${baseUrl}article/1/">Part 1</a></p>`,
+        },
+  );
   /** The tab's title: the post's, through Slidev's head manager
    *  (../head.ts). */
   const titleEntry = injectHead().push({ title: postHtml.value.title });
@@ -336,7 +315,7 @@ if (postPage) {
     undo.push(() => {
       shown.remove();
     });
-    const fitQuotes = postQuoteFit();
+    // the post script's own fit of the pull quotes
     const fitAll = (): void => {
       fitQuotes(document);
     };

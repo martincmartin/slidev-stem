@@ -311,6 +311,14 @@ export function declarations(cssText: string, onlyInherited: boolean): string {
     .join("; ");
 }
 
+/** The style sheet `css`, scoped to the deck's boxes (`SCOPE_CLASS`). In a
+ *  browser only: the browser parses `css`. */
+export function scopedCss(css: string): string {
+  const parsed = new CSSStyleSheet();
+  parsed.replaceSync(css);
+  return scopeRules(parsed.cssRules, SCOPE_CLASS);
+}
+
 /** The text of `rules`, scoped to the class `scope`. */
 export function scopeRules(rules: CssRuleList, scope: string): string {
   let text = "";

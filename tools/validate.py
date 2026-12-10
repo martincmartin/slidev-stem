@@ -503,8 +503,10 @@ def talk_phases(
     stills: list[Item] = [*still_checks(directory, work)]
     built_deck = [
         *build,
-        *post_checks(directory, deck),
+        # print reads no local post: before them, its key (deck_key) has none,
+        # so that a change to the posts alone reuses its pass
         *map(printing, print_checks(directory, deck)),
+        *post_checks(directory, deck),
         *map(reusable, privacy_checks(directory, deck)),
         *map(reusable, phone_checks(directory, deck)),
     ]

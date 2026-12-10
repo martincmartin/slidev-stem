@@ -22,9 +22,9 @@ import {
   postScript,
 } from "../addons/article/post.ts";
 import { postPage } from "../addons/article/theme/page.ts";
-import { ORIGIN } from "../art/browser.ts";
+import { localPostPath, ORIGIN } from "../art/browser.ts";
 import { makeGlobe } from "../globe/model.ts";
-import { htmlPartPages } from "../watch/article-text.ts";
+import { htmlParts } from "../watch/article-text.ts";
 import { makeArt } from "../watch/art.ts";
 import { deckSlides, TALK } from "../watch/deck.ts";
 import { postSettings } from "../addons/article/talk.ts";
@@ -61,19 +61,20 @@ export async function writeLocalPosts(
   const posts = join(deck, "post");
   const template = await copyTheme(join(posts, "theme"));
   const { colours, source } = await postSettings(TALK);
-  const pages = htmlPartPages(await deckSlides(), makeArt(makeGlobe).art);
+  const parts = htmlParts(await deckSlides(), makeArt(makeGlobe).art);
   await Promise.all(
-    pages.map(async (page, index) => {
+    parts.map(async ({ page }, index) => {
       const part = index + 1;
       const post = postContent(page, {
-        pageUrl: new URL(`article/${String(part)}/`, site),
+        part,
+        deck: site,
         colours,
         handlingOf: () => PLACEHOLDER_STILL,
         source,
-        postOf: (other) => `${site}post/${String(other)}/`,
-        licenses: `${embed}licenses.txt`,
+        postOf: (other) => `${site}${localPostPath(other)}`,
+        embed,
       });
-      const dir = join(posts, String(part));
+      const dir = join(deck, localPostPath(part));
       await mkdir(dir, { recursive: true });
       await writeFile(
         join(dir, "index.html"),
@@ -87,9 +88,9 @@ export async function writeLocalPosts(
     }),
   );
   console.log(
-    `${String(pages.length)} local posts: ${site}post/1/ to ${site}post/${String(pages.length)}/`,
+    `${String(parts.length)} local posts: ${site}${localPostPath(1)} to ${site}${localPostPath(parts.length)}`,
   );
-  return pages.length;
+  return parts.length;
 }
 
 if (import.meta.main) {

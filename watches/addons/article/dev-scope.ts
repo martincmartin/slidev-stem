@@ -6,7 +6,7 @@
 // is turned off, and a scoped copy follows it. The copies are adopted style
 // sheets, as in the embed build: they come after the page's own styles (the
 // site's, the post's), as in the post.
-import { SCOPE_CLASS, scopeRules } from "./scope-css.ts";
+import { scopedCss } from "./scope-css.ts";
 
 const VITE_STYLE = "style[data-vite-dev-id]";
 
@@ -31,15 +31,13 @@ export function scopeDevStyles(): () => void {
   };
   const scope = (style: HTMLStyleElement): void => {
     style.media = "not all";
-    const parsed = new CSSStyleSheet();
-    parsed.replaceSync(style.textContent);
     let copy = copies.get(style);
     if (!copy) {
       copy = new CSSStyleSheet();
       copies.set(style, copy);
       made.add(copy);
     }
-    copy.replaceSync(scopeRules(parsed.cssRules, SCOPE_CLASS));
+    copy.replaceSync(scopedCss(style.textContent));
   };
   for (const style of document.querySelectorAll<HTMLStyleElement>(VITE_STYLE))
     scope(style);

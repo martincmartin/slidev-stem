@@ -13,6 +13,7 @@ import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import {
+  localPostPath,
   ORIGIN,
   openDeck,
   requireDeck,
@@ -47,7 +48,7 @@ export function pngSize(
 /** The folder of part `part`'s stills, from a built deck's root, as the
  *  path of a URL: `post/<part>/figures/`, beside its local post. */
 export function stillsPath(part: number): string {
-  return `post/${String(part)}/figures/`;
+  return `${localPostPath(part)}figures/`;
 }
 
 /** Writes the stills of each part's figures, and returns how many. */

@@ -185,3 +185,12 @@ decisions and the steps: `PLAN.md`.
   runs and local posts differ only in a CSS comment, the stills are
   pixel-identical, and the local posts' geometry and 24 screenshots, in three
   engines, wide and phone, are byte-identical.
+- 2026-12-09: fixes from a second simplicity review (`e5ee6076..332fd493`):
+  the pull quotes' fit is a typed function, `fitQuotes` in `post.ts`, in
+  place of the string `FIT_QUOTES`; the dev page calls it, and the post's
+  script has its source (types stripped by Node). `postContent` takes the part,
+  the deck and the embed build, and makes the page's address and the licences'
+  link itself. The dev page takes `articleSource` with the colours
+  (`ARTICLE_POST_SETTINGS`), and the embed build leaves out the post's
+  generator. Validation runs print before the local posts, so that its key has
+  none. Checked: Part 1's dry run differs only in the script's quote fit.

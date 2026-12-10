@@ -2,7 +2,7 @@
 // the tests, which read a slide's frontmatter from slides.md, not from a copy.
 
 import { fileURLToPath } from "node:url";
-import { load } from "@slidev/parser/fs";
+import { loadDeck } from "../addons/article/talk.ts";
 
 /** The talk's directory. */
 export const TALK = fileURLToPath(new URL("..", import.meta.url));
@@ -19,10 +19,7 @@ export interface DeckSlide {
 /** Every slide of `talk`'s slides.md (by default, this talk's), hidden ones
  *  too, in order. */
 export async function deckSlides(talk: string = TALK): Promise<DeckSlide[]> {
-  const deck = await load(
-    { roots: [talk], userRoot: talk, allowedRoots: [talk] },
-    `${talk}/slides.md`,
-  );
+  const deck = await loadDeck(talk);
   return deck.slides.map((slide) => ({
     title: slide.title ?? "",
     frontmatter: slide.frontmatter as Record<string, unknown>,

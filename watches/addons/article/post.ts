@@ -28,10 +28,12 @@ export interface PostColours {
 }
 
 /** The deck as GitHub Pages publishes it: the base of the article text's
- *  relative links (a part's address is `article/<part>/` under it), and of
- *  the embed build of a part with no frozen copy (`embed/`). */
+ *  relative links (a part's address is `article/<part>/` under it). */
 export const PUBLISHED_DECK =
   "https://martincmartin.github.io/slidev-stem/watches/";
+/** The embed build, as GitHub Pages publishes it: it changes with each push
+ *  to main. For a part with no frozen copy. */
+export const PUBLISHED_EMBED = new URL("embed/", PUBLISHED_DECK).href;
 
 /** The part of the window's height that a figure may take: a live figure
  *  (views/ArticlePage.vue), and an image block's still in the post's CSS,
@@ -246,14 +248,13 @@ function contentsBlock(page: readonly PageBlock[]): string {
  *  gets the live figure. */
 function liveBlock(
   figure: FigureBlock,
-  still: Media,
-  size: StillSize,
+  { media, size }: FigureHandling,
   figcaption: string,
   lazy: boolean,
 ): string {
   const loading = lazy ? ' loading="lazy"' : "";
   return htmlBlock(
-    `<figure class="alignwide article-wide article-live-figure" id="${escapeHtml(figure.id)}"><div class="article-figure-box" data-article-figure="${escapeHtml(figure.id)}"><img src="${escapeHtml(still.url)}" alt="${escapeHtml(altOf(figure, "A figure"))}" width="${String(size.width)}" height="${String(size.height)}"${loading} decoding="async"/></div>${figcaption}</figure>`,
+    `<figure class="alignwide article-wide article-live-figure" id="${escapeHtml(figure.id)}"><div class="article-figure-box" data-article-figure="${escapeHtml(figure.id)}"><img src="${escapeHtml(media.url)}" alt="${escapeHtml(altOf(figure, "A figure"))}" width="${String(size.width)}" height="${String(size.height)}"${loading} decoding="async"/></div>${figcaption}</figure>`,
   );
 }
 
@@ -274,8 +275,9 @@ function altOf(figure: FigureBlock, fallback: string): string {
   return figure.alt ?? fallback;
 }
 
-/** `html` with each relative link resolved: to an anchor in the post, if
- *  it is in part `part`; to another part's post, if `postOf` gives one;
+/** `html` with each relative link resolved against `pageUrl`, the
+ *  address of a part's page (`article/<part>/`): to an anchor in the post,
+ *  if it is in that part; to another part's post, if `postOf` gives one;
  *  else the link goes and its text stays. A relative link to anything but a
  *  part's page is an error. */
 function withLinks(
@@ -318,25 +320,29 @@ export interface FigureHandling {
 
 /** What a post needs besides its page. */
 export interface PostOptions {
-  /** The address of the part's page on the published deck: the article
-   *  text's relative links (`../2/`) are relative to it. */
-  readonly pageUrl: URL;
+  /** The part, from 1. */
+  readonly part: number;
+  /** The deck that has the part's page (`article/<part>/`): the article
+   *  text's relative links (`../2/`) are relative to that page. */
+  readonly deck: string;
   readonly colours: PostColours;
   readonly handlingOf: (figure: FigureBlock) => FigureHandling;
   /** The talk's source code (`articleSource`), or `null`. */
   readonly source: string | null;
   /** Another part's post (its `articlePost`), or `null` if it has none. */
   readonly postOf: (part: number) => string | null;
-  /** The third-party licences of the code that the post runs. */
-  readonly licenses: string;
+  /** The embed build that the post's script loads (`postScript`): the
+   *  third-party licences of its code are in its `licenses.txt`. */
+  readonly embed: string;
 }
 
 /** The post's title and content, as blocks, for `page`: a part's page, with
  *  its text in HTML. */
 export function postContent(
   page: readonly PageBlock[],
-  { pageUrl, colours, handlingOf, source, postOf, licenses }: PostOptions,
+  { part, deck, colours, handlingOf, source, postOf, embed }: PostOptions,
 ): { title: string; content: string } {
+  const pageUrl = new URL(`article/${String(part)}/`, deck);
   const links = (html: string): string => withLinks(html, pageUrl, postOf);
   const headingLevel = page.some((block) => block.kind === "part") ? 3 : 2;
   let title = "";
@@ -353,13 +359,7 @@ export function postContent(
         : "";
     const handling = handlingOf(figure);
     return handling.kind === "live"
-      ? liveBlock(
-          figure,
-          handling.media,
-          handling.size,
-          figcaption,
-          index !== leadAt,
-        )
+      ? liveBlock(figure, handling, figcaption, index !== leadAt)
       : imageBlock(figure, handling.media, figcaption);
   };
   // the contents go before the first heading
@@ -455,7 +455,7 @@ export function postContent(
   // (the embed build's)
   blocks.push(
     htmlBlock(
-      `<p class="article-colophon"><a href="${escapeHtml(licenses)}">Third-party licenses</a></p>`,
+      `<p class="article-colophon"><a href="${escapeHtml(new URL("licenses.txt", embed).href)}">Third-party licenses</a></p>`,
     ),
   );
   return { title, content: blocks.join("\n\n") };
@@ -503,37 +503,36 @@ export function withServerBlocks(content: string, date: Date): string {
 
 /** The fit of the pull quotes in `root`, as the post's script and the dev
  *  server's post page run it: each line of a quote on one line, and where
- *  the widest would not fit, the quote's type shrinks until it does. Plain
- *  JavaScript: it runs as it is written, in the post's script. */
-export const FIT_QUOTES = `function fitQuotes(root) {
-    function fitQuote(quote) {
-      var lines = quote.querySelectorAll(".article-quote-line");
-      var room = quote.clientWidth;
-      if (room === 0) return;
-      quote.classList.add("article-quote-measure");
-      var widest = 0;
-      for (var index = 0; index < lines.length; index++) {
-        lines[index].style.fontSize = "";
-        widest = Math.max(widest, lines[index].getBoundingClientRect().width);
-      }
-      quote.classList.remove("article-quote-measure");
-      var fit = widest > 0 ? Math.min(1, (0.99 * room) / widest) : 1;
-      for (var each = 0; each < lines.length; each++) {
-        lines[each].style.fontSize = fit + "em";
-      }
+ *  the widest would not fit, the quote's type shrinks until it does. The
+ *  post's script has its source (`postScript`), so it uses no other name,
+ *  and no syntax that Node's type stripping does not erase. */
+export function fitQuotes(root: ParentNode): void {
+  for (const quote of root.querySelectorAll<HTMLElement>(
+    ".article-quote-text",
+  )) {
+    const lines = quote.querySelectorAll<HTMLElement>(".article-quote-line");
+    const room = quote.clientWidth;
+    if (room === 0) continue;
+    quote.classList.add("article-quote-measure");
+    let widest = 0;
+    for (const line of lines) {
+      line.style.fontSize = "";
+      widest = Math.max(widest, line.getBoundingClientRect().width);
     }
-    var quotes = root.querySelectorAll(".article-quote-text");
-    for (var index = 0; index < quotes.length; index++) fitQuote(quotes[index]);
-  }`;
+    quote.classList.remove("article-quote-measure");
+    const fit = widest > 0 ? Math.min(1, (0.99 * room) / widest) : 1;
+    for (const line of lines) line.style.fontSize = `${String(fit)}em`;
+  }
+}
 
 /** The post's script. It loads the deck from `deck`, for the post's live
- *  figures of part `part`. And it fits the pull quotes (`FIT_QUOTES`), when
+ *  figures of part `part`. And it fits the pull quotes (`fitQuotes`), when
  *  the page loads, its fonts are ready and the window changes size. Without
  *  the script, a line that does not fit wraps. */
 export function postScript(deck: string, part: number): string {
   const script = `<script>
 (function () {
-  ${FIT_QUOTES}
+  ${fitQuotes.toString()}
   function fitAll() {
     fitQuotes(document);
   }

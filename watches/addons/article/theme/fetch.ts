@@ -19,6 +19,7 @@ import {
   serializeOuter,
 } from "parse5";
 import type { DefaultTreeAdapterMap } from "parse5";
+import { escapeHtml } from "../post.ts";
 import { attribute, elementsUnder, hasClass } from "./page.ts";
 
 type Element = DefaultTreeAdapterMap["element"];
@@ -135,8 +136,8 @@ export function pageParts(source: string, pageUrl: URL): PageParts {
   const markup = `<!doctype html>
 <!-- ${pageUrl.href}, copied by fetch.ts for the dev server's post page. Licences: README.md. -->
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="${viewportContent.replaceAll('"', "&quot;")}"><title>The site's page of a post</title></head>
-<body class="${bodyClass}">
+<head><meta charset="utf-8"><meta name="viewport" content="${escapeHtml(viewportContent)}"><title>The site's page of a post</title></head>
+<body class="${escapeHtml(bodyClass)}">
 ${serializeOuter(blocks)}
 </body>
 </html>

@@ -17,7 +17,7 @@
 // In any other build, it does nothing.
 import { defineAppSetup } from "@slidev/types";
 import { injectHead } from "../head.ts";
-import { SCOPE_CLASS, scopeRules } from "../scope-css.ts";
+import { scopedCss } from "../scope-css.ts";
 
 /** A style sheet at `url`, scoped to the deck's boxes. */
 async function scopedSheet(url: string): Promise<CSSStyleSheet> {
@@ -26,10 +26,8 @@ async function scopedSheet(url: string): Promise<CSSStyleSheet> {
     throw new Error(
       `${url}: ${String(response.status)} ${response.statusText}`,
     );
-  const parsed = new CSSStyleSheet();
-  parsed.replaceSync(await response.text());
   const scoped = new CSSStyleSheet();
-  scoped.replaceSync(scopeRules(parsed.cssRules, SCOPE_CLASS));
+  scoped.replaceSync(scopedCss(await response.text()));
   return scoped;
 }
 

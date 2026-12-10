@@ -137,38 +137,26 @@ function partOf(
   return page;
 }
 
-/** Part `number`'s page (from 1) as the post has it:
- *  its text in HTML, and a figure's alt text as plain text. Throws if the
- *  article has no such part. */
-export function htmlPartPage(
-  slides: readonly DeckSlide[],
-  watch: Watch,
-  number: number,
-): PageBlock[] {
-  return pageSlidesPlan(
-    partOf(slideInputs(slides, watch, renderedPart), number).slides,
-  );
+/** A part as its post has it. */
+export interface HtmlPart {
+  /** The part's page: its text in HTML, and a figure's alt text as plain
+   *  text. */
+  readonly page: PageBlock[];
+  /** The section slide that starts the part, with its
+   *  `articleDocumentTitle`, `articleDescription` and `articlePost`; `null`
+   *  for a talk with no section. */
+  readonly section: SlideInput | null;
 }
 
-/** Each part's page, as `htmlPartPage` gives one. */
-export function htmlPartPages(
+/** Each part, in order, as its post has it. */
+export function htmlParts(
   slides: readonly DeckSlide[],
   watch: Watch,
-): PageBlock[][] {
-  return articlePages(slideInputs(slides, watch, renderedPart)).map((page) =>
-    pageSlidesPlan(page.slides),
-  );
-}
-
-/** The section slide that starts part `number` (from 1), with its
- *  `articleDocumentTitle` and `articleDescription`; `null` for a talk with
- *  no section. Throws if the article has no such part. */
-export function partSection(
-  slides: readonly DeckSlide[],
-  watch: Watch,
-  number: number,
-): SlideInput | null {
-  return partOf(slideInputs(slides, watch), number).section;
+): HtmlPart[] {
+  return articlePages(slideInputs(slides, watch, renderedPart)).map((page) => ({
+    page: pageSlidesPlan(page.slides),
+    section: page.section,
+  }));
 }
 
 /** Each part's post on the blog (its section's `articlePost`), or `null`

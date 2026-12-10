@@ -1,5 +1,6 @@
 // What a talk's posts take from the talk at `root`, its directory: its
-// palette's colours and its source code's address (`postSettings`). Node
+// palette's colours and its source code's address (`postSettings`), from its
+// slides.md as Slidev reads it (`loadDeck`, which watch/deck.ts uses too). Node
 // only: the WordPress tool and the local posts call it, and the addon's Vite
 // config gives the colours to the dev server's post page (vite.config.ts), so
 // both have the same values.
@@ -26,15 +27,20 @@ export async function postSettings(root: string): Promise<PostSettings> {
   };
 }
 
+/** The slides.md of the talk in `root`, as Slidev reads it, with each
+ *  `src:` import merged. */
+export function loadDeck(root: string): ReturnType<typeof load> {
+  return load(
+    { roots: [root], userRoot: root, allowedRoots: [root] },
+    join(root, "slides.md"),
+  );
+}
+
 /** The deck's headmatter. Not the first slide's frontmatter in
  *  `deckSlides()`: there, the first slide is the cover, and the headmatter
  *  (a block with no content) is not a slide. */
 async function headmatter(root: string): Promise<Record<string, unknown>> {
-  const deck = await load(
-    { roots: [root], userRoot: root, allowedRoots: [root] },
-    join(root, "slides.md"),
-  );
-  return deck.headmatter;
+  return (await loadDeck(root)).headmatter;
 }
 
 /** The palette addon's colours that the post uses: the addon that the
