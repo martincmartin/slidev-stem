@@ -1,0 +1,2 @@
+function e(e,t){if(!Number.isInteger(t)||t<0||t>=e.length)throw RangeError(`index ${String(t)} is outside 0..${String(e.length)}`);if(!Object.hasOwn(e,t))throw RangeError(`index ${String(t)} is an empty slot`);return e[t]}function t(e){return typeof e==`object`&&!!e&&!Array.isArray(e)}function n(e,t){if(!e)throw Error(t)}function r(e,t){for(let r of e)n(Number.isFinite(r),`${t} has ${String(r)}`)}export{t as i,n,r,e as t};
+//# sourceMappingURL=checked-Ds54xOxI.js.map

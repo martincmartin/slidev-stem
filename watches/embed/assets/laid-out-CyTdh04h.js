@@ -1,0 +1,2 @@
+import{I as e,M as t,P as n}from"./modules/shiki-Cy-co8t4.js";function r(r,i){let a,o=!1;e(()=>{a=new ResizeObserver(i),r.value&&a.observe(r.value),t(()=>document.fonts.ready.then(()=>{o||i()}))}),n(()=>{o=!0,a?.disconnect()})}export{r as t};
+//# sourceMappingURL=laid-out-CyTdh04h.js.map

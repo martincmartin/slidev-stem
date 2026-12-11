@@ -1,0 +1,2 @@
+import{E as e,Q as t,R as n,_ as r,_t as i,v as a,yt as o}from"./modules/shiki-Cy-co8t4.js";import{t as s}from"./section-Bgaymcz0.js";import{Fn as c,Pn as l}from"./index-DMBu1r6-.js";var u={__name:`slides.md__slidev_2`,setup(u){let{$slidev:d,$nav:f,$clicksContext:p,$clicks:m,$page:h,$renderContext:g,$frontmatter:_}=c();return p.setup(),(c,u)=>(n(),a(s,o(e(i(l)(i(_),1))),{default:t(()=>[...u[0]||=[r(`h1`,null,`Mechanical Marvels`,-1)]]),_:1},16))}};export{u as default};
+//# sourceMappingURL=md-O93m9vi0.js.map

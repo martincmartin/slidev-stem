@@ -1,0 +1,2 @@
+function e(e,t){return e?{left:Math.min(e.left,t.left),top:Math.min(e.top,t.top),right:Math.max(e.right,t.right),bottom:Math.max(e.bottom,t.bottom)}:t}var t=Symbol(`article:figure`),n=Symbol(`article:hooks`);export{t as n,e as r,n as t};
+//# sourceMappingURL=figure-B9eI7_CE.js.map
