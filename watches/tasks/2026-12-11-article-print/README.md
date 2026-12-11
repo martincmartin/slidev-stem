@@ -23,3 +23,17 @@ server's article page:
 
 `evidence/` holds contact sheets of the prints. They show the talk's pictures,
 each under its own licence (the README of its directory in `public/`).
+
+## Runs
+
+- 2026-12-11: made live on Part 1, at the user's request. The deck frozen at
+  5c1164b3 (`2026-12-11-5c1164b3f3`, 285 files, each checked by SHA-256 on the
+  server) and named in `FROZEN_DECKS`; post 800 backed up outside the repo and
+  updated. Its content changed from the live one by the print style, the deck's
+  address and one sentence that `slides.md` had revised ("about nine seconds a
+  day" to "nine seconds a day"); its title, excerpt, SEO fields, status, date
+  and featured image did not. The 29 live stills were downloaded, checked
+  against their hashes and used again: nothing was uploaded. The live post
+  prints on 22 pages in Firefox and 16 in Chromium, as the dev page did, and on
+  the screen it has 29 of 29 figures live, no still shown and no page error, in
+  Chromium, Firefox and WebKit.
