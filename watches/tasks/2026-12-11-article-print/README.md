@@ -49,3 +49,8 @@ each under its own licence (the README of its directory in `public/`).
   heights, 25.0 to 29.9 cm (`tools/bidi-print-heights.mjs`): 11 had an empty
   last page before (26.8 to 27.7 cm and 28.3 cm), none after the print style
   set that padding and the border to 0.
+- 2026-12-11: post 800 updated with that fix, at the user's request (backup
+  outside the repo). Its content changed by that rule only; its title, excerpt,
+  SEO fields, status, date and featured image did not, and nothing was
+  uploaded. The live post in Firefox at 20 paper heights, 25.0 to 29.75 cm: no
+  empty last page.
