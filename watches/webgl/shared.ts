@@ -13,7 +13,8 @@
 // is drawn once when it comes near, so that it has a picture when it comes
 // on. A view farther off is not drawn: its model's time goes on, so it shows
 // the present when it comes back. A paused view is drawn once after each
-// change (`redraw`).
+// change (`redraw`). Before a print, every view is drawn once: a print shows
+// each canvas as it is.
 //
 // ALL THE VIEWS OF A FRAME, THEN ALL THE COPIES. Each view of a frame has a
 // place of its own on the hidden canvas (a sheet, atlas.ts). The renderer
@@ -241,6 +242,7 @@ export class SharedStage<ModelState> {
     this.screenObserver = observer("0px", (sight, onScreen) => {
       sight.onScreen = onScreen;
     });
+    addEventListener("beforeprint", this.drawAll);
   }
 
   /** Draw the view at each animation frame while it is on the screen, and
@@ -271,6 +273,7 @@ export class SharedStage<ModelState> {
     this.disposed = true;
     if (this.request !== null) cancelAnimationFrame(this.request);
     this.request = null;
+    removeEventListener("beforeprint", this.drawAll);
     this.nearObserver.disconnect();
     this.screenObserver.disconnect();
     this.views.clear();
@@ -279,11 +282,25 @@ export class SharedStage<ModelState> {
 
   private readonly frame = (): void => {
     this.request = null;
+    this.draw(
+      ([view, sight]) =>
+        sight.near && view.due && (sight.onScreen || !sight.drawnNear),
+    );
+    if (this.views.size > 0) this.request = requestAnimationFrame(this.frame);
+  };
+
+  /** Before a print, draw every view, near the screen or not: a print runs
+   *  no frame, and shows each canvas as it is. */
+  private readonly drawAll = (): void => {
+    this.draw(() => true);
+  };
+
+  /** Draw the views that `chosen` takes, and copy each one's picture. */
+  private draw(
+    chosen: (entry: [SharedView<ModelState>, Sight]) => boolean,
+  ): void {
     const due = [...this.views]
-      .filter(
-        ([view, sight]) =>
-          sight.near && view.due && (sight.onScreen || !sight.drawnNear),
-      )
+      .filter(chosen)
       .map(([view, sight]) => ({ view, sight, size: view.size() }));
     for (const sheet of pack(
       due.map(({ size }) => size),
@@ -314,6 +331,5 @@ export class SharedStage<ModelState> {
         view.copy(this.renderer.canvas, size, corner);
       }
     }
-    if (this.views.size > 0) this.request = requestAnimationFrame(this.frame);
-  };
+  }
 }

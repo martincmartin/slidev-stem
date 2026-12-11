@@ -30,8 +30,8 @@ Before you…
   article (`addons/article/`, `components/FigureLayer.vue`, `watch/article.ts`),
   build it, write a part as a blog post or freeze its deck (`wordpress/`),
   change its featured image (`wordpress/featured.ts`, `webgl/svg.ts`), test on
-  the live site (martincmartin.com), export its text or count its words:
-  `docs/article.md`, and `../docs/export.md`.
+  the live site (martincmartin.com), export its text, count its words, or change
+  how a part prints: `docs/article.md`, and `../docs/export.md`.
 - change a slide's handout text (only when the user asks), mark a slide
   `handoutHidden`, change the handout's tool (`handout/`), or make a handout:
   `docs/handout.md`, and `../docs/export.md`.

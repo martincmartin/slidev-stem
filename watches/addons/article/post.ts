@@ -40,6 +40,15 @@ export const PUBLISHED_EMBED = new URL("embed/", PUBLISHED_DECK).href;
  *  the same size. */
 export const FIGURE_HEIGHT_SHARE = 0.8;
 
+/** CSS px (96 to the inch): the column on paper, and the largest figure in
+ *  it. The column fits Letter and A4 paper inside every browser's default
+ *  margins, so no browser shrinks the page or cuts it off. A figure takes
+ *  less than half of a page's height, so a page holds it and some text.
+ *  The post's print style (`postStyle`) and a live figure's print scale
+ *  (components/ArticleFigure.vue): a print runs no script, so both are set
+ *  before it (docs/article.md, "Print"). */
+export const PRINT_FIGURE = { width: 624, height: 432 } as const;
+
 /** The post's own CSS: a figure and a pull quote are wide, up to the
  *  deck's width (980 px), and an aside is a sidenote in the right margin on
  *  a wide window, else a box after its paragraph. A pull quote's lines are
@@ -151,6 +160,37 @@ body.single:has(.article-wide) :is(.wp-block-post-featured-image, .wp-block-grou
     margin: 0.3em -290px 1em 0;
     padding: 0 0 0 0.9em;
   }
+}
+/* On paper, on the talk's posts only: the post in a column of
+   PRINT_FIGURE's width, in a book's type sizes, each figure whole on one
+   page, and without the site's header, footer, comments and other posts,
+   or the line of "Pause all figures" */
+@media print {
+  body.single:has(.article-wide) {
+    --wp--style--global--content-size: ${String(PRINT_FIGURE.width)}px;
+    --wp--style--global--wide-size: ${String(PRINT_FIGURE.width)}px;
+    --wp--style--root--padding-left: 0px;
+    --wp--style--root--padding-right: 0px;
+    font-size: 11pt;
+  }
+  body.single:has(.article-wide) :is(
+    header.wp-block-template-part,
+    footer.wp-block-template-part,
+    .wp-block-post-content ~ *,
+    main > :has(.wp-block-query),
+    .article-motion
+  ) {
+    display: none;
+  }
+  body.single:has(.article-wide) .wp-block-post-title { font-size: 22pt; }
+  body.single:has(.article-wide) .wp-block-post-content h2 { font-size: 15pt; }
+  body.single:has(.article-wide) .wp-block-post-content :is(h3, h4) { font-size: 12.5pt; }
+  .article-subtitle { font-size: 13pt; }
+  .article-quote > blockquote { font-size: 1.6em; }
+  .article-quote > blockquote.script-1714 { font-size: 2.6em; }
+  :is(.article-live-figure, .wp-block-image.article-wide) { break-inside: avoid; }
+  .wp-block-image.article-wide img { max-height: ${String(PRINT_FIGURE.height)}px; }
+  :is(.wp-block-post-content h2, .wp-block-post-content h3) { break-after: avoid; }
 }
 </style>`;
 }

@@ -67,6 +67,7 @@ import type {
   FigureTurner,
 } from "../figure.ts";
 import type { FigureBlock } from "../plan.ts";
+import { PRINT_FIGURE } from "../post.ts";
 
 const props = defineProps<{
   figure: FigureBlock;
@@ -181,14 +182,23 @@ const scale = computed(() =>
     props.height / cropHeight.value,
   ),
 );
+/** The scale on paper: to the print column (`PRINT_FIGURE`). A print runs
+ *  no script, so the CSS takes this scale in `@media print`. */
+const printScale = computed(() =>
+  Math.min(
+    MAX_SCALE,
+    PRINT_FIGURE.width / cropWidth.value,
+    PRINT_FIGURE.height / cropHeight.value,
+  ),
+);
+/** The crop and both scales, for the frame's and the slide's CSS. */
 const frameStyle = computed(() => ({
-  width: `${String(cropWidth.value * scale.value)}px`,
-  height: `${String(cropHeight.value * scale.value)}px`,
-}));
-const slideStyle = computed(() => ({
-  transform: `scale(${String(scale.value)}) translate(${String(-crop.value.left)}px, ${String(-crop.value.top)}px)`,
-  // for a size in the page's px inside the scaled slide (a picture's corners)
-  "--figure-scale": String(scale.value),
+  "--figure-crop-left": `${String(-crop.value.left)}px`,
+  "--figure-crop-top": `${String(-crop.value.top)}px`,
+  "--figure-crop-width": `${String(cropWidth.value)}px`,
+  "--figure-crop-height": `${String(cropHeight.value)}px`,
+  "--figure-screen-scale": String(scale.value),
+  "--figure-print-scale": String(printScale.value),
 }));
 const caption = computed(() => props.figure.captions[step.value] ?? null);
 
@@ -421,7 +431,6 @@ watch(picture, measureSoon);
         <div
           class="article-figure-slide"
           :class="{ 'article-figure-picture': picture }"
-          :style="slideStyle"
         >
           <PrintSlideClick :nav="nav" />
         </div>
@@ -565,7 +574,12 @@ watch(picture, measureSoon);
      rounded, by this much on the page at any scale. So is the frame, where
      it crops a picture (../../../../docs/slide-layout.md, "Corners"). */
   --article-picture-radius: 6px;
+  /* for a size in the page's px inside the scaled slide (a picture's
+     corners) */
+  --figure-scale: var(--figure-screen-scale);
   position: relative;
+  width: calc(var(--figure-crop-width) * var(--figure-scale));
+  height: calc(var(--figure-crop-height) * var(--figure-scale));
   overflow: hidden;
   border-radius: var(--article-picture-radius);
 }
@@ -576,6 +590,8 @@ watch(picture, measureSoon);
   position: absolute;
   left: 0;
   top: 0;
+  transform: scale(var(--figure-scale))
+    translate(var(--figure-crop-left), var(--figure-crop-top));
   transform-origin: 0 0;
 }
 /* A figure that turns (THE TURN): the wheel and a vertical swipe scroll the
@@ -808,5 +824,24 @@ watch(picture, measureSoon);
    (../../docs/article.md, "The figures in another page"). */
 .article-figure :focus:not(:focus-visible) {
   outline: none;
+}
+/* On paper (../../docs/article.md, "Print"): the figure at its print scale,
+   whole on one page, with its caption and without its controls. A browser
+   does not split a canvas or a scaled slide across pages: it drops the part
+   past the page's end. */
+@media print {
+  .article-figure {
+    break-inside: avoid;
+  }
+  .article-figure-frame {
+    --figure-scale: var(--figure-print-scale);
+  }
+  .article-figure-controls,
+  .article-reset {
+    display: none;
+  }
+  .article-figure-caption {
+    min-height: 0;
+  }
 }
 </style>

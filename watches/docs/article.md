@@ -13,15 +13,16 @@ turns a figure of the watch; a part's figures in another page, with one copy of
 the deck (the embed build); the part as its blog post, on the dev server; how a
 part becomes a WordPress post, and its frozen deck; its featured image, an
 animated SVG; tests on the live site; its stills; what the deck's own site has
-of it; how to export its text, and count its words. **Read before** you review a
-slide's article text, or change it (only when the user asks), add a click to a
-slide that has article text, add a part or a slide for every page, give a slide
-a title for the article, change `addons/article/`, the figure layer
-(`components/FigureLayer.vue`, `webgl/shared.ts`, `watch/article.ts`) or the
-phone check (`art/phone-check.ts`, `art/phone.ts`), or build the article, write
-a part as a blog post or freeze its deck (`wordpress/`), change its featured
-image (`wordpress/featured.ts`), test on the live site, export its text or count
-its words. **Tasks:**
+of it; how to export its text, and count its words; how a reader prints a part.
+**Read before** you review a slide's article text, or change it (only when the
+user asks), add a click to a slide that has article text, add a part or a slide
+for every page, give a slide a title for the article, change `addons/article/`,
+the figure layer (`components/FigureLayer.vue`, `webgl/shared.ts`,
+`watch/article.ts`) or the phone check (`art/phone-check.ts`, `art/phone.ts`),
+or build the article, write a part as a blog post or freeze its deck
+(`wordpress/`), change its featured image (`wordpress/featured.ts`), test on the
+live site, export its text or count its words, or change how a part prints.
+**Tasks:**
 [`tasks/2026-10-03-narrated-export/`](../../tasks/2026-10-03-narrated-export/README.md)
 (the forms, the measurements, and the page's design in its `page-design.md`),
 [`tasks/2026-10-22-article-prerender-speed/`](../tasks/2026-10-22-article-prerender-speed/PLAN.md)
@@ -43,7 +44,9 @@ replaced by the embed build),
 [`tasks/2026-12-09-one-format/`](../tasks/2026-12-09-one-format/PLAN.md) (one
 layout for the article, the blog post's),
 [`tasks/2026-10-10-svg-watch/`](../tasks/2026-10-10-svg-watch/PLAN.md) (the
-featured image as an animated SVG).
+featured image as an animated SVG),
+[`tasks/2026-12-11-article-print/`](../tasks/2026-12-11-article-print/PLAN.md)
+(a part on paper: the faults, the fix and the prints).
 
 ## The pages
 
@@ -745,7 +748,8 @@ and 1.7 MB of GPU buffers, against 24 contexts, 8 of them lost, for a context
 each (the task's `PLAN.md`, "Follow-up (2026-10-04)").
 
 - **Only the figures on the screen** are drawn at each frame. A figure within
-  200 px of the screen is drawn once when it comes near.
+  200 px of the screen is drawn once when it comes near. Before a print, every
+  figure is drawn once ("Print", below).
 - **All the pictures of a frame, then all the copies.** Each figure of a frame
   has its own place on the hidden canvas (a sheet, `webgl/atlas.ts`). Not an
   oversight: when the figures took turns on one picture, Firefox for Android
@@ -1132,7 +1136,7 @@ parts between them. It fails if the second comes first. `--list-sections` gives
 those titles, a slide on each line, with its title on the slide after it when
 the two differ. A copy of the page is not the same: it has no figures, because
 alt text is not copied, and it loses the headings' levels, the italics and the
-asides' marks. A print of the live page has blank figures (below).
+asides' marks. A print of the page is for paper ("Print", below).
 
 **On the clipboard** (`--copy`): for a paste into an editor that shows
 formatting, such as TextEdit, Pages, Mail or a web page's editor. The headings
@@ -1174,12 +1178,48 @@ from slides. The article text is close to what the talk says, not the same: it
 has the article's own lines ("Drag the slider"), and the talk has pauses for its
 animations. A rehearsal with a clock gives the real time.
 
+## Print
+
+**A reader can print a part from the browser,** on the blog or on the dev
+server's post page, in Firefox, Chrome and Safari. The print is the post in a
+column of 6.5 inches, in a book's type sizes, with each figure whole on one
+page. It has no site header, footer, comments or list of other posts, no "Pause
+all figures" line and no figure controls. A figure with steps prints at the step
+on the screen. Part 1 takes about 16 to 22 Letter pages and Part 2 about 13 to
+14, from Chromium to Firefox at 100% scale (the task).
+
+A print runs no script. The browser lays the page out again at the paper's
+width, and shows each canvas as it is. So all that a print needs is set before
+it:
+
+- **The post's print style** (`@media print` in `postStyle`,
+  `addons/article/post.ts`) sets the column (the theme's content and wide
+  sizes), the type sizes, and what is hidden. Like the rest of the post's style,
+  it acts on the talk's posts only.
+- **A live figure's print scale** (`components/ArticleFigure.vue`): the frame
+  has both scales as CSS variables, and `@media print` takes the print one. The
+  print scale fits the figure to `PRINT_FIGURE` (`addons/article/post.ts`): the
+  column's width, and a height under half of a page, so that a page holds the
+  figure and some text. Not an oversight that the figure does not take the width
+  of its box on paper, as it does on the screen: its width on the screen is
+  measured in px by a script, which a print does not run, and a figure 1,000 px
+  wide was cut off at both sides.
+- **Each figure stays on one page** (`break-inside: avoid`). A browser does not
+  split a canvas or a scaled slide across pages: Firefox drops the part past the
+  page's end, and leaves the page's background there.
+- **Before a print, the renderer draws every figure once** (`beforeprint`, in
+  `webgl/shared.ts`). Without it, a figure that was never near the screen prints
+  blank, with only its labels.
+
+To check a change, print both parts in each engine, at 100% scale, and look at
+every page. The task's scripts print to PDF in the real Firefox (WebDriver BiDi)
+and in Playwright's Chromium. Safari has no print command in its WebDriver, so
+the task checks WebKit's layout for print in Playwright, and Safari's own pages
+break by hand.
+
 ## Not done yet
 
 - Math in the article text (KaTeX).
-- A print stylesheet or a PDF of the article. A print of the live page draws
-  only the figures near the screen; the others are blank, with their labels
-  (Chromium, 2026-10-27).
 - Labels that grow on a phone.
 - A figure that comes into view on a slow GPU (the Android emulator in software)
   shows a black box until the shared renderer draws it.

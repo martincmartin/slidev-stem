@@ -25,7 +25,8 @@ two lists in step.
   blog post on the dev server (the copy of the site's page), a part as a
   WordPress post (`wordpress/`) and its frozen deck, its featured image (an
   animated SVG), tests on the live site, the stills, the deck's site's pages
-  that forward to the posts, the text export and the word count
+  that forward to the posts, the text export and the word count, and how a part
+  prints
 - [handout.md](handout.md): the handout, a PDF of a part with the bullet points
   of each click beside the slide: the handout text and its markers, which slides
   make a part (`handoutHidden`), how to make it (`pnpm handout`), and the page

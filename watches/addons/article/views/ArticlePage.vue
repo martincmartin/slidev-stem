@@ -443,6 +443,12 @@ function figureProps(figure: FigureBlock) {
   color: var(--palette-ink);
   background: var(--palette-background);
 }
+/* on paper, in the type of the post's print style (../post.ts) */
+@media print {
+  .slidev-layout.article-host-figure {
+    font-size: 10pt;
+  }
+}
 /* "Pause all figures" in the post's line (.article-motion, ../post.ts):
    the post's type, in the line's colour */
 .slidev-layout.article-host-pause {
