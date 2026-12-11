@@ -1194,8 +1194,11 @@ it:
 
 - **The post's print style** (`@media print` in `postStyle`,
   `addons/article/post.ts`) sets the column (the theme's content and wide
-  sizes), the type sizes, and what is hidden. Like the rest of the post's style,
-  it acts on the talk's posts only.
+  sizes), the type sizes, and what is hidden. It leaves nothing below the post's
+  last line: the theme's 50 px of padding there made a last page of its own,
+  empty, when the last line ended near a page's end (on an HP printer's Letter
+  paper, in Firefox). Like the rest of the post's style, it acts on the talk's
+  posts only.
 - **A live figure's print scale** (`components/ArticleFigure.vue`): the frame
   has both scales as CSS variables, and `@media print` takes the print one. The
   print scale fits the figure to `PRINT_FIGURE` (`addons/article/post.ts`): the

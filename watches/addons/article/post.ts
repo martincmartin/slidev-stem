@@ -172,6 +172,13 @@ body.single:has(.article-wide) :is(.wp-block-post-featured-image, .wp-block-grou
     --wp--style--root--padding-left: 0px;
     --wp--style--root--padding-right: 0px;
     font-size: 11pt;
+    border-block: 0;
+  }
+  /* nothing after the post's last line: the theme's padding there (a style
+     attribute, so !important) made a page of its own, empty, when the last
+     line ended near a page's end */
+  body.single:has(.article-wide) main > .wp-block-group {
+    padding-bottom: 0 !important;
   }
   body.single:has(.article-wide) :is(
     header.wp-block-template-part,

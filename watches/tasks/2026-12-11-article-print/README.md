@@ -20,6 +20,10 @@ server's article page:
 - `screen-check.mjs`: each figure's width and scale on the screen, in the three
   engines.
 - `shot.mjs`: screenshots of three figures of Part 1, to compare two servers.
+- `bidi-print-heights.mjs`: `bidi-print.mjs` that prints one load at each paper
+  height in `HEIGHTS` (cm, comma-separated).
+- `tail.mjs`: in Firefox with print media, the room below the page's last line,
+  and each element that reaches into it.
 
 `evidence/` holds contact sheets of the prints. They show the talk's pictures,
 each under its own licence (the README of its directory in `public/`).
@@ -37,3 +41,11 @@ each under its own licence (the README of its directory in `public/`).
   prints on 22 pages in Firefox and 16 in Chromium, as the dev page did, and on
   the screen it has 29 of 29 figures live, no still shown and no page error, in
   Chromium, Firefox and WebKit.
+- 2026-12-11: the user's print of Part 2 in Firefox, to an HP printer, had an
+  empty 15th page. Cause: the theme's padding below the post's last line
+  (`padding-bottom: var(--wp--preset--spacing--60)`, 50 px, in a style
+  attribute), and the body's 1 px border. When the last line ended within
+  50 px of a page's end, the padding took a page of its own. Printed at 50 paper
+  heights, 25.0 to 29.9 cm (`tools/bidi-print-heights.mjs`): 11 had an empty
+  last page before (26.8 to 27.7 cm and 28.3 cm), none after the print style
+  set that padding and the border to 0.
