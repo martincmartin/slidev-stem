@@ -33,8 +33,8 @@ Before you…
   the live site (martincmartin.com), export its text, count its words, or change
   how a part prints: `docs/article.md`, and `../docs/export.md`.
 - change a slide's handout text (only when the user asks), mark a slide
-  `handoutHidden`, change the handout's tool (`handout/`), or make a handout:
-  `docs/handout.md`, and `../docs/export.md`.
+  `handoutHidden` or `handoutReplaces`, change the handout's tool (`handout/`),
+  or make a handout: `docs/handout.md`, and `../docs/export.md`.
 - change a drawing, or claim that one is legible: `docs/measurements.md`,
   `../docs/legibility.md`.
 - choose what the next slide says: `docs/rough-slides.md`.

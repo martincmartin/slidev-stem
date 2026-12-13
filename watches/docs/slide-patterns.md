@@ -392,9 +392,10 @@ the settled screen depends only on the click.
 with the house's fade within that time, and starts from the first screen each
 time the slide starts. This is the one thing on a slide that does not wait for a
 click, so it is on the last slide, where nothing follows it. A printed page
-shows the first screen. The slide does not name the songs. Not an oversight:
-they are an Easter egg, for the room to recognize. The article lists them, and
-the speaker notes name them.
+shows the first screen. The handout shows no words there, neither lines nor
+titles: its pages do not move (`handout.md`). The slide does not name the songs.
+Not an oversight: they are an Easter egg, for the room to recognize. The article
+lists them, and the speaker notes name them.
 
 **Choose a song the room will recognize, whose lines are about knowing or
 telling the time, or about a clock or a watch.** Lines about time in general do
@@ -407,7 +408,7 @@ such lines do not qualify a song.
 are in `watches/songs.json` of the private repo `stem-private`, beside the
 checkout (`docs/talks.md`, "Private files"). That repo's `README.md` gives the
 format. A local build or export holds the lines, so do not publish it or copy it
-into a task. The handout's build leaves them out (`VITE_PUBLIC_BUILD=1`,
+into a task. The handout's build leaves them out (`VITE_HANDOUT_BUILD=1`,
 `handout.md`), as the embed build does.
 
 **With no such file, as on the publish run, the slide shows song titles,** one

@@ -60,12 +60,35 @@ const metaQuotes = {
   },
 };
 
+/** A log of the build, as Rolldown gives it to `onLog`: the fields that
+ *  `quietSlidevMaps` reads. */
+interface BuildLog {
+  readonly code?: string;
+  readonly plugin?: string;
+}
+
+/** Slidev's own plugins rewrite code without a source map, so with source
+ *  maps on, Rolldown warns once for each file they rewrite: about 120 lines
+ *  for this talk, the same in a bare Slidev project with source maps on, and
+ *  Slidev's to fix. Drop only those; every other log, this warning from any
+ *  other plugin too, still shows (docs/talks.md, "Publish a talk"). */
+function quietSlidevMaps<Level>(
+  level: Level,
+  log: BuildLog,
+  handler: (level: Level, log: BuildLog) => void,
+): void {
+  if (log.code === "SOURCEMAP_BROKEN" && log.plugin?.startsWith("slidev:"))
+    return;
+  handler(level, log);
+}
+
 export default {
   plugins: [metaQuotes, completeLicenses(VITE_LICENSES, LICENSES)],
   build: {
     sourcemap: true,
     license: { fileName: VITE_LICENSES },
     rolldownOptions: {
+      onLog: quietSlidevMaps,
       output: {
         // A map's source is relative to the map, in <talk>/assets/. Name it
         // by its path in the repository, two folders up: under the site's

@@ -28,7 +28,8 @@ two lists in step.
   that forward to the posts, the text export and the word count, and how a part
   prints
 - [handout.md](handout.md): the handout, a PDF of a part with the bullet points
-  of each click beside the slide: the handout text and its markers, which slides
+  of each click beside the slide: the handout text and its markers, a slide
+  whose text replaces itself at each click (`handoutReplaces`), which slides
   make a part (`handoutHidden`), how to make it (`pnpm handout`), and the page
 - [measurements.md](measurements.md): what the timekeepers, the cover watch,
   balance rim motion, and the diving board measure at the back row

@@ -6,16 +6,18 @@
 //     pnpm handout --part 3                      # writes handout-part-3.pdf
 //     pnpm handout --part 3 --out somewhere.pdf
 //
-// It builds the deck with no private files (`VITE_PUBLIC_BUILD=1`; the
-// handout is given away), walks the live deck with the right arrow to find
-// each slide's clicks, prints each page in Chromium (page.ts) and joins the
-// pages with pdf-lib, as Slidev's export does, with one copy of each shared
-// stream (dedupe.ts). It fails if a slide's handout
-// text has a part after the slide's last click, or a page's column
-// overflows. Every outside request fails it, as in the art checks.
+// It builds the deck with the private photos, and no song lines or titles
+// (`VITE_HANDOUT_BUILD=1`: its pages do not move), and fails with no private
+// photos. It walks the live deck with the right arrow to find
+// each slide's clicks, checks that each page's column fits, prints the pages
+// in Chromium (page.ts), several at once, and joins them with pdf-lib, as
+// Slidev's export does, with one copy of each shared stream (dedupe.ts). It
+// fails if a slide's handout text has a part after the slide's last click, or
+// a page's column overflows: it names each such page before it prints any.
+// Every outside request fails it, as in the art checks.
 
 import { execFileSync } from "node:child_process";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
@@ -50,6 +52,9 @@ const PAGE_URL = `${ORIGIN}/__handout__.html`;
 /** ms: the longest wait for a step of the walk. A step that changes no
  *  address is the end of the deck. */
 const STEP_MS = 3000;
+/** How many pages print at once, each in a tab of its own: each loads the
+ *  deck in its iframe, which takes most of a page's time. */
+const PRINTERS = 6;
 /** Device pixels for each CSS px: the watch's still is an image, and a
  *  monitor shows the slide at about 1.4 times its canvas size (PLAN.md). */
 const DEVICE_SCALE = 2;
@@ -57,12 +62,28 @@ const DEVICE_SCALE = 2;
  *  Slidev's defaults. */
 const CANVAS_KEYS = ["canvasWidth", "aspectRatio"];
 
-/** Build the talk's deck into `out`, with no private files. Its output goes
- *  to stderr. */
-function buildPublic(out: string): void {
+/** The private photos' folder, beside the checkout, as
+ *  components/PhotoSides.vue finds it (../../docs/talks.md, "Private
+ *  files"). */
+const MEDIA = join(TALK, "..", "..", "stem-private", "watches", "media");
+
+/** Throws if the private photos are not there: without them, the build
+ *  shows each photo's name, with no error. */
+async function checkMedia(): Promise<void> {
+  const found = await stat(MEDIA).catch(() => undefined);
+  if (found?.isDirectory() !== true) {
+    throw new Error(
+      `no private photos at ${MEDIA}: the handout shows them (clone stem-private beside the checkout: ../docs/talks.md, "Private files")`,
+    );
+  }
+}
+
+/** Build the talk's deck into `out`, for the handout: with the private
+ *  photos, and no song lines or titles. Its output goes to stderr. */
+function buildHandout(out: string): void {
   execFileSync("pnpm", ["exec", "slidev", "build", "--out", out], {
     cwd: TALK,
-    env: { ...process.env, VITE_PUBLIC_BUILD: "1" },
+    env: { ...process.env, VITE_HANDOUT_BUILD: "1" },
     stdio: ["ignore", 2, 2],
   });
 }
@@ -94,18 +115,15 @@ async function lastClicks(
   }
 }
 
-/** The PDF of the page of `slide` at `click`: one page. */
-async function printPage(
-  page: Page,
-  head: DeckHead,
-  slide: HandoutSlide,
-  click: number,
-): Promise<Uint8Array> {
-  const html = pageHtml(
-    head,
-    printedSlidePath(slide.no, click),
-    columnAt(slide.parts, click),
-  );
+/** A page of the handout: a slide at one of its clicks. */
+interface PageAt {
+  readonly slide: HandoutSlide;
+  readonly click: number;
+}
+
+/** Show `html` in `page`, at `PAGE_URL`, so that the deck's style sheets
+ *  load from the served build. */
+async function showPage(page: Page, html: string): Promise<void> {
   await page.route(PAGE_URL, (route) =>
     route.fulfill({ contentType: "text/html", body: html }),
   );
@@ -114,20 +132,49 @@ async function printPage(
   } finally {
     await page.unroute(PAGE_URL);
   }
+}
+
+/** Throws, naming each page whose column's text is too tall for it. The
+ *  column's layout does not depend on the slide beside it, so each column
+ *  is laid out with an empty iframe: a few ms a page, where a printed page
+ *  takes most of a second, so a long text fails in seconds. */
+async function checkColumns(
+  page: Page,
+  head: DeckHead,
+  pages: readonly PageAt[],
+): Promise<void> {
+  const tooTall: string[] = [];
+  for (const { slide, click } of pages) {
+    await showPage(page, pageHtml(head, "about:blank", columnAt(slide, click)));
+    await page.evaluate(() => document.fonts.ready);
+    const overflow = await page.evaluate(() => {
+      const column = document.querySelector(".handout-column");
+      return column === null ? 0 : column.scrollHeight - column.clientHeight;
+    });
+    if (overflow > 0) {
+      tooTall.push(
+        `slide ${String(slide.no)} (${slide.title}), click ${String(click)}: the handout text is ${String(overflow)} px too tall for its column`,
+      );
+    }
+  }
+  if (tooTall.length > 0) throw new Error(tooTall.join("\n"));
+}
+
+/** The PDF of the page of `slide` at `click`: one page. */
+async function printPage(
+  page: Page,
+  head: DeckHead,
+  { slide, click }: PageAt,
+): Promise<Uint8Array> {
+  await showPage(
+    page,
+    pageHtml(head, printedSlidePath(slide.no, click), columnAt(slide, click)),
+  );
   const frame = await (await page.waitForSelector("iframe")).contentFrame();
   if (frame === null) throw new Error("the slide's iframe has no frame");
   await slideSettled(frame, slide.no);
   await frame.evaluate(() => document.fonts.ready);
   await page.evaluate(() => document.fonts.ready);
-  const overflow = await page.evaluate(() => {
-    const column = document.querySelector(".handout-column");
-    return column === null ? 0 : column.scrollHeight - column.clientHeight;
-  });
-  if (overflow > 0) {
-    throw new Error(
-      `slide ${String(slide.no)} (${slide.title}), click ${String(click)}: the handout text is ${String(overflow)} px too tall for its column`,
-    );
-  }
   return page.pdf({
     ...PRINTED,
     scale: PDF_SCALE,
@@ -135,6 +182,50 @@ async function printPage(
     printBackground: true,
     pageRanges: "1",
   });
+}
+
+/** The PDF of each of `pages`, in order, printed in `PRINTERS` tabs of
+ *  `first`'s context at once: `first` and new ones, which it closes. A page
+ *  error in a new tab goes to `errors`, as `first`'s go to its own list. */
+async function printAll(
+  first: Page,
+  head: DeckHead,
+  pages: readonly PageAt[],
+  errors: string[],
+): Promise<Uint8Array[]> {
+  const context = first.context();
+  const more = await Promise.all(
+    Array.from({ length: PRINTERS - 1 }, () => context.newPage()),
+  );
+  try {
+    for (const tab of more) {
+      tab.on("pageerror", (error) =>
+        errors.push(`page error: ${error.message}`),
+      );
+    }
+    const tabs = [first, ...more];
+    await Promise.all(tabs.map((tab) => tab.emulateMedia({ media: "screen" })));
+    const printed = new Map<PageAt, Uint8Array>();
+    let next = 0;
+    await Promise.all(
+      tabs.map(async (tab) => {
+        for (
+          let page = pages[next++];
+          page !== undefined;
+          page = pages[next++]
+        ) {
+          printed.set(page, await printPage(tab, head, page));
+        }
+      }),
+    );
+    return pages.map((page) => {
+      const bytes = printed.get(page);
+      if (bytes === undefined) throw new Error("a page was not printed");
+      return bytes;
+    });
+  } finally {
+    await Promise.all(more.map((tab) => tab.close()));
+  }
 }
 
 /** One PDF of `pages`, each one page, in order, with `title`, and one copy
@@ -174,9 +265,10 @@ async function handout(part: number | null): Promise<Uint8Array> {
       `${part === null ? "the talk" : `part ${String(part)}`} has no slide for the handout`,
     );
   }
+  await checkMedia();
   const built = await mkdtemp(join(tmpdir(), "handout-"));
   try {
-    buildPublic(built);
+    buildHandout(built);
     const head = deckHead(await readFile(join(built, "index.html"), "utf8"));
     return await withBrowser("chromium", async (browser) => {
       const served = await openDeck(browser, built, {
@@ -189,7 +281,7 @@ async function handout(part: number | null): Promise<Uint8Array> {
       const { page } = served;
       await page.emulateMedia({ media: "screen" });
       const clicks = await lastClicks(page, first.no, last.no);
-      const pages: Uint8Array[] = [];
+      const pages: PageAt[] = [];
       for (const slide of slides) {
         const lastClick = clicks.get(slide.no) ?? 0;
         const late = slide.parts.find((each) => each.clicks > lastClick);
@@ -199,15 +291,18 @@ async function handout(part: number | null): Promise<Uint8Array> {
           );
         }
         for (let click = 0; click <= lastClick; click++) {
-          pages.push(await printPage(page, head, slide, click));
+          pages.push({ slide, click });
         }
       }
-      const problems = served.problems();
+      await checkColumns(page, head, pages);
+      const errors: string[] = [];
+      const printed = await printAll(page, head, pages, errors);
+      const problems = [...served.problems(), ...errors];
       if (problems.length > 0) throw new Error(problems.join("\n"));
       const title = deck.headmatter["title"];
       const talk = typeof title === "string" ? title : first.title;
       // a part's title is its first slide's: its section's
-      return joined(pages, part === null ? talk : `${talk}: ${first.title}`);
+      return joined(printed, part === null ? talk : `${talk}: ${first.title}`);
     });
   } finally {
     await rm(built, { recursive: true, force: true });

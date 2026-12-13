@@ -53,3 +53,13 @@ directory as their argument:
   profiles that repeat went too. Each of the 107 pages, rendered by poppler at
   60 dpi, is the same to the pixel before and after (ImageMagick `compare -metric
   AE`: 0 on every page).
+
+2026-12-13: `pdf.ts` checks every page's column before it prints any, and
+prints six pages at once: part 1 in 16 s, not 43 s, with the same pages
+(`docs/handout.md`, "Make a handout").
+
+2026-12-14: the handout's build shows the private photos of the Women's Fashion
+slide, with the talk's credits, and no song lines or titles:
+`VITE_HANDOUT_BUILD=1`, in place of `VITE_PUBLIC_BUILD=1`. It fails with no
+private photos. The user's choice:
+`../2026-12-11-womens-fashion/README.md`.

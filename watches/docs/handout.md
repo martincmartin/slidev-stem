@@ -59,6 +59,11 @@ The speaker's cues, as before.
 muted. So a reader who pages through sees what each click adds. A click with no
 part of its own keeps the last part in ink.
 
+**A slide with `handoutReplaces: true` shows only the newest parts**: each
+click's text replaces the last. Use it where a click changes the slide's picture
+rather than adding to it, such as Women's Fashion, where each click changes a
+watch; there the text that added up would not fit the column.
+
 ## Which slides
 
 `pnpm handout` makes the whole talk: the slides that the talk shows. With
@@ -77,19 +82,27 @@ pnpm handout --part 3 --out other.pdf
 
 `handout/pdf.ts`:
 
-1. **Builds the deck with no private files** (`VITE_PUBLIC_BUILD=1`, in a
-   temporary directory). The handout is given away, and a local build shows the
-   private song lines (`slide-patterns.md`; `../../docs/talks.md`, "Private
-   files").
+1. **Builds the deck for the handout** (`VITE_HANDOUT_BUILD=1`, in a temporary
+   directory). The handout follows the talk's rules, credits included: it shows
+   the photos of the Women's Fashion slide, and the Questions slide's credits
+   (`slide-patterns.md`, "Borrowed assets"). Its pages do not move, so the
+   Questions slide shows no song lines and no song titles (`slide-patterns.md`,
+   "Words that run on their own"). The tool fails if the photos' folder is not
+   there (`../../docs/talks.md`, "Private files"): without it, each frame would
+   show the photo's name, with no error.
 2. **Finds each slide's clicks** with a walk of the live deck with the right
    arrow. It fails if a slide's handout text has a part after the slide's last
    click.
-3. **Prints a page for each click** in Chromium (`handout/page.ts`): the slide
-   is an iframe of Slidev's own printed page of the slide at that click
-   (`/N?print=clicks&clicks=C`, the page that `slidev export --per-slide`
-   prints), and the column is HTML in the deck's style sheets. It fails if the
-   column's text does not fit.
-4. **Joins the pages** with pdf-lib, as Slidev's export does, and gives the PDF
+3. **Checks that each page's column fits**, before it prints a page. The column
+   is HTML in the deck's style sheets, and its layout does not depend on the
+   slide beside it, so each is laid out with an empty slide, in a few ms. It
+   fails, and names each page whose text does not fit.
+4. **Prints a page for each click** in Chromium (`handout/page.ts`), six at once
+   (`PRINTERS`), each in a tab of its own: the slide is an iframe of Slidev's
+   own printed page of the slide at that click (`/N?print=clicks&clicks=C`, the
+   page that `slidev export --per-slide` prints), beside the column. Loading the
+   deck in the iframe takes most of a page's time.
+5. **Joins the pages** with pdf-lib, as Slidev's export does, and gives the PDF
    the talk's title, with the part's after it for a part. Chromium prints each
    page as a PDF of its own, with its own copy of each image, colour profile and
    font program. The join keeps one copy of each stream that repeats: the same
@@ -97,7 +110,10 @@ pnpm handout --part 3 --out other.pdf
 
 The slide and the column stay text and vectors; the watch's still is an image,
 drawn at twice the canvas's size (`DEVICE_SCALE`). On 2026-12-10, the whole talk
-took 78 s and made 107 pages and 12.8 MB; without the dedupe, 24.3 MB.
+took 78 s and made 107 pages and 12.8 MB; without the dedupe, 24.3 MB. On
+2026-12-13, with six tabs, part 1 (53 pages) took 16 s, where one tab took 43 s:
+the same pages, to the pixel. Three tabs took 21 s, and nine or twelve 18 s. A
+column too tall now fails the whole talk in 6 s.
 
 The slides, and so the pages, can change after each edit: make the PDF again
 from the commit that you send.

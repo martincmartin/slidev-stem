@@ -13,6 +13,10 @@ import { MARKDOWN, clickParts } from "../addons/article/comment.ts";
 
 /** The frontmatter key that leaves a slide out of the handout. */
 export const HIDDEN_KEY = "handoutHidden";
+/** The frontmatter key that makes a slide's column show only its newest
+ *  parts: each click's text replaces the last, where the click changes the
+ *  slide's picture rather than adding to it. */
+export const REPLACES_KEY = "handoutReplaces";
 
 /** A part of a slide's handout text. */
 export interface HandoutPart {
@@ -74,6 +78,9 @@ export interface HandoutSlide {
   readonly no: number;
   readonly title: string;
   readonly parts: readonly HandoutPart[];
+  /** Whether a click's parts replace the earlier ones in the column
+   *  (`handoutReplaces`), rather than add to them. */
+  readonly replaces: boolean;
 }
 
 /** The index in `slides` of each part's first slide: each section's but
@@ -119,25 +126,30 @@ function partOf(
   return slides.slice(start, starts[part]);
 }
 
+/** `slide`'s frontmatter `key`, a flag: false if it is not there. */
+function flag(slide: HandoutSlideInput, key: string): boolean {
+  const value = slide.frontmatter[key];
+  if (value !== undefined && typeof value !== "boolean") {
+    throw new Error(`slide ${String(slide.no)}: ${key} must be true or false`);
+  }
+  return value === true;
+}
+
 /** Whether `slide` is in the handout: it has no `handoutHidden: true`. */
 function shown(slide: HandoutSlideInput): boolean {
-  const hidden = slide.frontmatter[HIDDEN_KEY];
-  if (hidden !== undefined && typeof hidden !== "boolean") {
-    throw new Error(
-      `slide ${String(slide.no)}: ${HIDDEN_KEY} must be true or false`,
-    );
-  }
-  return hidden !== true;
+  return !flag(slide, HIDDEN_KEY);
 }
 
 /** `slide` with the parts of its handout text. */
 function handoutSlide(slide: HandoutSlideInput): HandoutSlide {
   const text = handoutCommentText(slide.content);
+  const replaces = flag(slide, REPLACES_KEY);
   try {
     return {
       no: slide.no,
       title: slide.title,
       parts: text === null ? [] : parseHandoutText(text),
+      replaces,
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -149,18 +161,22 @@ function handoutSlide(slide: HandoutSlideInput): HandoutSlide {
 
 /** What the column beside a page's slide shows: the slide's parts up to the
  *  page's click. The newest are the parts of the greatest click up to it; a
- *  click with no part of its own keeps the last one newest. */
+ *  click with no part of its own keeps the last one newest. A slide whose
+ *  parts replace each other shows no earlier ones. */
 export interface Column {
   readonly earlier: readonly HandoutPart[];
   readonly newest: readonly HandoutPart[];
 }
 
-/** The column of the page of `click`. */
-export function columnAt(parts: readonly HandoutPart[], click: number): Column {
-  const said = parts.filter((part) => part.clicks <= click);
+/** The column of `slide`'s page of `click`. */
+export function columnAt(
+  slide: Pick<HandoutSlide, "parts" | "replaces">,
+  click: number,
+): Column {
+  const said = slide.parts.filter((part) => part.clicks <= click);
   const last = Math.max(...said.map((part) => part.clicks));
   return {
-    earlier: said.filter((part) => part.clicks < last),
+    earlier: slide.replaces ? [] : said.filter((part) => part.clicks < last),
     newest: said.filter((part) => part.clicks === last),
   };
 }

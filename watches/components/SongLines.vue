@@ -6,8 +6,9 @@
 // page, a preview), the first screen stands still. The song lines are in a file
 // beside the worktrees, not in this repo: with no such file, as on the publish
 // run, the glob finds nothing, and the titles show. The embed build never has
-// them: a blog post loads it, and any site may read its files. Nor does a
-// build to give away (`VITE_PUBLIC_BUILD=1`, the handout's).
+// them: a blog post loads it, and any site may read its files. The handout's
+// build (`VITE_HANDOUT_BUILD=1`) shows no words at all, neither lines nor
+// titles: its pages do not move.
 import { useNav, useSlideContext } from "@slidev/client";
 import {
   computed,
@@ -21,8 +22,9 @@ import { fadeFrames, songScreens, titleScreens } from "../watch/songs.ts";
 
 const props = defineProps<{ titles: unknown; secondsATitle: unknown }>();
 
+const inHandout = import.meta.env.VITE_HANDOUT_BUILD === "1";
 const [songs] =
-  import.meta.env.ARTICLE_EMBED || import.meta.env.VITE_PUBLIC_BUILD === "1"
+  import.meta.env.ARTICLE_EMBED || inHandout
     ? []
     : Object.values(
         import.meta.glob<unknown>("../../../stem-private/watches/songs.json", {
@@ -99,7 +101,7 @@ onBeforeUnmount(stop);
 </script>
 
 <template>
-  <div class="song-lines">
+  <div v-if="!inHandout" class="song-lines">
     <div ref="words">
       <div v-for="line in screen.lines" :key="line">{{ line }}</div>
     </div>

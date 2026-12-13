@@ -225,7 +225,8 @@ changes.
   the private content before the talk.
 - **A local build or export can hold the private content.** Do not publish it or
   copy it into a task. The publish run has no private repo, so a published deck
-  does not hold it.
+  does not hold it. A talk's docs can name an output that holds some of it on
+  purpose: the watches handout holds its photos (`watches/docs/handout.md`).
 - **The public repo does not link to it.** Not an oversight: with a submodule,
   the public repo records the private URL, each worktree needs its own copy, and
   a clone must cope with a URL that it cannot read. See
@@ -463,8 +464,10 @@ How a run works, and why:
   which is public in this repository anyway. Each map names a file by its path
   in the repository, so that under the site's base the developer tools show the
   files as GitHub does (`sourcemapPathTransform`). Slidev's own plugins drop the
-  maps of the slides' chunks (`md-*.js`), so those stay minified, and a build
-  prints a `SOURCEMAP_BROKEN` warning for each.
+  maps of the slides' chunks (`md-*.js`), so those stay minified. Rolldown warns
+  `SOURCEMAP_BROKEN` for each file that they rewrite, as in any Slidev project
+  with source maps on; the theme's `onLog` drops these warnings from Slidev's
+  plugins only.
 - **A build lists the third-party packages that it serves, with their
   licences,** in `licenses.txt` beside `index.html`: the minifier removes their
   licence comments, and MIT, the SIL Open Font License and the like ask for the

@@ -56,11 +56,23 @@ test("a part is Markdown with the typographer, as the article's", () => {
 test("the column: the parts so far, the newest those of the last click with a part", () => {
   const first = { clicks: 0, markdown: "- First" };
   const second = { clicks: 2, markdown: "- Second" };
-  const parts = [first, second];
-  assert.deepEqual(columnAt(parts, 0), { earlier: [], newest: [first] });
-  assert.deepEqual(columnAt(parts, 1), { earlier: [], newest: [first] });
-  assert.deepEqual(columnAt(parts, 2), { earlier: [first], newest: [second] });
-  assert.deepEqual(columnAt([second], 1), { earlier: [], newest: [] });
+  const adds = { parts: [first, second], replaces: false };
+  assert.deepEqual(columnAt(adds, 0), { earlier: [], newest: [first] });
+  assert.deepEqual(columnAt(adds, 1), { earlier: [], newest: [first] });
+  assert.deepEqual(columnAt(adds, 2), { earlier: [first], newest: [second] });
+  assert.deepEqual(columnAt({ parts: [second], replaces: false }, 1), {
+    earlier: [],
+    newest: [],
+  });
+});
+
+test("a slide whose parts replace each other shows only the newest", () => {
+  const first = { clicks: 0, markdown: "- First" };
+  const second = { clicks: 2, markdown: "- Second" };
+  const replaces = { parts: [first, second], replaces: true };
+  assert.deepEqual(columnAt(replaces, 1), { earlier: [], newest: [first] });
+  assert.deepEqual(columnAt(replaces, 2), { earlier: [], newest: [second] });
+  assert.deepEqual(columnAt(replaces, 5), { earlier: [], newest: [second] });
 });
 
 function slide(
@@ -111,5 +123,17 @@ test("a slide's parts come from its comment; an error names the slide", () => {
   );
   assert.throws(() => handoutSlides([slide(8, { handoutHidden: "yes" })], 1), {
     message: /slide 8: handoutHidden must be true or false/,
+  });
+});
+
+test("handoutReplaces is a flag, false when it is not there", () => {
+  const [adds, replaces] = handoutSlides(
+    [slide(1), slide(2, { handoutReplaces: true })],
+    1,
+  );
+  assert.equal(adds?.replaces, false);
+  assert.equal(replaces?.replaces, true);
+  assert.throws(() => handoutSlides([slide(9, { handoutReplaces: 1 })], 1), {
+    message: /slide 9: handoutReplaces must be true or false/,
   });
 });
