@@ -23,8 +23,10 @@ write** ([`../../AGENTS.md`](../../AGENTS.md), "Two destinations: the room and
 the web"). It is an HTML comment, `<!-- handout ... -->`, **before** the slide's
 speaker notes, as the article text is: Slidev takes only a slide's last comment
 as its note. `handout/deck.test.ts` fails if a slide's last comment is its
-handout text. A slide can have both an article comment and a handout comment, in
-either order.
+handout text. You can also see it when you save: Prettier formats the last
+comment as the note, so it moves `handout` to the line after `<!--`. Then add
+the speaker notes after the handout comment. A slide can have both an article
+comment and a handout comment, in either order.
 
 ```md
 <!-- handout
