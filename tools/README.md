@@ -96,7 +96,7 @@ Each tool, with what it needs in brackets, and what it answers:
 uv run tools/validate.py                                # every check of the shared files
 (cd watches && uv run ../tools/validate.py)             # every check of one talk, only
 uv run tools/validate.py --fix                          # ... after ruff formats and fixes
-(cd watches && uv run ../tools/validate.py --quick)     # source, generated files, and build
+(cd watches && uv run ../tools/validate.py --quick)     # source, generated files, build, handout
 (cd watches && uv run ../tools/validate.py --jobs 1)    # full checks, serial preparation
 (cd watches && uv run ../tools/validate.py --json)      # results and elapsed times as JSON
 (cd watches && uv run ../tools/validate.py --no-reuse)  # run print and smoke navigation again
@@ -156,16 +156,18 @@ byte-identical; `--no-reuse` runs them again.
 [talks.md](../docs/talks.md#check-your-work) gives the key. Full mode runs print
 only with `--print` or after a change to a print input
 ([talks.md](../docs/talks.md#the-print-check)); run `--print` before an export
-or a tag. `--quick` checks source files, generated files, and a build. It omits
-rendered art, browser checks, print, and navigation.
+or a tag. `--quick` checks source files, generated files, and a build, and runs
+the talk's handout check (`handout:check`), if it has one. It omits rendered
+art, the other browser checks, print, and navigation.
 
-Independent preparation groups use the worker limit in `validate.py`. Each group
-keeps its dependency order. Each source check is a group of its own, and the
-longest groups start first. Navigation runs after preparation. Its three
-independent engine walks run together. `--jobs 1` selects serial preparation.
-With `--fix`, ruff and Prettier run first, in a phase of their own; then the
-other checks run in parallel. Results stay in group order and include elapsed
-times. `--json` prints the same results as one JSON object.
+Independent preparation groups use the worker limit in `validate.py`: 5 workers.
+Each check is stopped, and fails, after 300 s (`CHECK_TIMEOUT_S`), with every
+process under it. Each group keeps its dependency order. Each source check is a
+group of its own, and the longest groups start first. Navigation runs after
+preparation. Its three independent engine walks run together. `--jobs 1` selects
+serial preparation. With `--fix`, ruff and Prettier run first, in a phase of
+their own; then the other checks run in parallel. Results stay in group order
+and include elapsed times. `--json` prints the same results as one JSON object.
 
 Full validation uses `barroom.py --gate-only`. The failure calculation is
 unchanged; other venue reports are omitted. Identical decoded PNG pixels share

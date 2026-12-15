@@ -17,7 +17,9 @@ rewriting anything.
 """
 
 import argparse
+import contextlib
 import os
+import signal
 import subprocess
 import sys
 import tomllib
@@ -83,19 +85,56 @@ def python_checks(project: Path, files: list[str], fix: bool) -> list[Check]:
     ]
 
 
-def run(check: Check) -> subprocess.CompletedProcess[str]:
-    """Run `check`, and capture its output."""
+class CheckTimeoutError(Exception):
+    """A check that ran longer than its time limit, and was stopped."""
+
+    def __init__(self, check: Check, seconds: float, output: str) -> None:
+        super().__init__(f"{check.label}: still running after {seconds:g} s; stopped")
+        self.output = output
+
+
+def kill_tree(pid: int) -> None:
+    """Kill the process `pid` and every process under it. A child of a
+    check (pnpm's node, for example) can outlive the check's own process and
+    keep its output open, so killing that process alone does not end it."""
+    table = subprocess.run(
+        ("ps", "-A", "-o", "pid=,ppid="), capture_output=True, text=True, check=True
+    ).stdout
+    children: dict[int, list[int]] = {}
+    for line in table.splitlines():
+        child, parent = (int(field) for field in line.split())
+        children.setdefault(parent, []).append(child)
+    tree = [pid]
+    for each in tree:
+        tree.extend(children.get(each, []))
+    for each in tree:
+        with contextlib.suppress(ProcessLookupError):  # it ended by itself
+            os.kill(each, signal.SIGKILL)
+
+
+def run(check: Check, timeout: float | None = None) -> subprocess.CompletedProcess[str]:
+    """Run `check`, and capture its output. With `timeout` (s), stop it and
+    every process under it after that long, and raise `CheckTimeoutError`."""
     # uv warns if VIRTUAL_ENV names another project's venv: the caller's.
     environment = {
         name: value for name, value in os.environ.items() if name != "VIRTUAL_ENV"
     }
-    return subprocess.run(
+    with subprocess.Popen(
         check.command,
         cwd=check.directory,
         env=environment,
-        capture_output=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
         text=True,
-        check=False,
+    ) as process:
+        try:
+            stdout, stderr = process.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            kill_tree(process.pid)
+            stdout, stderr = process.communicate()
+            raise CheckTimeoutError(check, timeout or 0, stdout + stderr) from None
+    return subprocess.CompletedProcess(
+        check.command, process.returncode, stdout, stderr
     )
 
 

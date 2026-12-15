@@ -1,5 +1,7 @@
+import time
 from pathlib import Path
 
+import check_python
 import pytest
 import validate
 from check_python import STEM, Check
@@ -136,7 +138,9 @@ def test_worker_groups_keep_dependencies_and_navigation_runs_alone(
     independent = passing("independent")
     navigation = passing("navigation")
 
-    def execute(check: Check) -> subprocess.CompletedProcess[str]:
+    def execute(
+        check: Check, timeout: float | None = None
+    ) -> subprocess.CompletedProcess[str]:
         if check is producer:
             first_started.set()
             assert second_started.wait(5)
@@ -219,6 +223,7 @@ def full_talk(tmp_path: Path) -> Path:
     scripts = (
         *("typecheck", "lint", "test"),
         *("art:scene", "art:generated", "art:stills", "art:print", "art:privacy"),
+        "handout:check",
     )
     (talk / "package.json").write_text(
         '{"scripts": {' + ", ".join(f'"{name}": "x"' for name in scripts) + "}}"
@@ -229,6 +234,20 @@ def full_talk(tmp_path: Path) -> Path:
 
 def labels_of(phase: Phase) -> list[set[str]]:
     return [{item.label for item in group} for group in phase.groups]
+
+
+def test_the_handout_check_runs_in_quick_and_full_mode(tmp_path: Path) -> None:
+    talk = full_talk(tmp_path)
+    work = tmp_path / "work"
+    for quick in (False, True):
+        phase, *_ = validate.talk_phases(talk, tmp_path / "deck", work, False, quick)
+        assert {"handout"} in labels_of(phase)
+    bare = tmp_path / "bare"
+    bare.mkdir()
+    (bare / "package.json").write_text('{"scripts": {}}')
+    (bare / "pyproject.toml").write_text('[tool.mypy]\nfiles = ["art"]\n')
+    phase, *_ = validate.talk_phases(bare, tmp_path / "deck", work, False, True)
+    assert all(group for group in phase.groups)
 
 
 def test_without_fix_each_source_check_is_a_group_but_the_python_checks(
@@ -365,7 +384,9 @@ def counting_runs(monkeypatch: pytest.MonkeyPatch, code: int) -> list[str]:
 
     ran: list[str] = []
 
-    def execute(check: Check) -> subprocess.CompletedProcess[str]:
+    def execute(
+        check: Check, timeout: float | None = None
+    ) -> subprocess.CompletedProcess[str]:
         ran.append(check.label)
         return subprocess.CompletedProcess(check.command, code, "", "")
 
@@ -558,3 +579,14 @@ def test_print_is_skipped_unless_asked_and_the_skip_passes_by_name(
     output = capsys.readouterr().out
     assert "skip  print  (no print input changed" in output
     assert "all 2 checks passed (1 skipped)" in output
+
+
+def test_a_check_that_runs_too_long_is_stopped_with_its_children(
+    tmp_path: Path,
+) -> None:
+    started = time.perf_counter()
+    # the shell's child sleeps on, and keeps the output open, after the shell
+    hung = Check("hung", tmp_path, ("sh", "-c", "sleep 30 & sleep 30"))
+    with pytest.raises(check_python.CheckTimeoutError, match="hung: still running"):
+        check_python.run(hung, 0.5)
+    assert time.perf_counter() - started < 10

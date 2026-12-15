@@ -66,6 +66,7 @@ import lib
 from check_python import (
     STEM,
     Check,
+    CheckTimeoutError,
     code_paths,
     ok_line,
     project_of,
@@ -83,8 +84,14 @@ def prettier(directory: Path, fix: bool) -> Check:
 
 
 # With more workers, the checks compete for the CPU, and the run is slower
-# (tasks/2026-11-15-parallel-source-checks/PLAN.md).
-DEFAULT_WORKERS = 4
+# (tasks/2026-11-15-parallel-source-checks/PLAN.md). A talk's quick run is
+# about 1 s faster with 5 than with 4, and its full run about 2 s slower: the
+# user chose 5 for both (tasks/2026-12-14-validation-workers/PLAN.md).
+DEFAULT_WORKERS = 5
+# s: a check that runs longer is stopped, and fails. The longest pass, the
+# smoke navigation of a talk, takes about 20 s; a hung test once ran for 29
+# minutes (tasks/2026-12-14-validation-workers/).
+CHECK_TIMEOUT_S = 300
 # The Markdown that doccheck reads in each project, if it is there. Not tasks/:
 # a finished task is frozen, and its links may point at what has moved since.
 DOC_PATHS = ("docs", "README.md", "AGENTS.md")
@@ -396,6 +403,16 @@ def phone_checks(directory: Path, deck: Path) -> list[Check]:
     return [Check("phone", directory, ("pnpm", "--silent", "art:phone", str(deck)))]
 
 
+def handout_checks(directory: Path) -> list[Check]:
+    """Check the talk's handout text, if the talk supplies a check
+    (`handout:check`): that each column fits, and that no part comes after its
+    slide's last click. It builds a deck of its own, so it needs no other
+    check."""
+    if "handout:check" not in scripts_of(directory):
+        return []
+    return [Check("handout", directory, ("pnpm", "--silent", "handout:check"))]
+
+
 def print_inputs(directory: Path) -> list[str] | None:
     """The talk's files that only the print check tests: `print-inputs` of
     [tool.validate] in its pyproject.toml, relative to the talk. None if the
@@ -494,8 +511,13 @@ def talk_phases(
     build: list[Item] = [
         Check("build", directory, ("pnpm", "build", "--out", str(deck)))
     ]
+    # the handout check is in quick mode too: a change to handout text alone
+    # needs only a quick run, and such a change can make a column too tall.
+    # Its place here gave the fastest run of three tried (watches/tasks/
+    # 2026-12-10-handout/PLAN.md, "Runs").
+    handout = [[check] for check in handout_checks(directory)]
     if quick:
-        return source_phases(directory, fix, [build, *source])
+        return source_phases(directory, fix, [build, *handout, *source])
     svg: list[Item] = [
         Check("barroom", STEM, uv_run("tools/barroom.py", public, "--gate-only")),
         Check("motion", STEM, uv_run("tools/motion.py", public)),
@@ -527,7 +549,7 @@ def talk_phases(
         )
     )
     return [
-        *source_phases(directory, fix, [built_deck, stills, *source, svg]),
+        *source_phases(directory, fix, [built_deck, stills, *handout, *source, svg]),
         Phase("smoke navigation alone", [[smoke]]),
     ]
 
@@ -585,7 +607,7 @@ def run_group(checks: Sequence[Item]) -> list[CheckResult]:
                 check = item.make()
             else:
                 check = item
-            result = run(check)
+            result = run(check, CHECK_TIMEOUT_S)
             passed = result.returncode == 0
             if passed and isinstance(item, Reusable) and key is not None:
                 item.record.record(key, item.label)
@@ -596,6 +618,16 @@ def run_group(checks: Sequence[Item]) -> list[CheckResult]:
                     time.perf_counter() - started,
                     ok_line(check, result) if passed else f"FAIL  {check.label}",
                     (result.stdout + result.stderr).rstrip(),
+                )
+            )
+        except CheckTimeoutError as error:
+            results.append(
+                CheckResult(
+                    item.label,
+                    False,
+                    time.perf_counter() - started,
+                    f"FAIL  {item.label}  (stopped after {CHECK_TIMEOUT_S} s)",
+                    f"{error}\n{error.output}".rstrip(),
                 )
             )
         except (OSError, ValueError) as error:
@@ -682,7 +714,7 @@ def main() -> int:
     parser.add_argument(
         "--quick",
         action="store_true",
-        help="source checks, generated files, and build; no browser or rendered-art checks",
+        help="source checks, generated files, build, and the handout check; no other browser or rendered-art checks",
     )
     parser.add_argument(
         "--jobs",
