@@ -138,6 +138,11 @@ Before you…
   export, print or build a deck: the `slidev-practices` skill, Slidev's own
   silent traps
   ([agent-house](https://github.com/martincmartin/agent-house/blob/main/user/skills/slidev-practices/SKILL.md)).
+- use a Slidev feature or option that the deck does not use yet: its page in the
+  `references/` of the `slidev` skill, Slidev's own reference for the installed
+  version (pnpm links it from `@slidev/cli` into the talk's
+  `.claude/skills/slidev`). Where it differs from these docs (for example,
+  `slidev --open`), these docs win.
 - work in a talk (slides, its art, its code): `<talk>/AGENTS.md`, the talk's own
   index into `<talk>/docs/`.
 
@@ -206,11 +211,12 @@ uv run ../tools/validate.py --fix # run ruff's fixes and `pnpm format` first
 ```
 
 Each run checks only its own project, and it takes its scope from the current
-directory. `--quick` runs source checks, generated-file checks, and a build. Run
-`--print` before an export or a tag. Exhaustive navigation (`navcheck.ts`) is
-not part of any validation mode. Run it only when an actual navigation problem
-is found or suspected. Do not run it routinely, including before commits or
-after ordinary navigation changes. Do not run validation in a retired talk.
+directory. `--quick` runs source checks, generated-file checks, a build, and a
+talk's handout check. Run `--print` before an export or a tag. Exhaustive
+navigation (`navcheck.ts`) is not part of any validation mode. Run it only when
+an actual navigation problem is found or suspected. Do not run it routinely,
+including before commits or after ordinary navigation changes. Do not run
+validation in a retired talk.
 
 The command is `uv run tools/validate.py`, not `uv run validate`. This is not an
 oversight. A `[project.scripts]` entry needs the root to be an installable
