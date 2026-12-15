@@ -1940,7 +1940,7 @@ clicks: 2
 
 <div class="act-cards">
   <BigWords v-click class="card">70 miles<br>1°<br>£10,000<br>~$2.3 M<small> today</small></BigWords>
-  <BigWords v-click class="card">35 miles<br>½°<br><em>£20,000</em><br>~$4.6 M<small> today</small></BigWords>
+  <BigWords v-click class="card">35 miles<br>½°<br>£20,000<br>~$4.6 M<small> today</small></BigWords>
 </div>
 
 <style>
@@ -3538,6 +3538,7 @@ secondsATitle: 4
   <p>Waltham watch factory, Thomas R. Lewis, 1870s. Public domain.</p>
   <p>Dial painter, Leslie Cardew, 1932. © Mirrorpix/SMG Images.</p>
   <p>Grace Fryer, 1925. Public domain.</p>
+  <p>Made with Slidev: sli.dev</p>
 </div>
 
 <SongLines class="questions-songs" :titles="$frontmatter.songTitles" :seconds-a-title="$frontmatter.secondsATitle" />

@@ -278,3 +278,5 @@ Run each tool from the talk's directory (`PLAN.md`, section 11).
 - 2026-12-06: the article's quote of Newton now leaves out his line on gravity too, with the same
   "…" as the slide. The aside on Richer's clock in Cayenne, which the full quote served, left the
   article earlier (commit 0cf41ba1).
+- 2026-12-15: the Longitude Prize slide has no accent. The user asked that £20,000 not be in the
+  accent, and that nothing on the slide be.

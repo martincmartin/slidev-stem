@@ -345,10 +345,10 @@ no punchline screen: a screen of paper would hide the glow that it is about.
 
 **A slide can be words alone, when a picture would show only what the audience
 knows.** The Longitude Prize slide has two cards (`BigWords`, `class="card"`),
-one a click, in a punchline's big type: its rows compare across, and its one
-accent is the larger prize. The dollar value is as large as the pounds: £20,000
-means little to a modern audience. Both cards stay, so a listener who looks away
-can catch up. Not an oversight: a map of how far the prizes reach from the venue
+one a click, in a punchline's big type: its rows compare across, and nothing on
+it is in the accent. The dollar value is as large as the pounds: £20,000 means
+little to a modern audience. Both cards stay, so a listener who looks away can
+catch up. Not an oversight: a map of how far the prizes reach from the venue
 drew what the speaker can say in a sentence
 ([the visual language task](../tasks/2026-10-30-part-2-visual-language/README.md)).
 
@@ -589,8 +589,8 @@ the photos and the painting in `public/harrison/`, `public/waltham/`,
 `public/railroad/` and `public/radium/`, and the Swatches photo of the Women's
 Fashion slide, whose `README.md` files hold each source and licence (for the
 Swatches, `watches/media/README.md` in `stem-private`). If you add a borrowed
-image, add it to both. The handout prints the same slide, so it has the same
-credits (`handout.md`).
+image, add it to both. Its last line credits Slidev, which makes the deck. The
+handout prints the same slide, so it has the same credits (`handout.md`).
 `tasks/2026-09-20-animation-style/source-video/README.md` has the format and the
 history.
 

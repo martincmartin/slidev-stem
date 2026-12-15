@@ -71,3 +71,4 @@ Sotheby's
 Tatler
 Rosenberg
 Steese
+Slidev
