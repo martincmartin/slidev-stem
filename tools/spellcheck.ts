@@ -22,7 +22,10 @@
 // lockfile pins. Harper found as much, with about 100 false reports.
 //
 // A word that is right but unknown (a name, a term) goes in the talk's
-// `spelling-words.txt`, one a line, which cspell reads. The reports give each
+// `spelling-words.txt`, one a line. cspell reads it, and so does codespell, in
+// lower case, which ignores the word in any case: codespell's rare list takes
+// some names for typos ("Chanel", "Channel"). So a British spelling in the list
+// is allowed too. The reports give each
 // file's path and line, and the column in it.
 //
 // It cannot see text that a component or the talk's code writes (a slider's
@@ -251,6 +254,14 @@ async function main(): Promise<number> {
     }),
   );
 
+  // codespell ignores "Chanel" as written, so not "CHANEL"; in lower case, it
+  // ignores the word in any case.
+  const ignored = join(work.path, "codespell-words.txt");
+  await writeFile(
+    ignored,
+    existsSync(words) ? (await readFile(words, "utf8")).toLowerCase() : "",
+  );
+
   const cspell = passes(
     join(STEM, "node_modules", ".bin", "cspell"),
     ["--config", config, "--no-progress", "--no-summary", ...paths],
@@ -260,7 +271,8 @@ async function main(): Promise<number> {
     "uv",
     [
       ...["run", "--quiet", "--locked", "--project", STEM],
-      ...["codespell", "--builtin", CODESPELL_DICTIONARIES, ...paths],
+      ...["codespell", "--builtin", CODESPELL_DICTIONARIES],
+      ...["--ignore-words", ignored, ...paths],
     ],
     work.path,
   );

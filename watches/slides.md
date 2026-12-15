@@ -3176,6 +3176,232 @@ So why wear one?
 -->
 
 ---
+# Two sides of a trend (docs/slide-patterns.md): the cheap watches on the
+# left, the dear ones on the right, and a photo across the slide where one
+# watch was the whole trend. Each photo bleeds, and the year of the newest is
+# at the bottom middle. The photos are private (stem-private/watches/media/);
+# with none, each frame shows the watch's name. Click 0 is the title alone, in a screen's big type
+layout: full
+class: womens-fashion
+title: Women’s Fashion
+clicks: 10
+# Not in the article until its article text gives each figure its alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+# Each click changes a watch, so its handout text replaces the last
+# (docs/handout.md)
+handoutReplaces: true
+---
+
+<script setup>
+// The photos, in the order that they show. `aspect` is the file's width over
+// its height (components/PhotoSides.vue checks it). A `focus` is where the
+// watch is in its file, in px over the file's size: the dainty watch's face,
+// the middle three Swatches.
+const dress = {
+  file: "dainty-dress-watch.jpg", name: "Dainty dress watch", year: "1920s–1970s", aspect: 1,
+  covers: true, focus: { x: 825 / 1588, y: 908 / 1588 },
+  alt: "A small gold watch with an oval face, on a thin gold mesh bracelet, on a woman’s wrist.",
+};
+const swatches = {
+  file: "1985-swatches-collection.jpg", name: "Swatches", year: "1985", aspect: 2048 / 1362,
+  focus: { x: 1118 / 2048, y: 681 / 1362 },
+  alt: "Five plastic Swatches side by side on brown paper, with bright straps: rainbow stripes, cartoon hippos, a starry sky, colored squares and a girl with an ice cream.",
+};
+const panthere = {
+  file: "1985-cartier-panthere-pm-two-tone-transparent.webp", name: "Cartier Panthère", year: "1985", aspect: 831 / 1834,
+  cutout: { height: 0.8 },
+  alt: "A small Cartier Panthère in steel and gold, with a square face and a bracelet of three rows of small bricks.",
+};
+const fossil = {
+  file: "1992-fossil-watch-and-tin-transparent.webp", name: "Fossil, with its tin", year: "1992", aspect: 980 / 1104,
+  cutout: { height: 1 },
+  alt: "A flat tin that says FOSSIL BRAND CLASSIC WATCHES, with a 1950s woman and man smiling at each other, above a small gold Fossil watch on a black braided strap.",
+};
+const j12 = {
+  file: "2003-white-chanel-j12-transparent.webp", name: "Chanel J12", year: "2003", aspect: 1728 / 2048,
+  cutout: { height: 0.8 },
+  alt: "A white ceramic Chanel J12 on a white bracelet.",
+};
+const razr = {
+  file: "2005-motorola-razr-v3-pink-transparent.webp", name: "Motorola Razr", year: "2005", aspect: 1676 / 2162,
+  cutout: { height: 0.8 },
+  alt: "A pink Motorola Razr flip phone, closed, with the time on its small outer screen.",
+};
+const kors = {
+  file: "2012-michael-kors-bradshaw-transparent.webp", name: "Michael Kors", year: "2012", aspect: 1842 / 2019,
+  cutout: { height: 0.85 },
+  alt: "A large gold Michael Kors chronograph on a gold bracelet.",
+};
+const apple = {
+  file: "2015-apple-watch-transparent.webp", name: "Apple Watch", year: "2015", aspect: 1276 / 1582,
+  cutout: { height: 0.8 },
+  alt: "The first Apple Watch, in silver, with a white sport band.",
+};
+const tank = {
+  file: "2023-cartier-tank-transparent.webp", name: "Small Cartier Tank", year: "2023", aspect: 493 / 1615,
+  cutout: { height: 0.8 },
+  alt: "A small Cartier Tank in gold, on a black leather strap.",
+};
+// The dainty watch again, in fashion again: a photo of its own, with its year.
+const dressAgain = { ...dress, year: "2026" };
+// A step for each click: the cheap side on the left, the dear side on the
+// right, or one photo across the slide.
+const steps = [
+  {},
+  { full: dress },
+  { left: swatches, right: dress },
+  { left: swatches, right: panthere },
+  { left: fossil, right: panthere },
+  { left: fossil, right: j12 },
+  { left: razr, right: j12 },
+  { left: kors, right: j12 },
+  { full: apple },
+  { left: apple, right: tank },
+  { full: dressAgain },
+];
+</script>
+
+<BigWords v-click.hide="1">Women’s Fashion</BigWords>
+
+<PhotoSides :steps="steps" />
+
+<!-- handout
+
+Women's watches haven't entered mainstream consciousness the way men's have. For
+example, in many period dramas, a man will occasionally dig out a pocket watch,
+open its cover, and read it, but women almost never do. In media depictions,
+when women's watches appear, they're jewelry.
+
+[click] For six decades, women mostly wore dainty dress watches.¹,²
+
+1. Celine Yap,
+   ["History and evolution of watch design: How ladies watches changed through the decades from the 1900s until 2019 -- Part 1,"](https://robbreport.com.sg/history-and-evolution-of-watch-design-ladies-watches-from-1900s-until-2019-part-1/)
+   Robb Report Singapore, October 24, 2019.
+2. Sotheby's,
+   ["When Watches Became Jewelry: The History of the Women's Jewelry Watch,"](https://www.sothebys.com/articles/when-watches-became-jewelry-the-history-of-the-womens-jewelry-watch)
+   October 8, 2026.
+
+[click] Then, in the mid-1980s, something interesting happened. Swatch, the
+Swiss answer to the quartz crisis,¹ sold cheap quartz watches to teenage girls
+and young women.² The market split into low end with fun, cheap fashion
+accessories and high end status symbols.³
+
+1. Jake Rossen,
+   ["A Timeless History of the Swatch Watch,"](https://www.mentalfloss.com/article/581875/swatch-watch-history)
+   Mental Floss, July 3, 2019.
+2. Ellen Steese,
+   ["Watch It! High-tech, high-art wrist fashions (that tell time, too),"](https://www.csmonitor.com/1986/0425/hwatch.html)
+   The Christian Science Monitor, April 25, 1986.
+3. Celine Yap,
+   ["History and evolution of watch design: How ladies watches have changed through the decades from the 1900s until 2019 -- Part 2,"](https://robbreport.com.sg/history-and-evolution-of-watch-design-for-women-part-2/)
+   Robb Report Singapore, October 31, 2019.
+
+[click] Cartier and Rolex became the "it" brands for independent, career-minded
+women.¹,²
+
+1. Ceri David,
+   ["Introducing: The new Panthère de Cartier -- an ’80s icon back on the prowl,"](https://timeandtidewatches.com/?p=2091)
+   Time+Tide, January 20, 2017.
+2. Celine Yap,
+   ["History and evolution of watch design: How ladies watches have changed through the decades from the 1900s until 2019 -- Part 2,"](https://robbreport.com.sg/history-and-evolution-of-watch-design-for-women-part-2/)
+   Robb Report Singapore, October 31, 2019.
+
+[click] At the lower end, rise of fashion brands like Fossil watches in
+collectible tins¹ and Guess.²
+
+1. ["Fossil, Inc. Company History,"](https://company-histories.com/Fossil-Inc-Company-History.html)
+   from the International Directory of Company Histories, vol. 17, 1997.
+2. Joyce M. Rosenberg,
+   ["’80s Culture Has Reset Function of Watches,"](https://www.latimes.com/archives/la-xpm-1995-10-24-fi-60697-story.html)
+   Associated Press, in the Los Angeles Times, October 24, 1995.
+
+[click] Ceramic Chanel J12 is an instant luxury hit,¹,² with cheaper lookalikes
+at the mall by about 2010.³
+
+1. Chanel,
+   ["2000s,"](https://www.chanel.com/us/about-chanel/the-house-of-chanel/2000/)
+   its history of the House of Chanel: the J12 in 2000, and the white J12
+   in 2003.
+2. Châm Khanh,
+   ["Icon of Icons: Chanel J12 Watch,"](https://www.tatlerasia.com/style/watches/icon-of-icons-chanel-j12)
+   Tatler Asia, July 12, 2025.
+3. Jessica Lee,
+   ["Tame That Trend: Crisp, Clean White Watches for Every Wardrobe,"](https://www.self.com/story/tame-that-trend-crisp-clean-wh)
+   SELF, May 17, 2011.
+
+[click] Cell phones meant watches weren't needed to tell time.¹ They became
+accessories more than tools.² By mid-2000s, teens and young adults abandon
+watches (The Wall Street Journal, reported by ABC in January 2006).³
+
+1. Pew Research Center,
+   ["Mobile Device Ownership Over Time,"](https://www.pewresearch.org/chart/device-ownership-over-time/)
+   June 10, 2015.
+2. Martha Irvine,
+   ["Watches lose ground to cell phones,"](https://www.nbcnews.com/news/amp/wbna17189064)
+   Associated Press, February 16, 2007.
+3. Bob Jamieson,
+   ["In the iPod and Cell Phone Age, Who Needs a Watch?"](https://abcnews.go.com/Technology/story?id=1518077)
+   ABC News, January 18, 2006.
+
+[click] Peak of the fashion watch.¹ Michael Kors' oversized "boyfriend watch"
+goes mainstream.²,³
+
+1. Fossil Group,
+   ["Fossil Group, Inc. Reports Fourth Quarter and Fiscal Year 2014 Results,"](https://sec.gov/Archives/edgar/data/883569/000110465915011261/a15-4716_1ex99d1.htm)
+   February 17, 2015.
+2. Jane Larkworthy,
+   ["We Heart This Watch,"](https://www.wmagazine.com/story/watching-out) W
+   magazine, September 24, 2008.
+3. Diane Haithman,
+   ["Women Execs Warm to Men's Watches,"](https://labusinessjournal.com/style/women-execs-warm-mens-watches/)
+   Los Angeles Business Journal, November 15, 2019.
+
+[click] Apple Watch released.¹ People love that they can get notifications on
+their wrist.² Fashion watch sales slump from 2016.³
+
+1. Apple,
+   ["Apple Watch Available in Nine Countries on April 24,"](https://www.apple.com/newsroom/2015/03/09Apple-Watch-Available-in-Nine-Countries-on-April-24/)
+   March 9, 2015.
+2. Shannon Williams,
+   ["Apple Watch proving popular with users, new research finds,"](https://itbrief.co.nz/story/apple-watch-proving-popular-users-new-research-finds)
+   IT Brief New Zealand, September 16, 2015: a 451 Research survey.
+3. Fossil Group,
+   ["Fossil Group, Inc. Reports Fourth Quarter and Fiscal Year 2016 Results,"](https://www.sec.gov/Archives/edgar/data/883569/000088356917000003/q42016ex991.htm)
+   February 14, 2017.
+
+[click] Cartier retakes the mindshare at the high end,¹,² Rolex never left.³
+
+1. Oliver R. Müller,
+   ["Morgan Stanley And LuxeConsult Publish Swiss Watch Industry's Top 50 Companies For 2023,"](https://revolutionwatch.com/morgan-stanley-luxeconsult-2024/)
+   Revolution, February 28, 2024.
+2. Cam Wolf,
+   ["How Tiny Watches Became the Biggest Trend of 2023,"](https://www.yahoo.com/lifestyle/tiny-watches-became-biggest-trend-125500825.html)
+   GQ, December 8, 2023.
+3. Andy Hoffman and Bloomberg,
+   ["Rolex posts a record $11.5bn in sales,"](https://fortune.com/europe/2024/02/29/rolex-record-sales-more-than-5-competitors-combined-morgan-stanley-luxury-brand-dominant-position/)
+   Fortune, February 29, 2024.
+
+[click] Tiny "Grandma watches" are cool again among Gen Z women.¹,² Love that it
+_can't_ get notifications.³
+
+1. Bloomberg,
+   ["Gen Z can't get enough of teensy 'Grandma' watches,"](https://www.bworldonline.com/bloomberg/2026/05/04/747014/gen-z-cant-get-enough-of-teensy-grandma-watches/)
+   May 4, 2026, reprinted by BusinessWorld.
+2. Leah Dolan,
+   ["Gen Z's love for retro watches has little to do with keeping time,"](https://ktvz.com/entertainment/cnn-style/2026/04/01/gen-zs-love-for-retro-watches-has-little-to-do-with-keeping-time/)
+   CNN, April 1, 2026, reprinted by KTVZ.
+3. Deena Campbell,
+   ["Did Gen Z Kill the Smartwatch?"](https://www.purewow.com/fashion/gen-z-grandma-watch-trend)
+   PureWow, July 28, 2026.
+
+-->
+
+<!--
+Speaker notes.
+-->
+
+---
 layout: full
 class: tk-timekeepers
 # Hidden: not in the talk. It stays as the example of every slide pattern
@@ -3280,8 +3506,9 @@ class: questions
 # Not in the article: there, each photo's credit is under its figure
 # (docs/article.md, "The pages")
 articleHidden: true
-# The titles show only with no private file of song lines, as on the publish run
-# (components/SongLines.vue; docs/slide-patterns.md, "Words that run on their own").
+# The titles show only with no private file of song lines, as on the publish run,
+# and not in the handout (components/SongLines.vue; docs/slide-patterns.md,
+# "Words that run on their own").
 songTitles:
   - Rock Around the Clock
   - My Grandfather’s Clock
@@ -3305,6 +3532,7 @@ secondsATitle: 4
   <p>John Harrison, Thomas King, c. 1767. Public domain.</p>
   <p>H1, H2 and H4, Mike Prince. CC BY 2.0.</p>
   <p>H3, Tony Hisgett. CC BY 2.0.</p>
+  <p>“All my pretty (working) (S)watches,” srgpicker. CC BY 2.0.</p>
   <p>CC BY 2.0: creativecommons.org/licenses/by/2.0</p>
   <p>Train wreck near Valley Falls, attr. L. Wright, 1853. Public domain.</p>
   <p>Waltham watch factory, Thomas R. Lewis, 1870s. Public domain.</p>

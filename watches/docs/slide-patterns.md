@@ -1,12 +1,12 @@
 # Slide patterns
 
 **Covers:** how a slide in this deck is built: the theme on a slide, the history
-line, the timekeeper card, clicks, punchlines, a dark slide, slides of words, a
-quotation in handwriting, labels on a map, speaker notes, what fits, borrowed
-assets. **Read before** you add or change a slide. For a slide that shows the
-watch or the diving board, read [watch.md](watch.md) as well. For where a
-picture and its text go, read [slide-layout.md](../../docs/slide-layout.md).
-**Tasks:**
+line, the timekeeper card, clicks, punchlines, a dark slide, slides of words,
+two sides of a trend, a quotation in handwriting, labels on a map, speaker
+notes, what fits, borrowed assets. **Read before** you add or change a slide.
+For a slide that shows the watch or the diving board, read [watch.md](watch.md)
+as well. For where a picture and its text go, read
+[slide-layout.md](../../docs/slide-layout.md). **Tasks:**
 [`2026-09-23-followups`](../tasks/2026-09-23-followups/instructions.md) (where
 the docs live; the click pattern).
 
@@ -385,6 +385,77 @@ out first, and then the photo moves ([navigation.md](../../docs/navigation.md),
 "Text timing"). The move is CSS transitions on the photo's place and size, so
 the settled screen depends only on the click.
 
+## Two sides of a trend
+
+**A trend with a cheap side and a dear side shows a photo of each, side by side:
+the cheap one on the left, the dear one on the right.** At each click one side
+changes, or one photo takes the slide, where one watch was the whole trend. The
+Women's Fashion slide is the example. Its click 0 is its title alone, in a
+screen's big type (`BigWords`), and its photos start at click 1.
+
+- **The slide gives a step for each click**, in its `<script setup>`: the photo
+  across the slide (`full`), or the photo on each side (`left`, `right`). Each
+  photo is an object, with its file, its year, its alt text, the words of its
+  stand-in (below) and its `aspect`. A step names a photo by its object. A photo
+  shows for one run of clicks; a watch that comes back is a photo of its own,
+  with its new year, which can share the file (the dainty dress watch, at
+  1920s–1970s and at 2026: `{ ...dress, year: "2026" }`). The table is the
+  slide's whole story: to change it, change the steps.
+  `components/PhotoSides.vue` draws it, and `watch/photo-sides.ts` finds each
+  photo's place, with its tests.
+- **Each photo bleeds** ([slide-layout.md](../../docs/slide-layout.md)): from
+  the slide's top to its bottom, with square corners. A photo alone keeps its
+  shape, in the middle, not a cover of the whole slide: a cover of the square
+  Apple Watch photo cut off its band. A photo on a side fills its half of the
+  slide, from its edge to the middle line, where it meets the other side's
+  photo.
+- **The frame crops the picture.** By default, the picture is the smallest size
+  that fills its frame, and its middle is at the frame's middle. A photo can
+  change both:
+  - `zoom`: how much larger, so that a small watch in its photo is large;
+  - `focus`: the point that matters, in px over the file's size (the dainty
+    dress watch's face), at the frame's middle, as far as the picture reaches:
+    the frame stays filled;
+  - `covers`: alone, the photo covers the slide, cropped at the top and bottom,
+    and on a side it keeps that size, so its sides are cropped more (the dainty
+    dress watch, whose photo has a lot of background).
+  - `cutout`: the photo's background is removed (transparent), and its file is
+    trimmed to the watch. The paper is then its background, which bleeds by
+    itself, so the picture is drawn whole, at the `height` that looks best, as a
+    share of the slide's height, in its frame's middle (the J12, 0.8: about 55
+    px of paper above and below). Watches side by side have the same height
+    (0.8: the Panthère, the Razr, the J12, the Apple Watch and the Tank), so the
+    eye compares them; the Michael Kors is a little larger, 0.85, as an
+    oversized watch. Trim the file where it is 10% opaque: a faint shadow can
+    make a narrow watch's file as wide as the photo. A cutout can also be a
+    picture composed to the size of its half (height 1), when what it shows runs
+    off the slide: the Fossil watch's strap, under its tin. Save it as WebP with
+    alpha: the J12's PNG was 7 MB, its WebP 217 KB.
+
+  The frame takes its width from `aspect` before the picture loads, so the
+  component throws if a picture's shape differs: change `aspect` with the file.
+
+- **One year, at the bottom middle,** on the photos, in the paper's outline: the
+  year of the photo that arrived last. Photos that arrive at the same click must
+  have the same year.
+- **The order of a change:** a photo that leaves fades out, with the old year;
+  then a photo that changes its place moves and shrinks; then a photo that
+  arrives fades in, with its year. The move is CSS transitions on the photo's
+  place and size, as on the Thirty Years slide, so the settled screen depends
+  only on the click.
+- **The photos are private** (`watches/media/` in `stem-private`, beside the
+  checkout: `../../docs/talks.md`, "Private files"), because most have no
+  licence that lets the repo hold them. A file's name is its role in the talk
+  (`2012-michael-kors-bradshaw.jpg`), so a slide does not change when a photo
+  changes; the folder's `README.md` gives each source. **With no such folder**,
+  as on the publish run and in the embed build, each frame shows the photo's
+  name, on a panel, with no error. If the folder is there but a file is missing,
+  the slide throws. Before you give the talk, check that the slide shows photos,
+  not names. The handout shows the photos, and fails with no such folder
+  (`handout.md`).
+- **It is not in the article** (`articleHidden`) until its article text gives
+  each figure its alt text (a `[figure: …]` marker).
+
 ## Words that run on their own
 
 **On the Questions slide, lines from songs change with no click.**
@@ -513,8 +584,11 @@ with each copy, so the slide shows that address as text.
 
 The Questions slide is the deck's last slide, and its Credits section credits
 the photos and the painting in `public/harrison/`, `public/waltham/`,
-`public/railroad/` and `public/radium/`, whose `README.md` files hold each
-source and licence. If you add a borrowed image, add it to both.
+`public/railroad/` and `public/radium/`, and the Swatches photo of the Women's
+Fashion slide, whose `README.md` files hold each source and licence (for the
+Swatches, `watches/media/README.md` in `stem-private`). If you add a borrowed
+image, add it to both. The handout prints the same slide, so it has the same
+credits (`handout.md`).
 `tasks/2026-09-20-animation-style/source-video/README.md` has the format and the
 history.
 
