@@ -88,10 +88,11 @@ def prettier(directory: Path, fix: bool) -> Check:
 # about 1 s faster with 5 than with 4, and its full run about 2 s slower: the
 # user chose 5 for both (tasks/2026-12-14-validation-workers/PLAN.md).
 DEFAULT_WORKERS = 5
-# s: a check that runs longer is stopped, and fails. The longest pass, the
-# smoke navigation of a talk, takes about 20 s; a hung test once ran for 29
-# minutes (tasks/2026-12-14-validation-workers/).
-CHECK_TIMEOUT_S = 300
+# s: a check that runs longer is stopped, and fails. The longest check, print,
+# takes about 42 s with a GPU (tasks/2026-12-14-validation-workers/PLAN.md) and
+# up to 195 s without one (tasks/2026-10-10-cloud-validation/), more when other
+# workers compete for the CPU. A hung test once ran for 29 minutes.
+CHECK_TIMEOUT_S = 900
 # The Markdown that doccheck reads in each project, if it is there. Not tasks/:
 # a finished task is frozen, and its links may point at what has moved since.
 DOC_PATHS = ("docs", "README.md", "AGENTS.md")

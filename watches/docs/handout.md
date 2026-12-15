@@ -153,7 +153,10 @@ pnpm handout --part 3 --out other.pdf
    Questions slide shows no song lines and no song titles (`slide-patterns.md`,
    "Words that run on their own"). The tool fails if the photos' folder is not
    there (`../../docs/talks.md`, "Private files"): without it, each frame would
-   show the photo's name, with no error.
+   show the photo's name, with no error. In this build, a component's error is a
+   page error, and the tool fails (`setup/main.ts`): a production build
+   otherwise only logs it. So a missing photo, or one of the wrong shape, fails
+   the handout.
 2. **Finds each slide's clicks** with a walk of the live deck with the right
    arrow. It fails if a slide's handout text has a part after the slide's last
    click.

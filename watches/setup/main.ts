@@ -49,6 +49,11 @@ function pageShowsGlobe(route: PageRoute): boolean {
 }
 
 export default defineAppSetup(async ({ app, router }) => {
+  // A production build only logs a component's error (Vue's default). The
+  // handout's build throws it, so that the handout tool sees a page error: a
+  // missing photo, or one of the wrong shape (docs/handout.md).
+  if (import.meta.env.VITE_HANDOUT_BUILD === "1")
+    app.config.throwUnhandledErrorInProduction = true;
   app.provide(ARTICLE_HOOKS, {
     defaultFigures: (frontmatter, total) =>
       defaultFigures(loadedArt(), frontmatter, total),

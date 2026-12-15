@@ -80,6 +80,7 @@ function checkAspect(photo: SidePhoto, event: Event): void {
       v-for="(pose, index) in poses"
       :key="index"
       class="side-photo in-figure"
+      :data-waitfor="pose.source === undefined ? undefined : 'img'"
       :class="[
         pose.place,
         {

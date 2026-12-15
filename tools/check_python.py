@@ -85,6 +85,11 @@ def python_checks(project: Path, files: list[str], fix: bool) -> list[Check]:
     ]
 
 
+# s: after a check is killed for its time limit, how long to wait for the end of
+# its output. A process that the kill missed can keep the output open forever.
+KILLED_OUTPUT_WAIT_S = 10
+
+
 class CheckTimeoutError(Exception):
     """A check that ran longer than its time limit, and was stopped."""
 
@@ -96,14 +101,18 @@ class CheckTimeoutError(Exception):
 def kill_tree(pid: int) -> None:
     """Kill the process `pid` and every process under it. A child of a
     check (pnpm's node, for example) can outlive the check's own process and
-    keep its output open, so killing that process alone does not end it."""
-    table = subprocess.run(
-        ("ps", "-A", "-o", "pid=,ppid="), capture_output=True, text=True, check=True
-    ).stdout
+    keep its output open, so killing that process alone does not end it.
+    Without the process table (a sandbox can refuse `ps`), kill `pid` only."""
     children: dict[int, list[int]] = {}
-    for line in table.splitlines():
-        child, parent = (int(field) for field in line.split())
-        children.setdefault(parent, []).append(child)
+    try:
+        table = subprocess.run(
+            ("ps", "-A", "-o", "pid=,ppid="), capture_output=True, text=True, check=True
+        ).stdout
+        for line in table.splitlines():
+            child, parent = (int(field) for field in line.split())
+            children.setdefault(parent, []).append(child)
+    except OSError, subprocess.CalledProcessError, ValueError:
+        children = {}
     tree = [pid]
     for each in tree:
         tree.extend(children.get(each, []))
@@ -131,7 +140,12 @@ def run(check: Check, timeout: float | None = None) -> subprocess.CompletedProce
             stdout, stderr = process.communicate(timeout=timeout)
         except subprocess.TimeoutExpired:
             kill_tree(process.pid)
-            stdout, stderr = process.communicate()
+            try:
+                stdout, stderr = process.communicate(timeout=KILLED_OUTPUT_WAIT_S)
+            except subprocess.TimeoutExpired:
+                # A process that kill_tree missed keeps the output open: one
+                # whose parent had ended, or one started after `ps` ran.
+                stdout, stderr = "", "(its output stayed open after the kill)"
             raise CheckTimeoutError(check, timeout or 0, stdout + stderr) from None
     return subprocess.CompletedProcess(
         check.command, process.returncode, stdout, stderr

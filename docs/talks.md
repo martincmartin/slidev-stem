@@ -625,9 +625,10 @@ Full validation runs every check and exits non-zero if any check fails:
   the text that the audience and the readers see, in each deck file
   (`spellcheck.ts`): no word that US English does not know, and no British
   spelling. A word that is right but unknown, such as a name, goes in the talk's
-  `spelling-words.txt`. It builds the deck, and then walks every slide and click
-  in Chromium, Firefox, and WebKit with `smokecheck.ts`, with every outside
-  request blocked.
+  `spelling-words.txt`. If codespell takes a right word for a typo, it also goes
+  in the talk's `codespell-words.txt`, in lower case (`spellcheck.ts`). It
+  builds the deck, and then walks every slide and click in Chromium, Firefox,
+  and WebKit with `smokecheck.ts`, with every outside request blocked.
 
 ### The print check
 

@@ -73,7 +73,8 @@ Each tool, with what it needs in brackets, and what it answers:
 - `spellcheck.ts` (cspell, codespell, the talk's Slidev parser): is the text
   that the audience and the readers see (slides, speaker notes, article text,
   handout text) free of unknown words and British spellings; a talk's own words
-  are in its `spelling-words.txt`
+  are in its `spelling-words.txt`, and the few that codespell takes for typos
+  also in its `codespell-words.txt`
 - `check_python.py` (ruff, mypy, pyright): do these Python files pass the
   house's checks (default: every tool here)
 - `doccheck.py` (stdlib): do the docs' links and anchors resolve, does each
@@ -161,13 +162,14 @@ the talk's handout check (`handout:check`), if it has one. It omits rendered
 art, the other browser checks, print, and navigation.
 
 Independent preparation groups use the worker limit in `validate.py`: 5 workers.
-Each check is stopped, and fails, after 300 s (`CHECK_TIMEOUT_S`), with every
-process under it. Each group keeps its dependency order. Each source check is a
-group of its own, and the longest groups start first. Navigation runs after
-preparation. Its three independent engine walks run together. `--jobs 1` selects
-serial preparation. With `--fix`, ruff and Prettier run first, in a phase of
-their own; then the other checks run in parallel. Results stay in group order
-and include elapsed times. `--json` prints the same results as one JSON object.
+Each check is stopped, and fails, after the time limit `CHECK_TIMEOUT_S` in
+`validate.py`, with every process under it. Each group keeps its dependency
+order. Each source check is a group of its own, and the longest groups start
+first. Navigation runs after preparation. Its three independent engine walks run
+together. `--jobs 1` selects serial preparation. With `--fix`, ruff and Prettier
+run first, in a phase of their own; then the other checks run in parallel.
+Results stay in group order and include elapsed times. `--json` prints the same
+results as one JSON object.
 
 Full validation uses `barroom.py --gate-only`. The failure calculation is
 unchanged; other venue reports are omitted. Identical decoded PNG pixels share

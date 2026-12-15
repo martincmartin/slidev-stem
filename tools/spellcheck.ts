@@ -22,10 +22,11 @@
 // lockfile pins. Harper found as much, with about 100 false reports.
 //
 // A word that is right but unknown (a name, a term) goes in the talk's
-// `spelling-words.txt`, one a line. cspell reads it, and so does codespell, in
-// lower case, which ignores the word in any case: codespell's rare list takes
-// some names for typos ("Chanel", "Channel"). So a British spelling in the list
-// is allowed too. The reports give each
+// `spelling-words.txt`, one a line, which cspell reads. A right word that
+// codespell takes for a typo (its rare list has "chanel" for "channel") goes in
+// the talk's `codespell-words.txt` too, one a line, in lower case: codespell
+// then ignores it in any case. Keep that list to such words only: codespell
+// ignores each word in it, also a British spelling. The reports give each
 // file's path and line, and the column in it.
 //
 // It cannot see text that a component or the talk's code writes (a slider's
@@ -51,6 +52,8 @@ import { slidevParserFor } from "./slidev-parser.ts";
 const STEM = fileURLToPath(new URL("..", import.meta.url));
 /** The talk's words that cspell does not know, one a line. */
 const WORDS_FILE = "spelling-words.txt";
+/** The talk's right words that codespell takes for typos, one a line. */
+const CODESPELL_WORDS_FILE = "codespell-words.txt";
 /** The frontmatter keys whose values show: on a slide, or in the article. */
 const SHOWN_KEYS = new Set([
   "title",
@@ -254,14 +257,7 @@ async function main(): Promise<number> {
     }),
   );
 
-  // codespell ignores "Chanel" as written, so not "CHANEL"; in lower case, it
-  // ignores the word in any case.
-  const ignored = join(work.path, "codespell-words.txt");
-  await writeFile(
-    ignored,
-    existsSync(words) ? (await readFile(words, "utf8")).toLowerCase() : "",
-  );
-
+  const ignored = resolve(talk, CODESPELL_WORDS_FILE);
   const cspell = passes(
     join(STEM, "node_modules", ".bin", "cspell"),
     ["--config", config, "--no-progress", "--no-summary", ...paths],
@@ -272,7 +268,8 @@ async function main(): Promise<number> {
     [
       ...["run", "--quiet", "--locked", "--project", STEM],
       ...["codespell", "--builtin", CODESPELL_DICTIONARIES],
-      ...["--ignore-words", ignored, ...paths],
+      ...(existsSync(ignored) ? ["--ignore-words", ignored] : []),
+      ...paths,
     ],
     work.path,
   );

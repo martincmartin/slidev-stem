@@ -434,6 +434,8 @@ screen's big type (`BigWords`), and its photos start at click 1.
 
   The frame takes its width from `aspect` before the picture loads, so the
   component throws if a picture's shape differs: change `aspect` with the file.
+  Each frame with a photo has `data-waitfor`, so a printed page waits for its
+  photo.
 
 - **One year, at the bottom middle,** on the photos, in the paper's outline: the
   year of the photo that arrived last. Photos that arrive at the same click must
