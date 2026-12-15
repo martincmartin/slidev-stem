@@ -125,3 +125,81 @@ files out, as the embed build does.
 first slide, for Part 1) to the slide before the next section, as the talk shows
 them, but a slide with `handoutHidden: true` (the backup slides after
 Questions?, which the talk does not show unless someone asks).
+
+## The handout page on the dev server, and `--check` (2026-12-14)
+
+### The request
+
+The user, verbatim:
+
+> For the handout, the PDF is canonical. But during development, I don't want
+> to wait 30 sec to regeneragte it, then manually reload in acrobat to see
+> changes. Can we make a web version, like the presentation mode for speaker
+> notes? It wouldn't show the exact layout of the PDF, but is good enough
+> during development.
+>
+> Can we automatically/easilly have it warn of any problems, e.g. if the text
+> is too big and overflows, the problem we have earlier? e.g. on reload of the
+> appropriate slide/click in "web handout view."
+
+Then, after the options below: "Ok do handout page on pnpm dev and the pnpm
+handout --check command, in the existing handout task."
+
+### Options, ranked
+
+1. **A handout page on the dev server, `/handout/N?clicks=C` (chosen).** The
+   live slide beside the column, the column in the PDF page's own HTML and
+   style, a save shown at once, and the problems listed with the same
+   measurement as the PDF tool. A route of its own, like the article's: no
+   Slidev shortcut runs there (Slidev registers them in its play and presenter
+   pages only), so the page's keys step the deck in its iframe.
+2. **`pnpm handout --check` (chosen, with 1).** The PDF tool's checks without
+   the print: 5 s for the whole talk (the build 3 s), where the PDF takes about
+   30 s. Full validation runs it, so a column too tall fails before a commit.
+3. **A `?handout` flag on the deck's own view, with the column beside the
+   slide.** The deck's own keys, but the column must go into Slidev's
+   `#page-root` grid (as its side editor does), from a layer: Slidev internals,
+   and a layer of the talk's watch for a tool.
+4. **A watch mode for the PDF.** Still 15–30 s for each change, and a reload in
+   the PDF viewer.
+
+### Decisions
+
+- **The slide is the deck in an iframe, at the pixels it fills**, not scaled
+  with the page: a scaled iframe would stretch the watch's WebGL canvas, which
+  the deck sizes to its own window. The column is at the page's CSS size,
+  scaled, so that its layout is the PDF's.
+- **The page reads the deck through its `$slidev`** (`window.__slidev__`, on the
+  dev server only), every 100 ms: where it is, and its slide's last click, which
+  Slidev's embed messages (`navState`) do not give. Another document's Vue
+  changes are not this page's to watch. It steps the deck with the same nav.
+- **The handout text comes in the frontmatter, on the dev server only** (a
+  preparser, as the article's text does, but only when Slidev's `mode` is
+  `dev`): the client has no comments, and Slidev's `meta.slide.content` is not
+  sent again when only a comment changes. The built deck is unchanged.
+- **One way to measure a column**, in `handout/page.ts`: `columnOverflows`,
+  which the page calls and `pdf.ts` gives to Playwright; and one list of the
+  columns to measure, `talkColumns`: one for each click that has a part, as
+  every page between two parts shows the earlier part's column.
+
+### Runs
+
+- 2026-12-14: `pnpm handout --check`, the whole talk: 5 s, every column fits.
+  With 40 lines of filler added to a part (then removed): it fails, naming the
+  slide and the click.
+- 2026-12-14: the page in Chrome, at `/handout/27?clicks=10`: the slide, the
+  column, "Slide 27 (Women's Fashion), click 10 of 10. The column fits.", and
+  "Every column of the handout fits." The left arrow went to click 9, and the
+  address followed. A save of filler into click 9's text listed "slide 27
+  (Women's Fashion), from click 9: 387 px too tall" at once, with no reload; a
+  click on it went to click 9, which said the same in its own line.
+  `pnpm handout --check` on the same text: 387 px too. Back to the old text,
+  the page said again that every column fits. No console error.
+- 2026-12-14: the handout check in quick validation, at the user's request.
+  Quick runs in `watches/`, three each (s, wall clock): without it 13.5 and
+  13.8; with it after the build 15.9, 15.5 and 15.9; last 17.0, 17.3 and 17.3;
+  after lint 16.9, 16.7 and 17.7. Lint, the longest check, takes 13.5–14.5 s,
+  and the check 5 s alone, 9–10 s beside the others. The four workers are busy
+  nearly all the run, so its 9 s of work adds about 2 s in any place; more
+  workers make a run slower (`../../../tasks/2026-11-15-parallel-source-checks/`).
+  It stays after the build.

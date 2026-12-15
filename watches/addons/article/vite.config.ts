@@ -28,25 +28,6 @@ export default defineConfig({
         };
       },
     },
-    // Slidev's dev server prints its own URLs and has no hook to add one. So
-    // print the article's URL after them: Slidev prints its list in one step,
-    // right after the server starts listening, and a timer runs after that
-    // step.
-    {
-      name: "article:print-url",
-      configureServer(server) {
-        const httpServer = server.httpServer;
-        httpServer?.once("listening", () => {
-          const address = httpServer.address();
-          if (address === null || typeof address === "string") return;
-          setTimeout(() => {
-            console.log(
-              `  article             > http://localhost:${String(address.port)}${server.config.base}article\n`,
-            );
-          });
-        });
-      },
-    },
     // The embed build: Slidev's memory router, which does not read the
     // page's address (the post's), and all the CSS in one file, which the
     // app scopes to its boxes at start-up (setup/main.ts). After Slidev's

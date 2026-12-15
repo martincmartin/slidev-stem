@@ -7,6 +7,7 @@ import {
   PAGE,
   PRINTED,
   SLIDE_SHARE,
+  columnsHtml,
   deckHead,
   pageHtml,
   printedSlidePath,
@@ -52,4 +53,18 @@ test("a page holds the printed slide and the column, the newest part last", () =
     html,
     /<div class="handout-earlier"><ul>\n<li>Old<\/li>\n<\/ul>\n<\/div><div class="handout-newest"><ul>\n<li>New<\/li>/,
   );
+});
+
+test("a check's document lays out each column on a page with an empty slide", () => {
+  const html = columnsHtml(deckHead(INDEX), [
+    { earlier: [], newest: [{ clicks: 0, markdown: "One" }] },
+    { earlier: [], newest: [{ clicks: 1, markdown: "Two" }] },
+  ]);
+  assert.equal(
+    html.match(/<div class="slidev-layout handout-page">/g)?.length,
+    2,
+  );
+  assert.equal(html.match(/<div class="handout-slide"><\/div>/g)?.length, 2);
+  assert.doesNotMatch(html, /<iframe/);
+  assert.match(html, /<p>One<\/p>[\s\S]*<p>Two<\/p>/);
 });

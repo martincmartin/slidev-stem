@@ -1950,8 +1950,9 @@ load with the key's name.
 ## The explorer
 
 `pnpm explore` serves a page (`watch/explorer/`) that shows the live watch with
-a camera that you move. Open the address that it prints. Use it to choose a
-slide's view and tilt before you write its frontmatter or a named view.
+a camera that you move. Open the address that it prints. `pnpm dev` serves it
+too, at `/watch/explorer/`, and prints that URL. Use it to choose a slide's view
+and tilt before you write its frontmatter or a named view.
 
 - **The keys:** W, A, S and D move the picture, Q and E tilt it, the left and
   right arrows turn it, and Z and X zoom. With Shift, each is 4 times faster. A

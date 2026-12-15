@@ -26,6 +26,7 @@
     "dev": "slidev",
     "export": "slidev export --with-clicks",
     "handout": "node handout/pdf.ts",
+    "handout:check": "node handout/pdf.ts --check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "vue-tsc --noEmit",

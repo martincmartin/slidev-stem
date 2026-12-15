@@ -31,8 +31,11 @@ interface PageRoute {
 }
 
 /** Whether the page at `route` shows the globe: an article page if one of its
- *  slides does; any other page (the slides, the presenter, a print) does. */
+ *  slides does; the handout page never (its deck is in an iframe, which
+ *  loads its own); any other page (the slides, the presenter, a print)
+ *  does. */
 function pageShowsGlobe(route: PageRoute): boolean {
+  if (route.name === "handout") return false;
   if (route.name !== "article") return true;
   const part = Number(route.params["part"]);
   // the page's slides: the split into pages needs no art

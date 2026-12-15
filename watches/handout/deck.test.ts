@@ -8,6 +8,7 @@ import { test } from "node:test";
 import { shownSlides } from "../watch/article-text.ts";
 import { deckSlides } from "../watch/deck.ts";
 import {
+  handoutInput,
   handoutSlides,
   noteIsHandoutText,
   numbered,
@@ -24,7 +25,7 @@ test("no slide's handout text is its last comment, which Slidev shows as its not
 });
 
 test("each part's handout text parses", async () => {
-  const shown = numbered(shownSlides(await deckSlides()));
+  const shown = numbered(shownSlides(await deckSlides())).map(handoutInput);
   handoutSlides(shown, null);
   for (let part = 1; part <= partCount(shown); part++) {
     handoutSlides(shown, part);

@@ -148,8 +148,8 @@ the [task](../tasks/2026-12-09-one-format/PLAN.md)):
   `ArticleFigure.vue` and `ArticlePage.vue`). So a reader can paste the page
   into a spell checker, or quote it.
 
-`pnpm dev` prints the article's URL last, after Slidev's own list and its
-shortcuts (`addons/article/vite.config.ts`): the post page on the dev server
+`pnpm dev` prints the article's URL after Slidev's own list and its shortcuts
+(`vite.config.ts`, with the talk's other pages): the post page on the dev server
 ("The post page on the dev server"). Slidev has no hook to add a URL to its
 list.
 

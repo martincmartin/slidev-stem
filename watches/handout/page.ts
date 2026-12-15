@@ -2,7 +2,8 @@
 // it; on the right, the column of the slide's handout text up to that click
 // (../docs/handout.md, "The page"). The page is as tall as the slide. Its size
 // and the slide's share of it: ../tasks/2026-12-10-handout/PLAN.md. No
-// browser here: pdf.ts prints the page, and the tests read its HTML.
+// browser here: pdf.ts prints the page, the handout page on the dev server
+// (HandoutPage.vue) shows it, and the tests read its HTML.
 
 import { partHtml } from "./text.ts";
 import type { Column, HandoutPart } from "./text.ts";
@@ -23,6 +24,8 @@ export const PAGE = {
   width: CANVAS.width / SLIDE_SHARE,
   height: CANVAS.height,
 } as const;
+/** The column's width, in CSS px: the page's, but the slide's. */
+export const COLUMN_WIDTH = PAGE.width - CANVAS.width;
 /** The page's printed width, in inches: PowerPoint's widescreen slide's, so
  *  that a viewer's 100% is about a laptop's window. */
 const PAGE_WIDTH_IN = 40 / 3;
@@ -74,7 +77,7 @@ function partsHtml(parts: readonly HandoutPart[], kind: string): string {
 /** The style of a page. The page is a `.slidev-layout`, so that it has the
  *  palette's roles and the house type, as a slide has them; the rules here
  *  are more specific than Slidev's own for a layout's padding and lists. */
-const STYLE = `
+export const PAGE_STYLE = `
 html, body { margin: 0; }
 .slidev-layout.handout-page {
   display: flex;
@@ -113,6 +116,35 @@ html, body { margin: 0; }
 .handout-page .handout-column a { color: var(--palette-accent); }
 `;
 
+/** The HTML inside a column: its earlier parts, then its newest. */
+export function columnHtml(column: Column): string {
+  return `${partsHtml(column.earlier, "earlier")}${partsHtml(column.newest, "newest")}`;
+}
+
+/** A page's HTML, with `slide` (HTML) on the left and `column`. */
+function pageBody(slide: string, column: Column): string {
+  return `<div class="slidev-layout handout-page">
+${slide}
+<div class="handout-column">${columnHtml(column)}</div>
+</div>`;
+}
+
+/** A document in the deck's style sheets, with `body`. */
+function documentHtml(head: DeckHead, body: string): string {
+  return `<!DOCTYPE html>
+<html lang="en" class="${attribute(head.htmlClass)}">
+<head>
+<meta charset="utf-8">
+${head.links.join("\n")}
+<style>${PAGE_STYLE}</style>
+</head>
+<body>
+${body}
+</body>
+</html>
+`;
+}
+
 /** The HTML of the page of one click: the deck's style sheets, the slide
  *  in an iframe at `slidePath` (`printedSlidePath`), and `column`. */
 export function pageHtml(
@@ -120,19 +152,38 @@ export function pageHtml(
   slidePath: string,
   column: Column,
 ): string {
-  return `<!DOCTYPE html>
-<html lang="en" class="${attribute(head.htmlClass)}">
-<head>
-<meta charset="utf-8">
-${head.links.join("\n")}
-<style>${STYLE}</style>
-</head>
-<body>
-<div class="slidev-layout handout-page">
-<iframe class="handout-slide" src="${attribute(slidePath)}" scrolling="no"></iframe>
-<div class="handout-column">${partsHtml(column.earlier, "earlier")}${partsHtml(column.newest, "newest")}</div>
-</div>
-</body>
-</html>
-`;
+  return documentHtml(
+    head,
+    pageBody(
+      `<iframe class="handout-slide" src="${attribute(slidePath)}" scrolling="no"></iframe>`,
+      column,
+    ),
+  );
+}
+
+/** A page for each of `columns`, each with an empty box for its slide, as
+ *  HTML: a column's layout does not depend on its slide, so a check lays
+ *  out the columns of many pages at once (`columnOverflows`). */
+export function slidelessPages(columns: readonly Column[]): string {
+  return columns
+    .map((column) => pageBody('<div class="handout-slide"></div>', column))
+    .join("\n");
+}
+
+/** A document of `slidelessPages(columns)`, in the deck's style sheets. */
+export function columnsHtml(
+  head: DeckHead,
+  columns: readonly Column[],
+): string {
+  return documentHtml(head, slidelessPages(columns));
+}
+
+/** How much too tall for its column the text of each column in `root` is,
+ *  in CSS px, in order: 0 if it fits. It runs in the page, so it uses no
+ *  import: pdf.ts gives it to Playwright, and HandoutPage.vue calls it. */
+export function columnOverflows(root: ParentNode): number[] {
+  return Array.from(
+    root.querySelectorAll(".handout-column"),
+    (column) => column.scrollHeight - column.clientHeight,
+  );
 }

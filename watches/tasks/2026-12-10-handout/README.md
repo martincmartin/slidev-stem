@@ -63,3 +63,13 @@ slide, with the talk's credits, and no song lines or titles:
 `VITE_HANDOUT_BUILD=1`, in place of `VITE_PUBLIC_BUILD=1`. It fails with no
 private photos. The user's choice:
 `../2026-12-11-womens-fashion/README.md`.
+
+2026-12-14: the handout page on the dev server (`/handout/N`), and
+`pnpm handout --check`, which full validation runs: `PLAN.md`, "The handout
+page on the dev server, and `--check`".
+
+2026-12-14: the handout page's chooser of a slide (O, as in the deck), and its
+route's parameter renamed from `no` to `slide`: with `no`, Slidev sent
+`/handout/100` to the deck's last slide, out of the page. The page's status and
+chooser now sit in a `.slidev-layout`, where the palette's colours are set; they
+had no colours before. `docs/handout.md`, "The handout page".

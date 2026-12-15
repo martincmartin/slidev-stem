@@ -11,6 +11,10 @@
 
 import { MARKDOWN, clickParts } from "../addons/article/comment.ts";
 
+/** The frontmatter key that holds a slide's handout text on the dev server,
+ *  for the handout page (../setup/preparser.ts): the client has no
+ *  comments. */
+export const TEXT_KEY = "handoutText";
 /** The frontmatter key that leaves a slide out of the handout. */
 export const HIDDEN_KEY = "handoutHidden";
 /** The frontmatter key that makes a slide's column show only its newest
@@ -63,8 +67,18 @@ export interface HandoutSlideInput {
   readonly no: number;
   readonly title: string;
   readonly frontmatter: Readonly<Record<string, unknown>>;
-  /** Its Markdown, with its comments but the last. */
-  readonly content: string;
+  /** Its handout comment's text (`handoutCommentText`), or `null` if it has
+   *  none. */
+  readonly handoutText: string | null;
+}
+
+/** `slide` as the handout reads it, from its Markdown (`content`, with its
+ *  comments but the last). */
+export function handoutInput(
+  slide: Omit<HandoutSlideInput, "handoutText"> & { readonly content: string },
+): HandoutSlideInput {
+  const { no, title, frontmatter, content } = slide;
+  return { no, title, frontmatter, handoutText: handoutCommentText(content) };
 }
 
 /** `shown` (the talk's shown slides, in order), each with its number in
@@ -142,7 +156,7 @@ function shown(slide: HandoutSlideInput): boolean {
 
 /** `slide` with the parts of its handout text. */
 function handoutSlide(slide: HandoutSlideInput): HandoutSlide {
-  const text = handoutCommentText(slide.content);
+  const text = slide.handoutText;
   const replaces = flag(slide, REPLACES_KEY);
   try {
     return {
@@ -179,6 +193,40 @@ export function columnAt(
     earlier: slide.replaces ? [] : said.filter((part) => part.clicks < last),
     newest: said.filter((part) => part.clicks === last),
   };
+}
+
+/** The columns that `slide`'s pages show, each with the first click that
+ *  shows it: one for each click that has a part. A page at a later click
+ *  shows the column of the last click before it that has a part; a page
+ *  before the first part has an empty column, which always fits. */
+export function slideColumns(
+  slide: Pick<HandoutSlide, "parts" | "replaces">,
+): { readonly click: number; readonly column: Column }[] {
+  const clicks = [...new Set(slide.parts.map((part) => part.clicks))];
+  return clicks.map((click) => ({ click, column: columnAt(slide, click) }));
+}
+
+/** A column that a page of the handout shows, by its first page. */
+export interface ColumnAt {
+  readonly slide: HandoutSlide;
+  readonly click: number;
+  readonly column: Column;
+}
+
+/** Every column that a page of `slides` shows (`slideColumns`). */
+export function talkColumns(slides: readonly HandoutSlide[]): ColumnAt[] {
+  return slides.flatMap((slide) =>
+    slideColumns(slide).map((each) => ({ slide, ...each })),
+  );
+}
+
+/** The parts of `slide` after its last click, `lastClick`: no page shows
+ *  them. Slidev counts a slide's clicks as it draws the slide. */
+export function lateParts(
+  slide: Pick<HandoutSlide, "parts">,
+  lastClick: number,
+): HandoutPart[] {
+  return slide.parts.filter((part) => part.clicks > lastClick);
 }
 
 /** A part's Markdown as HTML, with the typographer, as the article's. */

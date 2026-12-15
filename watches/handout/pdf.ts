@@ -5,6 +5,7 @@
 //     pnpm handout                               # writes handout.pdf
 //     pnpm handout --part 3                      # writes handout-part-3.pdf
 //     pnpm handout --part 3 --out somewhere.pdf
+//     pnpm handout --check                       # checks, writes nothing
 //
 // It builds the deck with the private photos, and no song lines or titles
 // (`VITE_HANDOUT_BUILD=1`: its pages do not move), and fails with no private
@@ -14,7 +15,9 @@
 // Slidev's export does, with one copy of each shared stream (dedupe.ts). It
 // fails if a slide's handout text has a part after the slide's last click, or
 // a page's column overflows: it names each such page before it prints any.
-// Every outside request fails it, as in the art checks.
+// `--check` stops there, and needs no private photos: they change neither a
+// slide's clicks nor a column. Every outside request fails it, as in the art
+// checks.
 
 import { execFileSync } from "node:child_process";
 import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
@@ -37,16 +40,25 @@ import {
   PAGE,
   PDF_SCALE,
   PRINTED,
+  columnOverflows,
+  columnsHtml,
   deckHead,
   pageHtml,
   printedSlidePath,
 } from "./page.ts";
 import type { DeckHead } from "./page.ts";
 import { dedupeStreams } from "./dedupe.ts";
-import { columnAt, handoutSlides, numbered } from "./text.ts";
+import {
+  columnAt,
+  handoutInput,
+  handoutSlides,
+  lateParts,
+  numbered,
+  talkColumns,
+} from "./text.ts";
 import type { HandoutSlide } from "./text.ts";
 
-const USAGE = "usage: pnpm handout [--part N] [--out FILE]";
+const USAGE = "usage: pnpm handout [--part N] [--out FILE | --check]";
 /** The address of the page that this tool writes for each click. */
 const PAGE_URL = `${ORIGIN}/__handout__.html`;
 /** ms: the longest wait for a step of the walk. A step that changes no
@@ -134,29 +146,33 @@ async function showPage(page: Page, html: string): Promise<void> {
   }
 }
 
-/** Throws, naming each page whose column's text is too tall for it. The
- *  column's layout does not depend on the slide beside it, so each column
- *  is laid out with an empty iframe: a few ms a page, where a printed page
- *  takes most of a second, so a long text fails in seconds. */
+/** Throws, naming each column whose text is too tall for it, by its first
+ *  page. The column's layout does not depend on the slide beside it, so
+ *  every column that a page of `slides` shows (`slideColumns`) is laid out
+ *  at once, in one document, with no slide: a long text fails in seconds. */
 async function checkColumns(
   page: Page,
   head: DeckHead,
-  pages: readonly PageAt[],
+  slides: readonly HandoutSlide[],
 ): Promise<void> {
-  const tooTall: string[] = [];
-  for (const { slide, click } of pages) {
-    await showPage(page, pageHtml(head, "about:blank", columnAt(slide, click)));
-    await page.evaluate(() => document.fonts.ready);
-    const overflow = await page.evaluate(() => {
-      const column = document.querySelector(".handout-column");
-      return column === null ? 0 : column.scrollHeight - column.clientHeight;
-    });
-    if (overflow > 0) {
-      tooTall.push(
-        `slide ${String(slide.no)} (${slide.title}), click ${String(click)}: the handout text is ${String(overflow)} px too tall for its column`,
-      );
-    }
-  }
+  const columns = talkColumns(slides);
+  await showPage(
+    page,
+    columnsHtml(
+      head,
+      columns.map((each) => each.column),
+    ),
+  );
+  await page.evaluate(() => document.fonts.ready);
+  const overflows = await page.locator("body").evaluate(columnOverflows);
+  const tooTall = columns.flatMap(({ slide, click }, index) => {
+    const overflow = overflows[index] ?? 0;
+    return overflow > 0
+      ? [
+          `slide ${String(slide.no)} (${slide.title}), from click ${String(click)}: the handout text is ${String(overflow)} px too tall for its column`,
+        ]
+      : [];
+  });
   if (tooTall.length > 0) throw new Error(tooTall.join("\n"));
 }
 
@@ -246,9 +262,30 @@ async function joined(
   return pdf.save();
 }
 
-/** The handout of the talk, for `part` `null`, or of part `part`, as a
- *  PDF. */
-async function handout(part: number | null): Promise<Uint8Array> {
+/** The handout of the talk, or of a part, found and checked: its pages, in
+ *  the served deck, ready to print. */
+interface CheckedHandout {
+  /** A tab of the served deck, at the page's size. */
+  readonly page: Page;
+  readonly head: DeckHead;
+  readonly pages: readonly PageAt[];
+  /** The PDF's title. */
+  readonly title: string;
+  /** Where a tab that `use` opens adds its page errors. */
+  readonly errors: string[];
+}
+
+/** Builds the deck for the handout of the talk, for `part` `null`, or of
+ *  part `part`, serves it, finds each page, and checks the handout text: no
+ *  part after its slide's last click, and no column too tall. Then calls
+ *  `use`, and fails on a page error or an outside request in the deck.
+ *  Without `photos`, it builds the deck without checking for the private
+ *  photos. */
+async function withCheckedHandout<T>(
+  part: number | null,
+  photos: boolean,
+  use: (handout: CheckedHandout) => Promise<T>,
+): Promise<T> {
   const deck = await loadDeck(TALK);
   const canvasKeys = CANVAS_KEYS.filter((key) => key in deck.headmatter);
   if (canvasKeys.length > 0) {
@@ -256,7 +293,7 @@ async function handout(part: number | null): Promise<Uint8Array> {
       `the headmatter sets ${canvasKeys.join(", ")}: handout/page.ts takes Slidev's default canvas`,
     );
   }
-  const shown = numbered(shownSlides(await deckSlides()));
+  const shown = numbered(shownSlides(await deckSlides())).map(handoutInput);
   const slides = handoutSlides(shown, part);
   const [first] = slides;
   const last = slides.at(-1);
@@ -265,7 +302,7 @@ async function handout(part: number | null): Promise<Uint8Array> {
       `${part === null ? "the talk" : `part ${String(part)}`} has no slide for the handout`,
     );
   }
-  await checkMedia();
+  if (photos) await checkMedia();
   const built = await mkdtemp(join(tmpdir(), "handout-"));
   try {
     buildHandout(built);
@@ -284,7 +321,7 @@ async function handout(part: number | null): Promise<Uint8Array> {
       const pages: PageAt[] = [];
       for (const slide of slides) {
         const lastClick = clicks.get(slide.no) ?? 0;
-        const late = slide.parts.find((each) => each.clicks > lastClick);
+        const [late] = lateParts(slide, lastClick);
         if (late !== undefined) {
           throw new Error(
             `slide ${String(slide.no)} (${slide.title}): its handout text has a part at click ${String(late.clicks)}, after its last click, ${String(lastClick)}`,
@@ -294,15 +331,21 @@ async function handout(part: number | null): Promise<Uint8Array> {
           pages.push({ slide, click });
         }
       }
-      await checkColumns(page, head, pages);
+      await checkColumns(page, head, slides);
       const errors: string[] = [];
-      const printed = await printAll(page, head, pages, errors);
-      const problems = [...served.problems(), ...errors];
-      if (problems.length > 0) throw new Error(problems.join("\n"));
       const title = deck.headmatter["title"];
       const talk = typeof title === "string" ? title : first.title;
-      // a part's title is its first slide's: its section's
-      return joined(printed, part === null ? talk : `${talk}: ${first.title}`);
+      const result = await use({
+        page,
+        head,
+        pages,
+        // a part's title is its first slide's: its section's
+        title: part === null ? talk : `${talk}: ${first.title}`,
+        errors,
+      });
+      const problems = [...served.problems(), ...errors];
+      if (problems.length > 0) throw new Error(problems.join("\n"));
+      return result;
     });
   } finally {
     await rm(built, { recursive: true, force: true });
@@ -311,21 +354,42 @@ async function handout(part: number | null): Promise<Uint8Array> {
 
 if (import.meta.main) {
   const { values, positionals } = parseArgs({
-    options: { part: { type: "string" }, out: { type: "string" } },
+    options: {
+      part: { type: "string" },
+      out: { type: "string" },
+      check: { type: "boolean", default: false },
+    },
     allowPositionals: true,
   });
   const part = values.part === undefined ? null : Number(values.part);
   if (
     positionals.length > 0 ||
-    (part !== null && (!Number.isInteger(part) || part < 1))
+    (part !== null && (!Number.isInteger(part) || part < 1)) ||
+    (values.check && values.out !== undefined)
   ) {
     console.error(USAGE);
     process.exit(2);
   }
-  const out =
-    values.out ??
-    (part === null ? "handout.pdf" : `handout-part-${String(part)}.pdf`);
-  await writeFile(out, await handout(part));
   const what = part === null ? "the talk" : `part ${String(part)}`;
-  console.log(`${out}: the handout of ${what}`);
+  if (values.check) {
+    await withCheckedHandout(part, false, () => Promise.resolve());
+    console.log(`the handout of ${what}: every column fits`);
+  } else {
+    const out =
+      values.out ??
+      (part === null ? "handout.pdf" : `handout-part-${String(part)}.pdf`);
+    const pdf = await withCheckedHandout(part, true, async (handout) =>
+      joined(
+        await printAll(
+          handout.page,
+          handout.head,
+          handout.pages,
+          handout.errors,
+        ),
+        handout.title,
+      ),
+    );
+    await writeFile(out, pdf);
+    console.log(`${out}: the handout of ${what}`);
+  }
 }

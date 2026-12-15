@@ -3,11 +3,13 @@
 **Covers:** the handout of the talk, or of one part of it, for people who did
 not see it or who want to remember it: a PDF with a page for each click of each
 slide, the slide on the left and its bullet points so far on the right. The
-handout text and its markers, which slides are in it, how to make the PDF, and
-the page. **Read before** you change a slide's handout text (only when the user
-asks), mark a slide `handoutHidden`, change `handout/`, or make a handout.
-**Tasks:** [`tasks/2026-12-10-handout/`](../tasks/2026-12-10-handout/PLAN.md)
-(the name, the layout, the crop, and how the PDF is made).
+handout text, its markers and its sources, which slides are in it, the handout
+page on the dev server, how to check and make the PDF, and the page. **Read
+before** you change a slide's handout text (only when the user asks), mark a
+slide `handoutHidden`, change `handout/` or the handout page, or check or make a
+handout. **Tasks:**
+[`tasks/2026-12-10-handout/`](../tasks/2026-12-10-handout/PLAN.md) (the name,
+the layout, the crop, and how the PDF is made).
 
 ## Why
 
@@ -50,6 +52,14 @@ The speaker's cues, as before.
 - **A part is Markdown**, usually a list. It is rendered as the article text is
   (`MARKDOWN` in `addons/article/comment.ts`): `--` is an en dash, and quotes
   are smart. A link works in the PDF.
+- **A source goes in the part that it supports.** Put a superscript number after
+  the claim (`¹`, or `¹,²` for two), and a numbered list of the sources under
+  the part's text: the author, the title as a link, the outlet and the date,
+  with the comma inside the quotes. On a slide with `handoutReplaces`, a page
+  shows one part, so each part numbers from 1; on another slide, number through
+  the slide, so that no page shows a number twice. The house font's Latin subset
+  has `¹`, `²` and `³` only: a fourth source would show in another font. Women's
+  Fashion is the example.
 - Case does not matter in the comment's first word or in a marker. Prettier
   wraps the text as Markdown and writes the first word in lower case
   (`../../docs/talks.md`, "Add a deck file"). The spelling check reads it.
@@ -71,6 +81,60 @@ watch; there the text that added up would not fit the column.
 next section. Part 1 starts at the first slide, so the cover is in it. A slide
 with `handoutHidden: true` is left out: the backup slide after Questions? has
 it. A slide with no handout text gets its pages, with an empty column.
+
+## The handout page: see it as you write
+
+On the dev server (`pnpm dev`, which prints the page's URL),
+`/handout/27?clicks=3` shows slide 27 at click 3 beside its column, as a page of
+the PDF shows them, and the handout's problems under them. A save of the handout
+text shows at once. The PDF is the handout: the page is for writing it, with no
+wait.
+
+- **The slide is the live deck**, in an iframe, at the pixels it fills. The
+  arrow keys, the space bar and Page Up and Down step it, as in the deck (with
+  Shift too), on the page or in the slide. A click on the slide steps it, as in
+  the deck. The page's address follows the deck, so a reload comes back to the
+  same click. It shows the slide as the deck does on the dev server, so it can
+  differ from the PDF's printed slide: the PDF's build has no song lines, for
+  example.
+- **O chooses a slide** (and the deck's other keys for it, `` ` `` and G), on
+  the page or in the slide, or "Choose a slide" under the page: every slide of
+  the talk, with what the handout has of it (no text, not in the handout, a
+  column too tall). Type a slide's number, or words of its title, then Enter, or
+  click one. Slidev's own overview would open in the slide's frame, too small to
+  read (`handout/HandoutChooser.vue`).
+- **The column is the PDF page's own HTML and style** (`handout/page.ts`), laid
+  out at the page's size and scaled.
+- **The problems:** each column of the talk that is too tall, by its first page,
+  and each slide whose handout text does not parse; a click on one goes to its
+  page. A part after the last click of the slide on the page shows too: Slidev
+  counts a slide's clicks only as it draws the slide.
+
+How it works (`handout/HandoutPage.vue`, `handout/view.ts`): a preparser puts
+each slide's handout text in its frontmatter, on the dev server only
+(`setup/preparser.ts`): the client gets no comments, and a build gets nothing.
+The page reads where the deck in its iframe is, and steps it, through the deck's
+`$slidev`, which Slidev puts on `window.__slidev__` on the dev server only. The
+route's slide is `:slide`, not `:no`, the name in Slidev's routes: Slidev sends
+a route whose `no` names no slide, such as `/handout/100`, to the deck's last
+slide, out of the page (`setup/routes.ts`). The page's `/handout/100` shows the
+last slide. Every column of the talk is laid out out of sight, and measured as
+the PDF tool measures it (`columnOverflows` in `handout/page.ts`). Checked in
+Chrome only: the page is a tool for the dev server, not part of the talk.
+
+## Check a handout
+
+```bash
+pnpm handout --check     # in the talk: the whole talk; --part N for a part
+```
+
+It does what `pnpm handout` does before it prints (steps 1 to 3, below), and
+writes nothing: about 5 s for the whole talk. It needs no private photos: they
+change neither a slide's clicks nor a column. Validation runs it, quick and full
+(`handout:check`, `../../docs/talks.md`, "Check your work"): a change to handout
+text alone needs only a quick run, and can make a column too tall. It adds about
+2 s to a quick run, which takes about 16 s: the handout task's `PLAN.md`,
+"Runs".
 
 ## Make a handout
 
@@ -95,8 +159,10 @@ pnpm handout --part 3 --out other.pdf
    click.
 3. **Checks that each page's column fits**, before it prints a page. The column
    is HTML in the deck's style sheets, and its layout does not depend on the
-   slide beside it, so each is laid out with an empty slide, in a few ms. It
-   fails, and names each page whose text does not fit.
+   slide beside it, so every column of the talk is laid out at once, in one
+   document, each beside an empty slide: one for each click that has a part
+   (`talkColumns` in `handout/text.ts`). It fails, and names each column whose
+   text does not fit, by its first page.
 4. **Prints a page for each click** in Chromium (`handout/page.ts`), six at once
    (`PRINTERS`), each in a tab of its own: the slide is an iframe of Slidev's
    own printed page of the slide at that click (`/N?print=clicks&clicks=C`, the

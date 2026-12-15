@@ -29,9 +29,11 @@ two lists in step.
   that forward to the posts, the text export and the word count, and how a part
   prints
 - [handout.md](handout.md): the handout, a PDF of a part with the bullet points
-  of each click beside the slide: the handout text and its markers, a slide
-  whose text replaces itself at each click (`handoutReplaces`), which slides
-  make a part (`handoutHidden`), how to make it (`pnpm handout`), and the page
+  of each click beside the slide: the handout text, its markers and its sources,
+  a slide whose text replaces itself at each click (`handoutReplaces`), which
+  slides make a part (`handoutHidden`), the handout page on the dev server
+  (`/handout/N`), how to check it (`pnpm handout --check`) and make it
+  (`pnpm handout`), and the page
 - [measurements.md](measurements.md): what the timekeepers, the cover watch,
   balance rim motion, and the diving board measure at the back row
 - [rough-slides.md](rough-slides.md): the talk's outline, as working notes.

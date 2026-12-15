@@ -6,7 +6,9 @@ import { test } from "node:test";
 import {
   columnAt,
   handoutCommentText,
+  handoutInput,
   handoutSlides,
+  slideColumns,
   noteIsHandoutText,
   parseHandoutText,
   partHtml,
@@ -80,7 +82,12 @@ function slide(
   frontmatter: Record<string, unknown> = {},
   content = "",
 ): HandoutSlideInput {
-  return { no, title: `Slide ${String(no)}`, frontmatter, content };
+  return handoutInput({
+    no,
+    title: `Slide ${String(no)}`,
+    frontmatter,
+    content,
+  });
 }
 
 const SECTION = { layout: "section" };
@@ -136,4 +143,16 @@ test("handoutReplaces is a flag, false when it is not there", () => {
   assert.throws(() => handoutSlides([slide(9, { handoutReplaces: 1 })], 1), {
     message: /slide 9: handoutReplaces must be true or false/,
   });
+});
+
+test("a slide's columns: one for each click that has a part, from its first click", () => {
+  const first = { clicks: 0, markdown: "- First" };
+  const second = { clicks: 2, markdown: "- Second" };
+  const third = { clicks: 2, markdown: "- Third" };
+  const adds = { parts: [first, second, third], replaces: false };
+  assert.deepEqual(slideColumns(adds), [
+    { click: 0, column: { earlier: [], newest: [first] } },
+    { click: 2, column: { earlier: [first], newest: [second, third] } },
+  ]);
+  assert.deepEqual(slideColumns({ parts: [], replaces: false }), []);
 });
