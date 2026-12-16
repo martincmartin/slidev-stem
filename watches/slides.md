@@ -2227,9 +2227,11 @@ find longitude. But:
 
 [nofigure]
 
-On land, pendulum clocks were far more accurate than watches. But at sea, a ship
-rolls and pitches, making pendulums useless. A watch's _balance wheel_ swings on
-a _hairspring_ instead, but each roll still jostles it.
+On land, pendulum clocks were far more accurate than watches, because
+temperature changed their rate a twentieth as much as a steel hairspring's, and
+their heavier mass was less affected by friction. But at sea, a ship rolls and
+pitches, making pendulums useless. A watch's _balance wheel_ swings on a
+_hairspring_ instead, but each roll still jostles it.
 
 Heat is worse. As a steel hairspring warms, it gets softer, and the watch loses
 6 seconds a day for each degree Fahrenheit. A temperature change of more than
@@ -3014,10 +3016,11 @@ work. Supervisors taught them to shape the brush to a fine point with their lips
 before each stroke, a routine called _lip, dip, paint_. Each time, the women
 swallowed a little more radium.
 
-After a few years, they started to get sick. The human body mistakes radium for
-calcium and builds it into bone. Their teeth ached and came loose, their jaws
-rotted, and their hips and ankles shattered under their own weight. Dozens died
-of severe anemia or bone cancer.
+After a few years, they started to fall ill. The human body mistakes radium for
+calcium and replaces some of the calcium in the bones with radium. Its radiation
+kills the bone marrow that makes blood, and the cells that repair the bone.
+Their teeth ached and came loose, their jaws rotted, and their hips and ankles
+shattered under their own weight. Dozens died of severe anemia or bone cancer.
 
 At first, U.S. Radium refused to believe the paint was to blame. It paid a team
 of Harvard specialists to study the factory, but the team concluded that radium
@@ -3124,6 +3127,10 @@ companies liable for slow poisons as well.
 Over a thousand former dial painters let scientists measure the radium in their
 bodies, or study their bones after they died. Those findings are still used to
 set safe limits for radioactive metals in bone.
+
+Watches saved lives at sea, on trains, and in trenches. But the glow that kept
+soldiers safe in the dark cost many dial painters their lives, while the laws
+and science they left behind still protect people today.
 
 -->
 
