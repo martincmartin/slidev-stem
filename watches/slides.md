@@ -1637,6 +1637,7 @@ articleTitle: "When Watches Meant Life or Death"
 articleSubtitle: "A carpenter, train wrecks, and radium poisoning"
 articleDocumentTitle: "A Carpenter, Train Wrecks, and Radium Poisoning: When Watches Meant Life or Death"
 articleDescription: "How watches changed the world: longitude at sea and John Harrison's thirty-year quest, a deadly train wreck, the first watch factory, and the Radium Girls."
+articlePost: "https://martincmartin.com/2026/12/16/when-watches-meant-life-or-death/"
 # the page of Part 2 starts with the watch, whole, as the cover's figure
 # does (docs/article.md, "The pages")
 article:

@@ -909,11 +909,11 @@ Back up a published post before you replace it, outside the repo.
   never change a published post's status or date: Jetpack's emails and social
   shares run when a post's status changes. A draft does not show on the home
   page; to test the home page, make a brief meta-only change to a published
-  post. In Chromium, WordPress.com's Likes iframe (`widgets.wp.com`) can throw
-  three uncaught errors ("[object Object]", "ready", "cookie-auth-missing" is
-  not valid JSON): a race in its `wpcom-proxy-request.js`, not the deck's code;
-  the Likes still work. A check of the live site ignores errors from that
-  iframe.
+  post. In Chromium and WebKit, WordPress.com's Likes iframe (`widgets.wp.com`)
+  can throw three uncaught errors ("[object Object]", "ready",
+  "cookie-auth-missing" is not valid JSON): a race in its
+  `wpcom-proxy-request.js`, not the deck's code; the Likes still work. A check
+  of the live site ignores errors from that iframe.
 - **A live figure** (one that shows the watch, plays or has steps) is a box with
   its still in it; any other figure is an image block of its still. Each still
   is uploaded once: its name has a hash of its bytes, and a still with that name
@@ -949,7 +949,9 @@ before the copy takes its address, and fetches `index.html` back. The server
 refuses rsync, so the copy goes as a tar stream. The post is made from the
 working tree's `slides.md`: the tool refuses to write a post whose figures the
 frozen deck draws otherwise (`figureDrift`). Freeze a new copy then, and name it
-in `FROZEN_DECKS`.
+in `FROZEN_DECKS`. A figure's slide number is part of what the deck draws, so a
+slide added before a part's figures, in any part, makes them drift: to add a
+link to a new part, a published part needs the new frozen copy too.
 
 ### The featured image
 

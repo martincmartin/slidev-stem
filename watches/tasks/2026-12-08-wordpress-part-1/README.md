@@ -248,3 +248,15 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   `addons/article/static-page.ts` (since a57c1911), and `static-page.ts` was
   deleted in 8d34479f, so the copy no longer loads. The tool that works is
   the talk's `wordpress/draft.ts` (`tasks/2026-12-09-one-format/`).
+- 2026-12-16: Part 2 published by the user, at
+  `https://martincmartin.com/2026/12/16/when-watches-meant-life-or-death/`
+  (its `articlePost`). Deck frozen at `2026-12-16-2c7a51e16e`, for both
+  parts: Part 1's old copy drew five figures otherwise, because the new
+  Women's Fashion slides renumbered the Keeps Swinging slide. Draft 743
+  published with its PNG still as the featured image (for the email), then
+  both posts updated with `--published`: each links to the other, and both
+  have the animated SVG. Post 800 kept its uploaded stills (downloaded and
+  hash-checked into `dist/` first). Mocks of both parts, and both live
+  posts, in Chromium, Firefox and WebKit: every figure live (29 and 5), a
+  drag turns the watch, "Pause all figures" works; WebKit too showed the
+  Likes iframe's three errors.
