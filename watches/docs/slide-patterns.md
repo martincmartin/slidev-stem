@@ -592,13 +592,14 @@ with each copy, so the slide shows that address as text.
 
 The Questions slide is the deck's last slide, and its Credits section credits
 the photos and the painting in `public/harrison/`, `public/waltham/`,
-`public/railroad/`, `public/radium/` and `public/lume/`, and the Swatches photo
-of the Women's Fashion slide, whose `README.md` files hold each source and
-licence (for the Swatches, `watches/media/README.md` in `stem-private`). If you
-add a borrowed image, add it to both. Its last line credits Slidev, which makes
-the deck. The handout prints the same slide, so it has the same credits
-(`handout.md`). `tasks/2026-09-20-animation-style/source-video/README.md` has
-the format and the history.
+`public/railroad/`, `public/radium/`, `public/lume/` and `public/levi/`, and the
+Swatches photo of the Women's Fashion slide, whose `README.md` files hold each
+source and licence (for the Swatches, `watches/media/README.md` in
+`stem-private`). If you add a borrowed image, add it to both. Its last line
+credits Slidev, which makes the deck. The handout prints the same slide, so it
+has the same credits (`handout.md`).
+`tasks/2026-09-20-animation-style/source-video/README.md` has the format and the
+history.
 
 ## Before you ship
 

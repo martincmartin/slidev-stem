@@ -3311,6 +3311,44 @@ placeholder
 -->
 
 ---
+# The photo bleeds across the whole slide (../docs/slide-layout.md), under
+# the title, which stands on it in the paper's outline. Part 3 has no article
+# (docs/article.md, "The pages").
+layout: full
+class: levi-strauss
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+---
+
+# Levi Strauss and Jacob Davis, 1873
+
+<img class="levi-photo bleed" src="/levi/watch-pocket.jpg" alt="The small watch pocket of a pair of blue jeans, with a rivet at each of its top corners.">
+
+<style>
+/* The photo covers the slide (the house's `bleed`): it is wider than the
+   photo's shape, so the top and the bottom are cropped. */
+.slidev-layout.levi-strauss .levi-photo {
+  width: 100%;
+}
+</style>
+
+<!-- handout
+
+In 1873, when Waltham Watch Company was hitting its stride, Levi Strauss and
+tailor Jacob Davis patented the _riveted work pants_.
+
+The small pocket is for a pocket watch.
+
+-->
+
+<!--
+- When Waltham Watch Company was hitting its stride.
+- Patented _riveted work pants_.
+- Little pocket for pocket watch.
+-->
+
+---
 # Two sides of a trend (docs/slide-patterns.md): the cheap watches on the
 # left, the dear ones on the right, and a photo across the slide where one
 # watch was the whole trend. Each photo bleeds, and the year of the newest is
@@ -3674,6 +3712,7 @@ secondsATitle: 4
   <p>Dial painter, Leslie Cardew, 1932. © Mirrorpix/SMG Images.</p>
   <p>Grace Fryer, 1925. Public domain.</p>
   <p>C3 lume on a diver's watch, Francis Flinch, 2024. CC0.</p>
+  <p>Watch pocket of blue jeans, rawpixel. CC0.</p>
   <p>Made with Slidev: sli.dev</p>
 </div>
 
