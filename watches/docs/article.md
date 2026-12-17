@@ -82,8 +82,13 @@ and that its `#anchor` names a heading or a figure there
   cover's title.
 - **A page after the first** does not start with the cover's article text or
   figure. Its section slide gets no figure by default, as on any page: its
-  article text's `[figure: …]` gives it one. The Part 2 and Part 3 sections show
-  the watch so, centred (`article: 0: view: centred cover`).
+  article text's `[figure: …]` gives it one. The Part 2 section shows the watch
+  so, centred (`article: 0: view: centred cover`).
+- **Part 3 has no article**: its slides have no article text, and it gets no
+  post. Its readers get the handout (`handout.md`), the short form. Its page is
+  still on the dev server, with each slide's default figures and no text. The
+  backup slide after it, How the Hairspring Keeps Swinging, is still on Part 1's
+  page, as its appendix.
 - **A slide with `articleHidden: true`** is in the talk, but on no page: the
   Questions slide. The article has no list of credits: each photo's credit is
   under its figure ("A photo's credit", below), so each page has the credits of

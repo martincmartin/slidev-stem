@@ -2957,14 +2957,14 @@ striking a match invited a sniper's bullet.
 [click]
 
 [figure: A wristwatch in the dark: its case, crown and strap show, faint shapes
-barely lighter than the night around them. Its hour marks and the hour and
+barely lighter than the night around them. Its hour markers and the hour and
 minute hands glow a pale green, and they show the time.]
 
 Watchmakers turned to self-glowing paint made with _radium_, a radioactive
 element that Marie and Pierre Curie had discovered in 1898. A company later
-named U.S. Radium sold its paint as _Undark_. On a watch's hands and hour marks,
-it showed the time all night, without needing light to charge it first. Demand
-for glowing watches and instruments surged during the war.
+named U.S. Radium sold its paint as _Undark_. On a watch's hands and hour
+markers, it showed the time all night, without needing light to charge it first.
+Demand for glowing watches and instruments surged during the war.
 
 -->
 
@@ -3166,10 +3166,6 @@ Over a thousand former dial painters let scientists measure the radium in their
 bodies, or study their bones after they died. Those findings are still used to
 set safe limits for radioactive metals in bone.
 
-Watches saved lives at sea, on trains, and in trenches. But the glow that kept
-soldiers safe in the dark cost many dial painters their lives, while the laws
-and science they left behind still protect people today.
-
 -->
 
 <!--
@@ -3181,9 +3177,122 @@ Studying their bones: safe limit for radiation in body. Manhattan Project.
 -->
 
 ---
+# The photo on the left, as on the Lip, Dip, Paint slide, and the words on
+# the right (../docs/slide-layout.md). Each click adds a paragraph, and the
+# ones before it dim. The photo is `in-figure`: the article's figure shows it
+# alone (docs/article.md, "What a figure shows")
+layout: full
+class: after-radium
+clicks: 2
+# Each click only adds: one page in the handout (docs/handout.md)
+handoutPages: [2]
+---
+
+# After Radium
+
+<img class="lume-photo bleed in-figure" src="/lume/c3-lume.jpg" alt="A diver's watch in the dark. Its hour markers, its hands and the numbers on its bezel glow green.">
+
+<div class="lume-words side-text">
+  <div class="lume-paragraph text-dims">1960s: Tritium paint<br>replaces radium</div>
+  <div v-click="1" class="lume-paragraph text-dims">1990s: Paint that<br>stores light for<br>3–5 hrs</div>
+  <div v-click="2" class="lume-paragraph text-dims">1990s: Tritium gas<br>in tubes</div>
+</div>
+
+<style>
+/* The photo bleeds (the house's `bleed`), 60% of the slide's width, as on
+   the Lip, Dip, Paint slide. The dial is left of the photo's middle, so the
+   crop takes more from the right: the dial is in the middle of the slide's
+   picture. */
+.slidev-layout.after-radium .lume-photo {
+  width: 588px;
+  object-position: 12% 50%;
+}
+/* The house's text beside a picture (side-text). Each click adds a
+   paragraph, and the ones before it dim (style.css, "TEXT DIMS"). */
+.slidev-layout.after-radium .lume-words {
+  left: 626px;
+}
+.slidev-layout.after-radium .lume-paragraph + .lume-paragraph {
+  margin-top: 0.7em;
+}
+.slidev-layout.after-radium
+  .lume-paragraph:has(~ .lume-paragraph:not(.slidev-vclick-hidden)) {
+  --text-dim: var(--text-dimmed);
+}
+</style>
+
+<!-- handout
+
+Tritium: radioactive isotope of hydrogen. Trace amounts in nature, made in
+nuclear reactors for hydrogen bombs. 1960s is 40 years after Radium Girls sued.
+
+Radium largely safe for _wearers_ of watches, unsafe for _makers_. Tritium
+safer: radiation weaker, and body disposes of it in days or weeks. Body keeps
+radium for life. No documented cases of getting sick from working with tritium.
+
+[click] In 1993 new glow-in-the-dark pigments glowed ten times brighter and
+longer, replaced tritium paint by late 1990s. But only glows 3 to 5 hours, well
+short of an 8-hour night.
+
+[click] Tritium not in paint, but inside tiny glass tubes, then glued onto dials
+as hour markers and onto watch hands. Glow continuously without charging.
+
+-->
+
+<!-- article
+
+[figure 2: A dive watch with paint glowing green in the dark.]
+
+> [!credit]
+> Photo by Francis Flinch, 2024.
+> [CC0](https://commons.wikimedia.org/wiki/File:C3_lume_on_a_Rolex_Submariner_date_style_Watchdives_WD680Q_homage_watch.jpg).
+
+_Tritium_, a radioactive isotope of hydrogen, eventually replaced radium. There
+are only trace amounts in nature, so we make it in nuclear reactors. Tritium was
+produced at scale from the 1950s for hydrogen bombs, and in the 1960s tritium
+paint replaced radium paint, 40 years after the Radium Girls sued.
+
+Radium was largely safe for people _wearing_ watches, but not for those _making_
+them. Tritium is much safer because its radiation is a lot weaker, and because
+the body gets rid of it in days or weeks, unlike radium, which stays in bones
+for life. There are no documented cases of someone getting sick from working
+with tritium.
+
+[click] Glow-in-the-dark paints, which absorb light during the day and glow at
+night, had been around for decades. In 1993 new pigments glowed ten times
+brighter and longer, and by the late 1990s had replaced tritium paint. Ten
+minutes of indoor light charges the paint, which then glows for 3 to 5 hours.
+That's useful, but well short of an 8-hour night.
+
+[click] Tritium is no longer mixed into paint, but it's still used in some
+watches. Manufacturers seal tritium gas inside tiny glass tubes, then glue the
+tubes onto dials as hour markers and onto watch hands. The tubes glow
+continuously without charging.
+
+Watches saved lives at sea, on trains, and in trenches. But the glow that kept
+soldiers safe in the dark cost many dial painters their lives, while the laws
+and science they left behind still protect people today.
+
+-->
+
+<!--
+- ³H radioactive, hydrogen w/ 2 neutrons.
+
+- Made in nuclear reactors.
+
+- Much safer than radium, no documented cases of illness.
+
+[click] - LumiBrite & Super-LumiNova.
+
+- Only 10 min of indoor light gives 3–5 hrs. Not enough for 8-hour night.
+
+[click] Tubes glow all night, no charging.
+-->
+
+---
 # The cover's picture, as on Mechanical Marvels and Changed The World. The
-# Radium Girls slide before it shows no watch, so the camera jumps to the
-# cover's view and the watch fades in (docs/watch.md, "The one rule").
+# After Radium slide before it shows no watch, so the camera jumps to
+# the cover's view and the watch fades in (docs/watch.md, "The one rule").
 layout: section
 side: left
 eyebrow: PART 3
@@ -3197,27 +3306,8 @@ articleDescription: "Why wear a mechanical watch today, when your phone keeps be
 
 # Look Good on Your Wrist
 
-<!-- article
-
-[figure: The whole watch, running: its wheels, its balance wheel and its hands,
-inside the case.]
-
-For two centuries, watches were tools, and lives depended on them. They found
-ships at sea, kept trains from colliding, and told soldiers the time in the
-dark. They also poisoned the women who painted their dials.
-
-Today, nobody's life depends on a watch. The phone in your pocket gets its time
-from atomic clocks. Yet people still wear mechanical watches, and pay more for
-them than for quartz. Why?
-
--->
-
 <!--
-Lives depended on them.
-
-Now? Your phone.
-
-So why wear one?
+placeholder
 -->
 
 ---
@@ -3583,6 +3673,7 @@ secondsATitle: 4
   <p>Waltham watch factory, Thomas R. Lewis, 1870s. Public domain.</p>
   <p>Dial painter, Leslie Cardew, 1932. © Mirrorpix/SMG Images.</p>
   <p>Grace Fryer, 1925. Public domain.</p>
+  <p>C3 lume on a diver's watch, Francis Flinch, 2024. CC0.</p>
   <p>Made with Slidev: sli.dev</p>
 </div>
 

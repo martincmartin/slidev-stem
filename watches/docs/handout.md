@@ -46,6 +46,10 @@ The speaker's cues, as before.
 -->
 ```
 
+- **The handout text adds to the slide, and does not repeat it.** The reader
+  reads the slide first, beside it, and text that says the same again annoys
+  them. It holds all that the speaker says at that click, also what the speaker
+  will remember and the notes leave out (`slide-patterns.md`, "Speaker notes").
 - **`[click]` markers split it into parts**, as in the notes and the article
   text: a part is said from its click on. `[click:2]` is two clicks. A bracket
   that starts with `click` but is not a marker, such as `[click 2]`, is an

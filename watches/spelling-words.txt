@@ -72,3 +72,6 @@ Tatler
 Rosenberg
 Steese
 Slidev
+lume
+LumiBrite
+Watchdives

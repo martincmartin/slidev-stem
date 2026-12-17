@@ -76,7 +76,7 @@ root. For a section with the cover's picture, use `art: all` and
 `artView: cover`. Mechanical Marvels uses this state, so the watch stays in
 place when the cover text changes. Changed The World uses it too: the Whole
 Watch slide's tour ends there. So does Look Good on Your Wrist (Part 3): the
-Radium Girls slide before it shows no watch, so the watch fades in at the
+After Radium slide before it shows no watch, so the watch fades in at the
 cover's view. Each section slide starts a page of the article
 ([article.md](article.md), "The pages").
 
@@ -562,6 +562,12 @@ sundial was war loot from Sicily; Pliny says Romans followed its wrong hours for
   before the notes: the notes stay the last comment, so the presenter view shows
   only them. The article (`/article`) shows the article text with live figures
   ([article.md](article.md)). The notes can then shrink to cues.
+- **The notes are as short as they can be.** They hold only what the speaker
+  could forget. The speaker stops talking to read them, from a laptop in a bar,
+  with no teleprompter, so each word interrupts the talk. A `[click]` can have
+  no text, where the speaker will remember what to say. Do not ask for a cue at
+  each click. All that the speaker says, also what they will remember, is in the
+  handout text ([handout.md](handout.md)).
 
 ## Slide sizes and what fits
 
@@ -586,13 +592,13 @@ with each copy, so the slide shows that address as text.
 
 The Questions slide is the deck's last slide, and its Credits section credits
 the photos and the painting in `public/harrison/`, `public/waltham/`,
-`public/railroad/` and `public/radium/`, and the Swatches photo of the Women's
-Fashion slide, whose `README.md` files hold each source and licence (for the
-Swatches, `watches/media/README.md` in `stem-private`). If you add a borrowed
-image, add it to both. Its last line credits Slidev, which makes the deck. The
-handout prints the same slide, so it has the same credits (`handout.md`).
-`tasks/2026-09-20-animation-style/source-video/README.md` has the format and the
-history.
+`public/railroad/`, `public/radium/` and `public/lume/`, and the Swatches photo
+of the Women's Fashion slide, whose `README.md` files hold each source and
+licence (for the Swatches, `watches/media/README.md` in `stem-private`). If you
+add a borrowed image, add it to both. Its last line credits Slidev, which makes
+the deck. The handout prints the same slide, so it has the same credits
+(`handout.md`). `tasks/2026-09-20-animation-style/source-video/README.md` has
+the format and the history.
 
 ## Before you ship
 
