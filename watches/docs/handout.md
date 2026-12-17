@@ -120,9 +120,9 @@ it. A slide with no handout text gets its pages, with an empty column.
 
 On the dev server (`pnpm dev`, which prints the page's URL),
 `/handout/27?clicks=3` shows slide 27 at click 3 above its column, as a page of
-the PDF shows them, and the handout's problems under them. A save of the handout
-text shows at once. The PDF is the handout: the page is for writing it, with no
-wait.
+the PDF shows them, as tall as the window, and the handout's problems beside
+them. A save of the handout text shows at once. The PDF is the handout: the page
+is for writing it, with no wait.
 
 - **The slide is the live deck**, in an iframe, at the pixels it fills. The
   arrow keys, the space bar and Page Up and Down step it, as in the deck (with
@@ -132,7 +132,7 @@ wait.
   differ from the PDF's printed slide: the PDF's build has no song lines, for
   example.
 - **O chooses a slide** (and the deck's other keys for it, `` ` `` and G), on
-  the page or in the slide, or "Choose a slide" under the page: every slide of
+  the page or in the slide, or "Choose a slide" beside the page: every slide of
   the talk, with what the handout has of it (no text, not in the handout, a
   column too tall). Type a slide's number, or words of its title, then Enter, or
   click one. Slidev's own overview would open in the slide's frame, too small to
@@ -143,7 +143,7 @@ wait.
   ([One page for clicks that only add](#one-page-for-clicks-that-only-add))
   steps through its clicks as in the deck. At a click whose page has more than
   one, nothing on the slide dims, its page's parts are in ink, and the status
-  under the page says which clicks the PDF's page shows. The chooser lists the
+  beside the page says which clicks the PDF's page shows. The chooser lists the
   slide's pages, and the status says if they do not end at its last click.
 - **The problems:** each column of the talk that is too tall, by its first page,
   and each slide whose handout text does not parse; a click on one goes to its

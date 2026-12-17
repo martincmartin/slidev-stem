@@ -1,8 +1,8 @@
 <script setup lang="ts">
 // The handout page on the dev server, at /handout/<slide>?clicks=<click>
 // (../docs/handout.md, "The handout page"): the live deck above the column
-// of its handout text, as a page of the PDF (pdf.ts) shows them, and a list
-// of the handout's problems. The PDF is the handout; this page is for
+// of its handout text, as a page of the PDF (pdf.ts) shows them, and beside
+// them the status of the slide and a list of the handout's problems. The PDF is the handout; this page is for
 // writing it, with no wait.
 //
 // - THE SLIDE is the deck itself, in an iframe, at the pixels it fills: it
@@ -66,8 +66,9 @@ const props = defineProps<{
   clicks: number;
 }>();
 
-/** CSS px under the page for the list of problems. */
-const STATUS_HEIGHT = 120;
+/** CSS px beside the page for the status and the list of problems: the
+ *  page is as tall as the window, and a window is wider than the page. */
+const STATUS_WIDTH = 280;
 /** ms between reads of where the deck is: the deck is another document,
  *  whose changes this page's Vue does not see. */
 const READ_MS = 100;
@@ -265,8 +266,8 @@ const scale = computed(() =>
   Math.max(
     0.1,
     Math.min(
-      width.value / PAGE.width,
-      (height.value - STATUS_HEIGHT) / PAGE.height,
+      (width.value - STATUS_WIDTH) / PAGE.width,
+      height.value / PAGE.height,
     ),
   ),
 );
@@ -283,7 +284,7 @@ const slideBox = computed(() => ({
   width: px(CANVAS.width * scale.value),
   height: px(CANVAS.height * scale.value),
 }));
-const statusBox = { height: px(STATUS_HEIGHT) };
+const statusBox = { width: px(STATUS_WIDTH) };
 </script>
 
 <template>
@@ -377,6 +378,8 @@ const statusBox = { height: px(STATUS_HEIGHT) };
 .handout-view {
   position: fixed;
   inset: 0;
+  display: flex;
+  justify-content: center;
   overflow: hidden;
 }
 .handout-view-ground {
@@ -388,7 +391,7 @@ const statusBox = { height: px(STATUS_HEIGHT) };
 }
 .handout-view-page {
   position: relative;
-  margin: 0 auto;
+  flex: none;
   overflow: hidden;
 }
 .handout-view-scaled {
@@ -405,7 +408,9 @@ const statusBox = { height: px(STATUS_HEIGHT) };
 }
 .handout-view-status {
   position: relative;
+  flex: none;
   box-sizing: border-box;
+  height: auto;
   background: none;
   padding: 8px 16px;
   overflow: auto;
