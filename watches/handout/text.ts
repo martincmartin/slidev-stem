@@ -21,6 +21,15 @@ export const HIDDEN_KEY = "handoutHidden";
  *  parts: each click's text replaces the last, where the click changes the
  *  slide's picture rather than adding to it. */
 export const REPLACES_KEY = "handoutReplaces";
+/** The frontmatter key that lists the clicks of a slide that get a page,
+ *  in order, the slide's last click last: each page shows the clicks since
+ *  the page before it, where those clicks only add to the slide. With no
+ *  key, each click gets a page. */
+export const PAGES_KEY = "handoutPages";
+/** The class that the handout puts on the `<html>` of the deck that shows a
+ *  page of more than one click: nothing on it dims (../style.css, "TEXT
+ *  DIMS"). */
+export const MERGED_CLASS = "handout-merged";
 
 /** A part of a slide's handout text. */
 export interface HandoutPart {
@@ -92,9 +101,12 @@ export interface HandoutSlide {
   readonly no: number;
   readonly title: string;
   readonly parts: readonly HandoutPart[];
-  /** Whether a click's parts replace the earlier ones in the column
+  /** Whether a page's parts replace the earlier ones in the column
    *  (`handoutReplaces`), rather than add to them. */
   readonly replaces: boolean;
+  /** The clicks that get a page (`handoutPages`), in order, or `null`: each
+   *  click gets one. */
+  readonly pages: readonly number[] | null;
 }
 
 /** The index in `slides` of each part's first slide: each section's but
@@ -154,16 +166,45 @@ function shown(slide: HandoutSlideInput): boolean {
   return !flag(slide, HIDDEN_KEY);
 }
 
+/** The clicks of `slide` that get a page (`handoutPages`), or `null` if
+ *  it has no such key. Throws if they are not clicks, in order. */
+function pagesOf(slide: HandoutSlideInput): readonly number[] | null {
+  const value = slide.frontmatter[PAGES_KEY];
+  if (value === undefined) return null;
+  if (!isClicks(value)) {
+    throw new Error(
+      `slide ${String(slide.no)}: ${PAGES_KEY} must be a list of clicks, in order, such as [4, 6]`,
+    );
+  }
+  return value;
+}
+
+/** Whether `value` is a list of one or more clicks, each after the one
+ *  before it. */
+function isClicks(value: unknown): value is number[] {
+  return (
+    Array.isArray(value) &&
+    value.length > 0 &&
+    value.every(
+      (click: unknown, index) =>
+        Number.isInteger(click) &&
+        (click as number) > (index === 0 ? -1 : (value[index - 1] as number)),
+    )
+  );
+}
+
 /** `slide` with the parts of its handout text. */
 function handoutSlide(slide: HandoutSlideInput): HandoutSlide {
   const text = slide.handoutText;
   const replaces = flag(slide, REPLACES_KEY);
+  const pages = pagesOf(slide);
   try {
     return {
       no: slide.no,
       title: slide.title,
       parts: text === null ? [] : parseHandoutText(text),
       replaces,
+      pages,
     };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -174,35 +215,90 @@ function handoutSlide(slide: HandoutSlideInput): HandoutSlide {
 }
 
 /** What the column beside a page's slide shows: the slide's parts up to the
- *  page's click. The newest are the parts of the greatest click up to it; a
- *  click with no part of its own keeps the last one newest. A slide whose
- *  parts replace each other shows no earlier ones. */
+ *  page's click. The newest are the parts of the page's clicks (`pageOf`):
+ *  of its one click, or of each click since the page before it. A page whose
+ *  clicks have no part keeps the last part newest. A slide whose parts
+ *  replace each other shows no earlier ones. */
 export interface Column {
   readonly earlier: readonly HandoutPart[];
   readonly newest: readonly HandoutPart[];
 }
 
-/** The column of `slide`'s page of `click`. */
+/** The column of `slide` at `click`: on its page, or on the dev server's
+ *  handout page, at a click that the page shows. */
 export function columnAt(
-  slide: Pick<HandoutSlide, "parts" | "replaces">,
+  slide: Pick<HandoutSlide, "parts" | "replaces" | "pages">,
   click: number,
 ): Column {
   const said = slide.parts.filter((part) => part.clicks <= click);
   const last = Math.max(...said.map((part) => part.clicks));
+  const from = Math.min(pageOf(slide, click).first, last);
   return {
-    earlier: slide.replaces ? [] : said.filter((part) => part.clicks < last),
-    newest: said.filter((part) => part.clicks === last),
+    earlier: slide.replaces ? [] : said.filter((part) => part.clicks < from),
+    newest: said.filter((part) => part.clicks >= from),
   };
 }
 
+/** The clicks that the page of `click` shows, from `first` to `last`: the
+ *  page is at `last`. A click after the slide's pages has a page of its
+ *  own; the PDF tool refuses such a slide (`pagesEndAt`). */
+export function pageOf(
+  slide: Pick<HandoutSlide, "pages">,
+  click: number,
+): { readonly first: number; readonly last: number } {
+  const pages = slide.pages ?? [];
+  const index = pages.findIndex((page) => page >= click);
+  const last = pages[index];
+  if (last === undefined) return { first: click, last: click };
+  return { first: index === 0 ? 0 : (pages[index - 1] ?? 0) + 1, last };
+}
+
+/** Whether the page of `click` shows more than one click: then nothing on
+ *  its slide dims (`MERGED_CLASS`). */
+export function mergedPage(
+  slide: Pick<HandoutSlide, "pages">,
+  click: number,
+): boolean {
+  const { first, last } = pageOf(slide, click);
+  return first < last;
+}
+
+/** Whether `slide`'s pages end at its last click, `lastClick`, so that each
+ *  click is on a page: true for a slide with a page for each click. */
+export function pagesEndAt(
+  slide: Pick<HandoutSlide, "pages">,
+  lastClick: number,
+): boolean {
+  return slide.pages === null || slide.pages.at(-1) === lastClick;
+}
+
+/** The clicks of `slide` that get a page, of the clicks from 0 through
+ *  `lastClick`, its last (`handoutPages`). */
+export function pageClicks(
+  slide: Pick<HandoutSlide, "pages">,
+  lastClick: number,
+): readonly number[] {
+  return (
+    slide.pages ?? Array.from({ length: lastClick + 1 }, (_, click) => click)
+  );
+}
+
 /** The columns that `slide`'s pages show, each with the first click that
- *  shows it: one for each click that has a part. A page at a later click
- *  shows the column of the last click before it that has a part; a page
- *  before the first part has an empty column, which always fits. */
+ *  shows it. With a page for each click: one for each click that has a
+ *  part. A page at a later click shows the column of the last click before
+ *  it that has a part; a page before the first part has an empty column,
+ *  which always fits. With `handoutPages`: one for each page that has a
+ *  part so far. At a click before its page's, the column shows less. */
 export function slideColumns(
-  slide: Pick<HandoutSlide, "parts" | "replaces">,
+  slide: Pick<HandoutSlide, "parts" | "replaces" | "pages">,
 ): { readonly click: number; readonly column: Column }[] {
-  const clicks = [...new Set(slide.parts.map((part) => part.clicks))];
+  const firstPart = slide.parts[0]?.clicks;
+  const clicks =
+    slide.pages === null
+      ? [...new Set(slide.parts.map((part) => part.clicks))]
+      : slide.pages.filter(
+          (page) => firstPart !== undefined && page >= firstPart,
+        );
   return clicks.map((click) => ({ click, column: columnAt(slide, click) }));
 }
 

@@ -198,6 +198,8 @@ artFlash: [balance wheel, balance staff]
 class: balance-wheel
 clicks: 3
 history: "c. 1364"
+# Each click only adds: one page in the handout (docs/handout.md)
+handoutPages: [3]
 ---
 
 # Balance Wheel
@@ -577,6 +579,9 @@ artClicks:
     art: [*mechanism, seconds hand]
 clicks: 6
 history: "Second hand: c. 1670"
+# The handout's pages (docs/handout.md): clicks 0 to 4 only add; click 5
+# takes the callouts away, and click 6 adds
+handoutPages: [4, 6]
 ---
 
 # Gears
@@ -835,6 +840,10 @@ article:
   4:
     speedUp: 120
 history: "Minute hand: c. 1656"
+# The handout's pages (docs/handout.md): clicks 1 and 2 move the camera, and
+# click 3 moves the drive arrow; click 4 only adds; click 5 dims and takes
+# text away
+handoutPages: [0, 1, 2, 4, 5]
 ---
 
 # Gear Train
@@ -1307,6 +1316,9 @@ article:
   6:
     speedUp: 1440
 history: "Hour hand: c. 1350"
+# The handout's pages (docs/handout.md): clicks 0 to 2 only add; click 3
+# zooms in, and clicks 4 and 5 add; click 6 zooms out
+handoutPages: [2, 5, 6]
 ---
 
 # Hour Hand
@@ -1935,6 +1947,8 @@ The English Channel, and the Isles of Scilly.
 layout: full
 class: act-prizes
 clicks: 2
+# Each click only adds: one page in the handout (docs/handout.md)
+handoutPages: [2]
 ---
 
 # The Longitude Prize, 1714
@@ -1998,6 +2012,9 @@ artClicks:
   1: { artView: noon an hour later, artMove: together }
   2: { artView: noon at the ship, artMove: together }
 clicks: 3
+# The handout's pages (docs/handout.md): clicks 1 and 2 turn the Earth;
+# click 3 only adds
+handoutPages: [0, 1, 3]
 ---
 
 # Longitude From Time
@@ -2081,6 +2098,8 @@ layout: full
 class: seconds-a-day
 clicks: 1
 articleTitle: false
+# Each click only adds: one page in the handout (docs/handout.md)
+handoutPages: [1]
 ---
 
 # How Accurate Did the Watch Need to Be?
@@ -2151,6 +2170,8 @@ How hard could that consistency be?
 # (docs/slide-patterns.md, "A quotation in handwriting")
 class: newton-1714
 clicks: 3
+# Each click only adds: one page in the handout (docs/handout.md)
+handoutPages: [3]
 ---
 
 # Sir Isaac Newton's Doubts, 1714
@@ -2262,6 +2283,8 @@ Animal/vegetable oils thicken/go rancid.
 layout: full
 class: john-harrison
 clicks: 1
+# Each click only adds: one page in the handout (docs/handout.md)
+handoutPages: [1]
 ---
 
 # John Harrison: A Carpenter's Side Project
@@ -2523,6 +2546,8 @@ bimetallic strip, caged roller bearing.
 layout: full
 class: h4-prize
 clicks: 2
+# Each click only adds: one page in the handout (docs/handout.md)
+handoutPages: [2]
 ---
 
 # Did Harrison Win the Prize?
@@ -2633,6 +2658,9 @@ globeMarks: [towns, route, scale]
 artClicks:
   2: { globeMarks: [towns, route, scale, crash], globeFlash: [crash] }
 clicks: 4
+# The handout's pages (docs/handout.md): clicks 0 to 2 only add; the photo
+# covers the map at click 3, and click 4 adds
+handoutPages: [2, 4]
 ---
 
 # A Minute Is Life or Death, 1853
@@ -2772,6 +2800,8 @@ Train heads south. Another train is heading north.
 layout: full
 class: watch-factory
 clicks: 3
+# Each click only adds: one page in the handout (docs/handout.md)
+handoutPages: [3]
 ---
 
 # Waltham Watch Company, 1850s–1870s
@@ -2877,6 +2907,9 @@ watchAtRest: true
 artClicks:
   2: { art: [*case, lume] }
 clicks: 2
+# The handout's pages (docs/handout.md): click 1 only adds; the lume comes
+# on at click 2
+handoutPages: [1, 2]
 ---
 
 # World War I, Trenches at Night, 1917
@@ -2947,6 +2980,8 @@ for glowing watches and instruments surged during the war.
 layout: full
 class: lip-dip-paint
 clicks: 3
+# Each click only adds: one page in the handout (docs/handout.md)
+handoutPages: [3]
 ---
 
 # Lip, Dip, Paint
@@ -3063,6 +3098,8 @@ Chief chemist & inventor of Undark died of radium
 layout: full
 class: radium-girls
 clicks: 3
+# Each click only adds: one page in the handout (docs/handout.md)
+handoutPages: [3]
 ---
 
 # The Radium Girls

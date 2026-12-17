@@ -3,10 +3,11 @@
 **Covers:** the handout of the talk, or of one part of it, for people who did
 not see it or who want to remember it: a PDF with a page for each click of each
 slide, the slide on the left and its bullet points so far on the right. The
-handout text, its markers and its sources, which slides are in it, the handout
-page on the dev server, how to check and make the PDF, and the page. **Read
-before** you change a slide's handout text (only when the user asks), mark a
-slide `handoutHidden`, change `handout/` or the handout page, or check or make a
+handout text, its markers and its sources, a page for clicks that only add,
+which slides are in it, the handout page on the dev server, how to check and
+make the PDF, and the page. **Read before** you change a slide's handout text
+(only when the user asks), mark a slide `handoutHidden`, `handoutReplaces` or
+`handoutPages`, change `handout/` or the handout page, or check or make a
 handout. **Tasks:**
 [`tasks/2026-12-10-handout/`](../tasks/2026-12-10-handout/PLAN.md) (the name,
 the layout, the crop, and how the PDF is made).
@@ -65,14 +66,44 @@ The speaker's cues, as before.
   (`../../docs/talks.md`, "Add a deck file"). The spelling check reads it.
 
 **The page of a click shows the slide's parts up to that click.** The newest
-(the parts of the last click that has one) are in ink; the earlier ones are
-muted. So a reader who pages through sees what each click adds. A click with no
-part of its own keeps the last part in ink.
+(the parts of the page's clicks:
+[One page for clicks that only add](#one-page-for-clicks-that-only-add)) are in
+ink; the earlier ones are muted. So a reader who pages through sees what each
+page adds. A page whose clicks have no part of their own keeps the last part in
+ink.
 
 **A slide with `handoutReplaces: true` shows only the newest parts**: each
 click's text replaces the last. Use it where a click changes the slide's picture
 rather than adding to it, such as Women's Fashion, where each click changes a
 watch; there the text that added up would not fit the column.
+
+## One page for clicks that only add
+
+**`handoutPages` lists the clicks of a slide that get a page**, in order, and
+the slide's last click is the last. A page shows the slide at its click, and it
+stands for each click since the page before it. With no `handoutPages`, each
+click gets a page.
+
+```yaml
+handoutPages: [4, 6] # Gears: one page for clicks 0 to 4, one for 5 and 6
+```
+
+- **Join clicks that only add to the slide**: nothing leaves, moves, changes or
+  is covered, so the page's click shows all that the clicks before it did. A
+  flash is not a change: it ends. A camera's move, a photo that covers the
+  slide, a callout that goes, or a mechanism that moves to a new state, is. Lip,
+  Dip, Paint has one page (`[3]`): each click adds a paragraph beside the photo.
+  Hour Hand has three (`[2, 5, 6]`): clicks 3 and 6 move the camera.
+- **Nothing on the slide dims on a page of more than one click.** The page shows
+  them at once, so no text is the newest. Text from an earlier page does not dim
+  either: the column mutes its part. The tool puts the class `handout-merged`
+  (`MERGED_CLASS` in `handout/text.ts`) on the printed slide's `<html>`, and
+  `style.css` sets `--text-dimmed` to 0% under it, as in the article's figures
+  (`style.css`, "TEXT DIMS").
+- **The page's parts are in ink**: those of each of its clicks.
+- **The tool fails if the last click in the list is not the slide's last**: the
+  clicks after it would have no page. A slide's frontmatter comment says why its
+  pages are where they are.
 
 ## Which slides
 
@@ -105,6 +136,12 @@ wait.
   read (`handout/HandoutChooser.vue`).
 - **The column is the PDF page's own HTML and style** (`handout/page.ts`), laid
   out at the page's size and scaled.
+- **A slide with `handoutPages`**
+  ([One page for clicks that only add](#one-page-for-clicks-that-only-add))
+  steps through its clicks as in the deck. At a click whose page has more than
+  one, nothing on the slide dims, its page's parts are in ink, and the status
+  under the page says which clicks the PDF's page shows. The chooser lists the
+  slide's pages, and the status says if they do not end at its last click.
 - **The problems:** each column of the talk that is too tall, by its first page,
   and each slide whose handout text does not parse; a click on one goes to its
   page. A part after the last click of the slide on the page shows too: Slidev
@@ -166,11 +203,12 @@ pnpm handout --part 3 --out other.pdf
    document, each beside an empty slide: one for each click that has a part
    (`talkColumns` in `handout/text.ts`). It fails, and names each column whose
    text does not fit, by its first page.
-4. **Prints a page for each click** in Chromium (`handout/page.ts`), six at once
-   (`PRINTERS`), each in a tab of its own: the slide is an iframe of Slidev's
-   own printed page of the slide at that click (`/N?print=clicks&clicks=C`, the
-   page that `slidev export --per-slide` prints), beside the column. Loading the
-   deck in the iframe takes most of a page's time.
+4. **Prints a page for each click** in Chromium (`handout/page.ts`), or for each
+   click in a slide's `handoutPages`, six at once (`PRINTERS`), each in a tab of
+   its own: the slide is an iframe of Slidev's own printed page of the slide at
+   that click (`/N?print=clicks&clicks=C`, the page that
+   `slidev export --per-slide` prints), beside the column. Loading the deck in
+   the iframe takes most of a page's time.
 5. **Joins the pages** with pdf-lib, as Slidev's export does, and gives the PDF
    the talk's title, with the part's after it for a part. Chromium prints each
    page as a PDF of its own, with its own copy of each image, colour profile and

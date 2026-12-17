@@ -33,9 +33,10 @@ Before you…
   the live site (martincmartin.com), export its text, count its words, or change
   how a part prints: `docs/article.md`, and `../docs/export.md`.
 - change a slide's handout text (only when the user asks), mark a slide
-  `handoutHidden` or `handoutReplaces`, change the handout's tool or its page on
-  the dev server (`handout/`, `setup/preparser.ts`, `setup/routes.ts`), or check
-  or make a handout: `docs/handout.md`, and `../docs/export.md`.
+  `handoutHidden`, `handoutReplaces` or `handoutPages`, change the handout's
+  tool or its page on the dev server (`handout/`, `setup/preparser.ts`,
+  `setup/routes.ts`), or check or make a handout: `docs/handout.md`, and
+  `../docs/export.md`.
 - change a drawing, or claim that one is legible: `docs/measurements.md`,
   `../docs/legibility.md`.
 - choose what the next slide says: `docs/rough-slides.md`.

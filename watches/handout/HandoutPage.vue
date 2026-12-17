@@ -41,7 +41,15 @@ import {
   slidelessPages,
 } from "./page.ts";
 import HandoutChooser from "./HandoutChooser.vue";
-import { columnAt, lateParts, talkColumns } from "./text.ts";
+import {
+  MERGED_CLASS,
+  columnAt,
+  lateParts,
+  mergedPage,
+  pageOf,
+  pagesEndAt,
+  talkColumns,
+} from "./text.ts";
 import type { ColumnAt } from "./text.ts";
 import {
   deckPlace,
@@ -140,6 +148,31 @@ useEventListener(frame, "load", () => {
 const slide = computed(() =>
   handout.value.slides.find((each) => each.no === place.value?.no),
 );
+/** The clicks that the PDF's page of the deck's click shows, if it shows
+ *  more than one. */
+const merged = computed(() =>
+  slide.value && place.value && mergedPage(slide.value, place.value.clicks)
+    ? pageOf(slide.value, place.value.clicks)
+    : null,
+);
+/** Dims nothing in the deck at a click whose page shows more than one, as
+ *  that page in the PDF (pdf.ts). Again on each load of the deck: a reload
+ *  is a new document. */
+function markMerged(): void {
+  frame.value?.contentDocument?.documentElement.classList.toggle(
+    MERGED_CLASS,
+    merged.value !== null,
+  );
+}
+watch(merged, markMerged);
+useEventListener(frame, "load", markMerged);
+/** Whether the slide's `handoutPages` end before its last click. */
+const pagesShort = computed(
+  () =>
+    slide.value !== undefined &&
+    place.value !== null &&
+    !pagesEndAt(slide.value, place.value.clicksTotal),
+);
 const title = computed(
   () =>
     slides.value.find((each) => each.no === place.value?.no)?.meta.slide
@@ -220,7 +253,9 @@ const rows = computed<ChooserRow[]>(() =>
         ? "not in the handout"
         : inHandout.parts.length === 0
           ? "no handout text"
-          : "";
+          : inHandout.pages !== null
+            ? `pages at clicks ${inHandout.pages.join(", ")}`
+            : "";
     return { no, title, note, problem: problem !== undefined };
   }),
 );
@@ -281,10 +316,19 @@ const statusBox = { height: px(STATUS_HEIGHT) };
           <strong>Slide {{ place.no }}</strong> ({{ title }}), click
           {{ place.clicks }} of {{ place.clicksTotal }}.
           <template v-if="!slide">It is not in the handout.</template>
-          <span v-else-if="overflow > 0" class="handout-view-problem">
-            The handout text is {{ overflow }} px too tall for its column.
-          </span>
-          <span v-else>The column fits.</span>
+          <template v-else>
+            <template v-if="merged">
+              The PDF has one page of clicks {{ merged.first }} to
+              {{ merged.last }}, at click {{ merged.last }}.
+            </template>
+            <span v-if="overflow > 0" class="handout-view-problem">
+              The handout text is {{ overflow }} px too tall for its column.
+            </span>
+            <span v-else>The column fits.</span>
+          </template>
+        </p>
+        <p v-if="pagesShort" class="handout-view-problem">
+          Its handoutPages must end at its last click, {{ place.clicksTotal }}.
         </p>
         <p v-for="part in late" :key="part.clicks" class="handout-view-problem">
           Its handout text has a part at click {{ part.clicks }}, after its last

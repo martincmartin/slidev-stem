@@ -1,6 +1,7 @@
 // The handout of the talk, or of one part of it, as a PDF: a page for each
 // click of each of its slides, the slide on the left and its handout text so
-// far on the right (../docs/handout.md).
+// far on the right; or a page for each run of clicks that only add to the
+// slide (`handoutPages`, ../docs/handout.md).
 //
 //     pnpm handout                               # writes handout.pdf
 //     pnpm handout --part 3                      # writes handout-part-3.pdf
@@ -25,11 +26,12 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { PDFDocument } from "pdf-lib";
-import type { Page } from "playwright-chromium";
+import type { Frame, Page } from "playwright-chromium";
 import { loadDeck } from "../addons/article/talk.ts";
 import {
   ORIGIN,
   openDeck,
+  paint,
   slideSelector,
   slideSettled,
   withBrowser,
@@ -49,11 +51,15 @@ import {
 import type { DeckHead } from "./page.ts";
 import { dedupeStreams } from "./dedupe.ts";
 import {
+  MERGED_CLASS,
   columnAt,
   handoutInput,
   handoutSlides,
   lateParts,
+  mergedPage,
   numbered,
+  pageClicks,
+  pagesEndAt,
   talkColumns,
 } from "./text.ts";
 import type { HandoutSlide } from "./text.ts";
@@ -176,6 +182,22 @@ async function checkColumns(
   if (tooTall.length > 0) throw new Error(tooTall.join("\n"));
 }
 
+/** Dims nothing on the slide in `frame`, for a page of more than one
+ *  click (`MERGED_CLASS`), and waits until its text's fades end. */
+async function undim(frame: Frame): Promise<void> {
+  await frame.evaluate(async (name) => {
+    document.documentElement.classList.add(name);
+    // getAnimations() applies the new style first, so the fades have begun
+    const fades = document
+      .getAnimations()
+      .filter((animation) => animation instanceof CSSTransition);
+    await Promise.all(
+      fades.map((fade) => fade.finished.catch(() => undefined)),
+    );
+  }, MERGED_CLASS);
+  await paint(frame);
+}
+
 /** The PDF of the page of `slide` at `click`: one page. */
 async function printPage(
   page: Page,
@@ -189,6 +211,7 @@ async function printPage(
   const frame = await (await page.waitForSelector("iframe")).contentFrame();
   if (frame === null) throw new Error("the slide's iframe has no frame");
   await slideSettled(frame, slide.no);
+  if (mergedPage(slide, click)) await undim(frame);
   await frame.evaluate(() => document.fonts.ready);
   await page.evaluate(() => document.fonts.ready);
   return page.pdf({
@@ -327,7 +350,12 @@ async function withCheckedHandout<T>(
             `slide ${String(slide.no)} (${slide.title}): its handout text has a part at click ${String(late.clicks)}, after its last click, ${String(lastClick)}`,
           );
         }
-        for (let click = 0; click <= lastClick; click++) {
+        if (!pagesEndAt(slide, lastClick)) {
+          throw new Error(
+            `slide ${String(slide.no)} (${slide.title}): handoutPages must end at its last click, ${String(lastClick)}`,
+          );
+        }
+        for (const click of pageClicks(slide, lastClick)) {
           pages.push({ slide, click });
         }
       }

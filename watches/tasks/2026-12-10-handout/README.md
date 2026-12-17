@@ -73,3 +73,9 @@ route's parameter renamed from `no` to `slide`: with `no`, Slidev sent
 `/handout/100` to the deck's last slide, out of the page. The page's status and
 chooser now sit in a `.slidev-layout`, where the palette's colours are set; they
 had no colours before. `docs/handout.md`, "The handout page".
+
+2026-12-16: on the user's request, clicks that only add to a slide, with
+nothing that leaves, moves or is covered, share one page, at the last of them,
+not a page for each click (`handoutPages`). Nothing on the slide dims on such a
+page, and its parts are in ink. `docs/handout.md`, "One page for clicks that
+only add".
