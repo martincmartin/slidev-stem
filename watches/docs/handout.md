@@ -1,14 +1,13 @@
-# The handout: bullet points beside each click, as a PDF
+# The handout: bullet points under each click, as a PDF
 
 **Covers:** the handout of the talk, or of one part of it, for people who did
 not see it or who want to remember it: a PDF with a page for each click of each
-slide, the slide on the left and its bullet points so far on the right. The
-handout text, its markers and its sources, a page for clicks that only add,
-which slides are in it, the handout page on the dev server, how to check and
-make the PDF, and the page. **Read before** you change a slide's handout text
-(only when the user asks), mark a slide `handoutHidden`, `handoutReplaces` or
-`handoutPages`, change `handout/` or the handout page, or check or make a
-handout. **Tasks:**
+slide, the slide on top and its bullet points so far under it. The handout text,
+its markers and its sources, a page for clicks that only add, which slides are
+in it, the handout page on the dev server, how to check and make the PDF, and
+the page. **Read before** you change a slide's handout text (only when the user
+asks), mark a slide `handoutHidden`, `handoutReplaces` or `handoutPages`, change
+`handout/` or the handout page, or check or make a handout. **Tasks:**
 [`tasks/2026-12-10-handout/`](../tasks/2026-12-10-handout/PLAN.md) (the name,
 the layout, the crop, and how the PDF is made).
 
@@ -17,7 +16,7 @@ the layout, the crop, and how the PDF is made).
 The talk is in the minimalist (Lessig) style: the slides do not stand on their
 own. The handout gives, with each click, the bullet points that a usual deck
 puts on its slides. The article (`article.md`) is the long form, in prose; the
-handout is the short form, beside the slides.
+handout is the short form, under the slides.
 
 ## The handout text
 
@@ -47,7 +46,7 @@ The speaker's cues, as before.
 ```
 
 - **The handout text adds to the slide, and does not repeat it.** The reader
-  reads the slide first, beside it, and text that says the same again annoys
+  reads the slide first, above it, and text that says the same again annoys
   them. It holds all that the speaker says at that click, also what the speaker
   will remember and the notes leave out (`slide-patterns.md`, "Speaker notes").
 - **`[click]` markers split it into parts**, as in the notes and the article
@@ -120,7 +119,7 @@ it. A slide with no handout text gets its pages, with an empty column.
 ## The handout page: see it as you write
 
 On the dev server (`pnpm dev`, which prints the page's URL),
-`/handout/27?clicks=3` shows slide 27 at click 3 beside its column, as a page of
+`/handout/27?clicks=3` shows slide 27 at click 3 above its column, as a page of
 the PDF shows them, and the handout's problems under them. A save of the handout
 text shows at once. The PDF is the handout: the page is for writing it, with no
 wait.
@@ -203,15 +202,15 @@ pnpm handout --part 3 --out other.pdf
    click.
 3. **Checks that each page's column fits**, before it prints a page. The column
    is HTML in the deck's style sheets, and its layout does not depend on the
-   slide beside it, so every column of the talk is laid out at once, in one
-   document, each beside an empty slide: one for each click that has a part
+   slide above it, so every column of the talk is laid out at once, in one
+   document, each under an empty slide: one for each click that has a part
    (`talkColumns` in `handout/text.ts`). It fails, and names each column whose
    text does not fit, by its first page.
 4. **Prints a page for each click** in Chromium (`handout/page.ts`), or for each
    click in a slide's `handoutPages`, six at once (`PRINTERS`), each in a tab of
    its own: the slide is an iframe of Slidev's own printed page of the slide at
    that click (`/N?print=clicks&clicks=C`, the page that
-   `slidev export --per-slide` prints), beside the column. Loading the deck in
+   `slidev export --per-slide` prints), above the column. Loading the deck in
    the iframe takes most of a page's time.
 5. **Joins the pages** with pdf-lib, as Slidev's export does, and gives the PDF
    the talk's title, with the part's after it for a part. Chromium prints each
@@ -231,11 +230,13 @@ from the commit that you send.
 
 ## The page
 
-- **The slide is two thirds of the page's width, and the page is as tall as the
-  slide**, so there is no empty band under the slide (`SLIDE_SHARE`, `CANVAS`
-  and `PAGE` in `handout/page.ts`). The page is 13.33 in by 5.01 in: a viewer's
-  100% is then about a laptop's window. The reasons, and the options that were
-  worse: the task's `PLAN.md`.
+- **The slide is on top, and the column is under it**, as wide as the slide and
+  60% as tall, its padding included (`COLUMN_SHARE`, `CANVAS` and `PAGE` in
+  `handout/page.ts`). The page is 8.5 in by 7.66 in: a viewer's 100% then shows
+  the whole page in a laptop's window. The user chose this layout over the slide
+  with a column beside it, after comparing the two on the After Radium slide;
+  60% is for now, and the longest handout text then needed 59%. The options, and
+  the reasons: the task's `PLAN.md` and its README.
 - **The canvas is 980 × 552 CSS px**, Slidev's default canvas with its height
   rounded up, as Slidev rounds it. Not an oversight: in an iframe 551.25 px
   tall, Slidev fits the slide inside it, and a hairline of the iframe's white

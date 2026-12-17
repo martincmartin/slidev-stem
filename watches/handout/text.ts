@@ -5,7 +5,7 @@
 // `[click:N]`, N clicks) splits it into parts, as in the notes: each part is
 // said from its click on. A part is Markdown, usually a list.
 //
-// Which slides make a part of the talk, and what the column beside a page's
+// Which slides make a part of the talk, and what the column under a page's
 // slide shows, are here too. No Slidev, no DOM and no browser: the tests and
 // the PDF tool (pdf.ts) use it.
 
@@ -214,7 +214,7 @@ function handoutSlide(slide: HandoutSlideInput): HandoutSlide {
   }
 }
 
-/** What the column beside a page's slide shows: the slide's parts up to the
+/** What the column under a page's slide shows: the slide's parts up to the
  *  page's click. The newest are the parts of the page's clicks (`pageOf`):
  *  of its one click, or of each click since the page before it. A page whose
  *  clicks have no part keeps the last part newest. A slide whose parts

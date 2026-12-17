@@ -1,6 +1,6 @@
 // The handout of the talk, or of one part of it, as a PDF: a page for each
-// click of each of its slides, the slide on the left and its handout text so
-// far on the right; or a page for each run of clicks that only add to the
+// click of each of its slides, the slide on top and its handout text so far
+// under it; or a page for each run of clicks that only add to the
 // slide (`handoutPages`, ../docs/handout.md).
 //
 //     pnpm handout                               # writes handout.pdf
@@ -153,7 +153,7 @@ async function showPage(page: Page, html: string): Promise<void> {
 }
 
 /** Throws, naming each column whose text is too tall for it, by its first
- *  page. The column's layout does not depend on the slide beside it, so
+ *  page. The column's layout does not depend on the slide above it, so
  *  every column that a page of `slides` shows (`slideColumns`) is laid out
  *  at once, in one document, with no slide: a long text fails in seconds. */
 async function checkColumns(

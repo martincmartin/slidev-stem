@@ -31,7 +31,7 @@ user publishes it as a blog post, for example on Hacker News.
 - **Text:** the article text, in a comment `<!-- article … -->` in each slide.
   How it works, in the watches talk: `watches/docs/article.md`.
 - **The handout:** a PDF for the same readers, with a page for each click of
-  each slide, and beside the slide the bullet points that a usual deck shows on
+  each slide, and under the slide the bullet points that a usual deck shows on
   it. **Text:** the handout text, in a comment `<!-- handout … -->` in each
   slide. How it works, in the watches talk: `watches/docs/handout.md`.
 

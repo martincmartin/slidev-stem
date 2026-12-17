@@ -29,7 +29,7 @@ two lists in step.
   that forward to the posts, the text export and the word count, and how a part
   prints
 - [handout.md](handout.md): the handout, a PDF of a part with the bullet points
-  of each click beside the slide: the handout text, its markers and its sources,
+  of each click under the slide: the handout text, its markers and its sources,
   a slide whose text replaces itself at each click (`handoutReplaces`), one page
   for clicks that only add (`handoutPages`), which slides make a part
   (`handoutHidden`), the handout page on the dev server (`/handout/N`), how to

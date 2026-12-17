@@ -6,19 +6,19 @@ import {
   CANVAS,
   PAGE,
   PRINTED,
-  SLIDE_SHARE,
+  COLUMN_HEIGHT,
   columnsHtml,
   deckHead,
   pageHtml,
   printedSlidePath,
 } from "./page.ts";
 
-test("the slide is two thirds of a page as tall as it, 13.33 in wide", () => {
+test("the column is under the slide, 60% of its height, on a page 8.5 in wide", () => {
   assert.deepEqual(CANVAS, { width: 980, height: 552 });
-  assert.equal(SLIDE_SHARE, 2 / 3);
-  assert.deepEqual(PAGE, { width: 1470, height: 552 });
-  assert.equal(PRINTED.width, `${String(40 / 3)}in`);
-  assert.ok(Math.abs(Number.parseFloat(PRINTED.height) - 5.0068) < 1e-4);
+  assert.equal(COLUMN_HEIGHT, 331);
+  assert.deepEqual(PAGE, { width: 980, height: 883 });
+  assert.equal(PRINTED.width, "8.5in");
+  assert.ok(Math.abs(Number.parseFloat(PRINTED.height) - 7.6587) < 1e-4);
 });
 
 const INDEX = `<!DOCTYPE html>

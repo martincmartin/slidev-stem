@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // The handout page on the dev server, at /handout/<slide>?clicks=<click>
-// (../docs/handout.md, "The handout page"): the live deck beside the column
+// (../docs/handout.md, "The handout page"): the live deck above the column
 // of its handout text, as a page of the PDF (pdf.ts) shows them, and a list
 // of the handout's problems. The PDF is the handout; this page is for
 // writing it, with no wait.

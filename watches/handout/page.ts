@@ -1,9 +1,9 @@
-// A page of the handout: on the left, the slide at one click, as Slidev prints
-// it; on the right, the column of the slide's handout text up to that click
-// (../docs/handout.md, "The page"). The page is as tall as the slide. Its size
-// and the slide's share of it: ../tasks/2026-12-10-handout/PLAN.md. No
-// browser here: pdf.ts prints the page, the handout page on the dev server
-// (HandoutPage.vue) shows it, and the tests read its HTML.
+// A page of the handout: on top, the slide at one click, as Slidev prints it;
+// under it, the column of the slide's handout text up to that click, as wide
+// as the slide (../docs/handout.md, "The page"). The layout and its size:
+// ../tasks/2026-12-10-handout/. No browser here: pdf.ts prints the page, the
+// handout page on the dev server (HandoutPage.vue) shows it, and the tests
+// read its HTML.
 
 import { partHtml } from "./text.ts";
 import type { Column, HandoutPart } from "./text.ts";
@@ -17,18 +17,19 @@ export const CANVAS = {
   width: 980,
   height: Math.ceil((980 * 9) / 16),
 } as const;
-/** The slide's share of the page's width: the column has the rest. */
-export const SLIDE_SHARE = 2 / 3;
-/** The page, in CSS px. */
+/** The column's height, as a share of the slide's: its padding included
+ *  (the user's choice, for now: the longest handout text then needed 59%). */
+export const COLUMN_SHARE = 0.6;
+/** The column's height, in CSS px. */
+export const COLUMN_HEIGHT = Math.round(CANVAS.height * COLUMN_SHARE);
+/** The page, in CSS px: the slide, and the column under it. */
 export const PAGE = {
-  width: CANVAS.width / SLIDE_SHARE,
-  height: CANVAS.height,
+  width: CANVAS.width,
+  height: CANVAS.height + COLUMN_HEIGHT,
 } as const;
-/** The column's width, in CSS px: the page's, but the slide's. */
-export const COLUMN_WIDTH = PAGE.width - CANVAS.width;
-/** The page's printed width, in inches: PowerPoint's widescreen slide's, so
- *  that a viewer's 100% is about a laptop's window. */
-const PAGE_WIDTH_IN = 40 / 3;
+/** The page's printed width, in inches: US Letter's, so that a viewer's
+ *  100% shows the whole page in a laptop's window (816 by 735 px). */
+const PAGE_WIDTH_IN = 8.5;
 const CSS_PX_PER_IN = 96;
 /** `page.pdf`'s scale: the page's CSS px to its printed size. */
 export const PDF_SCALE = (PAGE_WIDTH_IN * CSS_PX_PER_IN) / PAGE.width;
@@ -81,6 +82,7 @@ export const PAGE_STYLE = `
 html, body { margin: 0; }
 .slidev-layout.handout-page {
   display: flex;
+  flex-direction: column;
   box-sizing: border-box;
   width: ${String(PAGE.width)}px;
   height: ${String(PAGE.height)}px;
@@ -95,11 +97,11 @@ html, body { margin: 0; }
   border: 0;
 }
 .handout-page .handout-column {
-  flex: 1;
-  min-width: 0;
+  flex: none;
+  height: ${String(COLUMN_HEIGHT)}px;
   box-sizing: border-box;
   padding: 36px 32px;
-  border-left: 1px solid var(--palette-border);
+  border-top: 1px solid var(--palette-border);
   font-size: 18px;
   line-height: 1.45;
   overflow: hidden;
@@ -121,7 +123,7 @@ export function columnHtml(column: Column): string {
   return `${partsHtml(column.earlier, "earlier")}${partsHtml(column.newest, "newest")}`;
 }
 
-/** A page's HTML, with `slide` (HTML) on the left and `column`. */
+/** A page's HTML, with `slide` (HTML) on top and `column` under it. */
 function pageBody(slide: string, column: Column): string {
   return `<div class="slidev-layout handout-page">
 ${slide}

@@ -26,7 +26,7 @@ a person who did not see the talk. A form for readers shows the article text
   and how to write for it:
   [`watches/docs/article.md`](../watches/docs/article.md).
 - **The handout** (the watches talk): a PDF of the talk or of a part, with a
-  page for each click of each slide, and beside the slide the bullet points that
+  page for each click of each slide, and under the slide the bullet points that
   a usual deck shows on it: the handout text. How it works:
   [`watches/docs/handout.md`](../watches/docs/handout.md).
 - Slidev's own exports: a PDF, PNG images, and `--format md`. They have no

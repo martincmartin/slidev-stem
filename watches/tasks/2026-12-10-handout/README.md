@@ -79,3 +79,12 @@ nothing that leaves, moves or is covered, share one page, at the last of them,
 not a page for each click (`handoutPages`). Nothing on the slide dims on such a
 page, and its parts are in ink. `docs/handout.md`, "One page for clicks that
 only add".
+
+2026-12-17: on the user's request, the column moved under the slide: option A
+of `PLAN.md`, "The layout", in place of B. The user compared the two on a PDF
+of the After Radium slide, and preferred the slide on top. The column is as
+wide as the slide, and 60% as tall, its padding included ("for now"); the page
+is 8.5 in wide (US Letter's width), 980 × 883 CSS px. With the 12 columns that
+the talk then had (After Radium and Women's Fashion), the tallest needed 59%
+(325 px), the next 57%. The handout page on the dev server follows, from the
+same `page.ts`. `docs/handout.md`, "The page".
