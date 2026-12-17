@@ -43,7 +43,7 @@ import { postSettings } from "../addons/article/talk.ts";
  *  on neither GitHub nor later changes. */
 const FROZEN_DECKS: ReadonlyMap<number, string> = new Map([
   [1, "2026-12-16-2c7a51e16e"],
-  [2, "2026-12-16-2c7a51e16e"],
+  [2, "2026-12-17-d0149dba93"],
 ]);
 /** Jetpack's SEO fields of a post (its "SEO" panel), as the REST API's
  *  `meta` has them. An empty title means the post's own. */

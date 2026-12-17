@@ -260,3 +260,12 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   posts, in Chromium, Firefox and WebKit: every figure live (29 and 5), a
   drag turns the watch, "Pause all figures" works; WebKit too showed the
   Likes iframe's three errors.
+- 2026-12-17: post 743 (Part 2) updated with `--published` for the After
+  Radium slide, on a new frozen deck, `2026-12-17-d0149dba93`; Part 1 stays
+  on `2026-12-16-2c7a51e16e`. Its 13 uploaded stills kept (downloaded and
+  hash-checked into `dist/`: the new ones differed only in anti-aliasing and
+  the globe's turn); one new still. The live post in Chromium, Firefox and
+  WebKit: 5 live figures, a drag turns the watch, "Pause all figures" works,
+  no errors. The decks no post used, `2026-12-08-37c1469470`,
+  `2026-12-09-a57c191190` and `2026-12-11-5c1164b3f3`, deleted from the
+  server (the user's request): the newest was replaced about 18 hours before.

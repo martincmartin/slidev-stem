@@ -65,6 +65,14 @@ async function writeStills(deck: string): Promise<number> {
       try {
         await showLocalPost(page, part);
         await page.evaluate(() => document.fonts.ready);
+        const boxes = page.locator("[data-article-figure]");
+        const count = await boxes.count();
+        // a part with no figures (Part 3, which has no article text) has no
+        // "Pause all figures" button: the deck adds it for figures only
+        if (count === 0) {
+          console.log(`part ${String(part)}: no figures, no stills`);
+          continue;
+        }
         // "Pause all figures": a paused figure is not drawn and keeps its
         // picture. Without a GPU each frame of a figure takes up to 0.4 s, and
         // a scroll or a screenshot waits for frames, so both are done paused.
@@ -85,8 +93,6 @@ async function writeStills(deck: string): Promise<number> {
         await setPaused(true);
         const out = join(deck, stillsPath(part));
         await mkdir(out, { recursive: true });
-        const boxes = page.locator("[data-article-figure]");
-        const count = await boxes.count();
         for (let index = 0; index < count; index++) {
           const box = boxes.nth(index);
           const id = await box.getAttribute("data-article-figure");

@@ -85,10 +85,10 @@ and that its `#anchor` names a heading or a figure there
   article text's `[figure: …]` gives it one. The Part 2 section shows the watch
   so, centred (`article: 0: view: centred cover`).
 - **Part 3 has no article**: its slides have no article text, and it gets no
-  post. Its readers get the handout (`handout.md`), the short form. Its page is
-  still on the dev server, with each slide's default figures and no text. The
-  backup slide after it, How the Hairspring Keeps Swinging, is still on Part 1's
-  page, as its appendix.
+  post. Its readers get the handout (`handout.md`), the short form. Its page on
+  the dev server and its local post are empty, with no text and no figures, and
+  `wordpress/stills.ts` takes no stills of it. The backup slide after it, How
+  the Hairspring Keeps Swinging, is still on Part 1's page, as its appendix.
 - **A slide with `articleHidden: true`** is in the talk, but on no page: the
   Questions slide. The article has no list of credits: each photo's credit is
   under its figure ("A photo's credit", below), so each page has the credits of
@@ -957,6 +957,12 @@ frozen deck draws otherwise (`figureDrift`). Freeze a new copy then, and name it
 in `FROZEN_DECKS`. A figure's slide number is part of what the deck draws, so a
 slide added before a part's figures, in any part, makes them drift: to add a
 link to a new part, a published part needs the new frozen copy too.
+
+**Delete a frozen copy that no post uses** once it was replaced about a day
+before: a reader whose page is still open can load from it until then. Search
+every post and page, also drafts, for `decks/watches/` first, and keep each copy
+that `FROZEN_DECKS` names. `ssh martincmartin.wordpress.com@ssh.wp.com`, then
+`rm -rf` the copy in `/srv/htdocs/decks/watches/`.
 
 ### The featured image
 
