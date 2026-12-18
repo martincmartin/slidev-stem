@@ -3311,41 +3311,76 @@ placeholder
 -->
 
 ---
-# The photo bleeds across the whole slide (../docs/slide-layout.md), under
-# the title, which stands on it in the paper's outline. Part 3 has no article
-# (docs/article.md, "The pages").
+# As on the Women's Fashion slide: click 0 is the title alone, in a screen's
+# big type (BigWords). At click 1 it leaves, and the photo bleeds across the
+# whole slide (../docs/slide-layout.md)
 layout: full
-class: levi-strauss
+class: mens-fashion
+title: Men’s Fashion
 # Not in the article until its article text gives its figure alt text
 # (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
 articleHidden: true
 ---
 
-# Levi Strauss and Jacob Davis, 1873
+<BigWords>Men’s Fashion</BigWords>
 
-<img class="levi-photo bleed" src="/levi/watch-pocket.jpg" alt="The small watch pocket of a pair of blue jeans, with a rivet at each of its top corners.">
+---
+# One photo at a time, across the whole slide (../docs/slide-layout.md),
+# under the title, which stands on it in the paper's outline: the watch on
+# its chain, then, at click 1, the watch pocket of jeans covers it. Part 3
+# has no article (docs/article.md, "The pages").
+layout: full
+class: pocket-watch
+clicks: 1
+# Not in the article until its article text gives each figure its alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+---
+
+# The Affordable Pocket Watch, 1850s–1870s
+
+<img class="vest-photo bleed" src="/pocket-watch/vest.jpg" alt="A gold pocket watch hangs from a hand on its chain, in front of a pinstriped vest. The chain runs to a button of the vest.">
+
+<img v-click="1" class="jeans-photo bleed" src="/pocket-watch/jeans.jpg" alt="The small watch pocket of a pair of blue jeans, with a rivet at each of its top corners.">
 
 <style>
-/* The photo covers the slide (the house's `bleed`): it is wider than the
-   photo's shape, so the top and the bottom are cropped. */
-.slidev-layout.levi-strauss .levi-photo {
+/* Each photo covers the slide (the house's `bleed`). The vest's file is
+   cropped to the slide's shape; the jeans' file is wider than the slide's
+   shape, so its top and bottom are cropped (public/pocket-watch/README.md).
+   The jeans come later in the page, so they cover the vest. */
+.slidev-layout.pocket-watch .bleed {
   width: 100%;
 }
 </style>
 
 <!-- handout
 
-In 1873, when Waltham Watch Company was hitting its stride, Levi Strauss and
-tailor Jacob Davis patented the _riveted work pants_.
+Thanks to Waltham Watch Company, pocket watches became affordable by the middle
+class (2--4 weeks' wages).
 
-The small pocket is for a pocket watch.
+[click] In 1873, merchant Levi Strauss and tailor Jacob Davis patented the
+_riveted work pants_, later called blue jeans.
+
+The small pocket was for a pocket watch.¹
+
+I'd worn jeans my whole life and didn't know what that pocket was for until I
+was researching this talk.
+
+1. Tracey Panek,
+   ["The Story Behind the Official Fifth Pocket,"](https://www.levistrauss.com/2021/05/03/the-story-behind-the-official-fifth-pocket/)
+   Levi Strauss & Co., May 3, 2021.
 
 -->
 
 <!--
-- When Waltham Watch Company was hitting its stride.
-- Patented _riveted work pants_.
+- Waltham Watch Company made pocket watches affordable by the middle class (2–4
+  weeks' wages).
+
+[click] - In 1873, Levi Strauss and Jacob Davis patented _riveted work pants_.
+
 - Little pocket for pocket watch.
+- Wore jeans my whole life, didn't know purpose of pocket until researching this
+  talk.
 -->
 
 ---
@@ -3712,6 +3747,7 @@ secondsATitle: 4
   <p>Dial painter, Leslie Cardew, 1932. © Mirrorpix/SMG Images.</p>
   <p>Grace Fryer, 1925. Public domain.</p>
   <p>C3 lume on a diver's watch, Francis Flinch, 2024. CC0.</p>
+  <p>Pocket watch on a vest, Sam Mgrdichian, 2018. Unsplash License.</p>
   <p>Watch pocket of blue jeans, rawpixel. CC0.</p>
   <p>Made with Slidev: sli.dev</p>
 </div>

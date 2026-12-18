@@ -56,6 +56,9 @@ The speaker's cues, as before.
 - **A part is Markdown**, usually a list. It is rendered as the article text is
   (`MARKDOWN` in `addons/article/comment.ts`): `--` is an en dash, and quotes
   are smart. A link works in the PDF.
+- **Sources are optional.** The user decides if a claim gets one. A source makes
+  the handout stronger, and a claim without one is also correct. Do not ask for
+  a source, and do not report a claim because it has none.
 - **A source goes in the part that it supports.** Put a superscript number after
   the claim (`¹`, or `¹,²` for two), and a numbered list of the sources under
   the part's text: the author, the title as a link, the outlet and the date,

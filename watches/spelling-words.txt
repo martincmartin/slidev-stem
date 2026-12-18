@@ -76,3 +76,5 @@ lume
 LumiBrite
 Watchdives
 rawpixel
+Mgrdichian
+Panek
