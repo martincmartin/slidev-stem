@@ -1,0 +1,2 @@
+import{n as e}from"../rolldown-runtime-CGguqr29.js";import{q as t,t as n}from"../modules/vue-d-7lyv4h.js";import{Z as r,m as i}from"../useNav-CFQsy_nu.js";import{b as a,n as o}from"./dist-DfoBExao.js";function s(){let{request:e,release:n}=a();t(r,t=>{t?e(`screen`):n()},{immediate:!0})}function c(){return(c=e((()=>{o(),n(),i()})))()}export{s as n,c as t};
+//# sourceMappingURL=useWakeLock-D_R1aFSf.js.map

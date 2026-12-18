@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-CGguqr29.js";import{n as t,t as n}from"./typescript-Bz25J6J-.js";function r(){return(r=e((()=>{n()})))()}r();export{t as default};
+//# sourceMappingURL=typescript-B8gYgifv.js.map

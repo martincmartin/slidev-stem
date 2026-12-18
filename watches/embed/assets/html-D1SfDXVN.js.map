@@ -1,0 +1,1 @@
+{"version":3,"file":"html-D1SfDXVN.js","names":["__esmMin","init_html$1","html_default","init_html"],"sources":["../../watches/node_modules/.pnpm/shiki@4.6.1/node_modules/shiki/dist/langs/html.mjs"],"sourcesContent":["export { default } from '@shikijs/langs/html'\n"],"ignoreList":[0],"mappings":""}

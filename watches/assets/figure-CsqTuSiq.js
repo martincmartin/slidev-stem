@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-CGguqr29.js";function t(e,t){return e?{left:Math.min(e.left,t.left),top:Math.min(e.top,t.top),right:Math.max(e.right,t.right),bottom:Math.max(e.bottom,t.bottom)}:t}var n,r;function i(){return(i=e((()=>{n=Symbol(`article:figure`),r=Symbol(`article:hooks`)})))()}export{t as i,n,i as r,r as t};
+//# sourceMappingURL=figure-CsqTuSiq.js.map

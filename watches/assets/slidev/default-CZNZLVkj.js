@@ -1,0 +1,2 @@
+import{n as e}from"../rolldown-runtime-CGguqr29.js";import{I as t,_ as n,t as r,z as i}from"../modules/vue-d-7lyv4h.js";import{n as a,t as o}from"../_plugin-vue_export-helper-B2OEX_uI.js";function s(e,r){return t(),n(`div`,l,[i(e.$slots,`default`)])}var c,l,u;function d(){return(d=e((()=>{r(),a(),c={},l={class:`slidev-layout default`},u=o(c,[[`render`,s]])})))()}export{d as n,u as t};
+//# sourceMappingURL=default-CZNZLVkj.js.map
