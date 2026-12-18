@@ -135,9 +135,14 @@
   watch while under fire was a real liability. "Trench watches" — with wire
   lugs, luminous dials, and protective crystal cages — became standard issue for
   officers and signallers.
-- Soldiers came home wearing them, and public opinion flipped fast: by **1930**,
-  wristwatches were outselling pocket watches. It took a war, not a fashion
-  trend, to move the watch from the pocket to the wrist.
+- Soldiers came home wearing them, and public opinion flipped: by the **1930s**,
+  wristwatches were outselling pocket watches. Swiss exports of wristwatches
+  first passed those of pocket watches in **1934**, according to
+  [Spear's](https://spearswms.com/luxury/20th-century-history-watch/), a
+  secondary source. The often-quoted "50 to 1 by 1930" has no known source
+  (`tasks/2026-12-18-pocket-to-wrist/PLAN.md`, section 6, which also lists
+  images for this slide). It took a war, not a fashion trend, to move the watch
+  from the pocket to the wrist.
 
 ---
 

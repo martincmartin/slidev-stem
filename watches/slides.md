@@ -3384,6 +3384,46 @@ was researching this talk.
 -->
 
 ---
+# The picture alone, with no title on the slide: it runs from the slide's top
+# edge to its bottom edge (the house's `bleed`), and keeps its shape, centred
+# (../docs/slide-layout.md, "When to leave the default": the picture is the
+# whole slide). Waltham, which made the pocket watch affordable (the Waltham
+# Watch Company slide), sells the wristwatch to men in 1914. The picture and
+# its source: public/pocket-to-wrist/README.md.
+layout: full
+class: waltham-wristlet
+title: The Wristlet Waltham, 1914
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+---
+
+<img class="wristlet-ad bleed" src="/pocket-to-wrist/waltham-1914.jpg" alt="A 1914 newspaper advertisement headed “HE would like this Wristlet Waltham”. A drawing of a round watch on a strap with a buckle, and text that offers it to a man at the front or on the sea, or to a civilian.">
+
+<style>
+/* The bleed sets the height; centre the picture across the slide. */
+.slidev-layout.waltham-wristlet .wristlet-ad {
+  left: 50%;
+  transform: translateX(-50%);
+}
+</style>
+
+<!-- handout
+
+Before WWI, wearing a watch on the wrist was seen as feminine, like wearing a
+bracelet. But a soldier's muddy fingers made it hard to dig a watch out of a
+pocket, especially while holding a rifle. So soldiers put pocket watches on
+straps on their wrists. After the war, veterans kept wearing them, inspiring
+civilians to wear wristwatches too.
+
+-->
+
+<!--
+- Before WWI, bracelets, seen feminine
+- Soldier's muddy fingers, digging watch out of pocket
+-->
+
+---
 # Two sides of a trend (docs/slide-patterns.md): the cheap watches on the
 # left, the dear ones on the right, and a photo across the slide where one
 # watch was the whole trend. Each photo bleeds, and the year of the newest is
