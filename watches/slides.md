@@ -1648,7 +1648,7 @@ artMoveAlso: [hour hand, minute hand]
 articleTitle: "When Watches Meant Life or Death"
 articleSubtitle: "A carpenter, train wrecks, and radium poisoning"
 articleDocumentTitle: "A Carpenter, Train Wrecks, and Radium Poisoning: When Watches Meant Life or Death"
-articleDescription: "How watches changed the world: longitude at sea and John Harrison's thirty-year quest, a deadly train wreck, the first watch factory, and the Radium Girls."
+articleDescription: "How watches changed the world: longitude at sea and John Harrison’s thirty-year quest, a deadly train wreck, the first watch factory, and the Radium Girls."
 articlePost: "https://martincmartin.com/2026/12/16/when-watches-meant-life-or-death/"
 # the page of Part 2 starts with the watch, whole, as the cover's figure
 # does (docs/article.md, "The pages")
@@ -2174,7 +2174,7 @@ clicks: 3
 handoutPages: [3]
 ---
 
-# Sir Isaac Newton's Doubts, 1714
+# Sir Isaac Newton’s Doubts, 1714
 
 <div class="newton-words side-text">
   <div class="newton-row text-dims">
@@ -2287,7 +2287,7 @@ clicks: 1
 handoutPages: [1]
 ---
 
-# John Harrison: A Carpenter's Side Project
+# John Harrison: A Carpenter’s Side Project
 
 <img class="harrison-portrait bleed in-figure" src="/harrison/portrait.jpg" alt="John Harrison, seated, in a brown coat and a white wig, holding a watch, with a large clock in a glass case behind him, in a painting of about 1767.">
 
@@ -2388,7 +2388,7 @@ const clocks = [
     words: "Never goes to sea.",
   },
   {
-    picture: "harrison/h4.jpg", alt: "H4's movement, round and engraved, like a large pocket watch.",
+    picture: "harrison/h4.jpg", alt: "H4’s movement, round and engraved, like a large pocket watch.",
     from: 1755, to: 1759, bigFrom: 4, dockAt: 5, big: { left: 218, top: 124, width: 544, height: 408 },
     words: "Sea trial.",
   },
@@ -2559,7 +2559,7 @@ handoutPages: [2]
   </div>
   <div v-click="1">
     <div class="prize-number prize-result">5 sec slow over 81 days</div>
-    <div class="prize-caption">Harrison's watch at sea</div>
+    <div class="prize-caption">Harrison’s watch at sea</div>
   </div>
   <div v-click="2">King George III:<br>“By God, Harrison, I will see you righted!”<br>Last payment 43 years after start. Age 80.</div>
 </div>
@@ -2674,7 +2674,7 @@ handoutPages: [2, 4]
 <img v-click="3" class="crash-photo bleed in-figure" src="/railroad/valley-falls-1853.jpg" alt="A daguerreotype of the wreck in 1853: one locomotive reared up over the other, the cars behind them broken, and a crowd beside the track.">
 
 <div class="crash-words side-text">
-  <div v-click="1" class="crash-paragraph text-dims">Conductor's watch<br>2 min slow</div>
+  <div v-click="1" class="crash-paragraph text-dims">Conductor’s watch<br>2 min slow</div>
   <div v-click="2" class="crash-paragraph text-dims after-watch">Head-on collision</div>
   <div v-click="4" class="crash-paragraph text-dims"><em>14 dead</em><br>17 seriously injured</div>
 </div>
@@ -2978,7 +2978,7 @@ Demand for glowing watches and instruments surged during the war.
 # ones before it dim. The photo is `in-figure`: the article's figure shows it
 # alone (docs/article.md, "What a figure shows")
 layout: full
-class: lip-dip-paint
+class: lip-dip-paint title-beside
 clicks: 3
 # Each click only adds: one page in the handout (docs/handout.md)
 handoutPages: [3]
@@ -2986,13 +2986,13 @@ handoutPages: [3]
 
 # Lip, Dip, Paint
 
-<img class="painters-photo bleed in-figure" src="/radium/painters.jpg" alt="A young woman in a work coat paints the numbers on an alarm clock's dial with a fine brush, at a bench with tins of dials and small vials of paint. Two more women work behind her.">
+<img class="painters-photo bleed in-figure" src="/radium/painters.jpg" alt="A young woman in a work coat paints the numbers on an alarm clock’s dial with a fine brush, at a bench with tins of dials and small vials of paint. Two more women work behind her.">
 
 <div class="painters-words side-text">
   <div class="painters-paragraph text-dims">People drink radium<br>water for health</div>
   <div v-click="1" class="painters-paragraph text-dims">Told to shape brush<br><em>with lips</em></div>
   <div v-click="2" class="painters-paragraph text-dims">Radium into bone</div>
-  <div v-click="3" class="painters-paragraph text-dims">Company forges<br>Harvard's report</div>
+  <div v-click="3" class="painters-paragraph text-dims">Company forges<br>Harvard’s report</div>
 </div>
 
 <style>
@@ -3000,8 +3000,8 @@ handoutPages: [3]
    the Waltham Watch Company slide. Its sides are cropped equally: the
    painters behind her and the vials of paint are cut at the edges, and none
    is lost. */
-.slidev-layout.lip-dip-paint .painters-photo {
-  width: 588px;
+.slidev-layout.lip-dip-paint {
+  --photo-width: 588px;
 }
 /* The house's text beside a picture (side-text). Each click adds a
    paragraph, and the ones before it dim (style.css, "TEXT DIMS"). */
@@ -3110,7 +3110,7 @@ handoutPages: [3]
   <div class="fryer-paragraph text-dims">1927: Grace Fryer and<br>four others sue</div>
   <div v-click="1" class="fryer-paragraph text-dims">1928: too weak to take oath;<br>settle out of court</div>
   <div v-click="2" class="fryer-paragraph text-dims">1933: Grace Fryer dies, age 34</div>
-  <div v-click="3" class="fryer-paragraph text-dims">Legacy: workers' comp<br>for slow poisoning;<br>radiation limits</div>
+  <div v-click="3" class="fryer-paragraph text-dims">Legacy: workers’ comp<br>for slow poisoning;<br>radiation limits</div>
   <!--  <div v-click="3" class="fryer-paragraph text-dims">Today: tritium, or<br>paint that stores light</div> -->
 </div>
 
@@ -3182,7 +3182,7 @@ Studying their bones: safe limit for radiation in body. Manhattan Project.
 # ones before it dim. The photo is `in-figure`: the article's figure shows it
 # alone (docs/article.md, "What a figure shows")
 layout: full
-class: after-radium
+class: after-radium title-beside
 clicks: 2
 # Each click only adds: one page in the handout (docs/handout.md)
 handoutPages: [2]
@@ -3190,7 +3190,7 @@ handoutPages: [2]
 
 # After Radium
 
-<img class="lume-photo bleed in-figure" src="/lume/c3-lume.jpg" alt="A diver's watch in the dark. Its hour markers, its hands and the numbers on its bezel glow green.">
+<img class="lume-photo bleed in-figure" src="/lume/c3-lume.jpg" alt="A diver’s watch in the dark. Its hour markers, its hands and the numbers on its bezel glow green.">
 
 <div class="lume-words side-text">
   <div class="lume-paragraph text-dims">1960s: Tritium paint<br>replaces radium</div>
@@ -3203,8 +3203,10 @@ handoutPages: [2]
    the Lip, Dip, Paint slide. The dial is left of the photo's middle, so the
    crop takes more from the right: the dial is in the middle of the slide's
    picture. */
+.slidev-layout.after-radium {
+  --photo-width: 588px;
+}
 .slidev-layout.after-radium .lume-photo {
-  width: 588px;
   object-position: 12% 50%;
 }
 /* The house's text beside a picture (side-text). Each click adds a
@@ -3332,6 +3334,9 @@ articleHidden: true
 layout: full
 class: pocket-watch
 clicks: 1
+# The click changes the photo, so its handout text replaces the last
+# (docs/handout.md)
+handoutReplaces: true
 # Not in the article until its article text gives each figure its alt text
 # (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
 articleHidden: true
@@ -3355,18 +3360,35 @@ articleHidden: true
 
 <!-- handout
 
+> [!credit]
+> [Pocket watch on a vest,](https://unsplash.com/photos/person-holding-round-gold-colored-pocket-watch-MiyP6ezrPfw)
+> Sam Mgrdichian, 2018. Unsplash License.
+
 Thanks to Waltham Watch Company, pocket watches became affordable by the middle
-class (2--4 weeks' wages).
+class (2--4 weeks' wages).¹
 
-[click] In 1873, merchant Levi Strauss and tailor Jacob Davis patented the
-_riveted work pants_, later called blue jeans.
+1. Jacques David,
+   ["American and Swiss Watchmaking in 1876,"](https://watkinsr.id.au/david.pdf)
+   trans. Richard Watkins, 2003, pp. 26--27.
 
-The small pocket was for a pocket watch.¹
+[click]
+
+> [!credit]
+> [Watch pocket of blue jeans,](https://www.rawpixel.com/image/5910411)
+> rawpixel. CC0.
+
+In 1873, merchant Levi Strauss and tailor Jacob Davis patented the _riveted work
+pants_ which they called "waist overalls", later called blue jeans.¹
+
+The small pocket was for a pocket watch.²
 
 I'd worn jeans my whole life and didn't know what that pocket was for until I
 was researching this talk.
 
-1. Tracey Panek,
+1. Joseph Stromberg,
+   ["The Origin of Blue Jeans,"](https://www.smithsonianmag.com/smithsonian-institution/the-origin-of-blue-jeans-89612175/)
+   Smithsonian magazine, September 26, 2011.
+2. Tracey Panek,
    ["The Story Behind the Official Fifth Pocket,"](https://www.levistrauss.com/2021/05/03/the-story-behind-the-official-fifth-pocket/)
    Levi Strauss & Co., May 3, 2021.
 
@@ -3376,7 +3398,8 @@ was researching this talk.
 - Waltham Watch Company made pocket watches affordable by the middle class (2–4
   weeks' wages).
 
-[click] - In 1873, Levi Strauss and Jacob Davis patented _riveted work pants_.
+[click] - In 1873, Levi Strauss and Jacob Davis patented _riveted work pants_
+which they called "waist overalls".
 
 - Little pocket for pocket watch.
 - Wore jeans my whole life, didn't know purpose of pocket until researching this
@@ -3385,42 +3408,340 @@ was researching this talk.
 
 ---
 # The picture alone, with no title on the slide: it runs from the slide's top
-# edge to its bottom edge (the house's `bleed`), and keeps its shape, centred
-# (../docs/slide-layout.md, "When to leave the default": the picture is the
-# whole slide). Waltham, which made the pocket watch affordable (the Waltham
-# Watch Company slide), sells the wristwatch to men in 1914. The picture and
-# its source: public/pocket-to-wrist/README.md.
+# edge to its bottom edge, and keeps its shape, centred (`bleed-centred` in
+# style.css; ../docs/slide-layout.md, "When to leave the default": the
+# picture is the whole slide). Waltham, which made the pocket watch affordable
+# (the Waltham Watch Company slide), sells the wristwatch to men in 1914. The
+# picture and its source: public/pocket-to-wrist/README.md.
 layout: full
-class: waltham-wristlet
 title: The Wristlet Waltham, 1914
 # Not in the article until its article text gives its figure alt text
 # (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
 articleHidden: true
 ---
 
-<img class="wristlet-ad bleed" src="/pocket-to-wrist/waltham-1914.jpg" alt="A 1914 newspaper advertisement headed “HE would like this Wristlet Waltham”. A drawing of a round watch on a strap with a buckle, and text that offers it to a man at the front or on the sea, or to a civilian.">
-
-<style>
-/* The bleed sets the height; centre the picture across the slide. */
-.slidev-layout.waltham-wristlet .wristlet-ad {
-  left: 50%;
-  transform: translateX(-50%);
-}
-</style>
+<img class="bleed bleed-centred" src="/pocket-to-wrist/waltham-1914.jpg" alt="A 1914 newspaper advertisement headed “HE would like this Wristlet Waltham”. A drawing of a round watch on a strap with a buckle, and text that offers it to a man at the front or on the sea, or to a civilian.">
 
 <!-- handout
 
+> [!credit]
+> [Waltham advertisement,](https://archive.org/details/countygentlemanl02belluoft)
+> _The County Gentleman and Land & Water_, December 19, 1914, p. 163. Public
+> domain.
+
 Before WWI, wearing a watch on the wrist was seen as feminine, like wearing a
-bracelet. But a soldier's muddy fingers made it hard to dig a watch out of a
-pocket, especially while holding a rifle. So soldiers put pocket watches on
-straps on their wrists. After the war, veterans kept wearing them, inspiring
-civilians to wear wristwatches too.
+bracelet.¹ But digging a watch out of a pocket and opening it was awkward,
+especially while holding a rifle, and synchronized attacks made it imperative to
+tell time at a glance. Soldiers took to wristwatches.¹,² After the war, veterans
+kept wearing them, inspiring civilians to wear wristwatches too.¹
+
+1. David Boettcher,
+   ["First World War Trench Watches,"](https://vintagewatchstraps.com/trenchwatches.php)
+   Vintage Watchstraps.
+2. Jeff Schogol,
+   ["How World War I soldiers gave America the wristwatch,"](https://taskandpurpose.com/culture/world-war-i-wristwatches/)
+   Task & Purpose, December 28, 2023.
 
 -->
 
 <!--
 - Before WWI, bracelets, seen feminine
-- Soldier's muddy fingers, digging watch out of pocket
+- Digging out of pocket awkward, tell time at glance.
+- After war, grew in popularity among civilians.
+-->
+
+---
+# On the left, Cary Grant looks at the rectangular watch on his wrist, and on
+# the right a Cartier Tank of about 1920 from the front, both from the start:
+# not his watch. The title is over the watch, not over Grant's head. Both
+# pictures are private (stem-private/watches/media/README.md); with none, their
+# alt text shows.
+layout: full
+class: cary-grant title-beside
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+---
+
+# 1920s–1930s: Art Deco
+
+<PrivatePicture class="bleed" file="cary-grant-crop.jpg" alt="A black-and-white portrait of Cary Grant in a light double-breasted suit, his fist raised, looking down at the rectangular watch on his wrist." />
+
+<PrivatePicture class="tank-front" file="1920-cartier-tank-transparent.webp" alt="A Cartier Tank of about 1920 from the front: a rectangular gold watch with Roman numerals on a cream dial, blue hands, a blue stone in the crown and a black leather strap." />
+
+<style>
+/* The photo at its own shape, at the slide's full height: 441 px wide. */
+.cary-grant {
+  --photo-width: 441px;
+}
+/* The strap runs off the slide's top and bottom. The case is 236 px wide,
+   without the crown, as on the Pilot Watch slide. Its middle, not the file's,
+   is in the middle of the room beside the photo. */
+.cary-grant .tank-front {
+  position: absolute;
+  top: 0;
+  left: 584px;
+  height: 100%;
+  border-radius: 0;
+}
+</style>
+
+<!-- handout
+
+> [!credit]
+> Cary Grant, undated. Source unknown.
+
+> [!credit]
+> [Cartier Tank, c. 1920.](https://www.sothebys.com/buy/d06f6849-d64f-49ce-a2f7-eb17f0715b40/lots/2f327211-2300-413b-b385-53c0d758ce4b)
+> Sotheby's. Not Grant's watch.
+
+In the 1920s and 1930s, mostly small watches in Art Deco style, in shapes like
+rectangles, squares and barrels.¹ Wristwatch production surpassed pocket watches
+by 1934.¹
+
+1. Randy Jaye,
+   ["Progression of Wristwatch Styles, Part 2,"](https://www.historyspeak.com/_files/ugd/d18b88_bfab23c7950d435da490e26103a9abc5.pdf)
+   NAWCC Watch & Clock Bulletin, January/February 2018.
+
+-->
+
+<!--
+- rectangles, squares, barrels
+- 1934: passed pocket watches.
+-->
+
+---
+# On the left, a clip that loops: soldiers set their watches together, in The
+# Battle of San Pietro (public/field-watch/README.md); the P key pauses it. On
+# the right, the A-11 from the front, at the slide's full height, so its strap
+# runs off the top and bottom edges. Both show from the start. The title is over
+# the clip, which is wide enough for it; the room over the watch is not. The
+# Elgin is a private photo (stem-private/watches/media/README.md); with none, as
+# on the publish run, the Waltham shows instead.
+layout: full
+class: field-watch
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+---
+
+# World War II: Field Watch
+
+<LoopingClip class="bleed soldiers" file="field-watch/san-pietro-1945" alt="A film clip from 1945: the hands of five soldiers in a circle, each setting the watch on his wrist." />
+
+<PrivatePicture class="a11-front" file="1944-elgin-a11-transparent.webp" fallback="field-watch/waltham-a11-1942-transparent.webp" alt="An A-11 of World War II: a round steel watch with a ridged bezel and a black dial, with large numerals 1 to 12 and a minute track, on an olive canvas strap." />
+
+<style>
+/* The clip is 4:3, so at the slide's height it would be 735 px wide. Its sides
+   are cropped to leave room for the watch; all five watches stay in. */
+.field-watch .soldiers {
+  width: 640px;
+  object-position: 42% 50%;
+}
+.field-watch h1 {
+  margin-right: 340px;
+}
+/* The middle of the watch, crown included, is in the middle of the room beside
+   the clip. */
+.field-watch .a11-front {
+  position: absolute;
+  top: 0;
+  left: 526px;
+  height: 100%;
+  border-radius: 0;
+}
+</style>
+
+<!-- handout
+
+> [!credit]
+> [_The Battle of San Pietro_,](https://archive.org/details/the-battle-of-san-pietro-1945)
+> John Huston, U.S. Army, 1945. Public domain.
+
+> [!credit]
+> [Elgin A-11, 1944.](https://www.ima-usa.com/products/original-u-s-wwii-1944-type-a-11-usaaf-wrist-watch-by-elgin-fully-functional)
+> International Military Antiques.
+
+In 1942, the War Production Board halted the manufacture of civilian
+wristwatches in the United States. Instead, companies made _field watches_ to
+U.S. military standards.¹ Pulling out the crown to set the time stopped the
+second hand, allowing watches to be synchronized to the second.¹ That feature is
+called _hacking_.
+
+Switzerland traded with both the Axis and Allies, dominating the global
+wristwatch market.¹ Watchmaking's share of Swiss exports went from 15% at the
+start of the war to 33% by the end.²
+
+1. Randy Jaye,
+   ["Progression of Wristwatch Styles, Part 3,"](https://www.historyspeak.com/_files/ugd/d18b88_168aea2c21834b6b87916006328945c8.pdf)
+   NAWCC Watch & Clock Bulletin, March/April 2018.
+2. Swiss Federal Council,
+   ["Message concernant l'industrie horlogère suisse,"](https://swissvotes.ch/vote/198.00/botschaft-fr.pdf#page=12)
+   1960, p. 1500, Table X.
+
+-->
+
+<!--
+- 1942, U.S. halted making civilian watches
+- Made _field watches_ to military standards.
+- Hacking.
+- Switzerland was neutral, traded with both the Axis and Allies, dominating
+  watch market.
+- 15% to 33% of Swiss exports were watches.
+-->
+
+---
+# In thirds: an airman with a B-Uhr of Type A on his wrist, alone; at click 1,
+# that type from the front; at click 2, Type B. Type A from the front stands between the two so that
+# Type B does not pass for a better picture of the airman's watch. The photo
+# bleeds on the left; the two watches, both by Lange and both from the war, are
+# cut out of their white backgrounds. The title is over them, not at the
+# slide's left, where it would cover the airman's face. The watches are private
+# photos (stem-private/watches/media/README.md); with none, their alt text shows.
+layout: full
+class: pilot-watch title-beside
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+---
+
+# World War II: Pilot Watch
+
+<img class="bleed type-a" src="/pilot-watch/der-adler-1943.jpg" alt="A wartime photo of a German airman fastening his flying helmet. On his wrist is a big watch with a black dial and one ring of large numerals: a B-Uhr, Type A." />
+
+<PrivatePicture v-click="1" class="watch type-a-front" file="1942-lange-b-uhr-type-a-transparent.webp" alt="A B-Uhr, Type A, made by A. Lange & Söhne in about 1942, from the front: a steel watch with a brown leather strap. Its black dial has the hours, 1 to 11, in one large ring, and a triangle at 12." />
+
+<PrivatePicture v-click="2" class="watch type-b-front" file="1941-lange-b-uhr-type-b-transparent.webp" alt="A B-Uhr, Type B, made by A. Lange & Söhne in 1941: a steel watch with a big crown and a brown leather strap. Its black dial has the minutes, 5 to 55, in a large outer ring, and the hours in a small inner ring." />
+
+<style>
+/* The photo keeps its shape, 1658 × 2496, so at the slide's height it is 366
+   px wide. The title and the two watches share the rest. */
+.pilot-watch {
+  --photo-width: 366px;
+}
+/* Both cases are 236 px wide, without the crown, and the hands of both turn
+   about a point 292 px down. Each file has its own scale and its own length of
+   strap, so each watch has its own height and top. */
+.pilot-watch .watch {
+  position: absolute;
+}
+.pilot-watch .type-a-front {
+  top: 111px;
+  left: 394px;
+  height: 394px;
+}
+.pilot-watch .type-b-front {
+  top: 138px;
+  left: 692px;
+  height: 354px;
+}
+</style>
+
+<!-- handout
+
+> [!credit]
+> [Airman with a Type A B-Uhr,](https://www.39-45.org/files3945c/8079_pl16.JPG)
+> PK Speck, _Der Adler_, 1943.
+
+A huge 55mm watch, a pocket watch on the wrist.¹
+
+1. SJX Watches,
+   ["A Brief History of the IWC Pilot's Watch,"](https://watchesbysjx.com/2021/09/history-iwc-pilots-watches.html)
+   September 6, 2021.
+
+[click] Type A.
+
+> [!credit]
+> [Lange Type A, c. 1942.](https://www.bonhams.com/auction/26686/lot/123/a-lange-and-sohne-an-oversized-german-military-steel-manual-wind-observation-wristwatch-circa-1942/)
+> Bonhams.
+
+[click] Type B, introduced in 1941.
+
+> [!credit]
+> [Lange Type B, 1941.](https://www.bonhams.com/auction/25281/lot/1084/a-lange-and-sohne-a-very-rare-oversized-stainless-steel-military-wristwatch-with-ceritifcate-and-copy-of-original-receipt)
+> Bonhams.
+
+-->
+
+<!--
+- Huge 55mm, a pocket watch on the wrist.
+
+[click:2] - Introduced 1941.
+-->
+
+---
+# On the left, Paul Newman with a dress watch on his wrist, and on the right a
+# clip that loops, of a watch of its kind: from the front, at an angle, and its
+# movement as it runs, which the audience knows from Part 1. Both are there from
+# the start. It is not the same watch. The P key pauses the clip. The title is
+# in the middle of the slide, over the edge between the two, clear of Newman's
+# face. Both are private (stem-private/watches/media/README.md); with none, their
+# alt text shows.
+layout: full
+class: dress-watch
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+---
+
+# Dress Watch
+
+<PrivatePicture class="bleed" file="paul-newman.jpg" alt="A black-and-white portrait of Paul Newman, from about 1958, in a white shirt with rolled sleeves and a dark tie, his arms crossed. On his wrist is a thin, round watch with a light dial and a leather strap." />
+
+<LoopingClip class="dress-watch-clip" file="1960-bulova-23" is-private alt="A film clip of a Bulova 23 of 1960, a round gold-colored watch with a pale dial and a dark brown strap: from the front, at an angle, and from the back with its case open, its balance wheel swinging." />
+
+<style>
+/* The photo covers 520 px of the slide's width: a little of its top and more of
+   its bottom are cropped, so that the watch on his wrist is large. */
+.dress-watch {
+  --photo-width: 520px;
+}
+.dress-watch .bleed {
+  width: var(--photo-width);
+  object-position: 50% 15%;
+}
+/* The clip fills the room beside the photo. It is 720 × 1280, taller than
+   that room, so its top and bottom are cropped. The crop puts the strap's end
+   at the slide's bottom edge, which hides most of the stand. */
+.dress-watch .dress-watch-clip {
+  position: absolute;
+  top: 0;
+  left: var(--photo-width);
+  width: calc(100% - var(--photo-width));
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+</style>
+
+<!-- handout
+
+> [!credit]
+> Paul Newman, c. 1958. Source unknown.
+
+> [!credit]
+> [Bulova 23, 1960.](https://www.etsy.com/listing/4638173401/1960-bulova-23-jewel-watch)
+> BhamWatchCo, Etsy.
+
+Thin and gold with simple markings, the dress watch was the classic prestige
+watch,¹ often gifted to employees who had worked 25 years at the same company,²
+or upon retirement.¹
+
+1. Josh Sims,
+   ["The revival of the gold watch,"](https://www.acollectedman.com/blogs/journal/revival-gold-watch)
+   A Collected Man, February 18, 2021.
+2. ["Fort Worth National Bank,"](https://mavmatrix.uta.edu/specialcollections_startelegram1950s/7413)
+   Fort Worth Star-Telegram, December 21, 1950, UT Arlington Libraries: six
+   employees with their 25-year watches.
+
+-->
+
+<!--
+- Thin, gold, simple markings.
+- classic prestige watch
+- gifted to employees, 25+ years
+- retirement
 -->
 
 ---
@@ -3521,7 +3842,12 @@ example, in many period dramas, a man will occasionally dig out a pocket watch,
 open its cover, and read it, but women almost never do. In media depictions,
 when women's watches appear, they're jewelry.
 
-[click] For six decades, women mostly wore dainty dress watches.¹,²
+[click]
+
+> [!credit]
+> Gold Montrose watch. Source unknown.
+
+For six decades, women mostly wore dainty dress watches.¹,²
 
 1. Celine Yap,
    ["History and evolution of watch design: How ladies watches changed through the decades from the 1900s until 2019 -- Part 1,"](https://robbreport.com.sg/history-and-evolution-of-watch-design-ladies-watches-from-1900s-until-2019-part-1/)
@@ -3530,10 +3856,19 @@ when women's watches appear, they're jewelry.
    ["When Watches Became Jewelry: The History of the Women's Jewelry Watch,"](https://www.sothebys.com/articles/when-watches-became-jewelry-the-history-of-the-womens-jewelry-watch)
    October 8, 2026.
 
-[click] Then, in the mid-1980s, something interesting happened. Swatch, the
-Swiss answer to the quartz crisis,¹ sold cheap quartz watches to teenage girls
-and young women.² The market split into low end with fun, cheap fashion
-accessories and high end status symbols.³
+[click]
+
+> [!credit]
+> ["All my pretty (working) (S)watches,"](https://www.flickr.com/photos/srgblog/2373551769/)
+> srgpicker, 2008. [CC BY 2.0.](https://creativecommons.org/licenses/by/2.0/)
+
+> [!credit]
+> Gold Montrose watch. Source unknown.
+
+Then, in the mid-1980s, something interesting happened. Swatch, the Swiss answer
+to the quartz crisis,¹ sold cheap quartz watches to teenage girls and young
+women.² The market split into low end with fun, cheap fashion accessories and
+high end status symbols.³
 
 1. Jake Rossen,
    ["A Timeless History of the Swatch Watch,"](https://www.mentalfloss.com/article/581875/swatch-watch-history)
@@ -3545,7 +3880,17 @@ accessories and high end status symbols.³
    ["History and evolution of watch design: How ladies watches have changed through the decades from the 1900s until 2019 -- Part 2,"](https://robbreport.com.sg/history-and-evolution-of-watch-design-for-women-part-2/)
    Robb Report Singapore, October 31, 2019.
 
-[click] Cartier and Rolex became the "it" brands for independent, career-minded
+[click]
+
+> [!credit]
+> ["All my pretty (working) (S)watches,"](https://www.flickr.com/photos/srgblog/2373551769/)
+> srgpicker, 2008. [CC BY 2.0.](https://creativecommons.org/licenses/by/2.0/)
+
+> [!credit]
+> [Cartier Panthère, 1985.](https://www.chrono24.com/cartier/panthere--id49867425.htm)
+> Chrono24.
+
+Cartier and Rolex became the "it" brands for independent, career-minded
 women.¹,²
 
 1. Ceri David,
@@ -3555,8 +3900,17 @@ women.¹,²
    ["History and evolution of watch design: How ladies watches have changed through the decades from the 1900s until 2019 -- Part 2,"](https://robbreport.com.sg/history-and-evolution-of-watch-design-for-women-part-2/)
    Robb Report Singapore, October 31, 2019.
 
-[click] At the lower end, rise of fashion brands like Fossil watches in
-collectible tins¹ and Guess.²
+[click]
+
+> [!credit]
+> Fossil watch and tin, 1992. Source unknown.
+
+> [!credit]
+> [Cartier Panthère, 1985.](https://www.chrono24.com/cartier/panthere--id49867425.htm)
+> Chrono24.
+
+At the lower end, rise of fashion brands like Fossil watches in collectible
+tins¹ and Guess.²
 
 1. ["Fossil, Inc. Company History,"](https://company-histories.com/Fossil-Inc-Company-History.html)
    from the International Directory of Company Histories, vol. 17, 1997.
@@ -3564,8 +3918,16 @@ collectible tins¹ and Guess.²
    ["’80s Culture Has Reset Function of Watches,"](https://www.latimes.com/archives/la-xpm-1995-10-24-fi-60697-story.html)
    Associated Press, in the Los Angeles Times, October 24, 1995.
 
-[click] Ceramic Chanel J12 is an instant luxury hit,¹,² with cheaper lookalikes
-at the mall by about 2010.³
+[click]
+
+> [!credit]
+> Fossil watch and tin, 1992. Source unknown.
+
+> [!credit]
+> White Chanel J12, 2003. Source unknown.
+
+Ceramic Chanel J12 is an instant luxury hit,¹,² with cheaper lookalikes at the
+mall by about 2010.³
 
 1. Chanel,
    ["2000s,"](https://www.chanel.com/us/about-chanel/the-house-of-chanel/2000/)
@@ -3578,9 +3940,17 @@ at the mall by about 2010.³
    ["Tame That Trend: Crisp, Clean White Watches for Every Wardrobe,"](https://www.self.com/story/tame-that-trend-crisp-clean-wh)
    SELF, May 17, 2011.
 
-[click] Cell phones meant watches weren't needed to tell time.¹ They became
-accessories more than tools.² By mid-2000s, teens and young adults abandon
-watches (The Wall Street Journal, reported by ABC in January 2006).³
+[click]
+
+> [!credit]
+> Motorola Razr V3, 2005. Source unknown.
+
+> [!credit]
+> White Chanel J12, 2003. Source unknown.
+
+Cell phones meant watches weren't needed to tell time.¹ They became accessories
+more than tools.² By mid-2000s, teens and young adults abandon watches (The Wall
+Street Journal, reported by ABC in January 2006).³
 
 1. Pew Research Center,
    ["Mobile Device Ownership Over Time,"](https://www.pewresearch.org/chart/device-ownership-over-time/)
@@ -3592,8 +3962,17 @@ watches (The Wall Street Journal, reported by ABC in January 2006).³
    ["In the iPod and Cell Phone Age, Who Needs a Watch?"](https://abcnews.go.com/Technology/story?id=1518077)
    ABC News, January 18, 2006.
 
-[click] Peak of the fashion watch.¹ Michael Kors' oversized "boyfriend watch"
-goes mainstream.²,³
+[click]
+
+> [!credit]
+> [Michael Kors Bradshaw, MK5605.](https://www.jomashop.com/michael-kors-mens-watch-mk5605.html)
+> Jomashop.
+
+> [!credit]
+> White Chanel J12, 2003. Source unknown.
+
+Peak of the fashion watch.¹ Michael Kors' oversized "boyfriend watch" goes
+mainstream.²,³
 
 1. Fossil Group,
    ["Fossil Group, Inc. Reports Fourth Quarter and Fiscal Year 2014 Results,"](https://sec.gov/Archives/edgar/data/883569/000110465915011261/a15-4716_1ex99d1.htm)
@@ -3605,8 +3984,13 @@ goes mainstream.²,³
    ["Women Execs Warm to Men's Watches,"](https://labusinessjournal.com/style/women-execs-warm-mens-watches/)
    Los Angeles Business Journal, November 15, 2019.
 
-[click] Apple Watch released.¹ People love that they can get notifications on
-their wrist.² Fashion watch sales slump from 2016.³
+[click]
+
+> [!credit]
+> First Apple Watch, 2015. Source unknown.
+
+Apple Watch released.¹ People love that they can get notifications on their
+wrist.² Fashion watch sales slump from 2016.³
 
 1. Apple,
    ["Apple Watch Available in Nine Countries on April 24,"](https://www.apple.com/newsroom/2015/03/09Apple-Watch-Available-in-Nine-Countries-on-April-24/)
@@ -3618,7 +4002,15 @@ their wrist.² Fashion watch sales slump from 2016.³
    ["Fossil Group, Inc. Reports Fourth Quarter and Fiscal Year 2016 Results,"](https://www.sec.gov/Archives/edgar/data/883569/000088356917000003/q42016ex991.htm)
    February 14, 2017.
 
-[click] Cartier retakes the mindshare at the high end,¹,² Rolex never left.³
+[click]
+
+> [!credit]
+> First Apple Watch, 2015. Source unknown.
+
+> [!credit]
+> Small Cartier Tank, 2023. Source unknown.
+
+Cartier retakes the mindshare at the high end,¹,² Rolex never left.³
 
 1. Oliver R. Müller,
    ["Morgan Stanley And LuxeConsult Publish Swiss Watch Industry's Top 50 Companies For 2023,"](https://revolutionwatch.com/morgan-stanley-luxeconsult-2024/)
@@ -3630,8 +4022,13 @@ their wrist.² Fashion watch sales slump from 2016.³
    ["Rolex posts a record $11.5bn in sales,"](https://fortune.com/europe/2024/02/29/rolex-record-sales-more-than-5-competitors-combined-morgan-stanley-luxury-brand-dominant-position/)
    Fortune, February 29, 2024.
 
-[click] Tiny "Grandma watches" are cool again among Gen Z women.¹,² Love that it
-_can't_ get notifications.³
+[click]
+
+> [!credit]
+> Gold Montrose watch. Source unknown.
+
+Tiny "Grandma watches" are cool again among Gen Z women.¹,² Love that it _can't_
+get notifications.³
 
 1. Bloomberg,
    ["Gen Z can't get enough of teensy 'Grandma' watches,"](https://www.bworldonline.com/bloomberg/2026/05/04/747014/gen-z-cant-get-enough-of-teensy-grandma-watches/)
@@ -3786,9 +4183,14 @@ secondsATitle: 4
   <p>Waltham watch factory, Thomas R. Lewis, 1870s. Public domain.</p>
   <p>Dial painter, Leslie Cardew, 1932. © Mirrorpix/SMG Images.</p>
   <p>Grace Fryer, 1925. Public domain.</p>
-  <p>C3 lume on a diver's watch, Francis Flinch, 2024. CC0.</p>
+  <p>C3 lume on a diver’s watch, Francis Flinch, 2024. CC0.</p>
   <p>Pocket watch on a vest, Sam Mgrdichian, 2018. Unsplash License.</p>
   <p>Watch pocket of blue jeans, rawpixel. CC0.</p>
+  <p>Waltham A-11, Waltham International SA, 2011, background removed. CC BY-SA 3.0.</p>
+  <p>CC BY-SA 3.0: creativecommons.org/licenses/by-sa/3.0</p>
+  <p><em>The Battle of San Pietro</em>, John Huston, U.S. Army, 1945. Public domain.</p>
+  <p>Airman with a B-Uhr, PK Speck, <em>Der Adler</em>, 1943.</p>
+  <p>Cary Grant, undated. Paul Newman, c. 1958.</p>
   <p>Made with Slidev: sli.dev</p>
 </div>
 

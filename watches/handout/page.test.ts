@@ -7,6 +7,7 @@ import {
   PAGE,
   PRINTED,
   COLUMN_HEIGHT,
+  columnHtml,
   columnsHtml,
   deckHead,
   pageHtml,
@@ -44,10 +45,12 @@ test("a page takes the deck's style sheets and its palette's class", () => {
 
 test("a page holds the printed slide and the column, the newest part last", () => {
   const html = pageHtml(deckHead(INDEX), printedSlidePath(26, 2), {
+    captions: [],
     earlier: [{ clicks: 0, markdown: "- Old" }],
     newest: [{ clicks: 2, markdown: "- New" }],
   });
   assert.match(html, /<html lang="en" class="palette-ledger">/);
+  assert.doesNotMatch(html, /<div class="handout-captions">/);
   assert.match(html, /src="\/26\?print=clicks&amp;clicks=2"/);
   assert.match(
     html,
@@ -55,10 +58,25 @@ test("a page holds the printed slide and the column, the newest part last", () =
   );
 });
 
+test("the captions are one row, over the text", () => {
+  const html = columnHtml({
+    captions: [
+      { clicks: 0, markdown: "Left" },
+      { clicks: 1, markdown: "[Right](https://example.org)" },
+    ],
+    earlier: [],
+    newest: [{ clicks: 0, markdown: "Text" }],
+  });
+  assert.match(
+    html,
+    /^<div class="handout-captions"><div class="handout-caption"><p>Left<\/p>\n<\/div><div class="handout-caption"><p><a href="https:\/\/example\.org">Right<\/a><\/p>\n<\/div><\/div><div class="handout-newest"><p>Text/,
+  );
+});
+
 test("a check's document lays out each column on a page with an empty slide", () => {
   const html = columnsHtml(deckHead(INDEX), [
-    { earlier: [], newest: [{ clicks: 0, markdown: "One" }] },
-    { earlier: [], newest: [{ clicks: 1, markdown: "Two" }] },
+    { captions: [], earlier: [], newest: [{ clicks: 0, markdown: "One" }] },
+    { captions: [], earlier: [], newest: [{ clicks: 1, markdown: "Two" }] },
   ]);
   assert.equal(
     html.match(/<div class="slidev-layout handout-page">/g)?.length,

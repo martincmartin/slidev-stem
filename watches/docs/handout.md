@@ -3,11 +3,12 @@
 **Covers:** the handout of the talk, or of one part of it, for people who did
 not see it or who want to remember it: a PDF with a page for each click of each
 slide, the slide on top and its bullet points so far under it. The handout text,
-its markers and its sources, a page for clicks that only add, which slides are
-in it, the handout page on the dev server, how to check and make the PDF, and
-the page. **Read before** you change a slide's handout text (only when the user
-asks), mark a slide `handoutHidden`, `handoutReplaces` or `handoutPages`, change
-`handout/` or the handout page, or check or make a handout. **Tasks:**
+its markers, its sources and its photos' captions, a page for clicks that only
+add, which slides are in it, the handout page on the dev server, how to check
+and make the PDF, and the page. **Read before** you change a slide's handout
+text (only when the user asks), mark a slide `handoutHidden`, `handoutReplaces`
+or `handoutPages`, change `handout/` or the handout page, or check or make a
+handout. **Tasks:**
 [`tasks/2026-12-10-handout/`](../tasks/2026-12-10-handout/PLAN.md) (the name,
 the layout, the crop, and how the PDF is made).
 
@@ -67,6 +68,8 @@ The speaker's cues, as before.
   the slide, so that no page shows a number twice. The house font's Latin subset
   has `¹`, `²` and `³` only: a fourth source would show in another font. Women's
   Fashion is the example.
+- **A photo's caption is a `> [!credit]` block**, as in the article text
+  ([A photo's caption](#a-photos-caption)).
 - Case does not matter in the comment's first word or in a marker. Prettier
   wraps the text as Markdown and writes the first word in lower case
   (`../../docs/talks.md`, "Add a deck file"). The spelling check reads it.
@@ -82,6 +85,44 @@ ink.
 click's text replaces the last. Use it where a click changes the slide's picture
 rather than adding to it, such as Women's Fashion, where each click changes a
 watch; there the text that added up would not fit the column.
+
+### A photo's caption
+
+**A `> [!credit]` block in a part is the caption of a photo that shows from the
+part's click on:** what the photo shows, when, who made it or who has it, and
+its licence, with a link to its source. The page shows it small, between the
+slide and the text. The article uses the same block (`article.md`, "A photo's
+credit"). The Women's Fashion slide is an example.
+
+```md
+<!-- handout
+
+> [!credit]
+> [Elgin A-11, 1944.](https://example.org/a11) A dealer.
+
+> [!credit]
+> [Another photo.](https://example.org/other) Public domain.
+
+The text, as before.
+-->
+```
+
+- **One block for each photo, in order from left to right**, with an empty line
+  between two blocks. The row puts the first at the left and the last at the
+  right, so each of two is under its photo. If it would not be clear which photo
+  a caption is for, name the thing in it ("Type A").
+- **Keep the captions of a page to one line.** The line stands in the column's
+  top padding, so it does not move the text. A longer row wraps, and moves the
+  text down; the check for a column too tall includes it. A row holds about 135
+  characters, for all its captions.
+- **The captions add up over the clicks**, as the photos do. On a slide with
+  `handoutReplaces`, a page shows only the captions of the click whose text it
+  shows, so each click gives the caption of every photo on the slide then, also
+  of one that the click before it had.
+- A click can have a caption and no text of its own: the text so far stays in
+  ink.
+- If a photo's source is not recorded, the caption says so. A caption gives
+  credit; it is not permission to publish the photo.
 
 ## One page for clicks that only add
 
@@ -201,8 +242,12 @@ pnpm handout --part 3 --out other.pdf
    otherwise only logs it. So a missing photo, or one of the wrong shape, fails
    the handout.
 2. **Finds each slide's clicks** with a walk of the live deck with the right
-   arrow. It fails if a slide's handout text has a part after the slide's last
-   click.
+   arrow. It waits until each slide's content is in the page (`slideMounted`):
+   before that, Slidev knows no clicks of the slide, the arrow goes to the next
+   slide, and the handout would lose pages with no error. In this build a clip
+   does not play (`components/LoopingClip.vue`): the walk would stop it before
+   its first frame, which is a page error. The tool fails if a slide's handout
+   text has a part after the slide's last click.
 3. **Checks that each page's column fits**, before it prints a page. The column
    is HTML in the deck's style sheets, and its layout does not depend on the
    slide above it, so every column of the talk is laid out at once, in one

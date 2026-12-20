@@ -24,6 +24,12 @@ example.
   outline. The house theme's class `bleed` does this. Each slide sets the
   picture's `width`: no width keeps the picture's shape (the John Harrison
   slide), and a smaller width crops its sides (the Waltham Watch Company slide).
+- **If the title does not work on the picture, centre it over the rest of the
+  slide:** it would cover something that matters (a face, on the World War II:
+  Pilot Watch slide), it gets lost on a dark picture (the After Radium slide),
+  or it lies across the picture's edge (the Lip, Dip, Paint slide). Give the
+  `h1` a `margin-left` of the picture's width (in the watches talk, the class
+  `title-beside`).
 - **Corners:** a picture with its four corners free, inset on the slide, has
   rounded corners, 4 slide px (`--picture-radius` in the house theme's
   `house.css`); a bleed keeps square corners at the slide's edges, where a

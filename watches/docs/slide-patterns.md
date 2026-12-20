@@ -3,9 +3,9 @@
 **Covers:** how a slide in this deck is built: the theme on a slide, the history
 line, the timekeeper card, clicks, punchlines, a dark slide, slides of words,
 two sides of a trend, a quotation in handwriting, labels on a map, speaker
-notes, what fits, borrowed assets. **Read before** you add or change a slide.
-For a slide that shows the watch or the diving board, read [watch.md](watch.md)
-as well. For where a picture and its text go, read
+notes, what fits, borrowed assets, a clip that loops. **Read before** you add or
+change a slide. For a slide that shows the watch or the diving board, read
+[watch.md](watch.md) as well. For where a picture and its text go, read
 [slide-layout.md](../../docs/slide-layout.md). **Tasks:**
 [`2026-09-23-followups`](../tasks/2026-09-23-followups/instructions.md) (where
 the docs live; the click pattern).
@@ -592,14 +592,54 @@ with each copy, so the slide shows that address as text.
 
 The Questions slide is the deck's last slide, and its Credits section credits
 the photos and the painting in `public/harrison/`, `public/waltham/`,
-`public/railroad/`, `public/radium/`, `public/lume/` and `public/pocket-watch/`,
-and the Swatches photo of the Women's Fashion slide, whose `README.md` files
-hold each source and licence (for the Swatches, `watches/media/README.md` in
-`stem-private`). If you add a borrowed image, add it to both. Its last line
-credits Slidev, which makes the deck. The handout prints the same slide, so it
-has the same credits (`handout.md`).
+`public/railroad/`, `public/radium/`, `public/lume/`, `public/pocket-watch/` and
+`public/field-watch/`, `public/pilot-watch/`, and the Swatches photo of the
+Women's Fashion slide, whose `README.md` files hold each source and licence (for
+the Swatches, `watches/media/README.md` in `stem-private`). If you add a
+borrowed image, add it to both. Its last line credits Slidev, which makes the
+deck. The handout prints the same slide, so it has the same credits, and it can
+have a caption with a link under each photo (`handout.md`, "A photo's caption").
 `tasks/2026-09-20-animation-style/source-video/README.md` has the format and the
 history.
+
+**A photo that the public repo cannot hold is private**: it goes in
+`watches/media/` in `stem-private`, beside the checkout
+([talks.md](../../docs/talks.md), "Private files"), and that folder's
+`README.md` gives its source. A slide shows one with
+`<PrivatePicture file="…" fallback="…" />` (`components/PrivatePicture.vue`):
+`file` is its name in that folder, and `fallback` is a picture in `public/` that
+shows when there is no such folder, as on the publish run. The World War II:
+Field Watch slide shows the Elgin A-11 this way, with the Waltham A-11 as its
+fallback. With no `fallback`, the picture's `alt` shows as text, as on the World
+War II: Pilot Watch and Dress Watch slides. The Women's Fashion slide's photos
+are private too ("Two sides of a trend"). Both find the file through
+`watch/private-media.ts`, which throws if the folder is there but the file is
+not. Before you give the talk, check that each such slide shows its private
+photo.
+
+## A clip that loops
+
+**Show a film clip with `<LoopingClip file="…" alt="…" />`**
+(`components/LoopingClip.vue`; the World War II: Field Watch slide is the
+example, and the Dress Watch slide is the example of a private clip). It plays
+only while its slide shows, from its start each time, with no sound.
+
+- **The P key pauses it and resumes it**, in the presenter view and in the
+  audience's window: a press in one stops both at the same frame. The pause ends
+  when the slide leaves. A mouse click still goes to the next slide.
+- **`file` names two files in `public/`**, with no extension: the clip, an
+  `.mp4`, and its first frame, a `.jpg`. Print and the handout show the frame,
+  and so does a browser that does not play the clip.
+- **A clip that the public repo cannot hold** goes in `stem-private`, as a photo
+  does ("Borrowed assets", above). Add `is-private`: `file` is then the two
+  files' name in `watches/media/`. With no such folder, the `alt` shows as text.
+- **Encode the clip with no sound** (`ffmpeg -an`). The player is muted too: a
+  browser blocks a clip that starts by itself unless it is muted.
+- **Keep the raw video at the talk's top level**, where git and Prettier ignore
+  it, and put only the encoded clip in `public/`, as H.264, which Chrome,
+  Firefox and Safari all play.
+- **Playwright's own Chromium cannot play H.264**: it shows the poster. To check
+  the clip, use Chrome (`channel: "chrome"`), Firefox and WebKit.
 
 ## Before you ship
 

@@ -3,13 +3,19 @@
 // It is a comment before the speaker notes (`<!-- handout ... -->`), so it
 // shows neither on the slide nor in the presenter view. `[click]` (or
 // `[click:N]`, N clicks) splits it into parts, as in the notes: each part is
-// said from its click on. A part is Markdown, usually a list.
+// said from its click on. A part is Markdown, usually a list. A
+// `> [!credit]` block in it, as in the article text, is a photo's caption:
+// the page shows it small, under the slide.
 //
 // Which slides make a part of the talk, and what the column under a page's
 // slide shows, are here too. No Slidev, no DOM and no browser: the tests and
 // the PDF tool (pdf.ts) use it.
 
-import { MARKDOWN, clickParts } from "../addons/article/comment.ts";
+import {
+  MARKDOWN,
+  clickParts,
+  splitCredits,
+} from "../addons/article/comment.ts";
 
 /** The frontmatter key that holds a slide's handout text on the dev server,
  *  for the handout page (../setup/preparser.ts): the client has no
@@ -31,9 +37,9 @@ export const PAGES_KEY = "handoutPages";
  *  DIMS"). */
 export const MERGED_CLASS = "handout-merged";
 
-/** A part of a slide's handout text. */
+/** A part of a slide's handout text, or a photo's caption in it. */
 export interface HandoutPart {
-  /** The click from which the part is said. */
+  /** The click from which the part is said, or the caption shows. */
   readonly clicks: number;
   readonly markdown: string;
 }
@@ -42,6 +48,9 @@ const HANDOUT_COMMENT = /<!--\s*handout\s*\n([\s\S]*?)-->/i;
 /** A bracket that starts with `click` but is not a marker, such as
  *  `[click 2]`: as prose, it would lose its click with no error. */
 const NOT_A_MARKER = /\[\s*click\b[^\]\n]*\]?/i;
+/** A block's marker that is left after the captions are taken out: one
+ *  written wrong, such as `[!credits]`, or a second one in one block. */
+const NOT_A_CAPTION = /\[![^\]\n]*\]?/;
 
 /** The handout comment's text, or `null` if the slide has none. */
 export function handoutCommentText(content: string): string | null {
@@ -55,19 +64,45 @@ export function noteIsHandoutText(note: string): boolean {
   return /^\s*handout\s*\n/i.test(note);
 }
 
-/** The parts of a slide's handout text, in order of their clicks. A part
- *  with no text is left out. Throws on a marker written wrong. */
-export function parseHandoutText(text: string): HandoutPart[] {
-  return clickParts(text).flatMap(({ clicks, text: part }) => {
+/** What a slide's handout comment holds. */
+export interface HandoutText {
+  /** The parts of its text, in order of their clicks. */
+  readonly parts: readonly HandoutPart[];
+  /** Its photos' captions (`> [!credit]` blocks), in order of their
+   *  clicks, and at one click from left to right. */
+  readonly captions: readonly HandoutPart[];
+}
+
+/** The parts and the captions of a slide's handout text. A part with no
+ *  text is left out. Throws on a marker written wrong, and on a caption
+ *  with no text. */
+export function parseHandoutText(text: string): HandoutText {
+  const parts: HandoutPart[] = [];
+  const captions: HandoutPart[] = [];
+  for (const { clicks, text: part } of clickParts(text)) {
     const wrong = NOT_A_MARKER.exec(part);
     if (wrong) {
       throw new Error(
         `handout text: not a marker: ${wrong[0]}; the markers are [click] and [click:N]`,
       );
     }
-    const markdown = part.trim();
-    return markdown === "" ? [] : [{ clicks, markdown }];
-  });
+    const { text: prose, credits } = splitCredits(part);
+    for (const markdown of [prose, ...credits]) {
+      const block = NOT_A_CAPTION.exec(markdown);
+      if (block) {
+        throw new Error(
+          `handout text: not a caption: ${block[0]}; a caption is a quote block of its own, with > [!credit] alone on its first line`,
+        );
+      }
+    }
+    if (credits.includes("")) {
+      throw new Error("handout text: a caption with no text");
+    }
+    const markdown = prose.trim();
+    if (markdown !== "") parts.push({ clicks, markdown });
+    captions.push(...credits.map((credit) => ({ clicks, markdown: credit })));
+  }
+  return { parts, captions };
 }
 
 /** A slide as the handout reads it. */
@@ -96,11 +131,10 @@ export function numbered<S>(shown: readonly S[]): (S & { no: number })[] {
   return shown.map((slide, index) => ({ ...slide, no: index + 1 }));
 }
 
-/** A slide of the handout and its parts. */
-export interface HandoutSlide {
+/** A slide of the handout, its parts and its captions. */
+export interface HandoutSlide extends HandoutText {
   readonly no: number;
   readonly title: string;
-  readonly parts: readonly HandoutPart[];
   /** Whether a page's parts replace the earlier ones in the column
    *  (`handoutReplaces`), rather than add to them. */
   readonly replaces: boolean;
@@ -193,7 +227,7 @@ function isClicks(value: unknown): value is number[] {
   );
 }
 
-/** `slide` with the parts of its handout text. */
+/** `slide` with the parts and the captions of its handout text. */
 function handoutSlide(slide: HandoutSlideInput): HandoutSlide {
   const text = slide.handoutText;
   const replaces = flag(slide, REPLACES_KEY);
@@ -202,7 +236,7 @@ function handoutSlide(slide: HandoutSlideInput): HandoutSlide {
     return {
       no: slide.no,
       title: slide.title,
-      parts: text === null ? [] : parseHandoutText(text),
+      ...parseHandoutText(text ?? ""),
       replaces,
       pages,
     };
@@ -218,25 +252,41 @@ function handoutSlide(slide: HandoutSlideInput): HandoutSlide {
  *  page's click. The newest are the parts of the page's clicks (`pageOf`):
  *  of its one click, or of each click since the page before it. A page whose
  *  clicks have no part keeps the last part newest. A slide whose parts
- *  replace each other shows no earlier ones. */
+ *  replace each other shows no earlier ones. The captions are those of the
+ *  photos on the slide: all so far, or, where the parts replace each other,
+ *  those of the newest click that has a part or a caption. */
 export interface Column {
+  readonly captions: readonly HandoutPart[];
   readonly earlier: readonly HandoutPart[];
   readonly newest: readonly HandoutPart[];
 }
 
+/** What `columnAt` reads of a slide. */
+type ColumnSlide = Pick<
+  HandoutSlide,
+  "parts" | "captions" | "replaces" | "pages"
+>;
+
 /** The column of `slide` at `click`: on its page, or on the dev server's
  *  handout page, at a click that the page shows. */
-export function columnAt(
-  slide: Pick<HandoutSlide, "parts" | "replaces" | "pages">,
-  click: number,
-): Column {
+export function columnAt(slide: ColumnSlide, click: number): Column {
+  const { first } = pageOf(slide, click);
   const said = slide.parts.filter((part) => part.clicks <= click);
-  const last = Math.max(...said.map((part) => part.clicks));
-  const from = Math.min(pageOf(slide, click).first, last);
+  const captions = slide.captions.filter((caption) => caption.clicks <= click);
+  const from = Math.min(first, lastClickOf(said));
+  const captionsFrom = Math.min(first, lastClickOf([...said, ...captions]));
   return {
+    captions: slide.replaces
+      ? captions.filter((caption) => caption.clicks >= captionsFrom)
+      : captions,
     earlier: slide.replaces ? [] : said.filter((part) => part.clicks < from),
     newest: said.filter((part) => part.clicks >= from),
   };
+}
+
+/** The last click of `parts`: before every click, if there are none. */
+function lastClickOf(parts: readonly HandoutPart[]): number {
+  return Math.max(...parts.map((part) => part.clicks));
 }
 
 /** The clicks that the page of `click` shows, from `first` to `last`: the
@@ -285,20 +335,21 @@ export function pageClicks(
 
 /** The columns that `slide`'s pages show, each with the first click that
  *  shows it. With a page for each click: one for each click that has a
- *  part. A page at a later click shows the column of the last click before
- *  it that has a part; a page before the first part has an empty column,
- *  which always fits. With `handoutPages`: one for each page that has a
- *  part so far. At a click before its page's, the column shows less. */
+ *  part or a caption. A page at a later click shows the column of the last
+ *  click before it that has one; a page before the first has an empty
+ *  column, which always fits. With `handoutPages`: one for each page that
+ *  has a part or a caption so far. At a click before its page's, the column
+ *  shows less. */
 export function slideColumns(
-  slide: Pick<HandoutSlide, "parts" | "replaces" | "pages">,
+  slide: ColumnSlide,
 ): { readonly click: number; readonly column: Column }[] {
-  const firstPart = slide.parts[0]?.clicks;
+  const changes = [
+    ...new Set([...slide.parts, ...slide.captions].map((part) => part.clicks)),
+  ].sort((a, b) => a - b);
   const clicks =
     slide.pages === null
-      ? [...new Set(slide.parts.map((part) => part.clicks))]
-      : slide.pages.filter(
-          (page) => firstPart !== undefined && page >= firstPart,
-        );
+      ? changes
+      : slide.pages.filter((page) => changes.some((change) => change <= page));
   return clicks.map((click) => ({ click, column: columnAt(slide, click) }));
 }
 
@@ -316,16 +367,20 @@ export function talkColumns(slides: readonly HandoutSlide[]): ColumnAt[] {
   );
 }
 
-/** The parts of `slide` after its last click, `lastClick`: no page shows
- *  them. Slidev counts a slide's clicks as it draws the slide. */
+/** The parts and the captions of `slide` after its last click, `lastClick`:
+ *  no page shows them. Slidev counts a slide's clicks as it draws the
+ *  slide. */
 export function lateParts(
-  slide: Pick<HandoutSlide, "parts">,
+  slide: HandoutText,
   lastClick: number,
 ): HandoutPart[] {
-  return slide.parts.filter((part) => part.clicks > lastClick);
+  return [...slide.parts, ...slide.captions].filter(
+    (part) => part.clicks > lastClick,
+  );
 }
 
-/** A part's Markdown as HTML, with the typographer, as the article's. */
+/** A part's or a caption's Markdown as HTML, with the typographer, as the
+ *  article's. */
 export function partHtml(part: HandoutPart): string {
   return MARKDOWN.render(part.markdown);
 }

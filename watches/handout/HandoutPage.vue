@@ -183,7 +183,7 @@ const pageHtml = computed(() =>
   slidelessPages([
     slide.value && place.value
       ? columnAt(slide.value, place.value.clicks)
-      : { earlier: [], newest: [] },
+      : { captions: [], earlier: [], newest: [] },
   ]),
 );
 const late = computed(() =>

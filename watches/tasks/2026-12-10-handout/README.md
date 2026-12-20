@@ -51,22 +51,21 @@ directory as their argument:
   less, but soft on a monitor). The whole talk: 12.8 MB, was 24.3 MB (-47%),
   more than the 5–6 MB of repeated images alone: the font programs and colour
   profiles that repeat went too. Each of the 107 pages, rendered by poppler at
-  60 dpi, is the same to the pixel before and after (ImageMagick `compare -metric
-  AE`: 0 on every page).
+  60 dpi, is the same to the pixel before and after (ImageMagick
+  `compare -metric AE`: 0 on every page).
 
-2026-12-13: `pdf.ts` checks every page's column before it prints any, and
-prints six pages at once: part 1 in 16 s, not 43 s, with the same pages
+2026-12-13: `pdf.ts` checks every page's column before it prints any, and prints
+six pages at once: part 1 in 16 s, not 43 s, with the same pages
 (`docs/handout.md`, "Make a handout").
 
 2026-12-14: the handout's build shows the private photos of the Women's Fashion
 slide, with the talk's credits, and no song lines or titles:
 `VITE_HANDOUT_BUILD=1`, in place of `VITE_PUBLIC_BUILD=1`. It fails with no
-private photos. The user's choice:
-`../2026-12-11-womens-fashion/README.md`.
+private photos. The user's choice: `../2026-12-11-womens-fashion/README.md`.
 
 2026-12-14: the handout page on the dev server (`/handout/N`), and
-`pnpm handout --check`, which full validation runs: `PLAN.md`, "The handout
-page on the dev server, and `--check`".
+`pnpm handout --check`, which full validation runs: `PLAN.md`, "The handout page
+on the dev server, and `--check`".
 
 2026-12-14: the handout page's chooser of a slide (O, as in the deck), and its
 route's parameter renamed from `no` to `slide`: with `no`, Slidev sent
@@ -74,17 +73,30 @@ route's parameter renamed from `no` to `slide`: with `no`, Slidev sent
 chooser now sit in a `.slidev-layout`, where the palette's colours are set; they
 had no colours before. `docs/handout.md`, "The handout page".
 
-2026-12-16: on the user's request, clicks that only add to a slide, with
-nothing that leaves, moves or is covered, share one page, at the last of them,
-not a page for each click (`handoutPages`). Nothing on the slide dims on such a
-page, and its parts are in ink. `docs/handout.md`, "One page for clicks that
-only add".
+2026-12-16: on the user's request, clicks that only add to a slide, with nothing
+that leaves, moves or is covered, share one page, at the last of them, not a
+page for each click (`handoutPages`). Nothing on the slide dims on such a page,
+and its parts are in ink. `docs/handout.md`, "One page for clicks that only
+add".
 
-2026-12-17: on the user's request, the column moved under the slide: option A
-of `PLAN.md`, "The layout", in place of B. The user compared the two on a PDF
-of the After Radium slide, and preferred the slide on top. The column is as
-wide as the slide, and 60% as tall, its padding included ("for now"); the page
-is 8.5 in wide (US Letter's width), 980 × 883 CSS px. With the 12 columns that
-the talk then had (After Radium and Women's Fashion), the tallest needed 59%
-(325 px), the next 57%. The handout page on the dev server follows, from the
-same `page.ts`. `docs/handout.md`, "The page".
+2026-12-17: on the user's request, the column moved under the slide: option A of
+`PLAN.md`, "The layout", in place of B. The user compared the two on a PDF of
+the After Radium slide, and preferred the slide on top. The column is as wide as
+the slide, and 60% as tall, its padding included ("for now"); the page is 8.5 in
+wide (US Letter's width), 980 × 883 CSS px. With the 12 columns that the talk
+then had (After Radium and Women's Fashion), the tallest needed 59% (325 px),
+the next 57%. The handout page on the dev server follows, from the same
+`page.ts`. `docs/handout.md`, "The page".
+
+2026-12-20: on the user's request, each photo of Part 3 has a caption with a
+link to its source, in a row between the slide and the text: a `> [!credit]`
+block in the handout text. The other ways considered: all the credits with links
+on the last page (a reader must look for them), the photo itself as a link
+(nothing shows that it is one, and print loses it), and a tooltip (not known to
+work in every PDF viewer; print and phones lose it). The line stands in the
+column's top padding, so it takes no room: the fullest column of Part 3 had 67
+px free under its text, padding included. In the same change, the walk that
+finds each slide's clicks waits for each slide to load: without the wait, it
+took the Pilot Watch slide to have no clicks, and the handout lost two pages
+with no error. The wait adds 1 s. `docs/handout.md`, "A photo's caption" and
+"Make a handout".

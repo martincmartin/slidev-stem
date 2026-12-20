@@ -1,0 +1,20 @@
+# Pictures of the men's wristwatch, 1920s to 1950s
+
+Part 3, Look Good on Your Wrist, follows the men's wristwatch after the First
+World War. This task finds a picture of the shaped cases of the 1920s and 1930s,
+and of the A-11 and the B-Uhr of the Second World War, and a midcentury dress
+watch: a Hamilton first, and then a clip of a Bulova. The shaped cases have Cary
+Grant and a Cartier Tank, on the 1920s–1930s: Art Deco slide; a Hamilton ad of
+1937 was there first. The A-11 is in `public/field-watch/`, on the World War II:
+Field Watch slide. The airman with a B-Uhr is in `public/pilot-watch/`, on the
+World War II: Pilot Watch slide. The other pictures, with those of the
+1920s–1930s: Art Deco and Dress Watch slides, are private (`watches/media/` in
+`stem-private`).
+
+- `instructions.md`: the requests, from 2026-12-18.
+- `PLAN.md`: the rule, how the search was done, the candidates with their
+  sources and sizes, whether the Hamilton ad is public domain, the choice, the
+  A-11's place in the story, the B-Uhr, the dress watch, the film clip, the
+  famous wearer of an Art Deco watch, and the watch beside Paul Newman.
+- `evidence/`: a script that makes a preview of the candidates, and a search
+  tool for Period Paper (`evidence/README.md`).

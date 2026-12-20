@@ -66,6 +66,9 @@ task, not in a deck file.
   frontmatter, alt text and the speaker notes. Slidev's Markdown leaves a line
   that starts with a component as HTML. The presenter view shows an article
   comment that ends its slide as notes, with `--` as written.
+- In the same places (a slide's title, a line that starts with a component,
+  frontmatter and alt text), type an apostrophe as `’`, not `'`. Elsewhere
+  Markdown shows `'` as `’`.
 - Name a slide by its title, not its number, in docs, code and messages: "the
   Escapement slide", not "slide 4". A number changes when a slide is added,
   moved, hidden or previewed. A tool may number the slides of a walk.

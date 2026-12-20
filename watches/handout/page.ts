@@ -1,6 +1,6 @@
 // A page of the handout: on top, the slide at one click, as Slidev prints it;
-// under it, the column of the slide's handout text up to that click, as wide
-// as the slide (../docs/handout.md, "The page"). The layout and its size:
+// under it, its photos' captions and the column of the slide's handout text
+// up to that click, as wide as the slide (../docs/handout.md, "The page"). The layout and its size:
 // ../tasks/2026-12-10-handout/. No browser here: pdf.ts prints the page, the
 // handout page on the dev server (HandoutPage.vue) shows it, and the tests
 // read its HTML.
@@ -31,6 +31,13 @@ export const PAGE = {
  *  100% shows the whole page in a laptop's window (816 by 735 px). */
 const PAGE_WIDTH_IN = 8.5;
 const CSS_PX_PER_IN = 96;
+/** The captions' line, in CSS px: its type (the house's size for credits,
+ *  ../../docs/legibility.md), its height, and the space over it. It stands in
+ *  the column's top padding, so a line of captions does not move the text;
+ *  a second line does. */
+const CAPTION = { fontSize: 14, lineHeight: 19, above: 8 } as const;
+/** The column's padding at its top and bottom, in CSS px. */
+const COLUMN_PADDING = 36;
 /** `page.pdf`'s scale: the page's CSS px to its printed size. */
 export const PDF_SCALE = (PAGE_WIDTH_IN * CSS_PX_PER_IN) / PAGE.width;
 /** The page's printed size, as `page.pdf` takes it. */
@@ -100,12 +107,22 @@ html, body { margin: 0; }
   flex: none;
   height: ${String(COLUMN_HEIGHT)}px;
   box-sizing: border-box;
-  padding: 36px 32px;
+  padding: ${String(COLUMN_PADDING)}px 32px;
   border-top: 1px solid var(--palette-border);
   font-size: 18px;
   line-height: 1.45;
   overflow: hidden;
 }
+.handout-page .handout-captions {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  margin: ${String(CAPTION.above - COLUMN_PADDING)}px 0 ${String(COLUMN_PADDING - CAPTION.above - CAPTION.lineHeight)}px;
+  color: var(--palette-muted);
+  font-size: ${String(CAPTION.fontSize)}px;
+  line-height: ${String(CAPTION.lineHeight)}px;
+}
+.handout-page .handout-captions .handout-caption p { margin: 0; }
 .handout-page .handout-earlier { color: var(--palette-muted); }
 .handout-page .handout-column p { margin: 0 0 0.6em; line-height: inherit; }
 .handout-page .handout-column ul,
@@ -118,9 +135,14 @@ html, body { margin: 0; }
 .handout-page .handout-column a { color: var(--palette-accent); }
 `;
 
-/** The HTML inside a column: its earlier parts, then its newest. */
+/** The HTML inside a column: its photos' captions in a row, if it has any,
+ *  then its earlier parts, then its newest. */
 export function columnHtml(column: Column): string {
-  return `${partsHtml(column.earlier, "earlier")}${partsHtml(column.newest, "newest")}`;
+  const captions =
+    column.captions.length === 0
+      ? ""
+      : `<div class="handout-captions">${partsHtml(column.captions, "caption")}</div>`;
+  return `${captions}${partsHtml(column.earlier, "earlier")}${partsHtml(column.newest, "newest")}`;
 }
 
 /** A page's HTML, with `slide` (HTML) on top and `column` under it. */

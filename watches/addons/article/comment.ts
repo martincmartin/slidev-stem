@@ -138,6 +138,40 @@ function paragraphs(markdown: string): string[] {
   );
 }
 
+/** The lines of the quote block whose first line is `lines[index]`, after
+ *  that line, without their `>`. */
+function quoteBody(lines: readonly string[], index: number): string[] {
+  const body: string[] = [];
+  for (const line of lines.slice(index + 1)) {
+    if (!/^\s*>/.test(line)) break;
+    body.push(line.replace(/^\s*>\s?/, ""));
+  }
+  return body;
+}
+
+/** `text` without its `> [!credit]` blocks, and the Markdown of each, in
+ *  order: the handout shows them apart from its text
+ *  (../../handout/text.ts). */
+export function splitCredits(text: string): {
+  readonly text: string;
+  readonly credits: readonly string[];
+} {
+  const lines = text.split("\n");
+  const rest: string[] = [];
+  const credits: string[] = [];
+  for (let index = 0; index < lines.length; index++) {
+    const line = lines[index] ?? "";
+    if (!CREDIT.test(line.trim())) {
+      rest.push(line);
+      continue;
+    }
+    const body = quoteBody(lines, index);
+    index += body.length;
+    credits.push(body.join("\n").trim());
+  }
+  return { text: rest.join("\n"), credits };
+}
+
 /** The prose, the asides, the quotes and the credits of `text`, in order. */
 function textBlocks(
   text: string,
@@ -161,11 +195,8 @@ function textBlocks(
       continue;
     }
     flush();
-    const body: string[] = [];
-    while (index + 1 < lines.length && /^\s*>/.test(lines[index + 1] ?? "")) {
-      index++;
-      body.push((lines[index] ?? "").replace(/^\s*>\s?/, ""));
-    }
+    const body = quoteBody(lines, index);
+    index += body.length;
     if (credit) {
       blocks.push({ kind: "credit", markdown: body.join("\n").trim() });
       continue;

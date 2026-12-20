@@ -106,6 +106,16 @@ function buildHandout(out: string): void {
   });
 }
 
+/** Wait until `slide`'s content is in the page. Slidev loads a slide's code
+ *  apart from the deck's, and counts its clicks as it draws it: until then,
+ *  the slide has none, and the right arrow goes to the next slide. */
+async function slideMounted(page: Page, slide: number): Promise<void> {
+  await page.waitForSelector(`${slideSelector(slide)} .slidev-layout`, {
+    state: "attached",
+  });
+  await paint(page);
+}
+
 /** The clicks of each slide from `first` through `last`: the last click of
  *  each, by slide number. Walks the live deck with the right arrow, as a
  *  viewer steps it. */
@@ -115,7 +125,7 @@ async function lastClicks(
   last: number,
 ): Promise<Map<number, number>> {
   await page.goto(`${ORIGIN}/${String(first)}`);
-  await page.waitForSelector(slideSelector(first), { state: "visible" });
+  await slideMounted(page, first);
   const clicks = new Map([[first, 0]]);
   for (;;) {
     const before = page.url();
@@ -128,6 +138,7 @@ async function lastClicks(
     const address = new URL(page.url());
     const slide = Number(address.pathname.slice(1));
     if (slide > last) return clicks;
+    if (!clicks.has(slide)) await slideMounted(page, slide);
     const click = Number(address.searchParams.get("clicks") ?? 0);
     clicks.set(slide, Math.max(click, clicks.get(slide) ?? 0));
   }

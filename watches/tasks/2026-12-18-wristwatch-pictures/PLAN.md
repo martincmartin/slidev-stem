@@ -1,0 +1,468 @@
+# Plan: pictures of the men's wristwatch, 1920s to WWII
+
+## 1. The requests
+
+Two pictures for Part 3, Look Good on Your Wrist (`instructions.md`):
+
+- the typical men's wristwatch of the 1920s and 1930s, in its shaped cases:
+  rectangular, tonneau (barrel), cushion and curved (Gruen's Curvex);
+- the A-11, the American watch of the Second World War, for a slide on the field
+  watch.
+
+## 2. The rule
+
+Part 3 will not be an article, so a picture need not be one that may be
+redistributed (`../2026-12-18-pocket-to-wrist/PLAN.md`, "The rule"). But a file
+in `public/` is in the public repo, and in each build of the deck. So a picture
+in copyright goes in `stem-private`, and a picture in `public/` gets a
+`README.md` entry with its source and licence (`../../../README.md`, "License").
+
+## 3. How the search was done
+
+- **Wikimedia Commons**
+  (`../2026-12-18-pocket-to-wrist/evidence/commons_search.py`): for the shaped
+  cases, only two modern photos of a Gruen Curvex. For the A-11,
+  `Category:Military watches` holds W1.
+- **Period Paper**, a dealer in original magazine pages
+  (`evidence/periodpaper_search.py`): 14 queries (makers, years, "strap watch",
+  "tonneau"), and 18 ads looked at. Its photos are 1000 or 1500 px wide.
+- **Smithsonian Open Access** (CC0): no A-11 with a photo. The National Museum
+  of American History has a "Model Type A-11" record with no media.
+- **Web search** for each, and for larger copies of S1.
+
+## 4. The candidates
+
+Each number is a label in `evidence/candidates.jpg` (`evidence/README.md`).
+
+### The shaped cases, 1920s and 1930s
+
+No ad found shows all four shapes.
+
+- **S1. Hamilton, "For a merry Christmas and an accurate new year", _The
+  Saturday Evening Post_, late 1937.** 1500 × 1986, colour.
+  [Period Paper](https://www.periodpaper.com/products/1937-ad-hamilton-wrist-pocket-watch-models-clarissa-original-advertising-053021-sep4-757).
+  The bottom row: six men's watches on leather straps, named in the captions
+  (Elliott, Rutledge, Carlisle, Watson, Harris, Merritt), in rectangular,
+  tonneau and cushion cases (the shapes read from the photo, not from a Hamilton
+  guide). The top row: nine small women's watches on cords and bracelets. In the
+  middle, a pocket watch. No copyright notice on the ad (section 5).
+- **S2. Gruen Curvex, "Again, an utterly new idea from Gruen", May 1938**
+  (_Esquire_, by the dealer's code). 1000 × 1408.
+  [Period Paper](https://www.periodpaper.com/products/1938-ad-gruen-curvex-wrist-watches-jewelers-pricing-original-advertising-078690-esq1-195).
+  A photo of a hand that wears a Curvex, "NO WRIST TWISTING", and a diagram of
+  why a curved case needs a curved movement. The ad prints "Copyright 1938, The
+  Gruen Watch Co."
+- **S3. Gruen Quadron, "You men who want pocket watch accuracy on your
+  wrist", 1930.** 1000 × 1228.
+  [Period Paper](https://www.periodpaper.com/products/1930-ad-gruen-quadron-pocket-wrist-watch-time-piece-original-advertising-056981-f3a-428).
+  Four rectangular men's watches, and a drawing of a round movement against
+  Gruen's rectangular one. Public domain in the US: published in 1930.
+- **S4. Elgin, Christmas, _Esquire_, 1936.** 1000 × 1390.
+  [Period Paper](https://www.periodpaper.com/products/1936-ad-elgin-wristwatches-christmas-gifts-accessories-original-advertising-079288-esq1-577).
+  Thirteen wristwatches and two pocket watches on red satin: men's rectangular,
+  cushion and curved-lug cases.
+- **S5. Elgin, "This solves the Graduation Gift problem", 1928.** 1000 × 1380.
+  [Period Paper](https://www.periodpaper.com/products/1928-ad-elgin-national-watch-illinois-graduation-jewelry-advertisement-graduate-184246-sca6-047).
+  Rectangular, tonneau and cushion men's watches around two pocket watches;
+  small on a busy page. Public domain in the US: published in 1928.
+
+### The A-11
+
+- **W1. Waltham Type A-11, 1942, Wikimedia Commons.** 2857 × 4294, a studio
+  photo on white, on an olive canvas strap. CC BY-SA 3.0, by Waltham
+  International SA, 2011:
+  [File:Waltham Type A-11 Hack Navigational, 1942.jpg](https://commons.wikimedia.org/wiki/File:Waltham_Type_A-11_Hack_Navigational,_1942.jpg).
+  The file is CMYK with no colour profile: convert it to sRGB before use, or
+  some tools show its colours inverted. Convert it through a CMYK profile
+  (`public/field-watch/README.md`): a plain `-colorspace sRGB`, as in
+  `evidence/contact_sheet.sh`, gives the steel a green cast. That is good enough
+  for the preview, but not for the slide (instruction 8).
+- **W2. Elgin A-11, 1944, a dealer's listing.** 1200 × 1200, six photos. In
+  copyright.
+  [International Military Antiques](https://www.ima-usa.com/products/original-u-s-wwii-1944-type-a-11-usaaf-wrist-watch-by-elgin-fully-functional).
+- **W3. Waltham A-11, The Henry Ford, 1943–1945.** The case and dial alone, with
+  no strap, and the museum's logo in a corner.
+  [The Henry Ford](https://www.thehenryford.org/collections/explore/artifact/219486).
+
+## 5. Is S1 in the public domain?
+
+Probably in the US, not certain; in the UK, yes.
+
+- A US work published in 1937 with a copyright notice, and renewed in 1964 or
+  1965, is protected until the end of 2032. Without a notice, or without a
+  renewal, it is public domain. Only works published in 1930 or earlier are
+  public domain by age alone.
+- S1 has no notice of its own: none in the 1500 px photo, in the captions or on
+  the card. S2, by contrast, prints one.
+- _The Saturday Evening Post_ had a notice for each issue, and Curtis Publishing
+  renewed many issues. It is not clear if that notice covered an ad that
+  Hamilton placed: the 1976 Act says that it does not, but it covers works from
+  1978 on.
+- A full-text search of the Internet Archive for a renewal found nothing, but
+  that search cannot show that there is none.
+- In the UK, an ad with no named author was in copyright for 70 years after
+  publication: until 2007.
+
+## 6. The choice
+
+- **S1, chosen by the user**, and later replaced by Cary Grant and the Cartier
+  Tank (section 11); its picture is no longer in the project. It shows three of
+  the four shapes, men's beside women's, with a pocket watch, at the largest
+  size found. It is on its own slide, with no title, after the Wristlet Waltham
+  slide. At first the picture was at full height, centred; then the user asked
+  for it across the slide's width, with its bottom on the slide's bottom edge.
+  So the bottom row of men's watches shows, and the women's row at the top is
+  cropped. The Wristlet Waltham slide centres its picture with the class
+  `bleed-centred` in `style.css`.
+- **The curved case:** S2 is the best picture of it, if a slide shows it.
+- **The A-11: W2, the Elgin, chosen by the user** (instruction 10), on the World
+  War II: Field Watch slide, after the Hamilton slide. It is in copyright, so it
+  is private (`stem-private/watches/media/`, first photo of the listing,
+  `1944-elgin-a11.jpg`), cut out of its white background so that it stands on
+  the paper at the slide's full height. The flood fill is at 1% fuzz: at 3% it
+  eats into the white highlights of the case. A new component,
+  `PrivatePicture.vue`, shows one private picture, and W1, the Waltham, cut out
+  the same way, in `public/field-watch/` (CC BY-SA 3.0, credited on the
+  Questions slide), shows where there are no private photos, as on the publish
+  run. W1 was on the slide first, before the user chose the Elgin.
+
+## 7. The A-11's place in the story
+
+The user asked if the A-11 is the original field watch. The answer given, from
+the sources below (several are dealers or enthusiast sites):
+
+- **Not the original.** Soldiers wore watches in the field before it: the WWI
+  trench watches, and the US Army's earlier round watches. "Field watch" is a
+  later collectors' and makers' name. The A-11 was a navigator's watch ("A" for
+  the Army Air Forces) with a hacking seconds hand, to set a crew's watches to
+  the second, and was issued widely. It was a specification (94-27834, revised
+  1942 and 1943), built by Elgin, Waltham and Bulova.
+- **The template.** Its round steel case, black dial with large white Arabic
+  numerals and a minute track, and canvas strap are what "field watch" means now
+  (the Hamilton Khaki Field, the Timex Weekender, Bulova's reissue).
+- **In fashion, as interpreted here, not from a source:** it is the opposite of
+  S1's gold shaped cases, and the first of the tool watches that are worn for
+  the look of their job. A source that ties the end of the shaped case to the
+  war was not found.
+
+Sources:
+[Wikipedia, US military watches](https://www.Wikipedia.org/wiki/US_military_watches),
+[Worn & Wound](https://wornandwound.com/?p=62456),
+[National WWII Museum](https://www.nationalww2museum.org/war/articles/war-time-how-americas-wristwatch-industry-became-war-casualty),
+[Time+Tide](https://timeandtidewatches.com/?p=90339),
+[mybulova.com](https://mybulova.com/comment/62467).
+
+## 8. The B-Uhr, Types A and B (instruction 9)
+
+The Luftwaffe's navigator's watch (_Beobachtungsuhr_), 55 mm, made by A. Lange &
+Söhne, Laco, Stowa, Wempe and IWC. Type A (_Baumuster A_, about 1940–41): hours
+1 to 11 and a triangle at 12. Type B (from 1941): a large minute ring, with the
+hours on a small inner ring. Wanted: both on one slide, in one picture or two
+side by side.
+
+- **B1. Laco Replika 55, Type A and Type B, product photos.** 1200 × 1200 each,
+  the same view of the same watch, so the two match exactly. Each file has a
+  transparent background already. Laco, one of the five wartime makers, launched
+  it in 2026, at 55 mm, with no maker's name on the dial, as on the originals.
+  In copyright (Laco).
+  [Type A](https://www.laco.de/en/watches/pilot-watch-original/replika-55-a/862194),
+  [Type B](https://www.laco.de/en/watches/pilot-watch-original/replika-55-b/862195).
+- **B2. Laco Replika 55, both on a leather flight jacket.** 1250 × 1000 and 1200
+  × 900, one picture with both, Type B on the left.
+  [Laco](https://www.laco.de/en/watches/pilot-watch-original/replika-55/861930).
+- **B3. Laco Replika 55, both glowing in the dark.** 1200 × 900. For a slide on
+  luminous dials.
+- **B4. An original A. Lange & Söhne B-Uhr, Type B, sold 10 October 1941.** 2389
+  × 3200, on white, with its issue strap. Bonhams, 2019:
+  [lot 1084](https://www.bonhams.com/auction/25281/lot/1084/a-lange-and-sohne-a-very-rare-oversized-stainless-steel-military-wristwatch-with-ceritifcate-and-copy-of-original-receipt).
+  Two more original Type B Langes: Bonhams
+  [lot 99](https://www.bonhams.com/auction/25394/lot/99/a-lange-and-sohne-an-oversized-german-military-steel-manual-wind-observation-wristwatch-accompanied-by-a-pilots-compass-circa-1942),
+  and Monaco Legend
+  [lot 57](https://www.monacolegendauctions.com/auction/exclusive-timepieces-30/lot-57)
+  (photos at an angle).
+- **Originals of Type A:** found later, in "The slide: thirds" below.
+- **Wartime photos of aircrew wearing B-Uhren**, on Laco's Replika 55 page (960
+  × 550 and 480 × 550): their source and rights are not given.
+- **Wikimedia Commons:** only modern watches in the B-Uhr style, mostly Type B,
+  under CC BY-SA (for example a Laco Faro, 3443 × 2838).
+
+### The slide: thirds (the user's idea, 2026-12-18)
+
+The first draft had two pictures: the user's wartime photo, with a Type A on the
+wrist, and B4, the Lange Type B of October 1941. The user saw that the Lange
+could pass for a better picture of the airman's own watch. So the slide is in
+thirds: the photo, a Type A from the front, and the Type B.
+
+**B5, the Type A from the front: a Lange, about 1942 by Bonhams' date.** 2273 ×
+2922, on white, Bonhams, 16 November 2021,
+[lot 123](https://www.bonhams.com/auction/26686/lot/123/a-lange-and-sohne-an-oversized-german-military-steel-manual-wind-observation-wristwatch-circa-1942/).
+Chosen because it has the same maker, view and kind of photo as B4, so the dial
+is the main difference. The maker of the airman's watch is not known. Also
+found, all originals of Type A:
+
+- Lange: Bonhams
+  [lot 47](https://www.bonhams.com/auction/30665/lot/47/a-lange-and-sohne-a-steel-oversized-manual-wind-german-military-observation-wristwatch-circa-1942/)
+  (2400 × 2400, the whole strap, so the watch is small) and
+  [lot 63](https://www.bonhams.com/auction/26683/lot/63/a-lange-and-sohne-an-oversized-german-military-steel-manual-wind-observation-watch-circa-1942/)
+  (2163 × 2163, no strap).
+- IWC, 1940: Antiquorum
+  [lot 213](https://catalog.antiquorum.swiss/en/lots/iwc-ref-431-grosse-fliegeruhr-b-uhr-lot-344-213)
+  and
+  [lot 531](https://catalog.antiquorum.swiss/en/lots/iwc-ref-431-military-german-air-force-lot-339-531)
+  (2048 × 2048), and
+  [Sotheby's, 2024](https://www.sothebys.com/en/buy/auction/2024/fine-watches-6/reference-431-big-pilot-a-stainless-steel).
+
+The title is the user's, "World War II: Pilot Watch". The two watches are
+private photos, with no public fallback. The airman is in `public/pilot-watch/`,
+by the user's decision: its copyright is not known, but other sites show it. The
+user confirmed that `BUhr.jpeg` is sharpened by AI.
+
+### A wartime photo of a Type B being worn
+
+The user chose a wartime photo for Type A: an airman putting on his helmet, with
+a Type A on his wrist (`BUhr.jpeg`, 1658 × 2496, probably enlarged by software;
+the same photo is on Laco's Replika 55 page at 480 × 550). For Type B the user
+wants a wartime photo too, not a modern one. None found yet:
+
+- **Bundesarchiv picture database** (bild.bundesarchiv.de): its captions never
+  name the watch ("Beobachtungsuhr", "Armbanduhr", "Fliegeruhr": no hits for
+  1939–45), and the few photos of observers show none.
+- **Wikimedia Commons:** 18 searches, including the Bundesarchiv's photos: none.
+- **Laco's two other wartime photos:** a gloved wrist with a B-Uhr and a wrist
+  compass (the dial reads as Type A), and a bomber crew where the watch is too
+  small to tell.
+- **Four photos on 39-45.org, read in Chrome on 2026-12-18: no Type B.** A TZ-UK
+  forum thread, "For those who like fliegeruhren", links them. The user read its
+  source line, and quoted it: "from a full foto series about the equipment worn
+  in the issue 26 januar 1943, french edition of Der Adler by PK Speck and
+  titled "Ce qu'emporte l'aviateur volant par-dessus la mer"". The issue itself
+  was not seen. Each is a photo of a printed page, 750 px wide:
+  - [pl4](https://www.39-45.org/files3945c/8079_pl4.JPG), 750 × 605: two wrists,
+    a B-Uhr on one and a wrist compass on the other. The dial reads as Type A:
+    one ring of large numbers, no inner ring.
+  - [pl15](https://www.39-45.org/files3945c/8079_pl15.JPG), 750 × 864: hands at
+    an oxygen hose, with a B-Uhr. The dial is blurred, and reads as Type A.
+  - [pl16](https://www.39-45.org/files3945c/8079_pl16.JPG), 750 × 1188: **the
+    same photo as `BUhr.jpeg`**, with the page number 43. So this series is the
+    source of the user's photo, by the thread's source line.
+  - [pl17](https://www.39-45.org/files3945c/8079_pl17.JPG), 750 × 1507: an
+    airman in full kit from the side. No readable watch.
+- **The magazine itself:** the French Ministry of Defense's digital library
+  (bibliotheques-numeriques.defense.gouv.fr) lists the French edition, with the
+  1943 issues from no. 1 (12 January). No. 2 is then probably 26 January. The
+  site did not load on 2026-12-18, so it is not known if that issue is scanned.
+  The Internet Archive's _Der Adler_ 1943 (22 German issues, low resolution): a
+  text search of its poor OCR did not find the series, and no French edition was
+  found.
+- **A shop photo, gone:** the Precista PRS-42 page (mail.timefactors.com) had,
+  by a search engine's summary, a photo of an airman with a Type B over his
+  flight jacket. The page is now a 404.
+- **A book:** Konrad Knirim, _Militäruhren_, pages 342 and 345: photos of
+  navigators using the B-Uhr (an IWC forum post, 2014; its own photos were on
+  Photobucket, which no longer serves them).
+
+## 9. A mid-century Hamilton dress watch (instruction 17)
+
+Found on 2026-12-19. No photo was found that shows, for certain, a Hamilton
+being presented as a service award, with the watch visible. The candidates:
+
+- **H1 (recommended). A real service award, front and back.** A Hamilton in 18K
+  gold, rectangular, with the movement 770 (wound by hand). The back says "1933
+  1958 John J. Kish more than 25 years service the Timken Roller Bearing
+  Company". Everything But The House,
+  [18K Hamilton Award Watch Circa 1958](https://www.ebth.com/items/14143813-18k-hamilton-award-watch-circa-1958).
+  Both photos are 2400 × 2400 with `?w=2400&fit=max` after the address:
+  [front](https://imgix-prod.ebth.com/2025/06/10/15/16/04/Attachment-67b6aba0-8161-4843-9cfa-c0de50d66da3.jpg),
+  [back](https://imgix-prod.ebth.com/2025/06/10/15/16/12/Attachment-dc5f4001-2928-43d9-aa57-a38b1cece878.jpg).
+- **H2. Rod Serling, with a Hamilton Ventura on his wrist.** A studio portrait,
+  1374 × 1600, on
+  [Jake's Time Machine](https://timemachinehistory.blogspot.com/2013/07/rod-serling-twilight-zone.html),
+  which gives no source or date for it. The watch is a Ventura by its shape: the
+  lopsided shield case, the stepped lugs, the crossed lines on the dial. The
+  Ventura (1957) is electric: its balance is driven by a battery, not by a
+  mainspring. It is also not the usual dress watch of its time.
+- **H3. Six men and their new watches, December 1950.** Employees of the Fort
+  Worth National Bank show the engraved watches that they got for 25 years. Fort
+  Worth Star-Telegram Collection, UT Arlington, AR406-6-2573,
+  [Fort Worth National Bank](https://mavmatrix.uta.edu/specialcollections_startelegram1950s/7413).
+  CC BY-NC 4.0 by its page. The make of the watches is not given and cannot be
+  read. Only a preview is open, 400 × 315: the full file answers 403, so a
+  larger copy must come from the library.
+- **H4. A student receives "the Hamilton Watch Company award", 1958.** Thomas L.
+  Anderson and President Donald R. Theophilus, University of Idaho, 1889 × 1552,
+  [PG2, 148-16](https://www.lib.uidaho.edu/digital/pg2/items/pg21680.html). In
+  copyright, educational use permitted. It shows a small box, no watch, and the
+  record does not say that the award was a watch.
+- **H5. "To Peggy", Hamilton's Christmas ad, 1950.** Art by Ward Brackett: a
+  husband gives his wife a Hamilton; seven models under them. The scan found is
+  602 × 800, from
+  [a seller](https://www.kijiji.ca/v-art-collectibles/dartmouth/1950-full-page-magazine-ad-for-hamilton-watches/1552320474).
+
+Background: in the 1950s and 1960s Hamilton had an Awards Division, which sold
+watches to companies as service awards
+([Hamilton Chronicles](http://www.hamiltonchronicles.com/2016/02/1958-courtney-sort-of.html),
+a collector's blog).
+
+### The choice: a round watch, and a service award in action (instruction 18)
+
+The user asked for a round watch on the right and an action shot on the left, so
+H1 (rectangular) is out, and H2 to H4 show no watch that is both a Hamilton and
+round. A second search, in the digital collections of libraries, found both:
+
+- **The photo:** "Paul Newland of the Hamilton Watch Company shakes hands with
+  Golden State Mutual employee Cecil E. Davis, service award recipient", 16
+  December 1957, UCLA Library Special Collections, on
+  [Calisphere](https://calisphere.org/item/af9e6785-e55b-4bd7-b7d9-9d043f763a24/),
+  7311 × 5979. The open box says "Hamilton" in its lid. The watch in it is too
+  white to read: its shape is not known. In copyright, so it is private.
+- **The watch:** a Hamilton "Presentation", round, 14K gold, 33 mm, from
+  [Analog:Shift](https://www.analogshift.com/products/hamilton-presentation-watch-as12478),
+  2500 × 2500 on plain white. Its back says "25 yrs" and "8-12-65". So both
+  pictures are of service awards, but this is not the watch in the photo.
+
+Also found, and not used: gold watches for 20 years at the Smith House
+restaurant in Cambridge, Mass., about June 1960, in wrapped boxes, make not
+given
+([Boston Public Library](https://ark.digitalcommonwealth.org/ark:/50959/7653b2117),
+6143 × 5013).
+
+The photo and the watch both show from the start, with no click (the user's
+decision; the first draft had the watch at click 1, as on the Pilot Watch
+slide). The title, "Dress Watch", is a stand-in: the user has not chosen one. It
+was first over the watch, in the narrow room beside the photo. The user: "Either
+center the title on the slide, or over the left image." It is in the middle of
+the slide, on the photo's bare wall. Over the middle of the photo, it would be
+under the paper with Davis's name, and read as one label with it.
+
+### The photo, chosen again (instructions 19 and 20)
+
+The user asked for every candidate for the photo on the left, and chose **Mayor
+Kerrigan, about October 1945**, in place of the Golden State Mutual photo:
+"Mayor Surprised on Birthday", Boston Herald-Traveler Photo Morgue,
+[Boston Public Library](https://ark.digitalcommonwealth.org/ark:/50959/qz20wt832),
+5546 × 4411, CC BY-NC-ND 4.0. The wristwatch shows in its open box. It is a
+birthday present, not a service award, and its make is not given. A newspaper
+editor's grease-pencil lines cross the print.
+
+Then the user replaced it with **their own photo of Paul Newman** (instruction
+23), 810 × 1024: a studio portrait, most likely from 1958 (the user), with a
+round dress watch on his wrist. Its source is not known yet. It is taller than
+it is wide, so the room beside it is wide enough for the title on one line, over
+the watch.
+
+Two candidates that this plan did not list:
+
+- **Walgreen, 15 November 1949:** Robert A. Knoll gets a gold watch for 25
+  years, behind a cake that says "25 yrs.". The watch does not show.
+  [Wisconsin Historical Society](https://wisconsinhistory.org/Records/Image/IM62852).
+- **University of Idaho, 1966:** Alfred Joseph Eiguren gets the Hamilton Watch
+  award. The watch does not show.
+  [Student Organizations Collection](https://www.lib.uidaho.edu/digital/pg2/items/pg21702.html).
+
+## 10. The clip on the Field Watch slide (instruction 21)
+
+The user's clip: six seconds of _The Battle of San Pietro_ (1945), in which
+soldiers set their watches together. It shows what the A-11's hacking seconds
+hand was for. Choices made here:
+
+- **The clip is on the left, 640 px wide, and the Elgin on the right**, both
+  from the start, as on the Dress Watch slide. The full 4:3 picture, 735 px,
+  would leave too little room for the watch.
+- **The title is over the clip.** Centred on the slide, it would lie across the
+  clip's edge; over the watch, it would wrap.
+- **The clip is brighter than the film:** 99% of its pixels were below 111
+  of 255.
+- **A plain loop, with a cut:** the hands jump a little every six seconds.
+- **The P key pauses it** (instruction 22), through
+  `components/LoopingClip.vue`. Space, the usual key, is Slidev's next click,
+  and a mouse click goes forward everywhere (`../../../docs/navigation.md`,
+  "Mouse clicks").
+
+## 11. A famous wearer of an Art Deco watch (instructions 24 to 26)
+
+**The wearer: Cary Grant, the user's photo** (500 × 616, date and source not
+known). With the Tank, he replaces the Hamilton ad (S1) on its slide
+(instruction 27); the slide's text stays. He looks at the watch, so he points
+the audience to it. The second file the user found is smaller (200 × 252), so it
+is not used. The dial cannot be read, so the photo does not show that it is a
+Tank; [Crown & Caliber](https://www.crownandcaliber.com/p/cary-grants-watch)
+says that he owned one.
+
+**The title: "1920s–1930s: Art Deco"** (the user's words, instruction 28), over
+the watch. It has the form of the next two titles, "World War II: Field Watch"
+and "World War II: Pilot Watch". The other order, "Art Deco, 1920s–1930s", has
+the form of "The Wristlet Waltham, 1914", which names one dated thing.
+
+**If a redistributable picture is needed:** Rudolph Valentino in _The Son of the
+Sheik_ (1926, public domain in the US since 2022), arms crossed, a small
+rectangular watch on his wrist: at about 35:08 in
+[this copy](https://archive.org/details/the-son-of-the-sheik-1926-by-george-fitzmaurice)
+(1440 × 1072, an unofficial Blu-ray rip). Watch sites say that it is his own
+Cartier Tank; the dial cannot be read.
+
+**The watch beside him.** The options, in order, with the sellers' dates. All
+are in copyright, so no preview of them is in this repo.
+
+1. [Cartier Tank, about 1920](https://www.sothebys.com/buy/d06f6849-d64f-49ce-a2f7-eb17f0715b40/lots/2f327211-2300-413b-b385-53c0d758ce4b):
+   on the slide. The closest in shape to the watch on his wrist, and the easiest
+   to read. A luxury watch, not a usual one.
+2. [Gruen Curvex "Baron", about 1937](https://www.analogshift.com/products/gruen-curvex-baron-as09759):
+   the most Art Deco in style, American, tonneau.
+3. [Hamilton Piping Rock, about 1929](https://www.analogshift.com/products/hamilton-piping-rock-as08341):
+   American, black enamel bezel; not like the watch on his wrist.
+4. [Rolex Prince, about 1935](https://www.phillips.com/detail/rolex/106772):
+   flared sides; the photo is at a slight angle.
+5. [Reverso, 1930s](https://loupethis.com/auctions/jaeger-lecoultre-reverso-black-dial-1930-s-staybrite-steel):
+   its turning case does not show from the front.
+6. [Gruen Curvex "King", 1937](https://analogshift.com/products/gruen-curvex-king-as09758):
+   narrow, so small on the slide.
+
+**Not used, for their dates:** many Tanks sold as "Tank Normale" look like the
+1920s but are later, for example about 1950 and about 1960.
+
+## 12. The watch beside Paul Newman (instructions 29 to 31)
+
+**On the slide: the Etsy seller's clip of a Bulova 23 of 1960**, with its
+background, in place of the cut-out Hamilton (section 9). Its last shot is the
+movement as it runs: the audience sees Part 1's balance wheel and hairspring in
+a watch like Newman's, which no still shows. Its pale dial and dark strap are
+also nearer to the watch on his wrist, and 1960 is near the photo's likely
+date, 1958. The options, in order:
+
+1. [The clip](https://www.etsy.com/listing/4638173401/1960-bulova-23-jewel-watch).
+   Its cost: it moves beside the portrait and cuts each 4.5 s. If that takes the
+   audience from Newman or from the speaker, cut the shot at an angle first.
+2. The Hamilton "Presentation": solid 14K gold, and engraved for 25 years of
+   service, as the handout text says. Its files stay in `stem-private`.
+3. The Bulova listing's first photo (2983 × 2983): a still of the same watch.
+   Its strap ends at a plastic stand, so it cannot run off the slide, and its
+   gray background makes it hard to cut out.
+4. [A Bulova ad of 1959](https://mybulova.com/sites/default/files/vintage_ads/bulova-ad-1959-4.jpg)
+   (1000 × 1363, © 1959; whether it was renewed is not known), "Echoing the slim
+   look in men's fashions": a good line for Part 3, but it sells "slim
+   waterproofs", not dress watches, and its text is too small for the room.
+
+The Bulova is rolled gold plate, and nothing says that it was an award, so it
+does not illustrate the handout text's 25-year gift.
+
+**The title is in the middle of the slide** (instruction 32), over the edge
+between the photo and the clip, clear of Newman's face and of the dial.
+
+## 13. An infantry watch in place of the A-11 (instructions 33 to 35)
+
+**The Elgin A-11 stays.** The A-11 was mainly for aircrews, and the infantry had
+the "Ordnance Department" watch, with small seconds
+([Worn & Wound](https://wornandwound.com/military-watches-world-u-s-part-1/)).
+The user: the difference is too pedantic for a quick overview of watch styles.
+The A-11 also has the hacking center seconds that the slide's text explains, and
+the black dial that people know as a field watch. Looked at, all in copyright:
+
+- [Bulova, mid-1940s](https://www.analogshift.com/products/bulova-wwii-ord-dept-usa-military-watch-as12537):
+  an Ordnance watch with a black dial.
+- [Hamilton, unissued](https://www.ima-usa.com/products/original-u-s-wwii-unissued-ordnance-department-wrist-watch-by-hamilton-od-grade-17-jewels-fully-functional):
+  also has a photo at an angle.
+- [Hamilton, on brown leather](https://www.ima-usa.com/products/original-u-s-wwii-ordnance-department-wrist-watch-by-hamilton-with-original-band-functional):
+  at an angle, too worn (the user).
+- [Hamilton GG-W-113, 1974](https://www.analogshift.com/products/hamilton-gg-w-113-as12596):
+  the classic field watch, but not of this war.
+- The Elgin's own listing has it at an angle too, on a plastic stand.

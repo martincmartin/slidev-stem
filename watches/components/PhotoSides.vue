@@ -6,9 +6,8 @@
 // leaves fades out first, with the old year; then a photo that changes its
 // place moves; then a photo that arrives fades in, with its year.
 //
-// The photos are private files (../../docs/talks.md, "Private files"). With
-// none, as on the publish run, each frame shows the photo's name. The embed
-// build never has them; the handout's build has them (docs/handout.md).
+// The photos are private files (watch/private-media.ts). With none, as on the
+// publish run, each frame shows the photo's name.
 import { useSlideContext } from "@slidev/client";
 import { computed } from "vue";
 import {
@@ -22,29 +21,13 @@ import {
   type SidePhoto,
   type SideStep,
 } from "../watch/photo-sides.ts";
+import { privateMediaUrl } from "../watch/private-media.ts";
 
 const props = defineProps<{ steps: readonly SideStep[] }>();
 
-const MEDIA = "../../../stem-private/watches/media/";
-const media: Record<string, string> = import.meta.env.ARTICLE_EMBED
-  ? {}
-  : import.meta.glob<string>(
-      "../../../stem-private/watches/media/*.{avif,jpg,png,webp}",
-      { eager: true, query: "?url", import: "default" },
-    );
-const hasMedia = Object.keys(media).length > 0;
-
-function source(photo: SidePhoto): string | undefined {
-  if (!hasMedia) return undefined;
-  const url = media[`${MEDIA}${photo.file}`];
-  if (url === undefined)
-    throw new Error(`PhotoSides: no ${photo.file} in ${MEDIA}`);
-  return url;
-}
-
 const photos = photosOf(props.steps).map((photo) => ({
   photo,
-  source: source(photo),
+  source: privateMediaUrl(photo.file, "PhotoSides"),
 }));
 // The click of this slide, or of the printed page: never the global nav.
 const { $clicks } = useSlideContext();

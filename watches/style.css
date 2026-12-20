@@ -153,6 +153,25 @@
   transition-delay: var(--watch-end-delay, 0s);
 }
 
+/* A PICTURE THAT IS THE WHOLE SLIDE, with no text beside it: the bleed (the
+   house theme's `bleed`: top to bottom, flush left) is centred across the
+   slide instead, and keeps its shape. The Wristlet Waltham
+   slide. */
+.slidev-layout .bleed.bleed-centred {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* THE TITLE BESIDE THE PICTURE: where the title does not work on a bleed, it
+   is centred over the rest of the slide (../docs/slide-layout.md). The slide
+   sets `--photo-width`, the width of its bleed. */
+.slidev-layout.title-beside .bleed {
+  width: var(--photo-width);
+}
+.slidev-layout.title-beside h1 {
+  margin-left: var(--photo-width);
+}
+
 /* THE LUME: the Reading a Watch in the Dark, World War I slide is in After-Hours, the dark
    slide at the talk's turn (../docs/theme.md, "Dark palettes"). Its subject
    is the paint, so the subject is the paint's glow: radium paint gave a faint

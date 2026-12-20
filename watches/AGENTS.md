@@ -47,6 +47,7 @@ Before you…
 - sort a correction, or tag the talk: `docs/watchlist.md`, with the
   `learn-from-corrections` skill.
 - give the talk: `../docs/talks.md`, "Give a talk"; then
-  `docs/slide-patterns.md`, "Words that run on their own" (the song lines) and
-  "Two sides of a trend" (the private photos), and `docs/measurements.md`, "The
-  timekeepers" (the room's lights).
+  `docs/slide-patterns.md`, "Words that run on their own" (the song lines), "Two
+  sides of a trend" and "Borrowed assets" (the private photos), and "A clip that
+  loops" (the P key), and `docs/measurements.md`, "The timekeepers" (the room's
+  lights).
