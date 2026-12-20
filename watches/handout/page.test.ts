@@ -5,21 +5,24 @@ import { test } from "node:test";
 import {
   CANVAS,
   PAGE,
-  PRINTED,
   COLUMN_HEIGHT,
   columnHtml,
-  columnsHtml,
   deckHead,
   pageHtml,
+  printedSize,
   printedSlidePath,
+  slidelessPage,
 } from "./page.ts";
 
-test("the column is under the slide, 60% of its height, on a page 8.5 in wide", () => {
+test("the column is under the slide, at least 60% of its height, on a page 8.5 in wide", () => {
   assert.deepEqual(CANVAS, { width: 980, height: 552 });
   assert.equal(COLUMN_HEIGHT, 331);
   assert.deepEqual(PAGE, { width: 980, height: 883 });
-  assert.equal(PRINTED.width, "8.5in");
-  assert.ok(Math.abs(Number.parseFloat(PRINTED.height) - 7.6587) < 1e-4);
+  const printed = printedSize(PAGE.height);
+  assert.equal(printed.width, "8.5in");
+  assert.ok(Math.abs(Number.parseFloat(printed.height) - 7.6587) < 1e-4);
+  // a square page prints square
+  assert.deepEqual(printedSize(980), { width: "8.5in", height: "8.5in" });
 });
 
 const INDEX = `<!DOCTYPE html>
@@ -73,16 +76,13 @@ test("the captions are one row, over the text", () => {
   );
 });
 
-test("a check's document lays out each column on a page with an empty slide", () => {
-  const html = columnsHtml(deckHead(INDEX), [
-    { captions: [], earlier: [], newest: [{ clicks: 0, markdown: "One" }] },
-    { captions: [], earlier: [], newest: [{ clicks: 1, markdown: "Two" }] },
-  ]);
-  assert.equal(
-    html.match(/<div class="slidev-layout handout-page">/g)?.length,
-    2,
-  );
-  assert.equal(html.match(/<div class="handout-slide"><\/div>/g)?.length, 2);
+test("the dev server's page has an empty box for its slide", () => {
+  const html = slidelessPage({
+    captions: [],
+    earlier: [],
+    newest: [{ clicks: 0, markdown: "One" }],
+  });
+  assert.match(html, /<div class="handout-slide"><\/div>/);
   assert.doesNotMatch(html, /<iframe/);
-  assert.match(html, /<p>One<\/p>[\s\S]*<p>Two<\/p>/);
+  assert.match(html, /<p>One<\/p>/);
 });

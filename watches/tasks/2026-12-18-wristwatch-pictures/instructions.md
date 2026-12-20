@@ -74,6 +74,28 @@ The user's requests, 2026-12-18, in order:
 35. "Let's leave the current Elgin. The difference between military watches and
     field watches is too pedantic for a quick overview of watch styles to a
     modern audience."
+36. "We're creating a new Timex slide after the Dress Watch slide. Please look
+    for a good ad": cheap but tough, the slogan prominent, sold outside the
+    jewelers. "What were the most memorable and/or influential Timex ads of the
+    period?"
+37. "The propeller clip isn't great. What do you think of timex-100.png in this
+    folder?"
+38. "Mantle add on left, full ad not cropped, bleed top bottom left, watch shot
+    filling rest of slide on right."
+39. "Timex pic on right needs to be brightened"
+40. "Pros and cons of Mantle ad vs "$50 watch for only $9.95""
+41. "Let's title the slide "Takes a licking and keeps on ticking." with curly
+    quotes." "And no period." "In title case?"
+42. "Let's move the rhs watch down a little, can you center it between the
+    bottom of the title and the bottom of the screen? Still bleed top."
+43. "Let's work on the dive watch slide using the new JPEG." "Let's recreate
+    this slide, seeing if we can find higher quality sources for both halves."
+44. "For the next slide, the Racing (chrograph) slide, we'll use Buzz Aldrin on
+    the right after a click":
+    https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_original.jpg
+45. "It was a omega speedmaster professional reference ST 105.012, we should
+    find a pick of that for the left."
+46. "For a travel/GMT/Dual Time slide, let's use a pic of an Glycine Airman."
 
 Part 3 will not be turned into an article, so a picture need not be one that may
 be redistributed (the user, for the task before:

@@ -100,3 +100,11 @@ finds each slide's clicks waits for each slide to load: without the wait, it
 took the Pilot Watch slide to have no clicks, and the handout lost two pages
 with no error. The wait adds 1 s. `docs/handout.md`, "A photo's caption" and
 "Make a handout".
+
+2026-12-20: on the user's request, a page grows when its text needs more than
+the 60%, in place of a check that failed. The Racing Chronograph slide's two
+pages, with all their text and sources, were 20 and 46 px too tall, and the user
+wants no text or source cut for its size. Other ways considered: a taller column
+on every page (more empty room on all the others), and a shorter text. No text
+can now be too tall, so the checks of the columns, in the tool and on the
+handout page, are gone. `docs/handout.md`, "The page".

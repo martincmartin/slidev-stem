@@ -466,3 +466,83 @@ the black dial that people know as a field watch. Looked at, all in copyright:
 - [Hamilton GG-W-113, 1974](https://www.analogshift.com/products/hamilton-gg-w-113-as12596):
   the classic field watch, but not of this war.
 - The Elgin's own listing has it at an angle too, on a plastic stand.
+
+## 14. A Timex ad, for the Timex slide after Dress Watch (instructions 36 to 40)
+
+The slide's title is the slogan: “Takes a Licking and Keeps On Ticking”.
+
+**The whole page of the Mickey Mantle ad of 1953, and a Timex 100 on a wrist.**
+The ad shows the toughness and the price, and its subheading has an early form
+of the slogan: "Take A Licking Yet Keep On Ticking". The Timex 100 is the user's
+picture, brightened with a curve. To put the watch midway between the title and
+the slide's bottom, `evidence/extend_top.py` adds background above it. To
+enlarge the photo instead crowds the title. No ad found has the slogan as its
+headline. Looked at, all from
+[The Vintage Wristwatch](https://thevintagewristwatch.com/pages/print-ads-timex)
+unless a line says otherwise:
+
+- Race horse, 1953: the same subheading, a less famous subject.
+- "Imagine! The features of a $50. watch for only $9.95", 1953: the largest
+  price; the toughness is only in drawings.
+- Lobster, 1956: the funniest picture, no slogan.
+- Rocky Marciano, 1954: he says the slogan, in small type. The scan is only 527
+  px wide.
+- "Just 16 coins buy a Timex", 1955: only the price.
+- [The outboard motor commercial, 1959](https://archive.org/details/1959CommercialForTimexWatchesad4):
+  the famous torture test, for the Timex 100 at $15. The user: "The propeller
+  clip isn't great."
+
+Facts for the text: the
+[Pop History Dig](https://pophistorydig.com/topics/keeps-on-ticking-1950s-1990s/)
+(the ads, one in three U.S. watches by the end of the 1950s) and a
+[company history](http://www.fundinguniverse.com/company-histories/timex-corporation-history/)
+(most jewelers refused Timex; drugstores, hardware stores and tobacco stands
+sold it). They give the jewelers' markup as 100% and 50%; perhaps one counts on
+the cost and the other on the price. No source was found for "heirloom" or
+"replaceable".
+
+## 15. Goldfinger, for the Dive Watch slide (instruction 43)
+
+**Two Blu-ray frames, cut along a diagonal on the slide.** The user's JPEG has
+Bond and his Rolex Submariner side by side, but is only 850 × 433. Both frames
+are in
+[Screen Musings' gallery](https://screenmusings.org/movie/blu-ray/Goldfinger/)
+at 1206 × 719 (numbers 22 and 23), where the watch is about 1.6 times as large.
+[BAMF Style](https://bamfstyle.com/2012/10/05/bond-style-summer-formalwear-in-goldfinger/)
+has a frame of the watch at 1165 × 701, with a reflection of the flame on the
+bezel. Movie-Screencaps may have 1920 × 1080, but shows a bot check, so it was
+not searched.
+
+## 16. The Speedmaster, for the Racing Chronograph slide (instructions 44 and 45)
+
+**Neil Armstrong's own Apollo 11 watch, then Buzz Aldrin on the Moon.** Aldrin's
+watch is lost. Armstrong's is at the
+[Smithsonian](https://airandspace.si.edu/collection-objects/chronograph-armstrong-apollo-11/nasm_A19731247000),
+and both were the ST 105.012
+([Monochrome](https://monochrome-watches.com/exclusive-truth-real-armstrong-aldrin-speedmaster-references-how-omega-speedmaster-became-moonwatch/),
+from Omega and NASA's James Ragan). Aldrin's photo is cropped to the figure, so
+that the watch on his wrist is larger. Also looked at, all of the same model:
+
+- [Analog:Shift](https://www.analogshift.com/products/omega-speedmaster-professional-as01588),
+  2000 × 1333: at an angle on a rusty wheel, the best one if the slide needs
+  more of racing.
+- [Craft & Tailored](https://www.craftandtailored.com/products/1966-omega-speedmaster-professional-ref-105-012-cal-321-pre-moon-2),
+  1920 × 2560: from the front, with orange markers.
+- [Sotheby's](https://www.sothebys.com/en/buy/auction/2019/omega-speedmaster-to-the-moon-and-back/omega-speedmaster-ref-st-105-012-66-original),
+  2000 × 2000: in front of a drawn moonscape.
+
+## 17. The Glycine Airman, for the Travel Watch slide (instruction 46)
+
+**On a map of South America**
+([Analog:Shift](https://www.analogshift.com/products/glycine-airman-as01325),
+2048 × 1365): the map says "travel", the photo is wide enough to fill the slide,
+and both rings of 24 hours are easy to read. Also looked at, of 25 dealers'
+photos:
+
+- [Craft & Tailored](https://www.craftandtailored.com/products/1950s-glycine-airman-w-box-and-papers),
+  2062 × 2749: from the front on black, 1950s. The sharpest, but tall, so it
+  fills only a part of the slide.
+- [Analog:Shift](https://www.analogshift.com/products/glycine-airman-as02461),
+  2500 × 1667: on a watch repair manual, so nothing says "travel".
+
+Wikimedia Commons: no Airman found, but its search was not reliable that day.

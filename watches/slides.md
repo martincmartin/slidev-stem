@@ -3745,6 +3745,291 @@ or upon retirement.¹
 -->
 
 ---
+# On the left, the whole page of a Timex ad of 1953, at the slide's full height;
+# on the right, a Timex 100 on a wrist, which fills the rest. Both are there
+# from the start. It is not the watch in the ad. The title, the slogan, is over
+# the wrist: the ad is all type. Both are private
+# (stem-private/watches/media/README.md); with none, their alt text shows.
+layout: full
+class: timex title-beside
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+---
+
+# “Takes a Licking and Keeps On Ticking”
+
+<PrivatePicture class="bleed" file="1953-timex-mickey-mantle.jpg" alt="A Timex ad of 1953, headed “Amazing test by Mickey Mantle proves Timex watches are really rugged…”. Mantle swings a bat with a watch taped to it, then looks at the watch, still ticking. Below are two watches, at $9.95 and $11.95." />
+
+<PrivatePicture class="timex-wrist" file="timex-100-brightened-lower.webp" alt="A round Timex 100 with a pale dial, a gold-colored case and a brown leather strap, on a man’s wrist, beside a striped shirt cuff." />
+
+<style>
+/* The whole ad, not cropped: 2094 × 2860 at the slide's height is 404 px wide.
+   The photo fills the rest, and its file has that shape. In it, the watch is in
+   the middle of the room between the title and the slide's bottom. */
+.timex {
+  --photo-width: 404px;
+}
+.timex .timex-wrist {
+  position: absolute;
+  top: 0;
+  left: var(--photo-width);
+  width: calc(100% - var(--photo-width));
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+}
+</style>
+
+<!-- handout
+
+Before Timex, watches were jewelry, bought from a jeweler who typically doubled
+the price.¹,² Timex turned toughness and cheapness into selling points through
+print and TV ads built around torture tests.² It offered only a 50% markup,² and
+most jewelers refused.¹ So Timex sold through drugstores, hardware stores,
+tobacco stands and department stores.¹,² By the end of the 1950s, one in three
+watches sold in the U.S. was a Timex.²
+
+1. Scott Lewis and Charity Anne Dorgan,
+   ["Timex Corporation,"](https://www.encyclopedia.com/books/politics-and-business-magazines/timex-corporation)
+   International Directory of Company Histories, Encyclopedia.com.
+2. Jack Doyle,
+   ["Keeps on Ticking, 1950s--1990s,"](https://pophistorydig.com/topics/keeps-on-ticking-1950s-1990s/)
+   The Pop History Dig, August 17, 2009.
+
+> [!credit]
+> [Timex advertisement with Mickey Mantle,](https://thevintagewristwatch.com/pages/print-ads-timex) 1953.
+> The Vintage Wristwatch.
+
+> [!credit]
+> Timex 100, undated. Source unknown.
+
+-->
+
+<!--
+- Watches were jewelry, jewelers doubled price.
+- Cheapness and Toughness selling points.
+- Print and TV ads, torture tests.
+- Jewelers refused, so drugstores, hardware stores, tobacco stands and
+  department stores.
+- By end of 1950s, 1 in 3 watches in U.S. was Timex.
+-->
+
+---
+# Two frames of one scene of Goldfinger, 1964, split by a diagonal: on the left,
+# Bond looks at his watch by the light of his lighter; on the right, the watch,
+# a Rolex Submariner. Both are there from the start. The title is in the middle,
+# over the split, clear of his face and of the watch. Both are private
+# (stem-private/watches/media/README.md); with none, their alt text shows.
+layout: full
+class: dive-watch
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+---
+
+# Dive Watch
+
+<PrivatePicture class="bleed dive-watch-bond" file="1964-goldfinger-bond-brightened.webp" alt="Sean Connery as James Bond in a bar at night, in an ivory dinner jacket with a red carnation, a cigarette in his mouth. He holds a lighter over his wrist to read his watch." />
+
+<PrivatePicture class="bleed dive-watch-rolex" file="1964-goldfinger-submariner-brightened.webp" alt="The watch on his wrist: a Rolex Submariner with a black dial, large pale markers and a black bezel marked in minutes, on a striped fabric strap." />
+
+<!-- handout
+
+> [!credit]
+> [Sean Connery in _Goldfinger_,](https://screenmusings.org/movie/blu-ray/Goldfinger/) 1964.
+> Eon Productions.
+
+> [!credit]
+> Bond's Rolex Submariner, from the same scene.
+
+-->
+
+<style>
+/* Each frame fills a box 588 px wide, 60% of the slide. The boxes overlap by
+   196 px, and the diagonal runs across the overlap, from its top left to its
+   bottom right. Each frame stops 1.5 px short of it: the line between them is
+   the paper. `object-position` puts Bond, and the watch, in their halves. */
+.dive-watch .bleed {
+  width: 588px;
+}
+.dive-watch .dive-watch-bond {
+  clip-path: polygon(0 0, 390.5px 0, 586.5px 100%, 0 100%);
+  object-position: 45% 50%;
+}
+.dive-watch .dive-watch-rolex {
+  left: 392px;
+  clip-path: polygon(1.5px 0, 100% 0, 100% 100%, 197.5px 100%);
+  object-position: 0% 50%;
+}
+</style>
+
+---
+# The racing watch that went to the Moon. On the left, an Omega Speedmaster, ST
+# 105.012, from the front: the one that NASA gave to Neil Armstrong for Apollo 11.
+# At click 1, Buzz Aldrin on the Moon, with the same model on his right wrist.
+# At click 2, a ring around that watch.
+# Armstrong took the photo. The title is over the strap: on the right, it would
+# cover the visor. The watch is a private photo
+# (stem-private/watches/media/README.md); with none, its alt text shows.
+layout: full
+class: racing-chronograph
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+# The click shows another photo, so its handout text replaces the last
+# (docs/handout.md)
+handoutReplaces: true
+# Click 2 only adds the ring
+handoutPages: [0, 2]
+---
+
+# Racing Chronograph
+
+<PrivatePicture class="bleed" file="1969-armstrong-speedmaster.webp" alt="Neil Armstrong’s Omega Speedmaster from the front: a steel watch with three small dials on its black dial, two buttons beside its crown, a black bezel marked “Tachymètre” and a dark Velcro strap." />
+
+<img v-click="1" class="aldrin" src="/racing-chronograph/aldrin-apollo-11-1969.webp" alt="Buzz Aldrin on the Moon in his white spacesuit, his gold visor reflecting Neil Armstrong and the lunar module. On his right wrist, outside the suit, is a watch on a black strap." />
+
+<div v-click="2" class="watch-ring"></div>
+
+<style>
+/* Each file has the shape of its room: 460 px wide for the watch, and the rest
+   for Aldrin. */
+.racing-chronograph {
+  --photo-width: 460px;
+}
+/* Centred on the watch's photo, from edge to edge: the slide's padding would
+   push the title's end off the photo. */
+.slidev-layout.racing-chronograph h1 {
+  position: absolute;
+  left: 0;
+  width: var(--photo-width);
+}
+.racing-chronograph .aldrin {
+  position: absolute;
+  top: 0;
+  left: var(--photo-width);
+  width: calc(100% - var(--photo-width));
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+}
+/* An oval around the watch and its strap, at their tilt. */
+.racing-chronograph .watch-ring {
+  position: absolute;
+  top: 305px;
+  left: 579px;
+  width: 72px;
+  height: 43px;
+  border: 4px solid var(--palette-accent);
+  border-radius: 50%;
+  outline: 2px solid var(--palette-background);
+  rotate: -5deg;
+}
+</style>
+
+<!-- handout
+
+> [!credit]
+> [Neil Armstrong's Apollo 11 watch.](https://airandspace.si.edu/collection-objects/chronograph-armstrong-apollo-11/nasm_A19731247000)
+> Smithsonian.
+
+Racing-style watches, with built-in stopwatches called _chronographs_, became
+icons in the 1960s.¹ The stopwatch uses three hands: the big center hand counts
+seconds, the right subdial minutes, and the bottom one hours.² The left subdial
+is the watch's normal second hand.
+
+On the outside dial (_bezel_) is a _tachymeter_, showing 3600 (the number of
+seconds in an hour) divided by the elapsed seconds. If you use the stopwatch to
+time how long something takes to go one mile, this shows the speed in miles per
+hour.²,³
+
+1. Johnny Brayson,
+   ["The Most Iconic Chronograph Watches of All Time,"](https://www.gearpatrol.com/watches/iconic-chronograph-watches/)
+   Gear Patrol, February 29, 2024.
+2. Lee Bailham and Eric M. Jones,
+   ["Omega Speedmaster Watches,"](https://apollojournals.org/alsj/omega.html)
+   Apollo Lunar Surface Journal, 2004.
+3. ["How to Use a Chronograph and Tachymeter on a Wristwatch,"](https://www.artofmanliness.com/style/accessories/use-chronograph-tachymeter-wristwatch/)
+   The Art of Manliness, November 22, 2016.
+
+[click]
+
+This particular watch, an Omega Speedmaster reference ST 105.012, was worn **on
+the moon** by Neil Armstrong, the first person to set foot on the moon. This
+shows his crewmate Buzz Aldrin wearing the same model on a moon walk.¹,²
+
+During Apollo 13 in April 1970, astronaut Jack Swigert used the Speedmaster's
+chronograph to time a critical 14-second engine burn after onboard computers
+were powered down.³
+
+1. Brice Goulard,
+   ["Exclusive: the truth about the real Armstrong's and Aldrin's Speedmaster references and how the Omega Speedmaster became the Moonwatch,"](https://monochrome-watches.com/exclusive-truth-real-armstrong-aldrin-speedmaster-references-how-omega-speedmaster-became-moonwatch/)
+   Monochrome Watches, September 25, 2014.
+2. Lee Bailham and Eric M. Jones,
+   ["Omega Speedmaster Watches,"](https://apollojournals.org/alsj/omega.html)
+   Apollo Lunar Surface Journal, 2004.
+3. Mal James,
+   ["Apollo 13's crew timed a fourteen-second engine burn with a wristwatch,"](https://scienceblog.com/apollo-13s-crew-timed-fourteen-second-engine-burn/)
+   ScienceBlog, August 14, 2026.
+
+> [!credit]
+> [Neil Armstrong's Apollo 11 watch.](https://airandspace.si.edu/collection-objects/chronograph-armstrong-apollo-11/nasm_A19731247000)
+> Smithsonian.
+
+> [!credit]
+> [Buzz Aldrin, July 1969.](https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_original.jpg)
+> Neil Armstrong, NASA. Public domain.
+
+-->
+
+<!--
+speaker notes
+-->
+
+---
+# The watch for two time zones: a Glycine Airman on a map, whose dial and ring
+# both have 24 hours. The photo fills the slide. It is private
+# (stem-private/watches/media/README.md); with none, its alt text shows.
+layout: full
+class: travel-watch
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+---
+
+# Travel Watch
+
+<PrivatePicture class="bleed" file="glycine-airman-map.jpg" alt="A Glycine Airman on a map of South America: a steel watch with a striped fabric strap and two crowns. Its black dial has the hours 1 to 24, and so does the steel ring around it." />
+
+<style>
+/* The photo is taller than the slide: cut at its bottom only, it leaves room
+   for the title over the watch. */
+.travel-watch .bleed {
+  width: 100%;
+  object-position: 50% 0;
+}
+</style>
+
+<!-- handout
+
+Invented in 1953. The hour hand turns once every 24 hours, not 12, and there are
+two rings of numbers 1 through 24 around the outside. The outer one is on a
+bezel you can turn, like on a dive watch, to set a second time zone. They were
+popular among pilots.
+
+> [!credit]
+> [Glycine Airman.](https://www.analogshift.com/products/glycine-airman-as01325)
+> Analog:Shift.
+
+-->
+
+<!--
+- 1953
+- Popular among pilots.
+-->
+
+---
 # Two sides of a trend (docs/slide-patterns.md): the cheap watches on the
 # left, the dear ones on the right, and a photo across the slide where one
 # watch was the whole trend. Each photo bleeds, and the year of the newest is

@@ -454,7 +454,9 @@ screen's big type (`BigWords`), and its photos start at click 1.
   name, on a panel, with no error. If the folder is there but a file is missing,
   the slide throws. Before you give the talk, check that the slide shows photos,
   not names. The handout shows the photos, and fails with no such folder
-  (`handout.md`).
+  (`handout.md`). The dev server watches the folder (`vite.config.ts`), so a new
+  photo needs no restart. If the slide came before its photo, reload the
+  browser.
 - **It is not in the article** (`articleHidden`) until its article text gives
   each figure its alt text (a `[figure: …]` marker).
 

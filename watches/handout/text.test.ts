@@ -13,7 +13,6 @@ import {
   pageClicks,
   pageOf,
   pagesEndAt,
-  slideColumns,
   noteIsHandoutText,
   parseHandoutText,
   partHtml,
@@ -94,13 +93,16 @@ test("captions add up, and do not change which part is newest", () => {
     replaces: false,
     pages: null,
   };
-  assert.deepEqual(slideColumns(slide), [
-    { click: 0, column: { captions: [left], earlier: [], newest: [text] } },
-    {
-      click: 1,
-      column: { captions: [left, right], earlier: [], newest: [text] },
-    },
-  ]);
+  assert.deepEqual(columnAt(slide, 0), {
+    captions: [left],
+    earlier: [],
+    newest: [text],
+  });
+  assert.deepEqual(columnAt(slide, 1), {
+    captions: [left, right],
+    earlier: [],
+    newest: [text],
+  });
   assert.deepEqual(lateParts(slide, 0), [right]);
 });
 
@@ -232,29 +234,6 @@ test("handoutPages: a page shows the clicks since the page before it, its parts 
     earlier: [],
     newest: [fourth],
   });
-  assert.deepEqual(slideColumns(runs), [
-    {
-      click: 3,
-      column: { captions: [], earlier: [], newest: [first, second, third] },
-    },
-    {
-      click: 6,
-      column: {
-        captions: [],
-        earlier: [first, second, third],
-        newest: [fourth],
-      },
-    },
-  ]);
-  assert.deepEqual(
-    slideColumns({
-      parts: [fourth],
-      captions: [],
-      replaces: false,
-      pages: [3, 6],
-    }),
-    [{ click: 6, column: { captions: [], earlier: [], newest: [fourth] } }],
-  );
   assert.deepEqual(pageClicks(runs, 6), [3, 6]);
   assert.deepEqual(pageClicks({ pages: null }, 3), [0, 1, 2, 3]);
   assert.equal(pagesEndAt(runs, 6), true);
@@ -342,27 +321,4 @@ test("handoutPages is a list of clicks in order, null when it is not there", () 
       message: /slide 9: handoutPages must be a list of clicks/,
     });
   }
-});
-
-test("a slide's columns: one for each click that has a part, from its first click", () => {
-  const first = { clicks: 0, markdown: "- First" };
-  const second = { clicks: 2, markdown: "- Second" };
-  const third = { clicks: 2, markdown: "- Third" };
-  const adds = {
-    parts: [first, second, third],
-    captions: [],
-    replaces: false,
-    pages: null,
-  };
-  assert.deepEqual(slideColumns(adds), [
-    { click: 0, column: { captions: [], earlier: [], newest: [first] } },
-    {
-      click: 2,
-      column: { captions: [], earlier: [first], newest: [second, third] },
-    },
-  ]);
-  assert.deepEqual(
-    slideColumns({ parts: [], captions: [], replaces: false, pages: null }),
-    [],
-  );
 });

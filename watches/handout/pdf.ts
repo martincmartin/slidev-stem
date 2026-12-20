@@ -11,14 +11,13 @@
 // It builds the deck with the private photos, and no song lines or titles
 // (`VITE_HANDOUT_BUILD=1`: its pages do not move), and fails with no private
 // photos. It walks the live deck with the right arrow to find
-// each slide's clicks, checks that each page's column fits, prints the pages
-// in Chromium (page.ts), several at once, and joins them with pdf-lib, as
+// each slide's clicks, prints the pages in Chromium (page.ts), several at
+// once, each as tall as its text needs, and joins them with pdf-lib, as
 // Slidev's export does, with one copy of each shared stream (dedupe.ts). It
 // fails if a slide's handout text has a part after the slide's last click, or
-// a page's column overflows: it names each such page before it prints any.
-// `--check` stops there, and needs no private photos: they change neither a
-// slide's clicks nor a column. Every outside request fails it, as in the art
-// checks.
+// its `handoutPages` do not end there, before it prints any page. `--check`
+// stops there, and needs no private photos: they do not change a slide's
+// clicks. Every outside request fails it, as in the art checks.
 
 import { execFileSync } from "node:child_process";
 import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
@@ -41,11 +40,10 @@ import { TALK, deckSlides } from "../watch/deck.ts";
 import {
   PAGE,
   PDF_SCALE,
-  PRINTED,
-  columnOverflows,
-  columnsHtml,
   deckHead,
+  pageHeight,
   pageHtml,
+  printedSize,
   printedSlidePath,
 } from "./page.ts";
 import type { DeckHead } from "./page.ts";
@@ -60,7 +58,6 @@ import {
   numbered,
   pageClicks,
   pagesEndAt,
-  talkColumns,
 } from "./text.ts";
 import type { HandoutSlide } from "./text.ts";
 
@@ -163,36 +160,6 @@ async function showPage(page: Page, html: string): Promise<void> {
   }
 }
 
-/** Throws, naming each column whose text is too tall for it, by its first
- *  page. The column's layout does not depend on the slide above it, so
- *  every column that a page of `slides` shows (`slideColumns`) is laid out
- *  at once, in one document, with no slide: a long text fails in seconds. */
-async function checkColumns(
-  page: Page,
-  head: DeckHead,
-  slides: readonly HandoutSlide[],
-): Promise<void> {
-  const columns = talkColumns(slides);
-  await showPage(
-    page,
-    columnsHtml(
-      head,
-      columns.map((each) => each.column),
-    ),
-  );
-  await page.evaluate(() => document.fonts.ready);
-  const overflows = await page.locator("body").evaluate(columnOverflows);
-  const tooTall = columns.flatMap(({ slide, click }, index) => {
-    const overflow = overflows[index] ?? 0;
-    return overflow > 0
-      ? [
-          `slide ${String(slide.no)} (${slide.title}), from click ${String(click)}: the handout text is ${String(overflow)} px too tall for its column`,
-        ]
-      : [];
-  });
-  if (tooTall.length > 0) throw new Error(tooTall.join("\n"));
-}
-
 /** Dims nothing on the slide in `frame`, for a page of more than one
  *  click (`MERGED_CLASS`), and waits until its text's fades end. */
 async function undim(frame: Frame): Promise<void> {
@@ -209,7 +176,8 @@ async function undim(frame: Frame): Promise<void> {
   await paint(frame);
 }
 
-/** The PDF of the page of `slide` at `click`: one page. */
+/** The PDF of the page of `slide` at `click`: one page, as tall as its text
+ *  needs. */
 async function printPage(
   page: Page,
   head: DeckHead,
@@ -225,8 +193,13 @@ async function printPage(
   if (mergedPage(slide, click)) await undim(frame);
   await frame.evaluate(() => document.fonts.ready);
   await page.evaluate(() => document.fonts.ready);
+  const height = await page.locator("body").evaluate(pageHeight);
+  // a whole number of px, so that no hairline of the paper shows under it
+  await page.addStyleTag({
+    content: `.slidev-layout.handout-page { min-height: ${String(height)}px; }`,
+  });
   return page.pdf({
-    ...PRINTED,
+    ...printedSize(height),
     scale: PDF_SCALE,
     margin: { top: 0, right: 0, bottom: 0, left: 0 },
     printBackground: true,
@@ -311,7 +284,7 @@ interface CheckedHandout {
 
 /** Builds the deck for the handout of the talk, for `part` `null`, or of
  *  part `part`, serves it, finds each page, and checks the handout text: no
- *  part after its slide's last click, and no column too tall. Then calls
+ *  part after its slide's last click, and a page for each click. Then calls
  *  `use`, and fails on a page error or an outside request in the deck.
  *  Without `photos`, it builds the deck without checking for the private
  *  photos. */
@@ -370,7 +343,6 @@ async function withCheckedHandout<T>(
           pages.push({ slide, click });
         }
       }
-      await checkColumns(page, head, slides);
       const errors: string[] = [];
       const title = deck.headmatter["title"];
       const talk = typeof title === "string" ? title : first.title;
@@ -412,7 +384,9 @@ if (import.meta.main) {
   const what = part === null ? "the talk" : `part ${String(part)}`;
   if (values.check) {
     await withCheckedHandout(part, false, () => Promise.resolve());
-    console.log(`the handout of ${what}: every column fits`);
+    console.log(
+      `the handout of ${what}: each part and page matches its slide's clicks`,
+    );
   } else {
     const out =
       values.out ??

@@ -54,7 +54,9 @@ export interface SmokeLimits {
   readonly moveTimeoutMs: number;
   /** ms: to wait after the start, before the first press. */
   readonly startupMs: number;
-  /** ms: to stay at each position. */
+  /** ms: to stay at each position. WebKit throws when a page changes its
+   *  history more than 100 times in 10 s. A press makes one change, and two
+   *  when it goes to another slide: at 130 ms, the watches talk made 97. */
   readonly visitMs: number;
 }
 
@@ -62,7 +64,7 @@ export const DEFAULT_LIMITS: SmokeLimits = {
   readyTimeoutMs: READY_TIMEOUT_MS,
   moveTimeoutMs: 2_000,
   startupMs: 1_500,
-  visitMs: 100,
+  visitMs: 150,
 };
 
 /** One engine's walk: the positions it reached, or why it stopped; and the

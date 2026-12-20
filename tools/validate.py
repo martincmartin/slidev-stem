@@ -513,7 +513,7 @@ def talk_phases(
         Check("build", directory, ("pnpm", "build", "--out", str(deck)))
     ]
     # the handout check is in quick mode too: a change to handout text alone
-    # needs only a quick run, and such a change can make a column too tall.
+    # needs only a quick run, and such a change can break the handout.
     # Its place here gave the fastest run of three tried (watches/tasks/
     # 2026-12-10-handout/PLAN.md, "Runs").
     handout = [[check] for check in handout_checks(directory)]

@@ -13,11 +13,12 @@
 //   chooser of a slide (HandoutChooser.vue), in the page or in the deck.
 // - THE COLUMN is the PDF page's own HTML and style (page.ts), at the
 //   page's size in CSS px, scaled. A save of the handout text shows at once:
-//   the text comes in the slide's frontmatter (../setup/preparser.ts).
-// - THE CHECKS: every column of the talk (`talkColumns`) is laid out out of
-//   sight, and measured as `pnpm handout --check` measures it
-//   (`columnOverflows`). A part after its slide's last click shows for the
-//   slide on the page: Slidev counts a slide's clicks only as it draws it.
+//   the text comes in the slide's frontmatter (../setup/preparser.ts). A long
+//   text makes the page taller, as in the PDF (`pageHeight`), and the page is
+//   then drawn smaller, to fit the window.
+// - THE PROBLEMS: each slide whose handout text does not parse. A part after
+//   its slide's last click shows for the slide on the page: Slidev counts a
+//   slide's clicks only as it draws it.
 import { useNav } from "@slidev/client";
 import {
   useEventListener,
@@ -33,13 +34,7 @@ import {
   useTemplateRef,
   watch,
 } from "vue";
-import {
-  CANVAS,
-  PAGE,
-  PAGE_STYLE,
-  columnOverflows,
-  slidelessPages,
-} from "./page.ts";
+import { CANVAS, PAGE, PAGE_STYLE, pageHeight, slidelessPage } from "./page.ts";
 import HandoutChooser from "./HandoutChooser.vue";
 import {
   MERGED_CLASS,
@@ -48,9 +43,7 @@ import {
   mergedPage,
   pageOf,
   pagesEndAt,
-  talkColumns,
 } from "./text.ts";
-import type { ColumnAt } from "./text.ts";
 import {
   deckPlace,
   moveDeck,
@@ -82,7 +75,6 @@ const base = import.meta.env.BASE_URL;
 const deckSrc = `${base}${String(props.no)}?embedded=true${props.clicks > 0 ? `&clicks=${String(props.clicks)}` : ""}`;
 const frame = useTemplateRef<HTMLIFrameElement>("frame");
 const shown = useTemplateRef<HTMLElement>("shown");
-const talk = useTemplateRef<HTMLElement>("talk");
 
 /** Where the deck is, or `null` while it loads. */
 const place = shallowRef<DeckPlace | null>(null);
@@ -180,65 +172,35 @@ const title = computed(
       ?.title ?? "",
 );
 const pageHtml = computed(() =>
-  slidelessPages([
+  slidelessPage(
     slide.value && place.value
       ? columnAt(slide.value, place.value.clicks)
       : { captions: [], earlier: [], newest: [] },
-  ]),
+  ),
 );
 const late = computed(() =>
   slide.value && place.value
     ? lateParts(slide.value, place.value.clicksTotal)
     : [],
 );
-const columns = computed(() => talkColumns(handout.value.slides));
-const talkHtml = computed(() =>
-  slidelessPages(columns.value.map((each) => each.column)),
-);
-
-/** How much too tall the page's column is: 0 if it fits. */
-const overflow = ref(0);
-/** Each column of the talk that is too tall, by its first page. */
-const tooTall = shallowRef<{ at: ColumnAt; overflow: number }[]>([]);
+/** The page's height, in its own CSS px: more than `PAGE.height` if its
+ *  text needs it. */
+const pageTall = ref<number>(PAGE.height);
 let measures = 0;
 watch(
-  [pageHtml, talkHtml, shown, talk],
+  [pageHtml, shown],
   async () => {
     const run = ++measures;
     await nextTick();
     await document.fonts.ready;
-    if (run !== measures || !shown.value || !talk.value) return;
-    overflow.value = columnOverflows(shown.value)[0] ?? 0;
-    const overflows = columnOverflows(talk.value);
-    tooTall.value = columns.value.flatMap((at, index) => {
-      const each = overflows[index] ?? 0;
-      return each > 0 ? [{ at, overflow: each }] : [];
-    });
+    if (run !== measures || !shown.value) return;
+    pageTall.value = pageHeight(shown.value);
   },
   { immediate: true, flush: "post" },
 );
 
-/** The problems of the whole handout, each with its first page: `text`
- *  for the list, `note` for its slide in the chooser. */
-const problems = computed(() => [
-  ...handout.value.errors.map((error) => ({
-    key: `error ${String(error.no)}`,
-    no: error.no,
-    click: 0,
-    text: error.message,
-    note: error.message,
-  })),
-  ...tooTall.value.map(({ at, overflow: each }) => {
-    const note = `from click ${String(at.click)}: ${String(each)} px too tall`;
-    return {
-      key: `tall ${String(at.slide.no)} ${String(at.click)}`,
-      no: at.slide.no,
-      click: at.click,
-      text: `slide ${String(at.slide.no)} (${at.slide.title}), ${note}`,
-      note,
-    };
-  }),
-]);
+/** Each slide whose handout text does not parse, and why. */
+const problems = computed(() => handout.value.errors);
 
 /** Each slide of the talk, for the chooser, with what the handout has of
  *  it, or its first problem. */
@@ -249,7 +211,7 @@ const rows = computed<ChooserRow[]>(() =>
     const problem = problems.value.find((each) => each.no === no);
     const inHandout = handout.value.slides.find((each) => each.no === no);
     const note = problem
-      ? problem.note
+      ? problem.message
       : !inHandout
         ? "not in the handout"
         : inHandout.parts.length === 0
@@ -267,14 +229,14 @@ const scale = computed(() =>
     0.1,
     Math.min(
       (width.value - STATUS_WIDTH) / PAGE.width,
-      height.value / PAGE.height,
+      height.value / pageTall.value,
     ),
   ),
 );
 const px = (value: number) => `${String(value)}px`;
 const pageBox = computed(() => ({
   width: px(PAGE.width * scale.value),
-  height: px(PAGE.height * scale.value),
+  height: px(pageTall.value * scale.value),
 }));
 const scaled = computed(() => ({
   width: px(PAGE.width),
@@ -322,10 +284,10 @@ const statusBox = { width: px(STATUS_WIDTH) };
               The PDF has one page of clicks {{ merged.first }} to
               {{ merged.last }}, at click {{ merged.last }}.
             </template>
-            <span v-if="overflow > 0" class="handout-view-problem">
-              The handout text is {{ overflow }} px too tall for its column.
-            </span>
-            <span v-else>The column fits.</span>
+            <template v-if="pageTall > PAGE.height">
+              Its text makes the page {{ pageTall - PAGE.height }} px taller
+              than the others.
+            </template>
           </template>
         </p>
         <p v-if="pagesShort" class="handout-view-problem">
@@ -336,16 +298,12 @@ const statusBox = { width: px(STATUS_WIDTH) };
           click, {{ place.clicksTotal }}.
         </p>
       </template>
-      <p v-if="problems.length === 0">Every column of the handout fits.</p>
-      <template v-else>
+      <template v-if="problems.length > 0">
         <p class="handout-view-problem">The handout's problems:</p>
         <ul>
-          <li v-for="problem in problems" :key="problem.key">
-            <button
-              type="button"
-              @click="move('go', problem.no, problem.click)"
-            >
-              {{ problem.text }}
+          <li v-for="problem in problems" :key="problem.no">
+            <button type="button" @click="move('go', problem.no, 0)">
+              {{ problem.message }}
             </button>
           </li>
         </ul>
@@ -363,14 +321,6 @@ const statusBox = { width: px(STATUS_WIDTH) };
       @choose="choose"
       @close="choosing = false"
     />
-    <!-- eslint-disable vue/no-v-html -- the talk's own handout text, rendered as the PDF renders it (page.ts) -->
-    <div
-      ref="talk"
-      class="handout-view-talk"
-      aria-hidden="true"
-      v-html="talkHtml"
-    />
-    <!-- eslint-enable vue/no-v-html -->
   </div>
 </template>
 
@@ -440,11 +390,5 @@ const statusBox = { width: px(STATUS_WIDTH) };
 }
 .handout-view-help {
   color: var(--palette-muted);
-}
-.handout-view-talk {
-  position: absolute;
-  top: 0;
-  left: -100000px;
-  visibility: hidden;
 }
 </style>

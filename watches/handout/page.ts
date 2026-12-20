@@ -17,12 +17,14 @@ export const CANVAS = {
   width: 980,
   height: Math.ceil((980 * 9) / 16),
 } as const;
-/** The column's height, as a share of the slide's: its padding included
- *  (the user's choice, for now: the longest handout text then needed 59%). */
+/** The column's least height, as a share of the slide's: its padding included.
+ *  A longer text makes its own page taller (the user's choice: no text or
+ *  source is cut to fit). */
 export const COLUMN_SHARE = 0.6;
-/** The column's height, in CSS px. */
+/** The column's least height, in CSS px. */
 export const COLUMN_HEIGHT = Math.round(CANVAS.height * COLUMN_SHARE);
-/** The page, in CSS px: the slide, and the column under it. */
+/** The page, in CSS px: the slide, and the column under it, at its least
+ *  height. */
 export const PAGE = {
   width: CANVAS.width,
   height: CANVAS.height + COLUMN_HEIGHT,
@@ -40,11 +42,17 @@ const CAPTION = { fontSize: 14, lineHeight: 19, above: 8 } as const;
 const COLUMN_PADDING = 36;
 /** `page.pdf`'s scale: the page's CSS px to its printed size. */
 export const PDF_SCALE = (PAGE_WIDTH_IN * CSS_PX_PER_IN) / PAGE.width;
-/** The page's printed size, as `page.pdf` takes it. */
-export const PRINTED = {
-  width: `${String(PAGE_WIDTH_IN)}in`,
-  height: `${String((PAGE.height * PDF_SCALE) / CSS_PX_PER_IN)}in`,
-} as const;
+/** The printed size of a page `height` CSS px tall, as `page.pdf` takes
+ *  it. */
+export function printedSize(height: number): {
+  readonly width: string;
+  readonly height: string;
+} {
+  return {
+    width: `${String(PAGE_WIDTH_IN)}in`,
+    height: `${String((height * PDF_SCALE) / CSS_PX_PER_IN)}in`,
+  };
+}
 
 /** What a page takes from the built deck's index.html: its style sheets'
  *  `<link>`s (the deck's fonts, its palette and the house type) and the
@@ -92,7 +100,8 @@ html, body { margin: 0; }
   flex-direction: column;
   box-sizing: border-box;
   width: ${String(PAGE.width)}px;
-  height: ${String(PAGE.height)}px;
+  height: auto;
+  min-height: ${String(PAGE.height)}px;
   padding: 0;
   overflow: hidden;
 }
@@ -105,7 +114,7 @@ html, body { margin: 0; }
 }
 .handout-page .handout-column {
   flex: none;
-  height: ${String(COLUMN_HEIGHT)}px;
+  min-height: ${String(COLUMN_HEIGHT)}px;
   box-sizing: border-box;
   padding: ${String(COLUMN_PADDING)}px 32px;
   border-top: 1px solid var(--palette-border);
@@ -185,29 +194,18 @@ export function pageHtml(
   );
 }
 
-/** A page for each of `columns`, each with an empty box for its slide, as
- *  HTML: a column's layout does not depend on its slide, so a check lays
- *  out the columns of many pages at once (`columnOverflows`). */
-export function slidelessPages(columns: readonly Column[]): string {
-  return columns
-    .map((column) => pageBody('<div class="handout-slide"></div>', column))
-    .join("\n");
+/** A page with an empty box for its slide, as HTML: the handout page on the
+ *  dev server puts the live deck over the box. */
+export function slidelessPage(column: Column): string {
+  return pageBody('<div class="handout-slide"></div>', column);
 }
 
-/** A document of `slidelessPages(columns)`, in the deck's style sheets. */
-export function columnsHtml(
-  head: DeckHead,
-  columns: readonly Column[],
-): string {
-  return documentHtml(head, slidelessPages(columns));
-}
-
-/** How much too tall for its column the text of each column in `root` is,
- *  in CSS px, in order: 0 if it fits. It runs in the page, so it uses no
- *  import: pdf.ts gives it to Playwright, and HandoutPage.vue calls it. */
-export function columnOverflows(root: ParentNode): number[] {
-  return Array.from(
-    root.querySelectorAll(".handout-column"),
-    (column) => column.scrollHeight - column.clientHeight,
-  );
+/** The height of the one page in `root`, in whole CSS px: `PAGE.height`, or
+ *  more if its text needs it. It runs in the page, so it uses no import:
+ *  pdf.ts gives it to Playwright, and HandoutPage.vue calls it. The page's
+ *  scale does not change it. */
+export function pageHeight(root: ParentNode): number {
+  const page = root.querySelector<HTMLElement>(".handout-page");
+  if (page === null) throw new Error("no page of the handout");
+  return Math.ceil(Number.parseFloat(getComputedStyle(page).height));
 }

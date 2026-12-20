@@ -585,11 +585,11 @@ and quick mode runs both.
 The same holds for a change to the prose of a slide's article text, handout text
 or speaker notes: words inside the comment, which no slide shows. Quick mode
 builds the deck, runs the tests that read the article text, checks the spelling,
-and checks that each handout column fits. A changed line that is not prose needs
-a full run: a marker (`[click]`, `[figure …]`, `[nofigure]`, `[endcaptions]`),
-the first line of a `> [!aside]`, `> [!quote]` or `> [!credit]` block, or HTML.
-A mistake there shows only in a browser: the article's figures and controls.
-Check the diff, not your memory of it.
+and checks the handout's parts against the slides' clicks. A changed line that
+is not prose needs a full run: a marker (`[click]`, `[figure …]`, `[nofigure]`,
+`[endcaptions]`), the first line of a `> [!aside]`, `> [!quote]` or
+`> [!credit]` block, or HTML. A mistake there shows only in a browser: the
+article's figures and controls. Check the diff, not your memory of it.
 
 Full validation runs every check and exits non-zero if any check fails:
 

@@ -333,40 +333,6 @@ export function pageClicks(
   );
 }
 
-/** The columns that `slide`'s pages show, each with the first click that
- *  shows it. With a page for each click: one for each click that has a
- *  part or a caption. A page at a later click shows the column of the last
- *  click before it that has one; a page before the first has an empty
- *  column, which always fits. With `handoutPages`: one for each page that
- *  has a part or a caption so far. At a click before its page's, the column
- *  shows less. */
-export function slideColumns(
-  slide: ColumnSlide,
-): { readonly click: number; readonly column: Column }[] {
-  const changes = [
-    ...new Set([...slide.parts, ...slide.captions].map((part) => part.clicks)),
-  ].sort((a, b) => a - b);
-  const clicks =
-    slide.pages === null
-      ? changes
-      : slide.pages.filter((page) => changes.some((change) => change <= page));
-  return clicks.map((click) => ({ click, column: columnAt(slide, click) }));
-}
-
-/** A column that a page of the handout shows, by its first page. */
-export interface ColumnAt {
-  readonly slide: HandoutSlide;
-  readonly click: number;
-  readonly column: Column;
-}
-
-/** Every column that a page of `slides` shows (`slideColumns`). */
-export function talkColumns(slides: readonly HandoutSlide[]): ColumnAt[] {
-  return slides.flatMap((slide) =>
-    slideColumns(slide).map((each) => ({ slide, ...each })),
-  );
-}
-
 /** The parts and the captions of `slide` after its last click, `lastClick`:
  *  no page shows them. Slidev counts a slide's clicks as it draws the
  *  slide. */

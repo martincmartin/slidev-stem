@@ -1,8 +1,10 @@
 // The talk's own Vite config, which Slidev merges with its own and the
 // addons'. It prints the URLs of the talk's own pages on the dev server: the
 // article (docs/article.md), the handout page (docs/handout.md) and the
-// explorer (docs/watch.md, "The explorer").
+// explorer (docs/watch.md, "The explorer"). And it watches the private files,
+// which are outside the talk.
 
+import { join } from "node:path";
 import { styleText } from "node:util";
 import { defineConfig } from "vite";
 
@@ -17,8 +19,21 @@ const DEV_PAGES = [
 /** The width of Slidev's labels, up to its `>`. */
 const LABEL_WIDTH = 22;
 
+/** The talk's private files, beside the checkout (../docs/talks.md, "Private
+ *  files"). */
+const PRIVATE_FILES = join(import.meta.dirname, "../../stem-private/watches");
+
 export default defineConfig({
   plugins: [
+    // Vite watches the talk's folder for new files, and the private files are
+    // outside it. Without this, the server does not see a new photo, and the
+    // slide that shows it is blank until a restart (watch/private-media.ts).
+    {
+      name: "talk:watch-private-files",
+      configureServer(server) {
+        server.watcher.add(PRIVATE_FILES);
+      },
+    },
     // Slidev's dev server prints its own URLs and has no hook to add one. So
     // print the talk's after them: Slidev prints its list in one step, right
     // after the server starts listening, and a timer runs after that step.

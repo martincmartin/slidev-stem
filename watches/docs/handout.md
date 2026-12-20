@@ -84,7 +84,7 @@ ink.
 **A slide with `handoutReplaces: true` shows only the newest parts**: each
 click's text replaces the last. Use it where a click changes the slide's picture
 rather than adding to it, such as Women's Fashion, where each click changes a
-watch; there the text that added up would not fit the column.
+watch.
 
 ### A photo's caption
 
@@ -113,8 +113,7 @@ The text, as before.
   a caption is for, name the thing in it ("Type A").
 - **Keep the captions of a page to one line.** The line stands in the column's
   top padding, so it does not move the text. A longer row wraps, and moves the
-  text down; the check for a column too tall includes it. A row holds about 135
-  characters, for all its captions.
+  text down. A row holds about 135 characters, for all its captions.
 - **The captions add up over the clicks**, as the photos do. On a slide with
   `handoutReplaces`, a page shows only the captions of the click whose text it
   shows, so each click gives the caption of every photo on the slide then, also
@@ -177,22 +176,23 @@ is for writing it, with no wait.
   example.
 - **O chooses a slide** (and the deck's other keys for it, `` ` `` and G), on
   the page or in the slide, or "Choose a slide" beside the page: every slide of
-  the talk, with what the handout has of it (no text, not in the handout, a
-  column too tall). Type a slide's number, or words of its title, then Enter, or
-  click one. Slidev's own overview would open in the slide's frame, too small to
-  read (`handout/HandoutChooser.vue`).
+  the talk, with what the handout has of it (no text, not in the handout, or why
+  its text does not parse). Type a slide's number, or words of its title, then
+  Enter, or click one. Slidev's own overview would open in the slide's frame,
+  too small to read (`handout/HandoutChooser.vue`).
 - **The column is the PDF page's own HTML and style** (`handout/page.ts`), laid
-  out at the page's size and scaled.
+  out at the page's size and scaled. A long text makes the page taller, as in
+  the PDF ([The page](#the-page)): the status beside it says by how much, and
+  the page is drawn smaller, to fit the window.
 - **A slide with `handoutPages`**
   ([One page for clicks that only add](#one-page-for-clicks-that-only-add))
   steps through its clicks as in the deck. At a click whose page has more than
   one, nothing on the slide dims, its page's parts are in ink, and the status
   beside the page says which clicks the PDF's page shows. The chooser lists the
   slide's pages, and the status says if they do not end at its last click.
-- **The problems:** each column of the talk that is too tall, by its first page,
-  and each slide whose handout text does not parse; a click on one goes to its
-  page. A part after the last click of the slide on the page shows too: Slidev
-  counts a slide's clicks only as it draws the slide.
+- **The problems:** each slide whose handout text does not parse; a click on one
+  goes to it. A part after the last click of the slide on the page shows too:
+  Slidev counts a slide's clicks only as it draws the slide.
 
 How it works (`handout/HandoutPage.vue`, `handout/view.ts`): a preparser puts
 each slide's handout text in its frontmatter, on the dev server only
@@ -202,9 +202,9 @@ The page reads where the deck in its iframe is, and steps it, through the deck's
 route's slide is `:slide`, not `:no`, the name in Slidev's routes: Slidev sends
 a route whose `no` names no slide, such as `/handout/100`, to the deck's last
 slide, out of the page (`setup/routes.ts`). The page's `/handout/100` shows the
-last slide. Every column of the talk is laid out out of sight, and measured as
-the PDF tool measures it (`columnOverflows` in `handout/page.ts`). Checked in
-Chrome only: the page is a tool for the dev server, not part of the talk.
+last slide. The page's height is measured as the PDF tool measures it
+(`pageHeight` in `handout/page.ts`). Checked in Chrome only: the page is a tool
+for the dev server, not part of the talk.
 
 ## Check a handout
 
@@ -212,13 +212,12 @@ Chrome only: the page is a tool for the dev server, not part of the talk.
 pnpm handout --check     # in the talk: the whole talk; --part N for a part
 ```
 
-It does what `pnpm handout` does before it prints (steps 1 to 3, below), and
-writes nothing: about 5 s for the whole talk. It needs no private photos: they
-change neither a slide's clicks nor a column. Validation runs it, quick and full
-(`handout:check`, `../../docs/talks.md`, "Check your work"): a change to handout
-text alone needs only a quick run, and can make a column too tall. It adds about
-2 s to a quick run, which takes about 16 s: the handout task's `PLAN.md`,
-"Runs".
+It does what `pnpm handout` does before it prints (steps 1 and 2, below), and
+writes nothing. It needs no private photos: they do not change a slide's clicks.
+Validation runs it, quick and full (`handout:check`, `../../docs/talks.md`,
+"Check your work"): a change to handout text alone needs only a quick run, and
+can put a part after the slide's last click. It adds about 2 s to a quick run,
+which takes about 16 s: the handout task's `PLAN.md`, "Runs".
 
 ## Make a handout
 
@@ -247,20 +246,16 @@ pnpm handout --part 3 --out other.pdf
    slide, and the handout would lose pages with no error. In this build a clip
    does not play (`components/LoopingClip.vue`): the walk would stop it before
    its first frame, which is a page error. The tool fails if a slide's handout
-   text has a part after the slide's last click.
-3. **Checks that each page's column fits**, before it prints a page. The column
-   is HTML in the deck's style sheets, and its layout does not depend on the
-   slide above it, so every column of the talk is laid out at once, in one
-   document, each under an empty slide: one for each click that has a part
-   (`talkColumns` in `handout/text.ts`). It fails, and names each column whose
-   text does not fit, by its first page.
-4. **Prints a page for each click** in Chromium (`handout/page.ts`), or for each
+   text has a part after the slide's last click, or its `handoutPages` do not
+   end there.
+3. **Prints a page for each click** in Chromium (`handout/page.ts`), or for each
    click in a slide's `handoutPages`, six at once (`PRINTERS`), each in a tab of
    its own: the slide is an iframe of Slidev's own printed page of the slide at
    that click (`/N?print=clicks&clicks=C`, the page that
-   `slidev export --per-slide` prints), above the column. Loading the deck in
-   the iframe takes most of a page's time.
-5. **Joins the pages** with pdf-lib, as Slidev's export does, and gives the PDF
+   `slidev export --per-slide` prints), above the column. Each page is as tall
+   as its text needs ([The page](#the-page)). Loading the deck in the iframe
+   takes most of a page's time.
+4. **Joins the pages** with pdf-lib, as Slidev's export does, and gives the PDF
    the talk's title, with the part's after it for a part. Chromium prints each
    page as a PDF of its own, with its own copy of each image, colour profile and
    font program. The join keeps one copy of each stream that repeats: the same
@@ -270,8 +265,7 @@ The slide and the column stay text and vectors; the watch's still is an image,
 drawn at twice the canvas's size (`DEVICE_SCALE`). On 2026-12-10, the whole talk
 took 78 s and made 107 pages and 12.8 MB; without the dedupe, 24.3 MB. On
 2026-12-13, with six tabs, part 1 (53 pages) took 16 s, where one tab took 43 s:
-the same pages, to the pixel. Three tabs took 21 s, and nine or twelve 18 s. A
-column too tall now fails the whole talk in 6 s.
+the same pages, to the pixel. Three tabs took 21 s, and nine or twelve 18 s.
 
 The slides, and so the pages, can change after each edit: make the PDF again
 from the commit that you send.
@@ -279,12 +273,15 @@ from the commit that you send.
 ## The page
 
 - **The slide is on top, and the column is under it**, as wide as the slide and
-  60% as tall, its padding included (`COLUMN_SHARE`, `CANVAS` and `PAGE` in
-  `handout/page.ts`). The page is 8.5 in by 7.66 in: a viewer's 100% then shows
-  the whole page in a laptop's window. The user chose this layout over the slide
-  with a column beside it, after comparing the two on the After Radium slide;
-  60% is for now, and the longest handout text then needed 59%. The options, and
-  the reasons: the task's `PLAN.md` and its README.
+  at least 60% as tall, its padding included (`COLUMN_SHARE`, `CANVAS` and
+  `PAGE` in `handout/page.ts`). The page is 8.5 in by 7.66 in: a viewer's 100%
+  then shows the whole page in a laptop's window. The user chose this layout
+  over the slide with a column beside it, after comparing the two on the After
+  Radium slide. The options, and the reasons: the task's `PLAN.md` and its
+  README.
+- **A text that needs more makes its own page taller** (`pageHeight`), as the
+  Racing Chronograph's does. The other pages stay the same size, so most of the
+  pages match, and no text or source is cut to fit: the user's choice.
 - **The canvas is 980 × 552 CSS px**, Slidev's default canvas with its height
   rounded up, as Slidev rounds it. Not an oversight: in an iframe 551.25 px
   tall, Slidev fits the slide inside it, and a hairline of the iframe's white
