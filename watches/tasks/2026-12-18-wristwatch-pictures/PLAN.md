@@ -809,9 +809,9 @@ line of the cheapest watch would hide how slowly watches with hands fell (the
 research, section 5: the US ITC saw the same). One click runs from 1969 to 1986,
 at 0.5 s a year.
 
-## 19. The Microbrands slide: a wall of logos (instruction 66)
+## 19. The Microbrands slide: a wall of logos (instructions 66 and 76)
 
-The 19 logos are private (`watches/media/logo-*` in `stem-private`, whose
+The 20 logos are private (`watches/media/logo-*` in `stem-private`, whose
 `README.md` gives each file's source): logos are trademarks. Sources, in order
 of preference: the brand's own site (the header's logo, an inline SVG or an
 image), then Wikimedia Commons (Sinn, Doxa, Sea-Gull). Sites found by search
@@ -819,18 +819,22 @@ where the obvious domain was wrong: Studio Underd0g is `underd0g.com`
 (`studiounderd0g.com` and `.co.uk` are parked); San Martin is
 `sanmartinwatches.com` (its "only official store", by its About page;
 `sanmartinwatch.com` goes to a retailer); Addiesdive is
-`addiesdivewatches.com`; Parnis has no clear official site, and
-`parniswatch.com` calls itself the "parnis official store". Sinn's and
-Merkur's sites refuse scripts, and were read in Chrome. Small files, which may
-look soft on a projector: San Martin (100 × 100), Merkur (205 × 58), Boderry
-(280 × 80), Sea-Gull (280 × 78).
+`addiesdivewatches.com`; Islander is Long Island Watch's own brand, with no
+site or logo file of its own, so its wordmark is cut from the banner of the
+Islander Watches collection on `longislandwatch.com`, without the line
+"AFFORDABLE WATCHES" under it, which would be a few pixels high on the wall;
+Parnis has no clear official site, and `parniswatch.com` calls itself the
+"parnis official store". Sinn's and Merkur's sites refuse scripts, and were read
+in Chrome. Small files, which may look soft on a projector: San Martin
+(100 × 100), Merkur (205 × 58), Boderry (280 × 80), Sea-Gull (280 × 78),
+Islander (341 × 50).
 
 Colours (the user's choice, "Original colors", over one ink colour for all):
 each as the brand draws it. A white logo, made for a dark header, is shown in
-black, since the slide is light: Pagani Design and Formex were made black;
-Studio Underd0g's pale pink, which does not read on the paper, is black. Merkur's
-pale gold script does not read on the paper either, so it keeps its site's
-black band.
+black, since the slide is light: Pagani Design, Formex and Islander were made
+black; Studio Underd0g's pale pink, which does not read on the paper, is black.
+Merkur's pale gold script does not read on the paper either, so it keeps its
+site's black band.
 
 Sizes, options:
 
@@ -842,4 +846,6 @@ Sizes, options:
    floor for text, beside 60 px badges.
 3. The same height for each: the wordmarks would run across half the slide.
 
-At `area: 5200, maxHeight: 72` the 19 logos fill four rows under the title.
+At `area: 5200, maxHeight: 72` the first 19 logos fill four rows under the
+title, and Islander, the 20th, is alone on a fifth row, centered. The user
+chose to keep it so, over a smaller `area` that would fit all 20 in four rows.

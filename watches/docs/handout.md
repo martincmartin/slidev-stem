@@ -61,13 +61,17 @@ The speaker's cues, as before.
   the handout stronger, and a claim without one is also correct. Do not ask for
   a source, and do not report a claim because it has none.
 - **A source goes in the part that it supports.** Put a superscript number after
-  the claim (`¹`, or `¹,²` for two), and a numbered list of the sources under
-  the part's text: the author, the title as a link, the outlet and the date,
-  with the comma inside the quotes. On a slide with `handoutReplaces`, a page
-  shows one part, so each part numbers from 1; on another slide, number through
-  the slide, so that no page shows a number twice. The house font's Latin subset
-  has `¹`, `²` and `³` only: a fourth source would show in another font. Women's
-  Fashion is the example.
+  the claim (`<sup>1</sup>`, or `<sup>1,2</sup>` for two), and a numbered list
+  of the sources under the part's text: the author, the title as a link, the
+  outlet and the date, with the comma inside the quotes. On a slide with
+  `handoutReplaces`, a page shows one part, so each part numbers from 1; on
+  another slide, number through the slide, so that no page shows a number twice.
+  Women's Fashion is the example.
+- **A mark is a `<sup>` tag, not a superscript character.** Not an oversight:
+  the house font's Latin subset has `¹`, `²` and `³` only, so `⁴` would show in
+  another font. A `<sup>` raises the font's own digits, so any number looks the
+  same. `page.ts` gives it no line height, so that it does not push its line
+  apart.
 - **A photo's caption is a `> [!credit]` block**, as in the article text
   ([A photo's caption](#a-photos-caption)).
 - Case does not matter in the comment's first word or in a marker. Prettier

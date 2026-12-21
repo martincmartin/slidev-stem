@@ -207,3 +207,7 @@ The quartz crisis, from 2026-12-20:
     user confirmed ¥432,000 on the archived Yomiuri page.
 75. "Please fix the link ANZ, make it a proper reference" (the Microbrands
     handout).
+76. "To the microbrands slide, can we add Islander?
+    https://longislandwatch.com/collections/islander" Its wordmark is cut from
+    the banner of the Islander Watches collection, without the line
+    "AFFORDABLE WATCHES": "yes"

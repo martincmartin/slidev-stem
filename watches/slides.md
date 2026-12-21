@@ -72,9 +72,9 @@ inside the case.]
 
 <!--
 - 500 years
-- $20 • 99.9% accurate
-- Changed the world
-- Look good on wrist
+- $100 • 99.99% accurate
+- Meant Life or Death
+- Look Good on Wrist
 -->
 
 ---
@@ -297,7 +297,7 @@ to a hundredth of a percent!
 <!--
 [click] - wrist bump or however you hold it.
 
-[click:3] - wobbly and crooked.
+[click:3] - If I made a table, wobbly and crooked.
 -->
 
 ---
@@ -2077,7 +2077,7 @@ you your longitude.
 <!--
 Have to do with watches?
 
-Earth turns east.
+Earth turns east. Why we have time zones.
 
 Greenwich, the G in GMT.
 
@@ -3365,7 +3365,7 @@ articleHidden: true
 > Sam Mgrdichian, 2018. Unsplash License.
 
 Thanks to Waltham Watch Company, pocket watches became affordable by the middle
-class (2--4 weeks' wages).¹
+class (2--4 weeks' wages).<sup>1</sup>
 
 1. Jacques David,
    ["American and Swiss Watchmaking in 1876,"](https://watkinsr.id.au/david.pdf)
@@ -3378,9 +3378,9 @@ class (2--4 weeks' wages).¹
 > rawpixel. CC0.
 
 In 1873, merchant Levi Strauss and tailor Jacob Davis patented the _riveted work
-pants_ which they called "waist overalls", later called blue jeans.¹
+pants_ which they called "waist overalls", later called blue jeans.<sup>1</sup>
 
-The small pocket was for a pocket watch.²
+The small pocket was for a pocket watch.<sup>2</sup>
 
 I'd worn jeans my whole life and didn't know what that pocket was for until I
 was researching this talk.
@@ -3430,10 +3430,11 @@ articleHidden: true
 > domain.
 
 Before WWI, wearing a watch on the wrist was seen as feminine, like wearing a
-bracelet.¹ But digging a watch out of a pocket and opening it was awkward,
-especially while holding a rifle, and synchronized attacks made it imperative to
-tell time at a glance. Soldiers took to wristwatches.¹,² After the war, veterans
-kept wearing them, inspiring civilians to wear wristwatches too.¹
+bracelet.<sup>1</sup> But digging a watch out of a pocket and opening it was
+awkward, especially while holding a rifle, and synchronized attacks made it
+imperative to tell time at a glance. Soldiers took to
+wristwatches.<sup>1,2</sup> After the war, veterans kept wearing them, inspiring
+civilians to wear wristwatches too.<sup>1</sup>
 
 1. David Boettcher,
    ["First World War Trench Watches,"](https://vintagewatchstraps.com/trenchwatches.php)
@@ -3496,8 +3497,8 @@ articleHidden: true
 > Sotheby's. Not Grant's watch.
 
 In the 1920s and 1930s, mostly small watches in Art Deco style, in shapes like
-rectangles, squares and barrels.¹ Wristwatch production surpassed pocket watches
-by 1934.¹
+rectangles, squares and barrels.<sup>1</sup> Wristwatch production surpassed
+pocket watches by 1934.<sup>1</sup>
 
 1. Randy Jaye,
    ["Progression of Wristwatch Styles, Part 2,"](https://www.historyspeak.com/_files/ugd/d18b88_bfab23c7950d435da490e26103a9abc5.pdf)
@@ -3564,13 +3565,13 @@ articleHidden: true
 
 In 1942, the War Production Board halted the manufacture of civilian
 wristwatches in the United States. Instead, companies made _field watches_ to
-U.S. military standards.¹ Pulling out the crown to set the time stopped the
-second hand, allowing watches to be synchronized to the second.¹ That feature is
-called _hacking_.
+U.S. military standards.<sup>1</sup> Pulling out the crown to set the time
+stopped the second hand, allowing watches to be synchronized to the
+second.<sup>1</sup> That feature is called _hacking_.
 
 Switzerland traded with both the Axis and Allies, dominating the global
-wristwatch market.¹ Watchmaking's share of Swiss exports went from 15% at the
-start of the war to 33% by the end.²
+wristwatch market.<sup>1</sup> Watchmaking's share of Swiss exports went from
+15% at the start of the war to 33% by the end.<sup>2</sup>
 
 1. Randy Jaye,
    ["Progression of Wristwatch Styles, Part 3,"](https://www.historyspeak.com/_files/ugd/d18b88_168aea2c21834b6b87916006328945c8.pdf)
@@ -3643,7 +3644,7 @@ articleHidden: true
 > [Airman with a Type A B-Uhr,](https://www.39-45.org/files3945c/8079_pl16.JPG)
 > PK Speck, _Der Adler_, 1943.
 
-A huge 55mm watch, a pocket watch on the wrist.¹
+A huge 55mm watch, a pocket watch on the wrist.<sup>1</sup>
 
 1. SJX Watches,
    ["A Brief History of the IWC Pilot's Watch,"](https://watchesbysjx.com/2021/09/history-iwc-pilots-watches.html)
@@ -3725,8 +3726,8 @@ articleHidden: true
 > BhamWatchCo, Etsy.
 
 Thin and gold with simple markings, the dress watch was the classic prestige
-watch,¹ often gifted to employees who had worked 25 years at the same company,²
-or upon retirement.¹
+watch,<sup>1</sup> often gifted to employees who had worked 25 years at the same
+company,<sup>2</sup> or upon retirement.<sup>1</sup>
 
 1. Josh Sims,
    ["The revival of the gold watch,"](https://www.acollectedman.com/blogs/journal/revival-gold-watch)
@@ -3784,11 +3785,12 @@ articleHidden: true
 <!-- handout
 
 Before Timex, watches were jewelry, bought from a jeweler who typically doubled
-the price.¹,² Timex turned toughness and cheapness into selling points through
-print and TV ads built around torture tests.² It offered only a 50% markup,² and
-most jewelers refused.¹ So Timex sold through drugstores, hardware stores,
-tobacco stands and department stores.¹,² By the end of the 1950s, one in three
-watches sold in the U.S. was a Timex.²
+the price.<sup>1,2</sup> Timex turned toughness and cheapness into selling
+points through print and TV ads built around torture tests.<sup>2</sup> It
+offered only a 50% markup,<sup>2</sup> and most jewelers refused.<sup>1</sup> So
+Timex sold through drugstores, hardware stores, tobacco stands and department
+stores.<sup>1,2</sup> By the end of the 1950s, one in three watches sold in the
+U.S. was a Timex.<sup>2</sup>
 
 1. Scott Lewis and Charity Anne Dorgan,
    ["Timex Corporation,"](https://www.encyclopedia.com/books/politics-and-business-magazines/timex-corporation)
@@ -3836,6 +3838,37 @@ articleHidden: true
 
 <!-- handout
 
+Popularized by James Bond in _Goldfinger_ (1964), 1970s scuba culture, 1980s
+yacht and golf clubs.<sup>1</sup>
+
+The most popular style of men's watch,<sup>2</sup> wearable with everything
+except a suit (use a dress watch for that).<sup>3</sup>
+
+Water resistant to a depth of at least 100 meters, with a bold, high-contrast,
+easy-to-read face, often with large hands and large hour batons.
+
+The bezel rotates. When you start your dive, you turn it so the zero points at
+the minute hand. From then on, the minute hand points to how many minutes you've
+been underwater, which lets you deduce when you're getting close to running out
+of air. The bezel only rotates counterclockwise, so that if you bump it when
+you're down, you end your dive early, rather than staying under too long with
+potentially disastrous consequences.
+
+1. Allen Farmelo,
+   ["Rolex, Blancpain, and the ascent of dive watches,"](https://fortune.com/longform/dive-watches-luxury-timepieces/)
+   Fortune, January 22, 2020: Connery's Submariner in _Goldfinger_, the Doxa SUB
+   as "a totem of 1970s scuba culture," and gold Rolexes at 1980s yacht and golf
+   clubs.
+2. Dannielle Beardsley,
+   ["These are the top 10 most popular watches for men right now,"](https://themanual.com/fashion/most-popular-watches-for-men)
+   The Manual, February 4, 2024: the most-Googled watches of 2023, with the
+   Rolex Submariner first, at over 8.4 million searches, and the Omega Seamaster
+   fifth.
+3. Ashley Weston,
+   ["3 Watches Every Man Should Have,"](https://youtu.be/NRjywTKB9ZA?t=95) Mens
+   Fashioner, YouTube, October 15, 2016, at 1:35: a dive watch is not for a
+   suit.
+
 > [!credit]
 > [Sean Connery in _Goldfinger_,](https://screenmusings.org/movie/blu-ray/Goldfinger/) 1964.
 > Eon Productions.
@@ -3843,6 +3876,10 @@ articleHidden: true
 > [!credit]
 > Bond's Rolex Submariner, from the same scene.
 
+-->
+
+<!--
+speaker notes
 -->
 
 <style>
@@ -3935,14 +3972,14 @@ handoutPages: [0, 2]
 > Smithsonian.
 
 Racing-style watches, with built-in stopwatches called _chronographs_, became
-icons in the 1960s.¹ The stopwatch uses three hands: the big center hand counts
-seconds, the right subdial minutes, and the bottom one hours.² The left subdial
-is the watch's normal second hand.
+icons in the 1960s.<sup>1</sup> The stopwatch uses three hands: the big center
+hand counts seconds, the right subdial minutes, and the bottom one
+hours.<sup>2</sup> The left subdial is the watch's normal second hand.
 
 On the outside dial (_bezel_) is a _tachymeter_, showing 3600 (the number of
 seconds in an hour) divided by the elapsed seconds. If you use the stopwatch to
 time how long something takes to go one mile, this shows the speed in miles per
-hour.²,³
+hour.<sup>2,3</sup>
 
 1. Johnny Brayson,
    ["The Most Iconic Chronograph Watches of All Time,"](https://www.gearpatrol.com/watches/iconic-chronograph-watches/)
@@ -3957,11 +3994,12 @@ hour.²,³
 
 This particular watch, an Omega Speedmaster reference ST 105.012, was worn **on
 the moon** by Neil Armstrong, the first person to set foot on the moon. This
-shows his crewmate Buzz Aldrin wearing the same model on a moon walk.¹,²
+shows his crewmate Buzz Aldrin wearing the same model on a moon
+walk.<sup>1,2</sup>
 
 During Apollo 13 in April 1970, astronaut Jack Swigert used the Speedmaster's
 chronograph to time a critical 14-second engine burn after onboard computers
-were powered down.³
+were powered down.<sup>3</sup>
 
 1. Brice Goulard,
    ["Exclusive: the truth about the real Armstrong's and Aldrin's Speedmaster references and how the Omega Speedmaster became the Moonwatch,"](https://monochrome-watches.com/exclusive-truth-real-armstrong-aldrin-speedmaster-references-how-omega-speedmaster-became-moonwatch/)
@@ -4110,7 +4148,7 @@ handoutPages: [3]
 > [Seiko Quartz-Astron, 1969.](https://teddybaldassarre.com/blogs/watches/seiko-astron-guide)
 > Seiko, via Teddy Baldassarre.
 
-In Japan it was about the price of a Toyota Corolla.²,³
+In Japan it was about the price of a Toyota Corolla.<sup>2,3</sup>
 
 1. ["The Story of 1969 Quartz Astron and GPS solar Astron,"](https://www.seikowatches.com/my-en/products/astron/special/story_qa50th_1)
    Seiko Watch Corporation: the "59A Project" of 1959, ±5 seconds a month, and
@@ -4204,7 +4242,8 @@ const jobs = {
 
 <!-- handout
 
-The title is the advertising slogan used by Seiko for its quartz watches.¹
+The title is the advertising slogan used by Seiko for its quartz
+watches.<sup>1</sup>
 
 [click] And the quartz watch is far more accurate and never needs winding.
 
@@ -4366,7 +4405,7 @@ when women's watches appear, they're jewelry.
 > [!credit]
 > Gold Montrose watch. Source unknown.
 
-For six decades, women mostly wore dainty dress watches.¹,²
+For six decades, women mostly wore dainty dress watches.<sup>1,2</sup>
 
 1. Celine Yap,
    ["History and evolution of watch design: How ladies watches changed through the decades from the 1900s until 2019 -- Part 1,"](https://robbreport.com.sg/history-and-evolution-of-watch-design-ladies-watches-from-1900s-until-2019-part-1/)
@@ -4385,9 +4424,9 @@ For six decades, women mostly wore dainty dress watches.¹,²
 > Gold Montrose watch. Source unknown.
 
 Then, in the mid-1980s, something interesting happened. Swatch, the Swiss answer
-to the quartz crisis,¹ sold cheap quartz watches to teenage girls and young
-women.² The market split into low end with fun, cheap fashion accessories and
-high end status symbols.³
+to the quartz crisis,<sup>1</sup> sold cheap quartz watches to teenage girls and
+young women.<sup>2</sup> The market split into low end with fun, cheap fashion
+accessories and high end status symbols.<sup>3</sup>
 
 1. Jake Rossen,
    ["A Timeless History of the Swatch Watch,"](https://www.mentalfloss.com/article/581875/swatch-watch-history)
@@ -4410,7 +4449,7 @@ high end status symbols.³
 > Chrono24.
 
 Cartier and Rolex became the "it" brands for independent, career-minded
-women.¹,²
+women.<sup>1,2</sup>
 
 1. Ceri David,
    ["Introducing: The new Panthère de Cartier -- an ’80s icon back on the prowl,"](https://timeandtidewatches.com/?p=2091)
@@ -4429,7 +4468,7 @@ women.¹,²
 > Chrono24.
 
 At the lower end, rise of fashion brands like Fossil watches in collectible
-tins¹ and Guess.²
+tins<sup>1</sup> and Guess.<sup>2</sup>
 
 1. ["Fossil, Inc. Company History,"](https://company-histories.com/Fossil-Inc-Company-History.html)
    from the International Directory of Company Histories, vol. 17, 1997.
@@ -4445,8 +4484,8 @@ tins¹ and Guess.²
 > [!credit]
 > White Chanel J12, 2003. Source unknown.
 
-Ceramic Chanel J12 is an instant luxury hit,¹,² with cheaper lookalikes at the
-mall by about 2010.³
+Ceramic Chanel J12 is an instant luxury hit,<sup>1,2</sup> with cheaper
+lookalikes at the mall by about 2010.<sup>3</sup>
 
 1. Chanel,
    ["2000s,"](https://www.chanel.com/us/about-chanel/the-house-of-chanel/2000/)
@@ -4467,9 +4506,10 @@ mall by about 2010.³
 > [!credit]
 > White Chanel J12, 2003. Source unknown.
 
-Cell phones meant watches weren't needed to tell time.¹ They became accessories
-more than tools.² By mid-2000s, teens and young adults abandon watches (The Wall
-Street Journal, reported by ABC in January 2006).³
+Cell phones meant watches weren't needed to tell time.<sup>1</sup> They became
+accessories more than tools.<sup>2</sup> By mid-2000s, teens and young adults
+abandon watches (The Wall Street Journal, reported by ABC in January
+2006).<sup>3</sup>
 
 1. Pew Research Center,
    ["Mobile Device Ownership Over Time,"](https://www.pewresearch.org/chart/device-ownership-over-time/)
@@ -4490,8 +4530,8 @@ Street Journal, reported by ABC in January 2006).³
 > [!credit]
 > White Chanel J12, 2003. Source unknown.
 
-Peak of the fashion watch.¹ Michael Kors' oversized "boyfriend watch" goes
-mainstream.²,³
+Peak of the fashion watch.<sup>1</sup> Michael Kors' oversized "boyfriend watch"
+goes mainstream.<sup>2,3</sup>
 
 1. Fossil Group,
    ["Fossil Group, Inc. Reports Fourth Quarter and Fiscal Year 2014 Results,"](https://sec.gov/Archives/edgar/data/883569/000110465915011261/a15-4716_1ex99d1.htm)
@@ -4508,8 +4548,8 @@ mainstream.²,³
 > [!credit]
 > First Apple Watch, 2015. Source unknown.
 
-Apple Watch released.¹ People love that they can get notifications on their
-wrist.² Fashion watch sales slump from 2016.³
+Apple Watch released.<sup>1</sup> People love that they can get notifications on
+their wrist.<sup>2</sup> Fashion watch sales slump from 2016.<sup>3</sup>
 
 1. Apple,
    ["Apple Watch Available in Nine Countries on April 24,"](https://www.apple.com/newsroom/2015/03/09Apple-Watch-Available-in-Nine-Countries-on-April-24/)
@@ -4529,7 +4569,8 @@ wrist.² Fashion watch sales slump from 2016.³
 > [!credit]
 > Small Cartier Tank, 2023. Source unknown.
 
-Cartier retakes the mindshare at the high end,¹,² Rolex never left.³
+Cartier retakes the mindshare at the high end,<sup>1,2</sup> Rolex never
+left.<sup>3</sup>
 
 1. Oliver R. Müller,
    ["Morgan Stanley And LuxeConsult Publish Swiss Watch Industry's Top 50 Companies For 2023,"](https://revolutionwatch.com/morgan-stanley-luxeconsult-2024/)
@@ -4546,8 +4587,8 @@ Cartier retakes the mindshare at the high end,¹,² Rolex never left.³
 > [!credit]
 > Gold Montrose watch. Source unknown.
 
-Tiny "Grandma watches" are cool again among Gen Z women.¹,² Love that it _can't_
-get notifications.³
+Tiny "Grandma watches" are cool again among Gen Z women.<sup>1,2</sup> Love that
+it _can't_ get notifications.<sup>3</sup>
 
 1. Bloomberg,
    ["Gen Z can't get enough of teensy 'Grandma' watches,"](https://www.bworldonline.com/bloomberg/2026/05/04/747014/gen-z-cant-get-enough-of-teensy-grandma-watches/)
@@ -4601,6 +4642,7 @@ const logos = [
   { file: "logo-traska.png", name: "Traska", aspect: 1.515 },
   { file: "logo-lorier.svg", name: "Lorier", aspect: 1.871 },
   { file: "logo-addiesdive.png", name: "Addiesdive", aspect: 1.651 },
+  { file: "logo-islander.png", name: "Islander", aspect: 6.82 },
 ];
 </script>
 
@@ -4617,12 +4659,21 @@ const logos = [
 
 <!-- handout
 
-Hundreds of microbrands took off over the last 15 years starting 2012 thanks to
-crowdfunding, Instagram and Asian factories taking small orders. In 2012 only
-two watch projects succeeded on Kickstarter, but by 2015 it was 87 projects.¹
-Founders used Instagram, forums and watch blogs to reach buyers directly.
+Hundreds of microbrands took off over the last 15 years starting in 2012 thanks
+to crowdfunding, Instagram and factories taking small orders.<sup>1,2</sup> In
+2012 only two watch projects succeeded on Kickstarter, but by 2015 87 projects
+succeeded.<sup>3</sup> Founders used Instagram, forums and watch blogs to reach
+buyers directly.<sup>1,3</sup>
 
-1. Stefan Herrick,
+1. Kristin Pryor,
+   ["The Internet and the Rise of Microbrand Watches,"](https://tech.co/news/technology-birth-micro-brands-2016-05)
+   Tech.co, May 23, 2016: microbrands rose thanks to crowdfunding; Bill McDowell
+   reached his backers through Facebook, Instagram, watch blogs and forums.
+2. F. Jacquerye,
+   ["Two pivotal changes that enabled the micro-brands boom,"](https://blog.watchprojects.com/insight/2022/05/two-pivotal-changes-that-enabled-the-micro-brands-boom)
+   Watch Projects, May 3, 2022: factories opened up to outside clients, and one
+   assembly line serves ten or more microbrands.
+3. Stefan Herrick,
    ["The times they are a-changing,"](https://www.anz.com.au/bluenotes/2016/02/the-times-they-are-a-changing/)
    ANZ BlueNotes, February 29, 2016: watch projects on Kickstarter, two in 2012
    and 87 in 2015.

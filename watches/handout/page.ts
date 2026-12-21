@@ -142,6 +142,7 @@ html, body { margin: 0; }
   line-height: inherit;
 }
 .handout-page .handout-column a { color: var(--palette-accent); }
+.handout-page .handout-column sup { line-height: 0; }
 `;
 
 /** The HTML inside a column: its photos' captions in a row, if it has any,
