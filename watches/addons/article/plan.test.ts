@@ -71,7 +71,7 @@ function figures(blocks: readonly PageBlock[]): FigureBlock[] {
 }
 
 test("slug makes a fragment from a title", () => {
-  assert.equal(slug("Changed The World"), "changed-the-world");
+  assert.equal(slug("Meant Life or Death"), "meant-life-or-death");
   assert.equal(slug("Gear Train!"), "gear-train");
 });
 

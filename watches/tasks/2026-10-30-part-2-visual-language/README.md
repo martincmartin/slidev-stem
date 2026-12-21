@@ -280,3 +280,5 @@ Run each tool from the talk's directory (`PLAN.md`, section 11).
   article earlier (commit 0cf41ba1).
 - 2026-12-15: the Longitude Prize slide has no accent. The user asked that £20,000 not be in the
   accent, and that nothing on the slide be.
+- 2026-12-21: the Changed The World slide is now "Meant Life or Death", the words that the talk's
+  name uses for Part 2. Earlier lines and tasks keep the old name.

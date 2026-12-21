@@ -78,7 +78,7 @@ Use `layout: section`, an `eyebrow` frontmatter label, and a Markdown title. The
 theme sets the type and placement in `themes/house/styles/house.css` at the repo
 root. For a section with the cover's picture, use `art: all` and
 `artView: cover`. Mechanical Marvels uses this state, so the watch stays in
-place when the cover text changes. Changed The World uses it too: the Whole
+place when the cover text changes. Meant Life or Death uses it too: the Whole
 Watch slide's tour ends there. So does Look Good on Your Wrist (Part 3): the
 After Radium slide before it shows no watch, so the watch fades in at the
 cover's view. Each section slide starts a page of the article
@@ -312,7 +312,7 @@ after the Hour Hand slide. Its only text is the time scale in the lower right
 corner and a caption at the bottom, so the watch fills the slide, and the rule
 that the focus is on the left does not apply. Each click moves, zooms, tilts and
 turns the camera at the same time to the next touch of the train, at that
-touch's time-lapse speed. The next slide, the Changed The World section, goes
+touch's time-lapse speed. The next slide, the Meant Life or Death section, goes
 back to the cover's picture. They are described in [watch.md](watch.md).
 
 ## Punchlines

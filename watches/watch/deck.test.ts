@@ -344,7 +344,7 @@ test("the step from the Whole Watch slide to the cover's picture moves in order 
   const index = slides.findIndex(({ title }) => title === "The Whole Watch");
   const wholeWatch = slides[index]?.frontmatter;
   const section = slides[index + 1];
-  assert.ok(wholeWatch && section?.title === "Changed The World");
+  assert.ok(wholeWatch && section?.title === "Meant Life or Death");
   const hairspring = watchState(wholeWatch, Number(wholeWatch["clicks"]));
   const cover = watchState(section.frontmatter, 0);
   assert.ok(hairspring && cover);

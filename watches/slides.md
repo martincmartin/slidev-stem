@@ -1657,7 +1657,7 @@ article:
     view: centred cover
 ---
 
-# Changed The World
+# Meant Life or Death
 
 <!-- article
 
@@ -3292,7 +3292,7 @@ and science they left behind still protect people today.
 -->
 
 ---
-# The cover's picture, as on Mechanical Marvels and Changed The World. The
+# The cover's picture, as on Mechanical Marvels and Meant Life or Death. The
 # After Radium slide before it shows no watch, so the camera jumps to
 # the cover's view and the watch fades in (docs/watch.md, "The one rule").
 layout: section

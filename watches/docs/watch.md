@@ -1234,7 +1234,7 @@ The tilt is 20 at every click, so the stack of the motion works shows.
 
 The Whole Watch slide follows the Hour Hand slide. It is a tour of the train,
 one touch at a time, from the motion works to the balance. Its only text is the
-time scale and a caption for each stop. The next slide, the Changed The World
+time scale and a caption for each stop. The next slide, the Meant Life or Death
 section, goes back to the cover's picture. The watch fills the slide, so the
 left 60% rule and the picture band do not apply. The options and the evidence
 are in [`2026-10-12-victory-lap`](../tasks/2026-10-12-victory-lap/PLAN.md).
@@ -1332,7 +1332,7 @@ are in [`2026-10-12-victory-lap`](../tasks/2026-10-12-victory-lap/PLAN.md).
   they cover the touch, or that are transparent, were rejected. The audience has
   seen only solid hands, and a hand that fades with no cause draws the eye
   ([`2026-10-13-recap-hands`](../tasks/2026-10-13-recap-hands/PLAN.md)).
-- **The Changed The World section shows what the cover shows** (`art: all`,
+- **The Meant Life or Death section shows what the cover shows** (`art: all`,
   `artView: cover`). The step to it from the last click moves in order
   (`artMove: ordered`, the default): the reverse of the step from Mechanical
   Marvels to the Hairspring slide. The motion works fade out, the hands fade in
