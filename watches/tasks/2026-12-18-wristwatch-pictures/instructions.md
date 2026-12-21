@@ -100,3 +100,110 @@ The user's requests, 2026-12-18, in order:
 Part 3 will not be turned into an article, so a picture need not be one that may
 be redistributed (the user, for the task before:
 `../2026-12-18-pocket-to-wrist/instructions.md`).
+
+The quartz crisis, from 2026-12-20:
+
+47. "Next up the quartz crisis. Let's have a pitcure of the seiko astron, and
+    maybe an ad that says "Someday, all watches will be made this way.""
+48. "See if you can find numbers on the quartz crisis. Wikipedia says "Thus,
+    prior to the 1970s, the Swiss watch industry had 50% of the world watch
+    market." but doesn't say what it fell to at its lowest."
+49. "We can start with the Astron 35SQ From 1969 And I want some text on this
+    slide, maybe title the slide "The first Quartz watch, Christmas Day 1969"."
+    "Skip the crystal frequency. Don't care about patents."
+50. "Download the photo, create the slide with the title, give me a space to
+    write the on-slide text, a right rail. Maybe make the background color the
+    slide the same as the image, so it looks like the image extends across the
+    slide, something like that."
+51. "Let's have the title across the whole slide, one line"
+52. "Can we get numbers for how quickly the prices of quartz watches dropped,
+    starting from the $11k in today's dollars?" "What was the price of a cheap
+    Swiss mechanical watch over this period? A Timex?"
+53. "I'm picturing the next slide, a vertical bar graph with Timex at $120,
+    slightly to the right and in a different color Quartz starting at $11k (on
+    the same scale), then an animation where a line starts at the $11k and comes
+    down to the right to $55 in 1977. Would be great to get Swiss pricing in
+    there too."
+54. "Can you find any data for quartz watches with hands after 1971? Did the
+    Japanaese manufactureres just stop making them or something?"
+55. "For the animated graph, once the line hids mid-height on the slide, we
+    could zoom so that the current point is always mid height, so the scale on
+    the left and the $150 line for Timex grow, and the line to the left of the
+    current point moves upwards."
+56. The user's own research on prices (`evidence/quartz-prices-research.md`).
+    To "run to 1986, so it shows this line as well as digital's earlier fall to
+    $55 in 1977?": "yes".
+57. "Mechanical Timex needs to be a different color than the axes, and there's
+    a $3,100 that branches off, what's that?" "We don't want digital, only
+    analog quartz if possible."
+58. "The goal of this section, of the whole quartz crisis section, is to show
+    how the bottom fell out of the Swiss watch industry because of competition.
+    So we need to show three lines. One is Timex at the cheap mechanical end.
+    One is mass market Swiss watches. And the final one is analog quartz
+    watches that have hands." To read the Sears, Wards and Penney catalogs of
+    1969–1986 page by page: "yes".
+59. "If the Timex and Swiss lines are going to draw over each other, it might
+    be better to just have the Swiss than a crowded graph. But let's try it
+    with 3 first. You can keep the Swiss line at the same price as 1977,
+    assuming there was unsold inventory or something."
+60. "We can drop Timex, it's not telling the story of Timex undercutting Swiss
+    on price. The Swiss line should come in over time like the Quartz line, it
+    doesn't need to all be there from the start. We should call the Swiss line
+    mass market Swiss or something like that so that people don't think it's
+    the average price."
+61. "Wait, should we have a line for "cheap Japanese and Hong Kong mechanical
+    watches." then? Do we have, or can we get, price data for that?" Then: "No,
+    it's fine. We can also talk about number of Swiss watch companies, and
+    number employed", with the Seiko Museum's page and three others.
+62. "When we hit "back", the animation shouldn't play backwards, it should jump
+    to the start. The label needs to be at the start of the slide, so we know
+    what the colors and prices mean."
+63. "So we can do the charts with 1970 and 1985 as the two labels, close
+    enough. Should we draw it over the existing graph on separate clicks? ...
+    maybe the line chart fades, and a bar chart comes in for companies, reusing
+    the horizontal axis, and replacing the vertical axis? Then the next click,
+    the companies bars fade out and employees fade in." To the suggestions
+    (the lines' words fade out entirely; a subtitle for each click; a count on
+    each bar; the bars in the Swiss line's colour): "We can try it your way."
+    "Dimmed lines with no words reading as background is great."
+64. "Let's rename it "Watch Prices, 1970-1985"" (the price chart's slide).
+65. "Please put all references in the handout" (the Astron and Watch Prices
+    slides: a numbered list of the sources, each with what it gives).
+66. "Last slide! After Women's Fashion, before Questions: microbrands. For now,
+    just logos of these brands": Sinn, Doxa, Daniel Wellington, MVMT, Baltic,
+    Christopher Ward, Studio Underd0g, Furlan Marri, Serica, San Martin, Merkur,
+    Boderry, Sea-Gull, Parnis, Pagani Design, Formex, Traska, Lorier,
+    Addiesdive. To the questions: download them, "Yes, all 19"; their look,
+    "Original colors".
+67. "What do you think of titling the graph slide "Someday all watches will be
+    made this way"?" With the line's sources (an image search, and Seiko's
+    Astron history page), "yes" to the title, the subtitle "Watch prices, 2026
+    dollars" and the quote's source in the handout.
+68. "Should the axis label be around the axis, rather than in the subtitle?"
+    Then: "Lets try flat above the top"; the Quartz label should not pop, and
+    "the Mass-market Swiss pops twice which is distracting".
+69. "during the animation, the two labels start to the right, but at some
+    point end to the left of their dots. That means "Mass-market Swiss" is
+    written over blue. Couldn't they end up further to the right?" To the
+    options: "Move the Labels to the right with option 1" (the name on two
+    lines, the plot narrower).
+70. "The "Mass-market Quartz" should Keep its vertical position that it starts
+    with even as the line goes up until it's under the line and then it should
+    stay close to the line." (The Mass-market Swiss label.)
+71. "When the line flip, the labels should also flip. This gives a visual
+    indication that quartz is suddenly cheaper than swiss, plus after the
+    animation is over, if we linger on that view, the labels will be next to
+    the ending point, which is the dollar amount in the label"
+72. Change the Swiss companies bar from 634, which had no source in the
+    handout, to 600, the Seiko Museum's "fewer than 600": "I agree. yes"
+73. "I set the “Someday All Watches Will Be Made This Way” slide to
+    handoutReplaces: true , but did it wrong, please fix." "Also, the first
+    image in the PDF should be the full $ graph, i.e. after the first click."
+74. On the Astron slide, the user changed the car to "almost the price of a
+    car", and wrote that in Japan it was about the price of a Toyota Corolla:
+    "please add the reference to the ¥432,000, perhaps at the wayback
+    machine." The 1969 US Beetle cost $1,799, more than the Astron's $1,245
+    (Yahoo Autos, "Junkyard Gem: 1969 Volkswagen Beetle Sedan", 2020). The
+    user confirmed ¥432,000 on the archived Yomiuri page.
+75. "Please fix the link ANZ, make it a proper reference" (the Microbrands
+    handout).

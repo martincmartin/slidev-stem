@@ -2,13 +2,17 @@
 
 **Covers:** how a slide in this deck is built: the theme on a slide, the history
 line, the timekeeper card, clicks, punchlines, a dark slide, slides of words,
-two sides of a trend, a quotation in handwriting, labels on a map, speaker
-notes, what fits, borrowed assets, a clip that loops. **Read before** you add or
-change a slide. For a slide that shows the watch or the diving board, read
-[watch.md](watch.md) as well. For where a picture and its text go, read
-[slide-layout.md](../../docs/slide-layout.md). **Tasks:**
+two sides of a trend, a price that falls, a wall of logos, a quotation in
+handwriting, labels on a map, speaker notes, what fits, borrowed assets, a clip
+that loops. **Read before** you add or change a slide. For a slide that shows
+the watch or the diving board, read [watch.md](watch.md) as well. For where a
+picture and its text go, read [slide-layout.md](../../docs/slide-layout.md).
+**Tasks:**
 [`2026-09-23-followups`](../tasks/2026-09-23-followups/instructions.md) (where
-the docs live; the click pattern).
+the docs live; the click pattern);
+[`2026-12-18-wristwatch-pictures`](../tasks/2026-12-18-wristwatch-pictures/PLAN.md),
+section 18 (the price chart, and its prices' sources), section 19 (the wall of
+logos).
 
 `slides.md` is the working example: the "Before clocks" slide uses every pattern
 here. It is hidden (`hide: true`), because it is not in the talk; it stays as
@@ -460,6 +464,79 @@ screen's big type (`BigWords`), and its photos start at click 1.
 - **It is not in the article** (`articleHidden`) until its article text gives
   each figure its alt text (a `[figure: …]` marker).
 
+## A price that falls
+
+**A price that falls by a factor of 200 shows on a linear scale whose top
+follows it** (`components/PriceChart.vue`, its logic in `watch/price-chart.ts`
+with its tests; the Someday All Watches Will Be Made This Way slide is the
+example). The slide gives its lines in its `<script setup>`: each a name, a
+role's colour (`accent`, `ink`, `muted`, `second`) and its points (a year and a
+price). Each line is drawn up to the chart's year. Between two points, the price
+falls by the same share each year. The slide also gives the plot's place, the
+years at its edges, and the chart's year at each click.
+
+- **The scale starts at `highest`, and follows one line** (`follows`, the quartz
+  line), not the lowest: a cheap watch's line near the bottom would stop it at
+  once. Once that line's price falls to half of `highest`, the top is twice that
+  price: the price stays at half the height, the earlier line rises off the top,
+  and the ticks (1, 2 and 5 times a power of ten) rise, fading in clear of the
+  bottom and out at the top. The top stops at `lowest`, so the fall below the
+  other lines shows on a fixed scale. The audience sees the scale change, so it
+  needs no log scale.
+- **Each line's name and price ride beside its head,** in its colour, from click
+  0, so that the room knows what each colour and price is before the lines move.
+  A label is to the right of its head, so no line runs under it: the plot ends
+  short of the slide's right edge to leave room for the widest label (a name can
+  break onto two lines, `"Mass-market\nSwiss"`). The label of the line with the
+  highest price is over its head; the others are under theirs, but no lower than
+  the plot's bottom (`labelTop`). So two lines' labels point away from each
+  other and never overlap, and where the lines cross they swap sides: the swap
+  shows the moment quartz becomes the cheaper, and at the end each price is
+  beside its own end point. A label under a head near the bottom waits there
+  until its head climbs past it (the Swiss label, as the scale zooms). Not an
+  oversight: a label that flipped while the lines were apart, or slid to its
+  head's left, jumped for no reason or crossed a line (task, section 18).
+- **A click to the next click is a story animation**
+  ([navigation.md](../../docs/navigation.md)): the year moves there in
+  `secondsAYear` for each year, eased. A click during a move, a jump, a printed
+  page and a preview show the click's year at once. Not an oversight: **a step
+  back cuts** to the earlier click's year, and does not play the story backward,
+  in which prices would rise (the user's choice,
+  [`tasks/2026-12-18-wristwatch-pictures`](../tasks/2026-12-18-wristwatch-pictures/PLAN.md),
+  section 18; the Mainspring slide does the same).
+- **Bars over the same years** (`clickBars`, a bar set or `null` at each click):
+  at a click with a bar set, the price lines dim and stay behind as background,
+  with no words; their scale and labels fade out, and the bars, with their own
+  scale (`top`, `ticks`) and a count on each bar, fade in when the old words are
+  gone ("Text fades"). The next bar set swaps the same way.
+- **What the scale counts sits over the top of the vertical axis**, flat, a word
+  to a line, right-aligned with the axis (the scale's `label`, and each bar
+  set's): so it stays to the left of a line's label at the plot's left edge. It
+  fades with its scale.
+- The chart's lines and bars are SVG; its words are HTML, in the paper's
+  outline.
+
+## A wall of logos
+
+**`components/LogoWall.vue` shows logos in rows that wrap, each of the same
+area**, so that a long wordmark (Daniel Wellington) and a square badge (San
+Martin) look as big as each other. A cap on the height (`size.maxHeight`) keeps
+a square badge from being tall. The Microbrands slide is the example. Not an
+oversight: in a grid of equal cells, each logo fitted to its cell, a long
+wordmark would be a thin line, 10 px tall (task, section 19).
+
+- The slide gives each logo its file, its brand's name and its `aspect` (its
+  width over its height), and the wall's `size` (`area` and `maxHeight`, CSS
+  px). The sizes are computed in `watch/logo-wall.ts`. The component checks each
+  file's shape when it loads, with the check of "Two sides of a trend".
+- The logos are private files ([Borrowed assets](#borrowed-assets)): with none,
+  each shows the brand's name at its size.
+- An SVG logo needs a `width` and a `height`, not only a `viewBox`: without
+  them, a browser gives the picture a size of its own, and the check fails.
+- Each logo keeps its own colours. A logo that the brand's site shows in white
+  is shown in black, the brand's own black version where there is one (the
+  private folder's `README.md` says which).
+
 ## Words that run on their own
 
 **On the Questions slide, lines from songs change with no click.**
@@ -596,11 +673,12 @@ The Questions slide is the deck's last slide, and its Credits section credits
 the photos and the painting in `public/harrison/`, `public/waltham/`,
 `public/railroad/`, `public/radium/`, `public/lume/`, `public/pocket-watch/` and
 `public/field-watch/`, `public/pilot-watch/`, and the Swatches photo of the
-Women's Fashion slide, whose `README.md` files hold each source and licence (for
-the Swatches, `watches/media/README.md` in `stem-private`). If you add a
-borrowed image, add it to both. Its last line credits Slidev, which makes the
-deck. The handout prints the same slide, so it has the same credits, and it can
-have a caption with a link under each photo (`handout.md`, "A photo's caption").
+Women's Fashion slide, and the Microbrands slide's logos (trademarks of their
+owners), whose `README.md` files hold each source and licence (for the Swatches,
+`watches/media/README.md` in `stem-private`). If you add a borrowed image, add
+it to both. Its last line credits Slidev, which makes the deck. The handout
+prints the same slide, so it has the same credits, and it can have a caption
+with a link under each photo (`handout.md`, "A photo's caption").
 `tasks/2026-09-20-animation-style/source-video/README.md` has the format and the
 history.
 

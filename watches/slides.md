@@ -4030,6 +4030,240 @@ popular among pilots.
 -->
 
 ---
+# The first quartz watch, the Seiko Quartz-Astron of 1969. Its photo, on the
+# left, has a vignette: grey around the watch, darker to its edges. The slide
+# goes on with that vignette, a radial gradient with the same centre and
+# colours, so that the photo seems to fill the slide. The photo is the left
+# 60%, and the text is in the right 40%, in the gradient's dark
+# (../docs/slide-layout.md). The title is on one line across the slide, in
+# the paper's outline: in the right 40%, it took four lines. The slide is in
+# After-Hours, whose ink reads on the dark. The photo is private
+# (stem-private/watches/media/README.md); with none, its alt text shows.
+layout: full
+class: quartz-astron palette-after-hours
+clicks: 3
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+# Each click only adds: one page in the handout (docs/handout.md)
+handoutPages: [3]
+---
+
+# The First Quartz Watch, Christmas Day 1969
+
+<PrivatePicture class="bleed" file="1969-seiko-quartz-astron.jpg" alt="A gold Seiko Quartz-Astron on a dark brown crocodile strap: a round dial, pale gold with thin black markers, in a wide cushion-shaped case with a textured finish. The dial says SEIKO and Quartz-Astron." />
+
+<div class="side-text astron-rail">
+  <p v-click="1" class="astron-line text-dims">Ten years research</p>
+  <p v-click="2" class="astron-line text-dims">±5 sec per <em>month</em></p>
+  <p v-click="3" class="astron-line text-dims">$11,400<br>(2026 dollars)<br>almost the price<br>of a car</p>
+</div>
+
+<style>
+/* The photo's vignette, measured on the file (its centre is at 1020, 860 of
+   2000 × 1500), at the photo's scale on the slide (552 / 1500). The photo
+   puts the dial's centre (1001 on the file) in the middle of the room left
+   of the text, at 313 px, and so the vignette's at 320, 316: 736 px wide at
+   the slide's height, the photo starts 55 px left of the slide. It ends at
+   the text, and its last 150 px fade into the same gradient. */
+.slidev-layout.quartz-astron {
+  background: radial-gradient(
+    circle at 320px 316px,
+    #acafb1 184px,
+    #8a9291 221px,
+    #6d7977 258px,
+    #536060 294px,
+    #3e4b4c 331px,
+    #2d3a3a 368px,
+    #1b292a 405px,
+    #0b181c 442px,
+    #03070b 478px
+  );
+}
+.quartz-astron .bleed {
+  width: 626px;
+  object-position: -55px 0;
+  mask-image: linear-gradient(to right, #000 476px, transparent);
+}
+/* The house's text beside a picture (side-text), at the left of the other
+   photo slides' text (the After Radium slide). Each click adds a paragraph,
+   0.7 em below the last, and the ones before it dim (style.css, "TEXT
+   DIMS"). */
+.quartz-astron .astron-rail {
+  left: 626px;
+}
+.slidev-layout.quartz-astron .astron-line {
+  margin: 0;
+}
+.slidev-layout.quartz-astron .astron-line + .astron-line {
+  margin-top: 0.7em;
+}
+.slidev-layout.quartz-astron
+  .astron-line:has(~ .astron-line:not(.slidev-vclick-hidden)) {
+  --text-dim: var(--text-dimmed);
+}
+</style>
+
+<!-- handout
+
+> [!credit]
+> [Seiko Quartz-Astron, 1969.](https://teddybaldassarre.com/blogs/watches/seiko-astron-guide)
+> Seiko, via Teddy Baldassarre.
+
+In Japan it was about the price of a Toyota Corolla.²,³
+
+1. ["The Story of 1969 Quartz Astron and GPS solar Astron,"](https://www.seikowatches.com/my-en/products/astron/special/story_qa50th_1)
+   Seiko Watch Corporation: the "59A Project" of 1959, ±5 seconds a month, and
+   the price, ¥450,000.
+2. ["Stage 3 (1960s -- 1980s),"](https://museum.seiko.co.jp/en/seiko_history/company/company/003/)
+   The Seiko Museum Ginza: ¥450,000, about the price of a car.
+3. [Yomiuri Shimbun, November 13, 2005,](https://web.archive.org/web/20110917112838/http://www.yomiuri.co.jp/atcars/nichiyou/20051113ni_01.htm)
+   via the Internet Archive: the Toyota Corolla's price at its launch in 1966,
+   ¥432,000.
+4. ["Consumer Price Index,"](https://www.bls.gov/cpi/) U.S. Bureau of Labor
+   Statistics: the price in 2026 dollars (CPI-U), at ¥360 to the dollar.
+
+-->
+
+<!--
+speaker notes
+-->
+
+---
+# The price of a quartz watch with hands, from the Astron to 1986, in 2026
+# dollars, beside a cheap Swiss mechanical watch's (docs/slide-patterns.md, "A
+# price that falls"). The first click moves the chart's year, and the scale
+# follows the falling quartz price until it nears the Swiss watch's. Then the
+# lines dim, and bars over the same years show the Swiss watch companies, and
+# then the jobs, in 1970 and 1985.
+layout: full
+class: price-fall
+clicks: 3
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+# Clicks 2 and 3 change the chart to bars, so its handout text replaces the
+# last (docs/handout.md)
+handoutReplaces: true
+# The first page is the whole price chart, after click 1: click 0 is only its
+# start (the user's choice). Then a page for each bar chart
+handoutPages: [1, 2, 3]
+---
+
+# “Someday All Watches Will Be Made This Way”
+
+<script setup>
+// Two kinds of watch, the cheapest men's of each, in 2026 dollars (US CPI-U;
+// a price in yen or pounds at that year's exchange rate first). Most prices are
+// from the Sears Christmas catalogs (archive.org; "Sears 1969" is the 1969
+// Sears Christmas Wish Book), read on the scanned page, at the regular price,
+// not a sale's. Where a year has no men's watch of a kind, the cheapest adult
+// one. The sources are in tasks/2026-12-18-wristwatch-pictures/PLAN.md,
+// section 18.
+// - Mass-market Swiss, the cheapest Swiss movement: Sears 1969 $12.99, 1972
+//   $9.99 ("from Switzerland"), 1975 $13.99. From 1977 the men's pages have
+//   none: Japanese 7-jewel watches take their place. ASSUMED: the line stays
+//   at 1975's price (the user's choice: unsold stock), so that it can be
+//   compared.
+// - Quartz with hands: 1969 the Astron, ¥450,000; 1971 Seiko 38SQ, ¥135,000;
+//   1974 Seiko 38SQW, about ¥150,000 (a collector's blog; at 1971's rate);
+//   1978 Argos, £22.75; then Sears 1982 $59.95, 1983 $49.95, 1984, 1985
+//   $29.95, 1986 $24.95.
+const swiss = {
+  name: "Mass-market\nSwiss", role: "second",
+  points: [
+    { year: 1969, price: 119 }, { year: 1972, price: 80 }, { year: 1975, price: 87 }, { year: 1986, price: 87 },
+  ],
+};
+const quartz = {
+  name: "Quartz", role: "accent",
+  points: [
+    { year: 1969, price: 11400 }, { year: 1971, price: 3100 }, { year: 1974, price: 3000 },
+    { year: 1978, price: 224 }, { year: 1982, price: 209 }, { year: 1983, price: 169 }, { year: 1984, price: 97 },
+    { year: 1985, price: 94 }, { year: 1986, price: 77 },
+  ],
+};
+// The quartz line last, on top.
+const lines = [swiss, quartz];
+// The Swiss watch industry, 1970 and the mid-1980s, drawn at 1985 (the
+// sources in tasks/2026-12-18-wristwatch-pictures/PLAN.md, section 18):
+// companies, over 1,600 in 1970 and 600 in 1985 (Seiko Museum: "fewer than
+// 600" by the mid-1980s); jobs, 90,000 in 1970 and 33,000 in 1985 (Donzé;
+// Seiko Museum: 1984).
+const companies = {
+  role: "second", top: 1800, ticks: [500, 1000, 1500], label: "Swiss companies",
+  bars: [{ year: 1970, value: 1600 }, { year: 1985, value: 600 }],
+};
+const jobs = {
+  role: "second", top: 100000, ticks: [25000, 50000, 75000], label: "Swiss jobs",
+  bars: [{ year: 1970, value: 90000 }, { year: 1985, value: 33000 }],
+};
+</script>
+
+<PriceChart :lines="lines" :scale="{ follows: quartz, highest: 13000, lowest: 240, label: '2026 dollars' }" :plot="{ left: 120, top: 150, width: 690, height: 330 }" :years="{ from: 1969, to: 1986 }" :year-ticks="[1970, 1975, 1980, 1985]" :click-years="[1969, 1986, 1986, 1986]" :seconds-a-year="0.5" :click-bars="[null, null, companies, jobs]" />
+
+<!-- handout
+
+The title is the advertising slogan used by Seiko for its quartz watches.¹
+
+[click] And the quartz watch is far more accurate and never needs winding.
+
+1. ["The Astron History,"](https://www.seikowatches.com/uk-en/products/astron/astron-history)
+   Seiko Watch Corporation: "Someday all watches will be made this way," Seiko's
+   words at the Astron's launch.
+2. Pierre-Yves Donzé,
+   ["The History of Quartz Weekend: Part 1 -- The Seiko Revolution,"](https://www.watchonista.com/articles/history/history-quartz-weekend-part-1-seiko-revolution)
+   Watchonista, June 8, 2018: the Seiko Astron, ¥450,000 (1969), and the Seiko
+   38SQ, ¥135,000 (1971).
+3. ["Seiko Superior -- The quartz crisis begins,"](https://www.vintageseikos.nl/the-projects/superior)
+   VintageSeikos.NL: the steel Seiko 38SQW, ¥150,000 (1974).
+4. [Argos catalog No. 10, 1978--79,](https://www.radios-tv.co.uk/Argos/No.10%201978-79%20Argos%20Catalogue.pdf#page=36)
+   page 36: a men's quartz watch with hands, £22.75.
+5. Sears Christmas catalogs, the cheapest men's watches:
+   [1969](https://archive.org/details/1969-sears-christmas-wish-book_202208),
+   [1972](https://archive.org/details/1972-sears-christmas-wishbook) and
+   [1975](https://archive.org/details/1975-sears-christmas-wishbook), Swiss
+   movements; [1977](https://archive.org/details/1977-sears-christmas-wishbook)
+   and [1979](https://archive.org/details/1979-sears-christmas-wishbook), no
+   Swiss watch on the men's pages;
+   [1982](https://archive.org/details/1982-sears-christmas-wishbook-catalog),
+   [1983](https://archive.org/details/1983-sears-christmas-wishbook-catalog),
+   [1984](https://archive.org/details/1984-sears-christmas-book),
+   [1985](https://archive.org/details/1985-sears-christmas-wishbook-catalog) and
+   [1986](https://archive.org/details/1986-sears-christmas-wishbook-catalog),
+   quartz with hands.
+6. ["Consumer Price Index,"](https://www.bls.gov/cpi/) U.S. Bureau of Labor
+   Statistics: the prices in 2026 dollars (CPI-U), at ¥360 to the dollar and
+   $1.92 to the pound.
+
+[click] Two-thirds of Swiss watch companies close or merge.
+
+1. ["The Quartz Crisis and Recovery of Swiss Watches,"](https://museum.seiko.co.jp/en/knowledge/relation_11/)
+   The Seiko Museum Ginza: over 1,600 Swiss watch companies in 1970, fewer than
+   600 by the mid-1980s.
+
+[click] Almost two-thirds of Swiss watch jobs are lost.
+
+We'll talk about what saved the Swiss watch industry in the next section.
+
+1. ["The Quartz Crisis and Recovery of Swiss Watches,"](https://museum.seiko.co.jp/en/knowledge/relation_11/)
+   The Seiko Museum Ginza: 90,000 Swiss watch jobs in 1970, 33,000 in 1984.
+
+-->
+
+<!--
+- Seiko's ad slogan for quartz
+
+[click] - Quartz more accurate & never needs winding.
+
+[click] - 2/3 of companies
+
+[click] - 2/3 of jobs lost.
+
+- What saved Swiss in next section.
+-->
+
+---
 # Two sides of a trend (docs/slide-patterns.md): the cheap watches on the
 # left, the dear ones on the right, and a photo across the slide where one
 # watch was the whole trend. Each photo bleeds, and the year of the newest is
@@ -4332,6 +4566,74 @@ Speaker notes.
 -->
 
 ---
+# A wall of the microbrands' logos (docs/slide-patterns.md, "A wall of
+# logos"). The logos are private (stem-private/watches/media/); with none, each
+# shows the brand's name.
+layout: full
+class: microbrands
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+---
+
+# Microbrands
+
+<script setup>
+// In the order that the user gave them. `aspect` is each file's width over
+// its height (components/LogoWall.vue checks it).
+const logos = [
+  { file: "logo-sinn.svg", name: "Sinn", aspect: 4.101 },
+  { file: "logo-doxa.png", name: "Doxa", aspect: 3.051 },
+  { file: "logo-daniel-wellington.png", name: "Daniel Wellington", aspect: 14.509 },
+  { file: "logo-mvmt.svg", name: "MVMT", aspect: 5.567 },
+  { file: "logo-baltic.svg", name: "Baltic", aspect: 5.38 },
+  { file: "logo-christopher-ward.png", name: "Christopher Ward", aspect: 5.296 },
+  { file: "logo-studio-underd0g.svg", name: "Studio Underd0g", aspect: 2.123 },
+  { file: "logo-furlan-marri.svg", name: "Furlan Marri", aspect: 13 },
+  { file: "logo-serica.png", name: "Serica", aspect: 1.67 },
+  { file: "logo-san-martin.png", name: "San Martin", aspect: 0.859 },
+  { file: "logo-merkur.jpg", name: "Merkur", aspect: 3.534 },
+  { file: "logo-boderry.png", name: "Boderry", aspect: 2.042 },
+  { file: "logo-sea-gull.png", name: "Sea-Gull", aspect: 3.59 },
+  { file: "logo-parnis.png", name: "Parnis", aspect: 1.962 },
+  { file: "logo-pagani-design.png", name: "Pagani Design", aspect: 2.932 },
+  { file: "logo-formex.png", name: "Formex", aspect: 1.653 },
+  { file: "logo-traska.png", name: "Traska", aspect: 1.515 },
+  { file: "logo-lorier.svg", name: "Lorier", aspect: 1.871 },
+  { file: "logo-addiesdive.png", name: "Addiesdive", aspect: 1.651 },
+];
+</script>
+
+<LogoWall class="microbrand-logos" :logos="logos" :size="{ area: 5200, maxHeight: 72 }" />
+
+<style>
+/* The wall fills the slide under the title, with its rows in the middle. */
+.microbrands .microbrand-logos {
+  position: absolute;
+  inset: 110px 50px 30px;
+  align-content: center;
+}
+</style>
+
+<!-- handout
+
+Hundreds of microbrands took off over the last 15 years starting 2012 thanks to
+crowdfunding, Instagram and Asian factories taking small orders. In 2012 only
+two watch projects succeeded on Kickstarter, but by 2015 it was 87 projects.¹
+Founders used Instagram, forums and watch blogs to reach buyers directly.
+
+1. Stefan Herrick,
+   ["The times they are a-changing,"](https://www.anz.com.au/bluenotes/2016/02/the-times-they-are-a-changing/)
+   ANZ BlueNotes, February 29, 2016: watch projects on Kickstarter, two in 2012
+   and 87 in 2015.
+
+-->
+
+<!--
+speaker notes
+-->
+
+---
 layout: full
 class: tk-timekeepers
 # Hidden: not in the talk. It stays as the example of every slide pattern
@@ -4476,15 +4778,18 @@ secondsATitle: 4
   <p><em>The Battle of San Pietro</em>, John Huston, U.S. Army, 1945. Public domain.</p>
   <p>Airman with a B-Uhr, PK Speck, <em>Der Adler</em>, 1943.</p>
   <p>Cary Grant, undated. Paul Newman, c. 1958.</p>
+  <p>Watch brands’ logos: trademarks of their owners.</p>
   <p>Made with Slidev: sli.dev</p>
 </div>
 
 <SongLines class="questions-songs" :titles="$frontmatter.songTitles" :seconds-a-title="$frontmatter.secondsATitle" />
 
 <style>
+/* The credits grow up from their bottom: a new line moves the first one
+   toward the title, so a long list needs a tighter line height. */
 .slidev-layout.questions .questions-credits {
   position: absolute;
-  bottom: 136px;
+  bottom: 132px;
   left: 60px;
   font-size: 14px;
 }
@@ -4496,7 +4801,7 @@ secondsATitle: 4
 }
 .slidev-layout.questions .questions-credits p {
   margin: 0;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 .slidev-layout.questions .questions-songs {
   position: absolute;

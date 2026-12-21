@@ -9,7 +9,7 @@ const FOLDER = "../../../stem-private/watches/media/";
 const MEDIA: Readonly<Record<string, string>> = import.meta.env.ARTICLE_EMBED
   ? {}
   : import.meta.glob<string>(
-      "../../../stem-private/watches/media/*.{avif,jpg,mp4,png,webp}",
+      "../../../stem-private/watches/media/*.{avif,jpg,mp4,png,svg,webp}",
       { eager: true, query: "?url", import: "default" },
     );
 

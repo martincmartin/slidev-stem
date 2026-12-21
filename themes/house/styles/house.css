@@ -44,6 +44,11 @@
   line-height: 1.25;
   white-space: nowrap;
 }
+/* Slidev's own `.slidev-layout p` sets a line height of 1.5rem (24 px), which
+   at this size runs a paragraph's lines into each other. */
+.slidev-layout .side-text p {
+  line-height: inherit;
+}
 .slidev-layout:has(> h1 + p) .side-text {
   top: 116px;
 }

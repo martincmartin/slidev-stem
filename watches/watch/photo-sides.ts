@@ -179,9 +179,10 @@ function checkCrop(photo: SidePhoto): void {
     throw new Error(`${photo.name}: focus must be inside the picture, 0 to 1`);
 }
 
-/** Whether a picture of these sizes has the photo's `aspect`. */
+/** Whether a picture of these sizes has the photo's `aspect` (also a logo's,
+ *  watch/logo-wall.ts). */
 export function fitsAspect(
-  photo: SidePhoto,
+  photo: { readonly aspect: number },
   width: number,
   height: number,
 ): boolean {

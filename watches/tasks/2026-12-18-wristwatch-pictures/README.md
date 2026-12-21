@@ -15,6 +15,8 @@ World War II: Pilot Watch slide. The other pictures, with those of the
 - `PLAN.md`: the rule, how the search was done, the candidates with their
   sources and sizes, whether the Hamilton ad is public domain, the choice, the
   A-11's place in the story, the B-Uhr, the dress watch, the film clip, the
-  famous wearer of an Art Deco watch, and the watch beside Paul Newman.
+  famous wearer of an Art Deco watch, the watch beside Paul Newman, and the
+  quartz crisis: the Astron, its numbers, and the prices for the price chart;
+  the microbrands' logos, their sources, and how the wall sizes them.
 - `evidence/`: a script that makes a preview of the candidates, and a search
   tool for Period Paper (`evidence/README.md`).

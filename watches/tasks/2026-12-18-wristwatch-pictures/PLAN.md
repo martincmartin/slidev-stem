@@ -546,3 +546,300 @@ photos:
   2500 × 1667: on a watch repair manual, so nothing says "travel".
 
 Wikimedia Commons: no Airman found, but its search was not reliable that day.
+
+## 18. The quartz crisis: the Astron, its numbers, and a price chart (instructions 47 to 63)
+
+### The Astron's photo
+
+Seiko's own press photo, from
+[Teddy Baldassarre's guide](https://teddybaldassarre.com/blogs/watches/seiko-astron-guide)
+(2000 × 1500): from the front, on grey with a vignette, which the slide
+continues as a radial gradient. Private (`watches/media/` in `stem-private`).
+The line "Someday all watches will be made this way" is Seiko's: its
+[Astron history](https://www.seikowatches.com/uk-en/products/astron/astron-history)
+quotes it as "Seiko's communication of the day", after the Astron's launch,
+with no year; the user found the ad itself by an image search (a 1974 ad, by
+the title of a Reddit post; also an eBay listing and a YouTube video). An
+earlier search here missed it. The best Seiko quartz ad found then: "The Seiko Quartz Is Changing the World's Standard of
+Accuracy", in the Pan Am _Clipper_ of November 1974
+(<https://archive.org/details/pan-am-clipper-magazine-1974-11>, page n5,
+799 × 1079, no watermark); larger double-page Seiko ads are in _Esquire_
+(1975-09, n15; 1975-10, n50) and _Maclean's_ (1975-10-06, n4; 1975-11-03, n8;
+1976-11-01, n7; 1976-11-15, n8), up to 2000 px wide.
+
+The Astron's facts: ¥450,000 in 1969, $1,250 at ¥360 to the dollar, $11,400 in
+2026 dollars, about the price of a car (a Corolla was ¥432,000 in 1966); ±5 s a
+month (Seiko Museum); the project began in 1959 (the "59A Project"), so "ten
+years of research". Only 20 were made by December 1969 (Seiko), not 100.
+
+### The quartz crisis in numbers
+
+The Swiss share of the world's output, in pieces, read off the FH's chart in
+Schluep Campo and Aerni, "When corporatism leads to corporate governance
+failure", p. 106 (source FH, BBl 1983 III 945): 1949 59%, 1954 50%, 1964 42%,
+1974 38%, 1975 32%, 1976 28%, 1977 27%, 1978 24%, 1979 19%, 1980 17%, 1981 14%,
+1982 9%. About 88 million of 235 million in 1974, 37 million of 390 million in
+1982. Glasmeier and Brunner (1990): 40% of the world's exports by volume in 1974,
+10% ten years later. Swiss exports: 84.4 million pieces (1974) to an average of
+31.3 million (1982–84). Jobs: 89,000 (1970) to 33,000 (1985) (Donzé); the
+28,000 on Wikipedia is 1988's. Quartz was 3% of the world's units in 1975, 31%
+in 1979.
+
+Firms, jobs and Japan, as the user gave them (instruction 61), checked on
+2026-12-20:
+
+- The [Seiko Museum](https://museum.seiko.co.jp/en/knowledge/relation_11/)
+  gives both, "according to one set of estimates", with no source for them:
+  Swiss watch companies "from over 1,600 in 1970 to fewer than 600 by the middle
+  of 1980's"; jobs "from 90,000 in 1970 to 33,000 in 1984". It says that in
+  1980 Japan's "total number of timepieces", clocks too, passed Switzerland's,
+  "making Japan the top manufacturer in the world"; in 1979 Japan made 60
+  million watches (55% quartz) and 44 million clocks.
+- [Gear Patrol](https://www.gearpatrol.com/watches/a35132235/seiko-astron/)
+  (2023), "It's said that", with no source: firms about 1,600 (1970) to 600 by
+  1983; jobs 90,000 (1970) to 28,000 (1988).
+- Donzé (above) gives 89,000 to 33,000 in 1985: so 33,000 is the mid-1980s by
+  two sources, and 28,000 is 1988's.
+- 634 firms in 1985 is in a 2026 essay,
+  [Watches and Power](https://elizabethcareynugent.substack.com/p/watches-and-power),
+  with no source. The companies bar first showed 634, from that essay, with
+  no record of where it came from. On 2026-12-20 it changed to 600 (instruction
+  72), the figure of the source that the handout cites (the Seiko Museum), and
+  of [Ben's Watches](https://benswatches.substack.com/p/the-watch-that-saved-switzerland)
+  ("around 600 by 1983").
+- The two other pages the user gave were 404 on 2026-12-20:
+  `bedwards.github.io/hex-index/wikipedia/quartz-crisis/index.html` and
+  `commoncog.com/c/cases/swatch-swiss-watch-quartz/`.
+- "Japan the world's largest watch producer by 1980" is Seiko's claim, in
+  timepieces (clocks too). The FH's share above (Swiss 17% of the world's
+  watches in 1980) fits it, but gives no Japanese figure.
+
+### Prices, in 2026 dollars
+
+Method: a dollar price by the US CPI-U (BLS: 1969 36.7, 1971 40.5, 1973 44.4,
+1974 49.3, 1976 56.9, 1977 60.6, 1978 65.2, 1979 72.6, 1980 82.4, 1983 99.6,
+1986 109.6; November 2026 336.040). A price in yen or pounds goes to dollars at
+that year's exchange rate first (¥360; £1 = $1.75 in 1977, $1.92 in 1978, $2.12
+in 1979). For the Argos catalogs of 1978–79, 1978's and 1979's rates give the
+same result within 1%. The user decided on 2026 dollars for now, and to update
+all the numbers to 2027 before the talk.
+
+The user's research (`evidence/quartz-prices-research.md`) gives catalog prices
+of the time. On 2026-12-20 these were checked on the scanned pages, in Chrome:
+
+- Argos 1978–79, PDF page 36: item 6, "Gent's Quartz Analogue Day/Date Watch",
+  £22.75. The same page has LCD watches from £18.45.
+- Houston Jewelry 1980–81, PDF page 59 (not 58, which is Montique): Timex
+  59611, "Men's Quartz Watch", list $49.95, $39.97. The same page has Timex
+  mechanical watches: 11217, a ladies' fashion watch, $19.97, and 23427, a men's
+  calendar watch, $25.47. The Montique quartz watches on page 58 are $67.50 and
+  up, not the $59.95 of the research, which may be on another page.
+- Houston Jewelry 1983–84, PDF page 56: Timex 43817, $23.97; also Timex 59911,
+  "Men's Sport Watch", quartz analog, $19.77, the cheapest quartz with hands on
+  the spread, and Timex 11217 (mechanical), still $19.97.
+- Houston Jewelry 1986–87, PDF page 56: Lorus Wrister, $18.95 and $22.95; Timex
+  31341, $19.95. Every Timex on the spread is quartz.
+
+The 1980 price is also in the Montgomery Ward catalog, Fall/Winter 1980
+(<https://archive.org/details/1980-montgomery-ward-fall-winter-catalog>,
+page 118): "Chrome-plated quartz analog … From Japan", $39.95; on the same page,
+a Swiss pin-lever pocket watch (Dorset) at $39.95.
+
+| Year | Watch | Then | 2026 |
+| ---- | ----- | ---: | ---: |
+| 1969 | Seiko Quartz-Astron | ¥450,000 | $11,400 |
+| 1971 | Seiko 38SQ (Watchonista) | ¥135,000 | $3,100 |
+| 1973 | Pulsar, steel | $275 | $2,100 |
+| 1974 | Seiko 38SQW, steel (a collector's blog) | ~¥150,000 | ~$3,000 |
+| 1976 | Texas Instruments LED | $19.95 | $118 |
+| 1977 | Texas Instruments LED | $9.95 | $55 |
+| 1978 | Argos, quartz with hands | £22.75 | $224 |
+| 1980 | Timex 59611, quartz with hands | $39.97 | $163 |
+| 1983 | Timex 59911, quartz with hands | $19.77 | $67 |
+| 1986 | Lorus Wrister | $18.95 | $58 |
+| 1958 | Timex Marlin, mechanical | $9.95 | $116 |
+| 1974 | Timex, mechanical | $14.95 | $102 |
+| 1980 | Timex 11217, mechanical | $19.97 | $81 |
+| 1983 | Timex 11217, mechanical | $19.97 | $67 |
+| 1977–79 | Sandoz 17-jewel (Argos, one catalog number) | £11.25–14.79 | $109–145 |
+
+The 1974 Seiko price is converted at 1971's rate. In 1983 the cheapest Timex
+quartz with hands ($19.77) and the cheapest Timex mechanical ($19.97) cost the
+same. The mechanical Timex kept its dollar price while prices rose about 10% a
+year, so in 2026 dollars it fell too: a flat line for Timex would be wrong. The
+Sandoz rose 31% in pounds in two years, faster than UK inflation, as the franc
+rose. The Sandoz quartz model's price did not fall: quartz got cheap through
+new, cheaper models, so the chart shows the cheapest watch of each year, not one
+model.
+
+### The chart
+
+Options for one scale from $11,400 down to $55:
+
+1. **A linear scale that follows the price (chosen, the user's design):** once
+   the lowest price falls to half the height, the top is twice that price, so
+   the price stays at half the height and the rest of the chart rises off the
+   top. The scale stops at a fixed top ($240 now), so the drop below the
+   mechanical watch shows on a fixed scale. The audience sees
+   the scale change, and needs no log scale.
+2. A log scale: the whole story at once, but a non-specialist does not read it.
+3. A linear scale with a zoom at a click: two scales, and a cut between them.
+
+The current chart (instructions 58 to 61): quartz with hands in the accent, and
+"Mass-market Swiss" in the second colour, so that the room does not read it as
+the average Swiss watch. Both lines draw in over time, and the scale follows the
+quartz line only (`follows`). The scale stops at $240. The Sears prices below
+are the source from 1975 on. The quartz line keeps the Astron, Seiko and Argos
+points before 1982, and Sears from 1982: the discount catalogs (Houston Jewelry)
+were about half Sears's price ($19.77 against $49.95 in 1983), so the two are
+not mixed in one year. Houston's and Wards's 1980 prices are left off for that
+reason.
+
+Each line's name rides with its price beside its head from click 0, so that
+the colours are named before the lines move; the names were first only at the
+lines' ends (instruction 62). A step back cuts to click 0: played backward,
+the prices would rise (instruction 62; the house default for a story animation
+is to play backward, `docs/navigation.md`, and the Mainspring slide is the
+other exception).
+
+Where the labels go (instructions 67 to 69): first, each label sat over its
+head and slid to the head's left near the plot's right edge, and the lower of
+two close labels flipped under its head. The user saw "Mass-market Swiss" drawn
+over the blue line once it slid left, and the Swiss label jump twice (under its
+head as the quartz line came near, and back over it as the lines crossed).
+Options for the labels:
+
+1. **To the right of the heads, always (chosen):** no line runs to the right of
+   a head, so a label never covers a line. It needs room at the plot's right:
+   "Mass-market Swiss" is 196 px wide on one line, and the plot was 760 px with
+   88 px to spare. On two lines ("Mass-market", 127 px) the plot is 690 px wide
+   (9% narrower); on one line it would be about 630 px (17%).
+2. Over the heads, sliding left near the edge (the first design): the slid
+   label covered the other line.
+3. Each label on a fixed side of its head (quartz over, Swiss under): the two
+   overlap once the lines cross, at the end.
+
+Close labels stack in their heads' order, as near as they can be to where each
+would be alone (`stackedTops`, least squares). They moved smoothly while the
+heads kept their order, and swapped once, where quartz falls below Swiss, about
+1985.4. Then (instruction 70) the Swiss label keeps where it starts while its
+line climbs past it as the scale zooms, and then hangs under its head
+(`labelSide: "under"`); quartz's stays over its head. The two point away from
+each other, so they never swap: at the end, quartz's label is over its head,
+level with the Swiss head 14 px above it, and Swiss's is under the Swiss head.
+Then (instruction 71) the labels swap sides where the lines cross: the label of
+the line with the highest price is over its head, and the other's under, kept
+inside the plot (`labelTop`). The swap marks the moment quartz becomes the
+cheaper, and at the end each price is beside its own end point. Keeping an
+under label inside the plot gives the Swiss label's wait at the start too, so
+the start-position rule and the stacking (`stackedTops`) went.
+
+The axis label (instruction 68): what the scale counts went from the slide's
+subtitle to over the top of the vertical axis, flat, right-aligned with the
+axis, so it stays left of the quartz label at click 0. The plot moved down
+20 px (top 150, height 330) so its two lines clear the title.
+
+Two more clicks (instruction 63) put bars over the same years: the Swiss watch
+companies, then the jobs, in 1970 and 1985 (the mid-1980s figures above, drawn
+at 1985). The price lines dim to background with no words, the bars and their
+scale fade in, in the Swiss line's colour, and the subtitle names what the scale
+counts. Options: bars over the chart (chosen: the shared years tie the
+industry's fall to the price's); a slide of their own (simpler, but loses the
+shared years); bars on a second axis beside the lines at full strength (two
+scales at once). No figures for 1975 or 1980 were found, so each set has two
+bars. Most of the fall in the Swiss share came before quartz with hands was
+cheap (38% in 1974, 17% in 1980), which two bars do not show.
+
+Lines tried and dropped:
+
+- **Timex (mechanical), as a third line (instruction 58):** it crossed the Swiss
+  line four times between $68 and $119, and Timex was not cheaper than Swiss, so
+  it did not tell the story of being undercut. Dropped (instruction 60).
+- **Japanese and Hong Kong mechanical (instruction 61):** Sears's cheapest were
+  at the Swiss price, not below it: 1972 "Shock-resistant Japanese movement"
+  $15.99 ($129; Swiss $80); 1977 "Dependable 7-jewel Japanese movement" $15.99
+  ($89); 1979 7-jewel imported $19.99 ($93); none found 1982–86. This matches
+  the user's research (section 2, "comparable prices"). The line would lie on
+  the Swiss line. Not drawn: the user chose to tell the story with the number of
+  firms and jobs.
+
+The Swiss line ends in an assumption: the user chose to keep it at its last
+price (instruction 59, "unsold inventory"). Sears's men's pages have no Swiss
+watch from 1977 (Japanese 7-jewel takes its place; 1977's 1-jewel Swiss
+watches are on the girls' page, Mickey Mouse by Bradley), so the line stays at
+1975's adult price, $87.
+
+Sears Christmas catalogs ([1969](https://archive.org/details/1969-sears-christmas-wish-book_202208),
+[1972](https://archive.org/details/1972-sears-christmas-wishbook),
+[1975](https://archive.org/details/1975-sears-christmas-wishbook),
+[1977](https://archive.org/details/1977-sears-christmas-wishbook),
+[1979](https://archive.org/details/1979-sears-christmas-wishbook),
+[1982](https://archive.org/details/1982-sears-christmas-wishbook-catalog),
+[1983](https://archive.org/details/1983-sears-christmas-wishbook-catalog),
+[1984](https://archive.org/details/1984-sears-christmas-book),
+[1985](https://archive.org/details/1985-sears-christmas-wishbook-catalog),
+[1986](https://archive.org/details/1986-sears-christmas-wishbook-catalog)),
+read on the scanned pages, regular prices (1984 and 1985: "after 12/31"):
+
+- 1969: Sears Swiss-movement "Wardrobe" $12.99; Timex Fully-Numbered $9.95.
+- 1971: adult pages show only electric and electronic watches: skipped.
+- 1972: Sears calendar "From Switzerland" $9.99; Timex Dress-style calendar
+  $13.95.
+- 1975: no men's page; Swiss-movement $13.99–19.99; Timex Classic $10.95.
+- 1977: men's Sears watches with a 7-jewel Japanese movement, $15.99–26.99;
+  Timex sport calendar $15.95.
+- 1979: men's Sears 7-jewel imported $19.99; Timex sport calendar $21.95; no
+  Swiss, no quartz with hands.
+- 1982: Timex men's pin-lever $24.95; Timex men's quartz analog $59.95.
+- 1983: Timex men's pin-lever $24.95; men's quartz $49.95.
+- 1984: quartz analog men's $29.95.
+- 1985: Timex men's mechanical calendar $29.95; men's quartz $29.95.
+- 1986: Timex men's mechanical calendar $29.95; men's quartz analog $24.95. The
+  only Swiss watch is a 17-jewel pocket watch.
+
+The tools that found the watch pages in the catalogs' OCR are in
+`evidence/catalog-tools/`.
+
+The first version had one quartz line, of watches with hands, in the accent,
+and the mechanical Timex in ink, so that it differed from the axes (muted). A
+version before it had two quartz lines, the cheapest quartz watch (digital from 1973) and
+quartz with hands, which split at 1971: the user chose analog quartz only
+(instruction 57). Digital fell faster ($55 in 1977, Texas Instruments), so a
+line of the cheapest watch would hide how slowly watches with hands fell (the
+research, section 5: the US ITC saw the same). One click runs from 1969 to 1986,
+at 0.5 s a year.
+
+## 19. The Microbrands slide: a wall of logos (instruction 66)
+
+The 19 logos are private (`watches/media/logo-*` in `stem-private`, whose
+`README.md` gives each file's source): logos are trademarks. Sources, in order
+of preference: the brand's own site (the header's logo, an inline SVG or an
+image), then Wikimedia Commons (Sinn, Doxa, Sea-Gull). Sites found by search
+where the obvious domain was wrong: Studio Underd0g is `underd0g.com`
+(`studiounderd0g.com` and `.co.uk` are parked); San Martin is
+`sanmartinwatches.com` (its "only official store", by its About page;
+`sanmartinwatch.com` goes to a retailer); Addiesdive is
+`addiesdivewatches.com`; Parnis has no clear official site, and
+`parniswatch.com` calls itself the "parnis official store". Sinn's and
+Merkur's sites refuse scripts, and were read in Chrome. Small files, which may
+look soft on a projector: San Martin (100 × 100), Merkur (205 × 58), Boderry
+(280 × 80), Sea-Gull (280 × 78).
+
+Colours (the user's choice, "Original colors", over one ink colour for all):
+each as the brand draws it. A white logo, made for a dark header, is shown in
+black, since the slide is light: Pagani Design and Formex were made black;
+Studio Underd0g's pale pink, which does not read on the paper, is black. Merkur's
+pale gold script does not read on the paper either, so it keeps its site's
+black band.
+
+Sizes, options:
+
+1. **The same area for each logo, with a cap on the height, in rows that wrap
+   (chosen):** a long wordmark is wide and a badge is tall, and they look as
+   big as each other. The rows are uneven, which suits a wall of logos.
+2. A grid of equal cells, each logo fitted to its cell: neat, but Daniel
+   Wellington (14.5 : 1) would be 10 px tall in a 150 px cell, under the 17 px
+   floor for text, beside 60 px badges.
+3. The same height for each: the wordmarks would run across half the slide.
+
+At `area: 5200, maxHeight: 72` the 19 logos fill four rows under the title.
