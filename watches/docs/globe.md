@@ -375,18 +375,44 @@ one hour: the Earth turns by one meridian, and the minute hand goes around once.
 - **Over the canvas,** because neither moves: the Sun and the night
   (`components/NoonSky.vue`). The renderer has no transparent face, which the
   night needs. The slide's text fades, so they fade with it.
-- **The clock** keeps Greenwich's time, in the room at the globe's upper left,
-  near the ship and Greenwich. It is a simple dial on the canvas, in the piece
-  `noon`: its groups draw in slide px, facing the camera (`clockMatrix`), and
-  their matrices come from the camera's turn (`hoursAt`). So the minute hand
-  goes around once in each 15° of the turn, in either direction, and a jump or a
-  printed page shows the time of its click. Not an oversight: it is not the
-  watch, whose movement is too busy at this size (the visual-language task's
-  README). In an article's figure, the clock is left of the globe, level with
-  Greenwich's dot at the first click (`FIGURE_CLOCK_AT`). The figure shows no
-  title, so a clock above the globe only makes the figure taller.
-  `components/FigureLayer.vue` gives the figure's model that place
-  (`figureModel`), and `NoonSky.vue` puts the clock's word there in a figure.
+- **The clock** keeps Greenwich's time. It is a pocket watch, in the room at the
+  globe's upper left, near the ship and Greenwich (`NOON_CLOCK_AT`). A sailor
+  carries a watch, and it leads to the watch of the next slides. A plain dial
+  looked like a school's wall clock (the
+  [Greenwich clock task](../tasks/2026-12-21-greenwich-clock/PLAN.md)).
+  - **Its parts** are in `CLOCK_PARTS` (`globe/noon.ts`): a case, a bow, a
+    pendant and a crown in the watch case's colours (the muted wash, with muted
+    lines), a dial in the paper's colour with a track and a mark at each five
+    minutes, and hands in blued steel, the subject's navy: a spade for the hours
+    and a slim poker for the minutes. The track is solid muted: ink at 0.5 shows
+    a dark dot at each join of a circle. Each five-minute mark ends square
+    against the track: its round end stops at the track's centre, and the track,
+    drawn after the marks, hides it.
+  - **The hands, the pivot and the hour hand's eye have an edge,** a 2 px line
+    in their own navy (`STEEL_EDGE`), around a face 1 px smaller. The renderer
+    antialiases a line but not a face, so without it their edges are jagged.
+  - **On the canvas,** in the piece `noon`: the case and its parts, the dial and
+    the hands. Their groups draw in slide px, facing the camera (`clockMatrix`),
+    and their matrices come from the camera's turn (`hoursAt`). So the minute
+    hand goes around once in each 15° of the turn, in either direction, and a
+    jump or a printed page shows the time of its click. Each part stands more
+    than `HIDDEN_LINE_TOLERANCE` above the part behind it (`CLOCK_HEIGHTS`), so
+    that it hides that part's lines.
+  - **Over the canvas,** in `components/NoonSky.vue`: the numerals, in the
+    title's Fraunces, and the word "Greenwich" under the case, both at 17 px. So
+    the hands stop short of the numerals: a hand would pass under them.
+  - **Not an oversight: it has no movement.** The talk's watch, with its gears,
+    is too busy at this size (the visual-language task's README).
+  - **In an article's figure,** the clock is left of the globe, 4 px inside the
+    slide's left edge, near Greenwich's height: up from it as far as gives the
+    case 20 px to the globe (`FIGURE_CLOCK_AT`, `FIGURE_CLOCK_GAP`). Level with
+    Greenwich, the case is 11 px from the globe. The figure shows no title, so a
+    clock above the globe only makes the figure taller.
+    `components/FigureLayer.vue` gives the figure's model that place
+    (`figureModel`), and `NoonSky.vue` puts the numerals and the word there in a
+    figure. A box with no paint in `NoonSky.vue` holds the clock's place from
+    its bow to its case (`CLOCK_EXTENT`), so that the figure's crop keeps all of
+    it.
 - **The Sun is not where the real Sun is.** At 30° above the Equator, the real
   Sun is behind the audience. The slide puts it under the globe to fit, and
   keeps the night that the real Sun gives: a crescent, with the North Pole on
@@ -394,7 +420,7 @@ one hour: the Earth turns by one meridian, and the minute hand goes around once.
 
 `globe/globe.test.ts` checks that the noon line stays at the slide's middle,
 that the two places reach it at one point, that the clock's hands follow the
-turn, and that the labels ride it.
+turn and stop short of its numerals, and that the labels ride it.
 
 `globe/globe.test.ts` checks that a view puts its place at its slide point with
 north up, that the disc faces the camera and hides the far side, that the coast

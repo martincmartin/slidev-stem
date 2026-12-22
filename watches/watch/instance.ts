@@ -11,7 +11,7 @@
 
 import type { Globe } from "../globe/model.ts";
 import { globeMatrices } from "../globe/matrices.ts";
-import { FIGURE_CLOCK_AT, NOON_CLOCK } from "../globe/noon.ts";
+import { FIGURE_CLOCK_AT, NOON_CLOCK_AT } from "../globe/noon.ts";
 import type { SlidePoint } from "../globe/noon.ts";
 import { SharedStage } from "../webgl/shared.ts";
 import { withPoseGroups } from "../webgl/stage.ts";
@@ -63,7 +63,7 @@ function globeGroups(clockAt: SlidePoint): PoseGroups {
 /** The watch's model, with the globe's disc turned to each frame's camera:
  *  the model of the slides' stage. */
 export function artModel(watch: WatchModel): Model<WatchModelState> {
-  return withPoseGroups(watch, globeGroups(NOON_CLOCK.at));
+  return withPoseGroups(watch, globeGroups(NOON_CLOCK_AT));
 }
 
 /** The model of an article's figure: as `artModel`, with the clock where a
@@ -77,7 +77,7 @@ let stills: WatchStills | undefined;
 /** The stills that all pages share, made at the first call. Call it only in
  *  the browser. */
 export function watchStills(): WatchStills {
-  stills ??= new WatchStills(loadedArt(), globeGroups(NOON_CLOCK.at));
+  stills ??= new WatchStills(loadedArt(), globeGroups(NOON_CLOCK_AT));
   return stills;
 }
 

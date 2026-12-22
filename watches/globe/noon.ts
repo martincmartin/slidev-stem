@@ -44,22 +44,62 @@ export const NOON_GLOBE = {
 /** A point on the slide, in slide px. */
 export type SlidePoint = readonly [number, number];
 
+/** The clock, a pocket watch: its parts, in slide px from its centre, up
+ *  positive (docs/globe.md, "The Longitude From Time slide"). The meshes draw
+ *  all but the numerals and the word under it, which NoonSky.vue draws over the
+ *  canvas. */
+export const CLOCK_PARTS = {
+  /** The case, and the dial inside it. */
+  caseRadius: 80,
+  dialRadius: 72,
+  /** The track: a circle, with a mark inside it at each five minutes. */
+  trackRadius: 67,
+  markLength: 7,
+  /** The numerals: the centre of each, and their type's size (17 px, the
+   *  floor: stem/docs/legibility.md, "Text sizes"). The numerals are over the
+   *  canvas, so the hands stop short of them. */
+  numeralRadius: 47,
+  numeralSize: 17,
+  hourLength: 31,
+  minuteLength: 37,
+  /** The bow's centre, above the case, and its outer and inner half-widths
+   *  and half-heights. */
+  bowAt: 99,
+  bow: { width: 15, height: 12 },
+  bowHole: { width: 9.5, height: 6.5 },
+  /** The baseline of the word under the case. */
+  wordBelow: 105,
+} as const;
+
+/** The clock's extent beyond its centre, in slide px, with its outlines:
+ *  `top` is the bow's, `side` and `bottom` the case's. The word under it is
+ *  text, and measures itself. */
+export const CLOCK_EXTENT = {
+  top: CLOCK_PARTS.bowAt + CLOCK_PARTS.bow.height + 1,
+  side: CLOCK_PARTS.caseRadius + 1.5,
+  bottom: CLOCK_PARTS.caseRadius + 1.5,
+} as const;
+
 /** Where the clock is on the slide, in slide px: in the room at the globe's
  *  upper left, near the ship and Greenwich. The title is short enough to clear
  *  it. */
-export const NOON_CLOCK = {
-  at: [92, 92] as SlidePoint,
-  radius: 64,
-} as const;
+export const NOON_CLOCK_AT: SlidePoint = [100, 134];
 
-/** Where the clock is in an article's figure: left of the globe, level with
- *  Greenwich's dot at the first click. The figure shows no title, and a clock
- *  above the globe would make the figure taller than its picture. */
-export const FIGURE_CLOCK_AT: SlidePoint = [
-  80,
-  NOON_GLOBE.at[1] -
-    NOON_GLOBE.radius * Math.sin(radians(GREENWICH[1] - NOON_GLOBE.lat)),
-];
+/** Slide px from the clock's case to the globe, in an article's figure. */
+export const FIGURE_CLOCK_GAP = 20;
+/** Slide px from the clock's case to the slide's left edge, in a figure. */
+const FIGURE_CLOCK_INSET = 4;
+/** Where the clock is in an article's figure: left of the globe, near
+ *  Greenwich's height, and up from it as far as gives the case
+ *  `FIGURE_CLOCK_GAP` to the globe. Level with Greenwich, the case is 11 px
+ *  from the globe. The figure shows no title, and a clock above the globe
+ *  would make the figure taller than its picture. */
+export const FIGURE_CLOCK_AT: SlidePoint = ((): SlidePoint => {
+  const x = CLOCK_EXTENT.side + FIGURE_CLOCK_INSET;
+  const apart = NOON_GLOBE.radius + CLOCK_EXTENT.side + FIGURE_CLOCK_GAP;
+  const across = NOON_GLOBE.at[0] - x;
+  return [x, NOON_GLOBE.at[1] - Math.sqrt(apart ** 2 - across ** 2)];
+})();
 
 /** The Earth has turned by this many degrees from one view to the other. */
 const TURNED = -SHIP[0];
@@ -196,18 +236,55 @@ export function noonMarksAt(
 const MERIDIAN: LineStyle = { ink: INKS.ink, opacity: 1, width: 2 };
 const NOON_LINE: LineStyle = { ink: INKS.second, opacity: 1, width: 4 };
 const PAPER: Colour = { ink: INKS.paper, opacity: 1 };
-const CLOCK_RIM: LineStyle = { ink: INKS.subject, opacity: 1, width: 3 };
-const CLOCK_MARK: LineStyle = { ink: INKS.ink, opacity: 1, width: 2 };
-/** The clock's parts, in slide px. */
+/** The clock's case, bow, pendant and crown: faces in the muted wash, with
+ *  muted lines, as the watch's case (docs/watch.md). The dial is the paper. */
+const CASE_FACE: Colour = { ink: INKS.mutedWash, opacity: 1 };
+const CASE_EDGE: LineStyle = { ink: INKS.muted, opacity: 1, width: 3 };
+/** The edges of the bow, the pendant, the crown and the dial, and the dial's
+ *  track. Solid: ink at 0.5 shows a dark dot at each join of a circle. */
+const CASE_DETAIL: LineStyle = { ink: INKS.muted, opacity: 1, width: 2 };
+const FIVE_MINUTES: LineStyle = { ink: INKS.ink, opacity: 1, width: 3 };
+/** The hands and the pivot: blued steel, in the subject's navy. */
+const STEEL: Colour = { ink: INKS.subject, opacity: 1 };
+/** The edge of the hands, the pivot and the hour hand's eye: a line in the
+ *  steel's navy. The renderer antialiases a line but not a face, so each of
+ *  these faces is smaller by half the line's width, and its line draws its
+ *  edge. */
+const STEEL_EDGE: LineStyle = { ink: INKS.subject, opacity: 1, width: 2 };
+const EDGE_HALF = STEEL_EDGE.width / 2;
+/** Sides of the clock's circles and ellipses, and points on each curve of the
+ *  hour hand's spade. */
 const CLOCK_SIDES = 96;
-const MARK_INSET = 5;
-const MARK_LENGTH = 7;
-const HOUR_LENGTH = 30;
-const HOUR_WIDTH = 8;
-const MINUTE_LENGTH = 48;
-const MINUTE_WIDTH = 5;
-const HAND_TAIL = 8;
-const PIVOT_RADIUS = 5;
+const SPADE_STEPS = 12;
+/** The pendant, and the crown on it, in slide px from the clock's centre:
+ *  half their widths, and their bottoms and tops. The case hides the pendant's
+ *  bottom. */
+const PENDANT = { half: 6, bottom: 77, top: 89 } as const;
+const CROWN = { half: 9, bottom: 84, top: 92 } as const;
+/** How much of the hour hand is its shaft, and half the shaft's width; the
+ *  spade is the rest. */
+const SPADE_SHAFT = 0.55;
+const SHAFT_HALF = 1.6;
+const EYE_RADIUS = 1.6;
+/** Half the minute hand's width at the centre. It narrows to a point, which
+ *  its edge's round end makes 2 px wide. */
+const MINUTE_HALF = 2;
+const HAND_TAIL = 9;
+const PIVOT_RADIUS = 4.5;
+/** Each part's height toward the viewer, in slide px. Each part hides the
+ *  lines under it, so each stands more than the renderer's
+ *  `HIDDEN_LINE_TOLERANCE` above the one below it. */
+const CLOCK_HEIGHTS = {
+  bow: -3,
+  pendant: -2,
+  crown: -1,
+  case: 0,
+  dial: 1,
+  hourHand: 2,
+  eye: 2.5,
+  minuteHand: 3,
+  pivot: 4,
+} as const;
 
 /** The noon line's group: its matrix keeps the line under the camera. */
 export const NOON_GROUP: Group = { name: "the noon line", parent: null };
@@ -270,7 +347,7 @@ function clockMatrix(
 }
 
 /** The matrix of each of the slide's groups, for a frame whose camera is at
- *  `angles`, with the clock at `clockAt`: `NOON_CLOCK.at` on the slide, or
+ *  `angles`, with the clock at `clockAt`: `NOON_CLOCK_AT` on the slide, or
  *  `FIGURE_CLOCK_AT` in an article's figure. */
 export function noonMatrices(
   angles: CameraAngles,
@@ -417,104 +494,279 @@ function noonMesh(
   };
 }
 
-/** A flat disc in a clock's own px, at height `z`, as triangles. */
-function clockDisc(radius: number, z: number): number[] {
-  const point = (side: number): number[] => {
+/** A point in the clock's own px: x to the right, y up. */
+type ClockPoint = readonly [number, number];
+
+/** The points of an ellipse about (0, `centreY`), counterclockwise from 3
+ *  o'clock. */
+function ellipse(width: number, height: number, centreY = 0): ClockPoint[] {
+  return Array.from({ length: CLOCK_SIDES }, (_, side): ClockPoint => {
     const angle = (2 * Math.PI * side) / CLOCK_SIDES;
-    return [radius * Math.cos(angle), radius * Math.sin(angle), z];
-  };
-  const triangles: number[] = [];
-  for (let side = 0; side < CLOCK_SIDES; side++) {
-    triangles.push(0, 0, z, ...point(side), ...point(side + 1));
-  }
-  return triangles;
+    return [width * Math.cos(angle), centreY + height * Math.sin(angle)];
+  });
 }
 
-/** A hand pointing up (to 12), as triangles: it narrows to its tip, with a
- *  short tail past the centre, at height `z`. */
-function handShape(length: number, width: number, z: number): number[] {
-  const half = width / 2;
-  const tail = -HAND_TAIL;
+/** A rectangle's corners. */
+function rectangle(half: number, bottom: number, top: number): ClockPoint[] {
   return [
-    -half,
-    tail,
-    z,
-    half,
-    tail,
-    z,
-    half / 2,
-    length,
-    z,
-    -half,
-    tail,
-    z,
-    half / 2,
-    length,
-    z,
-    -half / 2,
-    length,
-    z,
+    [-half, bottom],
+    [half, bottom],
+    [half, top],
+    [-half, top],
   ];
 }
 
-/** The clock's meshes: its dial and rim, its hour marks, and its hands, each
- *  above the one before it. */
-function clockMeshes(): Mesh[] {
-  const { radius } = NOON_CLOCK;
-  const rim: Line = {
-    points: Array.from({ length: CLOCK_SIDES }, (_, side): Vec3 => {
-      const angle = (2 * Math.PI * side) / CLOCK_SIDES;
-      return [radius * Math.cos(angle), radius * Math.sin(angle), 0];
-    }),
+/** A shape that every point of its outline can see from `centre`, as
+ *  triangles at height `z`. */
+function fan(
+  outline: readonly ClockPoint[],
+  centre: ClockPoint,
+  z: number,
+): number[] {
+  const triangles: number[] = [];
+  outline.forEach((point, index) => {
+    const next = outline[(index + 1) % outline.length] ?? point;
+    triangles.push(...centre, z, ...point, z, ...next, z);
+  });
+  return triangles;
+}
+
+/** The band between two outlines of as many points, as triangles at height
+ *  `z`. */
+function band(
+  outer: readonly ClockPoint[],
+  inner: readonly ClockPoint[],
+  z: number,
+): number[] {
+  const triangles: number[] = [];
+  outer.forEach((point, index) => {
+    const next = (index + 1) % outer.length;
+    const [nextOuter, own, nextInner] = [
+      outer[next] ?? point,
+      inner[index] ?? point,
+      inner[next] ?? point,
+    ];
+    triangles.push(...point, z, ...nextOuter, z, ...own, z);
+    triangles.push(...own, z, ...nextOuter, z, ...nextInner, z);
+  });
+  return triangles;
+}
+
+/** A closed line through `outline`, at height `z`. */
+function loop(
+  outline: readonly ClockPoint[],
+  z: number,
+  style: LineStyle,
+): Line {
+  return {
+    points: outline.map(([x, y]): Vec3 => [x, y, z]),
     closed: true,
-    style: CLOCK_RIM,
+    style,
   };
+}
+
+/** The points of a cubic Bezier curve after its start. */
+function cubic(
+  start: ClockPoint,
+  first: ClockPoint,
+  second: ClockPoint,
+  end: ClockPoint,
+): ClockPoint[] {
+  return Array.from({ length: SPADE_STEPS }, (_, step): ClockPoint => {
+    const t = (step + 1) / SPADE_STEPS;
+    const weights = [
+      (1 - t) ** 3,
+      3 * t * (1 - t) ** 2,
+      3 * t ** 2 * (1 - t),
+      t ** 3,
+    ];
+    const along = (axis: 0 | 1): number =>
+      [start, first, second, end].reduce(
+        (sum, point, index) => sum + (weights[index] ?? 0) * point[axis],
+        0,
+      );
+    return [along(0), along(1)];
+  });
+}
+
+/** A face, and the line that draws its edge (`STEEL_EDGE`). */
+interface EdgedFace {
+  readonly triangles: number[];
+  readonly edge: Line;
+}
+
+/** A face inside `outline`, which every point of it can see from `centre`,
+ *  with its edge, at height `z`. */
+function edged(
+  outline: readonly ClockPoint[],
+  centre: ClockPoint,
+  z: number,
+): EdgedFace {
+  return {
+    triangles: fan(outline, centre, z),
+    edge: loop(outline, z, STEEL_EDGE),
+  };
+}
+
+/** The hour hand, pointing up (to 12): a shaft with a short tail, and a spade
+ *  at its tip, with an eye in the paper's colour. Its outline is half the
+ *  edge's width inside the hand's. */
+function hourHand(): { steel: EdgedFace; eye: EdgedFace } {
+  const { hourHand, eye } = CLOCK_HEIGHTS;
+  const shaft = SPADE_SHAFT * CLOCK_PARTS.hourLength;
+  const head = CLOCK_PARTS.hourLength - shaft;
+  const [low, high] = [shaft + 0.05 * head, shaft + 0.6 * head];
+  const [lobe, widest] = [9 - EDGE_HALF, 9.5 - EDGE_HALF];
+  const half = SHAFT_HALF - EDGE_HALF;
+  const tail = -HAND_TAIL + EDGE_HALF;
+  const tip: ClockPoint = [0, CLOCK_PARTS.hourLength - EDGE_HALF];
+  const base: ClockPoint = [-half, shaft];
+  const outline: ClockPoint[] = [
+    [-half, tail],
+    base,
+    ...cubic(base, [-lobe, low], [-widest, high], tip),
+    ...cubic(tip, [widest, high], [lobe, low], [half, shaft]),
+    [half, tail],
+  ];
+  const eyeAt = shaft + 0.32 * head;
+  // the eye's edge is steel, so its paper is larger by half the edge's width
+  const eyeRadius = EYE_RADIUS + EDGE_HALF;
+  return {
+    steel: edged(outline, [0, eyeAt], hourHand),
+    eye: edged(ellipse(eyeRadius, eyeRadius, eyeAt), [0, eyeAt], eye),
+  };
+}
+
+/** The minute hand, pointing up (to 12): a slim poker, with a short tail. */
+function minuteHand(): EdgedFace {
+  const half = MINUTE_HALF - EDGE_HALF;
+  const tail = -HAND_TAIL + EDGE_HALF;
+  const outline: ClockPoint[] = [
+    [-half, tail],
+    [half, tail],
+    [half, 0],
+    [0, CLOCK_PARTS.minuteLength - EDGE_HALF],
+    [-half, 0],
+  ];
+  return edged(outline, [0, 0], CLOCK_HEIGHTS.minuteHand);
+}
+
+/** The clock's meshes: a pocket watch, from its bow at the back to its pivot
+ *  at the front, each part above the one before it. */
+function clockMeshes(): Mesh[] {
+  const parts = CLOCK_PARTS;
+  const heights = CLOCK_HEIGHTS;
+  const bowOuter = ellipse(parts.bow.width, parts.bow.height, parts.bowAt);
+  const bowInner = ellipse(
+    parts.bowHole.width,
+    parts.bowHole.height,
+    parts.bowAt,
+  );
+  const pendant = rectangle(PENDANT.half, PENDANT.bottom, PENDANT.top);
+  const crown = rectangle(CROWN.half, CROWN.bottom, CROWN.top);
+  const caseOutline = ellipse(parts.caseRadius, parts.caseRadius);
+  const dial = ellipse(parts.dialRadius, parts.dialRadius);
+  // a mark's round end stops at the track's centre, and the track, drawn after
+  // the marks, hides it: the mark ends square against the track
   const marks = Array.from({ length: 12 }, (_, hour): Line => {
     const angle = (hour * Math.PI) / 6;
     const end = (at: number): Vec3 => [
       at * Math.sin(angle),
       at * Math.cos(angle),
-      0,
+      heights.dial,
     ];
     return {
       points: [
-        end(radius - MARK_INSET - MARK_LENGTH),
-        end(radius - MARK_INSET),
+        end(parts.trackRadius - parts.markLength),
+        end(parts.trackRadius - FIVE_MINUTES.width / 2),
       ],
       closed: false,
-      style: CLOCK_MARK,
+      style: FIVE_MINUTES,
     };
   });
-  const hand: Colour = { ink: INKS.subject, opacity: 1 };
+  const hour = hourHand();
+  const minute = minuteHand();
+  const pivotRadius = PIVOT_RADIUS - EDGE_HALF;
+  const pivot = edged(ellipse(pivotRadius, pivotRadius), [0, 0], heights.pivot);
   return [
-    noonMesh("the clock's dial", DIAL_GROUP, PAPER, 0, clockDisc(radius, 0), [
-      rim,
-      ...marks,
-    ]),
+    noonMesh(
+      "the clock's bow",
+      DIAL_GROUP,
+      CASE_FACE,
+      0,
+      band(bowOuter, bowInner, heights.bow),
+      [
+        loop(bowOuter, heights.bow, CASE_DETAIL),
+        loop(bowInner, heights.bow, CASE_DETAIL),
+      ],
+    ),
+    noonMesh(
+      "the clock's pendant",
+      DIAL_GROUP,
+      CASE_FACE,
+      0,
+      fan(pendant, [0, (PENDANT.bottom + PENDANT.top) / 2], heights.pendant),
+      [loop(pendant, heights.pendant, CASE_DETAIL)],
+    ),
+    noonMesh(
+      "the clock's crown",
+      DIAL_GROUP,
+      CASE_FACE,
+      0,
+      fan(crown, [0, (CROWN.bottom + CROWN.top) / 2], heights.crown),
+      [loop(crown, heights.crown, CASE_DETAIL)],
+    ),
+    noonMesh(
+      "the clock's case",
+      DIAL_GROUP,
+      CASE_FACE,
+      0,
+      fan(caseOutline, [0, 0], heights.case),
+      [loop(caseOutline, heights.case, CASE_EDGE)],
+    ),
+    noonMesh(
+      "the clock's dial",
+      DIAL_GROUP,
+      PAPER,
+      0,
+      fan(dial, [0, 0], heights.dial),
+      [
+        loop(dial, heights.dial, CASE_DETAIL),
+        ...marks,
+        loop(
+          ellipse(parts.trackRadius, parts.trackRadius),
+          heights.dial,
+          CASE_DETAIL,
+        ),
+      ],
+    ),
     noonMesh(
       "the clock's hour hand",
       HOUR_GROUP,
-      hand,
+      STEEL,
       0,
-      handShape(HOUR_LENGTH, HOUR_WIDTH, 1),
-      [],
+      hour.steel.triangles,
+      [hour.steel.edge],
+    ),
+    noonMesh(
+      "the clock's hour hand's eye",
+      HOUR_GROUP,
+      PAPER,
+      0,
+      hour.eye.triangles,
+      [hour.eye.edge],
     ),
     noonMesh(
       "the clock's minute hand",
       MINUTE_GROUP,
-      hand,
+      STEEL,
       0,
-      handShape(MINUTE_LENGTH, MINUTE_WIDTH, 2),
-      [],
+      minute.triangles,
+      [minute.edge],
     ),
-    noonMesh(
-      "the clock's pivot",
-      DIAL_GROUP,
-      hand,
-      0,
-      clockDisc(PIVOT_RADIUS, 3),
-      [],
-    ),
+    noonMesh("the clock's pivot", DIAL_GROUP, STEEL, 0, pivot.triangles, [
+      pivot.edge,
+    ]),
   ];
 }
 

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenwich clock options</title>
+<meta name="claude:search" content="A comparison of seven redesigns of a small clock on a presentation slide about longitude, each shown close up and in place beside a globe. The options are ranked, with numbers for how much detail each adds and how close it comes to the globe. It reads like a design review sheet with mockups.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf7f0,#1d1a17);--ink:light-dark(#2a2520,#ece6da);--muted:light-dark(#736a60,#b3a998);--line:light-dark(#e0d9ca,#3a342d);--panel:light-dark(#f2eee4,#26221e);--navy:light-dark(#143c6b,#9dbbe0);--second:light-dark(#b5601e,#e59a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:16px}
+h3{font-size:22px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px;margin-top:14px}
+.lede b{color:var(--second)}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:28px}
+.strip figure{margin:0}
+.strip img{width:100%;aspect-ratio:1;border-radius:10px;border:1px solid var(--line);display:block}
+.strip figcaption{font-size:14px;margin-top:6px;color:var(--muted)}
+.strip figcaption b{color:var(--ink)}
+.strip .pick img{outline:3px solid var(--second);outline-offset:2px}
+ul{margin:0;padding-left:1.2em}
+li{margin-bottom:6px;max-width:75ch}
+.why{background:var(--panel)}
+.cards{display:grid;gap:28px}
+.card{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:22px;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.card.pick{border:2px solid var(--second)}
+.card .zoom{width:100%;aspect-ratio:1;border-radius:10px;border:1px solid var(--line)}
+.card .slide{width:100%;border-radius:8px;border:1px solid var(--line);margin-top:14px;display:block}
+.rank{font:600 14px "IBM Plex Sans",sans-serif;color:var(--muted);margin-bottom:4px}
+.pick .rank{color:var(--second)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 28px;margin-top:10px}
+.cols h4{margin:0 0 4px;font-size:15px}
+.nums{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:14px;color:var(--muted)}
+.nums b{color:var(--ink);font-weight:600}
+.bars{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.6em;align-items:center;gap:10px;font-size:14px;margin-bottom:6px}
+.bar .track{height:14px;background:var(--panel);border-radius:7px;overflow:hidden}
+.bar .fill{height:100%;background:var(--navy);border-radius:7px}
+.bar.pick .fill{background:var(--second)}
+.bar .val{text-align:end;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--muted)}
+@media(max-width:640px){.card{grid-template-columns:minmax(0,1fr)}.card .zoom{max-width:260px}}
+</style>
+
+<section class="band">
+<div class="wrap">
+<h1>Greenwich clock options</h1>
+<p class="lede">Recommended: <b>a pocket watch with a light dial</b>. It has a bow and a case, numerals in the title’s Fraunces, and blued-steel hands in the talk’s navy. A pocket watch is something a person carries, not a clock on a school wall. It also sets up the next slide (“How Accurate Did the Watch Need to Be?”) and Harrison’s H4, which is a pocket watch. No option shows a movement or gears.</p>
+<div class="strip" id="strip"></div>
+</div>
+</section>
+
+<section class="band why">
+<div class="wrap">
+<h2>Why today’s clock looks institutional</h2>
+<ul>
+<li><b>No case.</b> A thin navy rim around a bare face is the outline of a schoolroom wall clock. The talk’s own watch has a case band in the warm grey-brown of its case colours.</li>
+<li><b>The face is the slide’s paper.</b> Nothing tells the dial from the background but the rim, so it reads as a cut-out, not an object.</li>
+<li><b>Stick ticks and plain tapered hands.</b> These are the parts of a utility clock. No mark has the character of a watch: no numerals, no hand shape.</li>
+<li><b>A bold sans word under the pivot.</b> That is where a wall clock prints its maker’s name, so “Greenwich” reads as a brand.</li>
+</ul>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>The options, ranked</h2>
+<p class="note">Each one is a mockup at true size over the slide at click 2 (2 p.m. in Greenwich), in Ledger’s colours. Each uses only the art roles that the deck already has (muted and its wash for the case, navy for the hands, ink for the marks) and the 2, 3 and 4 px strokes of the ladder. Text is 17 px, the floor.</p>
+<div class="cards" id="cards"></div>
+</div>
+</section>
+
+<section class="band why">
+<div class="wrap">
+<h2>Detail and room, in numbers</h2>
+<div class="bars">
+<div><h3>Detail, times today’s</h3><p class="note">Edge pixels in the clock’s area: a rough measure of how busy it is.</p><div id="detail"></div></div>
+<div><h3>Gap to the globe, slide px</h3><p class="note">From the clock’s outline, or from its word below it, to the globe’s edge.</p><div id="gap"></div></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+<h2>What the recommended option takes</h2>
+<ul>
+<li><b>Hands, case, bow and marks</b> stay meshes on the canvas (<code>clockMeshes</code> in <code>globe/noon.ts</code>), so the Earth’s turn still sets the hands on every click, jump and printed page.</li>
+<li><b>The numerals and the word</b> are SVG text in <code>components/NoonSky.vue</code>, as the word is today. The minute hand stops short of the numerals, so no hand passes under them.</li>
+<li><b>Fraunces 600</b> is the title’s weight, which the theme loads already. No new colour, font or weight.</li>
+<li><b>The clock grows</b> from 131 to about 218 px tall (bow to word), so <code>NOON_CLOCK</code> moves down to (100, 134). The article’s figure needs a new place for the clock too (<code>FIGURE_CLOCK_AT</code>, now at (80, 238)). There, a clock of this size would touch the globe and reach past the slide’s left edge.</li>
+<li><b>Docs and tests:</b> the clock bullet in <code>docs/globe.md</code>, the clock checks in <code>globe/globe.test.ts</code>, and a dated line in the visual-language task, which chose “a simple dial”.</li>
+</ul>
+<p class="note">Method: SVG mockups over a screenshot of the live slide, with the old clock painted out. Fonts are from the talk’s <code>node_modules</code>. The detail measure counts pixels where the brightness changes by more than 40 levels, in the slide’s top-left 190 × 250 px, at 2×.</p>
+</div>
+</section>
+
+<script>
+{
+const options = [
+  {id:"b3", name:"Pocket watch, light dial", pick:true, detail:2.66, gap:37,
+   what:"A case and bow in the watch’s case colours. A cream dial with Fraunces numerals, one track circle and the five-minute marks. Blued spade and poker hands in navy. “Greenwich” is under the watch.",
+   pros:["Warmest: a personal object, not a wall fixture","Fraunces numerals tie the clock to the title","Points ahead to “the watch” and to H4","About as much detail as the plain watch dial (A)"],
+   cons:["Largest: 218 px tall, 37 px from the globe (88 today)","The word leaves the dial","The most to build: bow, pendant, numerals, new places for the slide and the figure"]},
+  {id:"e", name:"The talk’s watch dial, in a pocket case", detail:2.68, gap:47,
+   what:"A’s dial (the blue chapter ring and batons of the cover watch, its dagger hands) in the pocket watch’s case and bow.",
+   pros:["The pocket-watch shape, with the dial that the audience saw in Part 1","No numerals: all on the canvas but the word"],
+   cons:["The blue ring is a cool colour: less warm than the cream dial","A modern dial on an 18th-century object"]},
+  {id:"a", name:"The talk’s watch dial", detail:2.45, gap:61,
+   what:"The cover watch from the front, without its movement: a case band, a pale blue chapter ring with navy batons and grey minute ticks, and dagger hands in the case colour with navy outlines.",
+   pros:["Matches the cover and Part 1 most closely","The least detail of the strong options","Small change to the layout: 163 px wide, 61 px from the globe"],
+   cons:["Still a round thing in a corner: it can read as a stylish wall clock","Cooler than the cream dial"]},
+  {id:"b2", name:"Pocket watch, full minute track", detail:3.30, gap:37,
+   what:"The recommended option with a railroad-style track: two circles and a tick for each minute.",
+   pros:["The most “vintage watch” of the Arabic dials"],
+   cons:["The 48 minute ticks add a quarter more detail than the light dial","Same size cost as the light dial"]},
+  {id:"d", name:"Least change", detail:1.44, gap:80,
+   what:"Today’s clock with a case band in the case colours, navy batons and navy dagger hands. The word stays on the dial.",
+   pros:["Least detail and least work","Keeps today’s place and size, nearly"],
+   cons:["Still reads as a wall clock: a warmer one"]},
+  {id:"b", name:"Pocket watch, Roman numerals", detail:3.57, gap:37,
+   what:"As the full-track pocket watch, with radial Roman numerals as on many 18th-century dials.",
+   pros:["The most true to Harrison’s period"],
+   cons:["The numerals crowd the dial: IIII and VIII touch the track and their neighbours","VI is upside down, as radial numerals are","Busy: 3.6 times today’s detail"]},
+  {id:"c", name:"Ship’s chronometer in its box", detail:4.03, gap:15,
+   what:"The Roman dial in a bezel, in a square box with four screws.",
+   pros:["The most nautical"],
+   cons:["The square and the screws read as an instrument panel: industrial, not warm","The box comes within 15 px of the globe","The busiest: 4 times today’s detail"]},
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const strip = [{id:"now", name:"Today"}, ...options].map((o, i) =>
+  `<figure class="${o.pick ? "pick" : ""}"><img src="mockups/${o.id}-zoom.png" alt="${esc(o.name)}, close up"><figcaption>${i === 0 ? "<b>Today</b>" : `<b>${i}.</b> ${esc(o.name)}`}</figcaption></figure>`).join("");
+document.getElementById("strip").innerHTML = strip;
+const list = items => `<ul>${items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+document.getElementById("cards").innerHTML = options.map((o, i) => `
+<article class="card ${o.pick ? "pick" : ""}">
+  <div><img class="zoom" src="mockups/${o.id}-zoom.png" alt="${esc(o.name)}, close up"></div>
+  <div>
+    <div class="rank">${i + 1}${o.pick ? " · recommended" : ""}</div>
+    <h3>${esc(o.name)}</h3>
+    <p style="margin-top:8px">${esc(o.what)}</p>
+    <div class="cols"><div><h4>For</h4>${list(o.pros)}</div><div><h4>Against</h4>${list(o.cons)}</div></div>
+    <div class="nums"><span>Detail <b>${o.detail.toFixed(2)}×</b> today’s</span><span>Gap to globe <b>${o.gap} px</b> (today 88)</span></div>
+    <img class="slide" src="mockups/${o.id}-slide.png" alt="${esc(o.name)}, on the slide" loading="lazy">
+  </div>
+</article>`).join("");
+const rows = [{name:"Today", detail:1, gap:88}, ...options];
+const bars = (key, max, fmt) => rows.map(o =>
+  `<div class="bar ${o.pick ? "pick" : ""}"><span>${esc(o.name)}</span><div class="track"><div class="fill" style="width:${(100 * o[key] / max).toFixed(1)}%"></div></div><span class="val">${fmt(o[key])}</span></div>`).join("");
+document.getElementById("detail").innerHTML = bars("detail", 4.1, v => v.toFixed(2) + "×");
+document.getElementById("gap").innerHTML = bars("gap", 90, v => v + " px");
+}
+</script>
+
+</html>

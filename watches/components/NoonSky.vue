@@ -4,22 +4,36 @@
 // under it. The Sun is on the Equator on the noon line. It is under the globe
 // on the slide, so it fits, and the night is where it would be: a crescent
 // whose inner edge is the half ellipse through the North Pole. It also has the
-// word on the clock's dial, whose hands are on the canvas: the clock keeps
-// Greenwich's time. In an article's figure, the clock is beside the globe
-// (`FIGURE_CLOCK_AT`).
+// clock's numerals and the word under it: the clock is a pocket watch on the
+// canvas (globe/noon.ts), and keeps Greenwich's time. In an article's figure,
+// the clock is beside the globe (`FIGURE_CLOCK_AT`).
 import { radians } from "../webgl/math.ts";
 import { inject } from "vue";
 import { FIGURE } from "../addons/article/figure.ts";
-import { FIGURE_CLOCK_AT, NOON_CLOCK, NOON_GLOBE } from "../globe/noon.ts";
+import {
+  CLOCK_EXTENT,
+  CLOCK_PARTS,
+  FIGURE_CLOCK_AT,
+  NOON_CLOCK_AT,
+  NOON_GLOBE,
+} from "../globe/noon.ts";
 import { loadedArt } from "../watch/instance.ts";
 
 const art = loadedArt();
 
 const [width, height] = art.scene.slide;
 const [clockX, clockY] =
-  inject(FIGURE, null) === null ? NOON_CLOCK.at : FIGURE_CLOCK_AT;
-/** Under the pivot, above the 6. */
-const wordY = clockY + 24;
+  inject(FIGURE, null) === null ? NOON_CLOCK_AT : FIGURE_CLOCK_AT;
+/** The hours on the dial, upright, each centred on its place. */
+const numerals = Array.from({ length: 12 }, (_, index) => {
+  const angle = radians(index * 30);
+  return {
+    hour: index === 0 ? 12 : index,
+    x: clockX + CLOCK_PARTS.numeralRadius * Math.sin(angle),
+    y: clockY - CLOCK_PARTS.numeralRadius * Math.cos(angle),
+  };
+});
+const wordY = clockY + CLOCK_PARTS.wordBelow;
 const [x, y] = NOON_GLOBE.at;
 const { radius, lat } = NOON_GLOBE;
 const toPole = radius * Math.cos(radians(lat));
@@ -58,6 +72,7 @@ const rays = [-34, -17, 0, 17, 34].map((offset) => {
   <svg
     class="noon-sky in-figure"
     :viewBox="`0 0 ${width} ${height}`"
+    :style="{ '--numeral-size': `${String(CLOCK_PARTS.numeralSize)}px` }"
     aria-hidden="true"
   >
     <!-- in-figure: an article's figure shows it over the picture. -->
@@ -74,7 +89,22 @@ const rays = [-34, -17, 0, 17, 34].map((offset) => {
     />
     <!-- no paint: it says where the clock is, on the canvas, so that an article's
     figure keeps it in its crop (ArticleFigure.vue, `measureLabels`) -->
-    <circle :cx="clockX" :cy="clockY" :r="NOON_CLOCK.radius" fill="none" />
+    <rect
+      :x="clockX - CLOCK_EXTENT.side"
+      :y="clockY - CLOCK_EXTENT.top"
+      :width="2 * CLOCK_EXTENT.side"
+      :height="CLOCK_EXTENT.top + CLOCK_EXTENT.bottom"
+      fill="none"
+    />
+    <text
+      v-for="numeral in numerals"
+      :key="numeral.hour"
+      class="noon-clock-numeral"
+      :x="numeral.x"
+      :y="numeral.y"
+    >
+      {{ numeral.hour }}
+    </text>
     <text class="noon-clock-word" :x="clockX" :y="wordY">Greenwich</text>
   </svg>
 </template>
@@ -99,6 +129,16 @@ const rays = [-34, -17, 0, 17, 34].map((offset) => {
   stroke: var(--palette-second);
   stroke-width: 3;
   stroke-linecap: round;
+}
+/* The numerals are in the title's serif, as on an old dial, at the size that
+   the clock's parts give (`CLOCK_PARTS` in globe/noon.ts). */
+.noon-clock-numeral {
+  font:
+    600 var(--numeral-size) "Fraunces",
+    serif;
+  fill: var(--palette-ink);
+  text-anchor: middle;
+  dominant-baseline: central;
 }
 /* 17 px: the floor (stem/docs/legibility.md, "Text sizes") */
 .noon-clock-word {

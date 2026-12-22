@@ -24,12 +24,15 @@ import {
 import { globeMatrices } from "./matrices.ts";
 import { makeGlobe } from "./model.ts";
 import {
+  CLOCK_EXTENT,
+  CLOCK_PARTS,
   FIGURE_CLOCK_AT,
+  FIGURE_CLOCK_GAP,
   GREENWICH,
   NOON_GLOBE,
   HOUR_GROUP,
   MINUTE_GROUP,
-  NOON_CLOCK,
+  NOON_CLOCK_AT,
   NOON_GROUP,
   NOON_LABELS,
   SHIP,
@@ -148,7 +151,7 @@ test("the disc faces the camera about the globe's centre, and hides the far side
   ] as const) {
     const angles = facing(place);
     const matrix =
-      globeMatrices(angles, NOON_CLOCK.at).get(DISC_GROUP) ?? assert.fail();
+      globeMatrices(angles, NOON_CLOCK_AT).get(DISC_GROUP) ?? assert.fail();
     assert.deepEqual(matrix, discMatrix(towardCamera(angles)));
     const toward = towardCamera(angles);
     const [x, y, z] = transformPoint(matrix, [0, 0, 1]);
@@ -339,7 +342,7 @@ test("the noon line stays at the middle of the slide as the Earth turns", () => 
     const view =
       GLOBE.views.find((each) => each.name === name) ?? assert.fail();
     const { tilt, turn } = view.angles ?? assert.fail();
-    const matrix = globeMatrices({ tilt, turn }, NOON_CLOCK.at).get(NOON_GROUP);
+    const matrix = globeMatrices({ tilt, turn }, NOON_CLOCK_AT).get(NOON_GROUP);
     assert.ok(matrix);
     const lon = turn - 90;
     for (const lat of [-30, 0, 51.5, 89]) {
@@ -381,16 +384,29 @@ test("noon reaches the ship where it reached Greenwich, after 30 degrees", () =>
 test("the clock stays on the slide, and the Earth's turn sets its hands", () => {
   const view = GLOBE.views.find((each) => each.name === "noon in greenwich");
   assert.ok(view);
-  // in a figure, the clock is level with Greenwich's dot at the first click
+  // in a figure, the clock's case is its gap from the globe, near Greenwich's
+  // height, and inside the slide
   const [, greenwichY] = slidePoint(
     { view, tilt: 60, turn: 90 },
     SLIDE,
     toSphere(GREENWICH),
   );
-  assert.ok(near(FIGURE_CLOCK_AT[1], greenwichY, 0.001));
+  const apart = Math.hypot(
+    FIGURE_CLOCK_AT[0] - NOON_GLOBE.at[0],
+    FIGURE_CLOCK_AT[1] - NOON_GLOBE.at[1],
+  );
+  assert.ok(
+    near(
+      apart - NOON_GLOBE.radius - CLOCK_EXTENT.side,
+      FIGURE_CLOCK_GAP,
+      0.001,
+    ),
+  );
+  assert.ok(Math.abs(FIGURE_CLOCK_AT[1] - greenwichY) < CLOCK_EXTENT.side / 2);
+  assert.ok(FIGURE_CLOCK_AT[0] - CLOCK_EXTENT.side > 0);
   // the Earth's turn: noon, a half hour, one o'clock and two o'clock
   for (const [clockAt, turn, hour, minute] of [
-    NOON_CLOCK.at,
+    NOON_CLOCK_AT,
     FIGURE_CLOCK_AT,
   ].flatMap((at) =>
     (
@@ -422,6 +438,11 @@ test("the clock stays on the slide, and the Earth's turn sets its hands", () => 
   }
   // the minute hand goes around twice as the Earth turns 30 degrees
   assert.equal(hoursAt(60) * 360, 720);
+  // the numerals are over the canvas, so neither hand reaches under them
+  const numeralsFrom = CLOCK_PARTS.numeralRadius - CLOCK_PARTS.numeralSize / 2;
+  for (const length of [CLOCK_PARTS.hourLength, CLOCK_PARTS.minuteLength]) {
+    assert.ok(length < numeralsFrom);
+  }
 });
 
 test("the labels ride the globe through the turn, and show only on it", () => {
