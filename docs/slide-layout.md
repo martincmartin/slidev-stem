@@ -1,10 +1,10 @@
 # Slide layout: a picture and its text
 
 **Covers:** the default place for a picture and its text on a slide, a picture
-that bleeds off the slide's edges, the type of that text, how clicks add to it,
-how to move the border between picture and text, and when to leave the default.
-**Read before** you place a picture or text on a slide, or choose the type of a
-slide's text. **Tasks:**
+that bleeds off the slide's edges, the type of that text, its end periods, how
+clicks add to it, how to move the border between picture and text, and when to
+leave the default. **Read before** you place a picture or text on a slide,
+choose the type of a slide's text, or write that text. **Tasks:**
 [`watches/tasks/2026-10-04-hairspring-sentence-placement/`](../watches/tasks/2026-10-04-hairspring-sentence-placement/)
 (why 35 px),
 [`watches/tasks/2026-10-30-part-2-visual-language/`](../watches/tasks/2026-10-30-part-2-visual-language/README.md)
@@ -65,6 +65,22 @@ example.
 
 A label on a map is different. It stands at its place on the picture, in smaller
 type.
+
+## End periods
+
+**Text on a slide does not end with a period.** Most of it is labels and
+fragments, and the line break already ends it. The same holds for a short
+sentence beside a picture ("Pallet blocks wheel" in `watches`), so that the
+texts on a slide match. The exceptions:
+
+- **Keep "!" and "?"**: they carry the tone ("The minute hand!").
+- **Keep a period between two sentences** in the same text ("Sail to latitude.
+  Then east or west?"). If the last line itself holds two sentences, keep both
+  periods: one alone looks like a mistake ("Last payment 43 years after start.
+  Age 80.").
+- **Keep a period that is the point**: "half the speed. Exactly."
+- **Keep the periods of quotations, credits, and captions that are full
+  sentences** (the Whole Watch slide's).
 
 ## Move the border
 

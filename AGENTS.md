@@ -69,6 +69,7 @@ task, not in a deck file.
 - In the same places (a slide's title, a line that starts with a component,
   frontmatter and alt text), type an apostrophe as `’`, not `'`. Elsewhere
   Markdown shows `'` as `’`.
+- Update a hidden slide (`hide: true`) with the others: it can be shown again.
 - Name a slide by its title, not its number, in docs, code and messages: "the
   Escapement slide", not "slide 4". A number changes when a slide is added,
   moved, hidden or previewed. A tool may number the slides of a walk.
@@ -133,8 +134,8 @@ Before you…
 - export a talk for readers, or change a talk's article text, handout text or
   speaker notes (only when the user asks: "Two destinations", above):
   `docs/export.md`.
-- place a picture or text on a slide, or choose the type of a slide's text:
-  `docs/slide-layout.md`.
+- place a picture or text on a slide, choose the type of a slide's text, or
+  write that text (only when the user asks): `docs/slide-layout.md`.
 - design how body text is placed, revealed, moved or styled on slides:
   `docs/text-display-deep-research-report.md` (background).
 - edit a deck file, a layout, a global layer, an addon or the headmatter, or

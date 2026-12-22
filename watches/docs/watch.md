@@ -862,8 +862,8 @@ names the pieces, the tilt (20), `artMoveWith: none` and the spin.
   then tick with the escape wheel.
 - **At click 6, the seconds hand fades in**, on the fourth wheel's arbor. The
   fourth wheel turns once a minute as the mechanism ticks, so the hand keeps
-  real time. Then its text fades in, under the rule: "Turns once a minute.",
-  "The second hand!", with the turn's time in the accent
+  real time. Then its text fades in, under the rule: "Turns once a minute", "The
+  second hand!", with the turn's time in the accent
   ([A full turn's time](slide-patterns.md#a-full-turns-time)). So all the
   slide's text shows at the end. Each line is one line, to fit above the slide's
   bottom edge. It waits for the hand (`after-watch-fade`). The words say "second
@@ -950,21 +950,29 @@ leaves, and the centre wheel's 32 teeth drive the third wheel's 4 leaves: $7.5
   the right of the slide, through the title, and the crown is at the right edge.
   The strap and the lugs are off the slide. The hands show 3:44
   (`design.hands`), so most of the minute hand is off the slide on the left.
-- **Click 1's text comes first**: "minute:hour = 60:1", on the right, where the
-  Gears slide's text is. It fades in at the click, as the camera starts to
-  untilt and zoom out, so the audience knows why the camera moves.
-- **The later texts read each click's picture**, below click 1's text: "Two
-  stages:" and "7½:1" at click 2; "× 8:1 = 60:1" after "7½:1", on the same line,
-  at click 3. The ratios are those of the wheels that the click adds, and "60:1"
-  is click 1's. The space for click 3's text is kept, so "7½:1" does not move.
-  At click 4, "Makes a full turn once an hour. The minute hand!" comes below the
-  stages, as the Gears slide says it of the second hand. Each of these texts
-  comes after all the motion of its click, flash included (`after-watch`,
-  [slide-patterns.md](slide-patterns.md#text-fades)).
+- **Click 0's text states the goal**: "Minute hand 60 times slower", on the
+  right, where the Gears slide's text is. It comes with the slide, so at click 1
+  the audience knows why the camera moves.
+- **The slide is a puzzle, and "The minute hand!" is "it works!"** Click 0 sets
+  the puzzle: make a minute hand. Click 1's guess fails. Clicks 2 and 3 try
+  another, and the audience waits to see if a new problem ruins it. Click 4 says
+  that none does. Not an oversight: the hand's name is at both ends. Without it
+  at click 0, click 4 answers nothing.
+- **The text says "times slower", not a ratio** ("60:1"): a ratio does not say
+  which part is the slower one. The Hour Hand slide does the same.
+- **The later texts read each click's picture**, below click 0's text: "Two
+  stages:" and "7½ times slower" at click 2. "Two stages" is the slide's main
+  point: it is the answer to click 1's wheel, which is too large. At click 3 "×
+  8 = 60" replaces "times slower" (`gt-swap` in the slide), and "7½" does not
+  move. The numbers are those of the wheels that the click adds, and "60" is
+  click 0's. At click 4, "Makes a full turn once an hour" and "The minute hand!"
+  come below the stages, as the Gears slide says it of the second hand. Each of
+  these texts comes after all the motion of its click, flash included
+  (`after-watch`, [slide-patterns.md](slide-patterns.md#text-fades)).
 - **Old text stays, dimmed** ([slide-patterns.md](slide-patterns.md#text-dims)),
-  as the Escapement slide's earlier callouts are: click 1's text from click 2,
+  as the Escapement slide's earlier callouts are: click 0's text from click 2,
   and the stages at click 4. It is a recap for anyone who looked away, while the
-  new text stays the focus. It dims when the new text fades in. The six lines
+  new text stays the focus. It dims when the new text fades in. The seven lines
   end just inside the picture band's bottom, so there is no room for another
   line. Dimmed halfway to the paper, the text is about 3:1 against its outline,
   at the contrast floor ([legibility.md](../../docs/legibility.md)).
@@ -1215,20 +1223,20 @@ The tilt is 20 at every click, so the stack of the motion works shows.
   ([`2026-10-11-paper-discs`](../tasks/2026-10-11-paper-discs/PLAN.md)).
 - **The one-step hand turns backwards.** A wheel turns the other way from the
   pinion that drives it. At the mechanism's speed an hour hand moves 0.5° a
-  minute, so it does not show; the speaker notes say it.
+  minute, so it does not show; click 2's text says it.
 - **The view at clicks 0 to 2 and 6 is the Mainspring slide's last view** (the
   movement, from the barrel to the balance, in the slide band), so the step from
   it does not move the camera. The movement runs behind the title and the text
   there; they have the paper's outline. Clicks 3 to 5 fit the centre wheel, in
   the picture band. The text is where the Gear Train slide's is. Click 0's text,
-  "12:1 gear ratio", states the goal: it comes with the slide, because nothing
-  moves or flashes at click 0. Each later text comes after the motion of its
-  click (`after-watch`).
+  "Hour hand 12 times slower", states the goal: it comes with the slide, because
+  nothing moves or flashes at click 0. Each later text comes after the motion of
+  its click (`after-watch`).
 - **Not an oversight: click 0's and click 2's texts go at click 3**, though old
   text usually stays ([`../../AGENTS.md`](../../AGENTS.md), "Writing for the
-  room and the web"). "12:1 gear ratio" and "Hour hand off centre!" are about
-  the one-step wheel, which goes at click 3. They do not agree with the two
-  stages.
+  room and the web"). "Hour hand 12 times slower" and "Off center, turning
+  backwards" are about the one-step wheel, which goes at click 3. They do not
+  agree with the two stages.
 
 ## The Whole Watch slide
 

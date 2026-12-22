@@ -607,7 +607,7 @@ second would merge with the span (docs/watch.md, "The Gears slide"). -->
 <div v-click="4" class="gears-sentence gears-rule text-dims">Twice the circumference,<br>half the speed.  Exactly.</div>
 
 <div v-click="6" class="gears-sentence gears-minute after-watch-fade text-dims">
-  <div>Turns <span class="turn-time">once a minute</span>.</div>
+  <div>Turns <span class="turn-time">once a minute</span></div>
   <div>The second hand!</div>
 </div>
 
@@ -857,25 +857,23 @@ import { loadedArt } from "./watch/instance.ts";
 const marks = gearTrainMarks(loadedArt(), useSlideContext().$frontmatter);
 </script>
 
-<!-- Click 1's text fades in at the click, as the camera starts to move: it
-says why the camera untilts and zooms out. Each later text waits for the
-watch's change at its click to end, with its flash (after-watch, style.css):
-it reads what the picture has just shown.
+<!-- Click 0's text states the goal, and comes with the slide. Each later text
+waits for the watch's change at its click to end, with its flash (after-watch,
+style.css): it reads what the picture has just shown.
 
-Click 1's text stays, dimmed from click 2, above the stages. Click 3 adds its
-stage after click 2's, on the same line, in the room kept for it: "7½:1" does
-not move. The stages stay at click 4, dimmed, above the minute hand's text: a
-recap for anyone who missed clicks 2 and 3. -->
+Click 0's text stays, dimmed from click 2, above the stages. At click 3 the
+rest of the line after "7½" changes in place (gt-swap): "7½" does not move.
+The stages stay at click 4, dimmed, above the minute hand's text: a recap for
+anyone who missed clicks 2 and 3. -->
 
 <div v-click.hide="5" class="gt-reading">
 <div class="gt-sentence side-text" :class="{ 'gt-staged': $clicks >= 2, 'gt-recap': $clicks >= 4 }">
-  <div v-click="1" class="gt-problem text-dims">minute:hour = 60:1</div>
+  <div class="gt-problem text-dims">Minute hand<br>60 times slower</div>
   <div v-click="2" class="after-watch gt-stage text-dims">
-    <div>Two stages:</div>
-    <div>7½:1<span v-click="3" class="after-watch"> × 8:1 = 60:1</span></div>
+    Two stages:<br>7½ <span class="gt-swap"><span v-click.hide="3" class="gt-swap-old">times slower</span><span v-click="3" class="gt-swap-new">× 8 = 60</span></span>
   </div>
   <div v-click="4" class="after-watch">
-    <div>Makes a full turn<br><span class="turn-time">once an hour</span>.</div>
+    <div>Makes a full turn<br><span class="turn-time">once an hour</span></div>
     <div>The minute hand!</div>
   </div>
 </div>
@@ -910,6 +908,25 @@ recap for anyone who missed clicks 2 and 3. -->
   transition-property: opacity;
   transition-duration: var(--text-fade);
 }
+/* Click 3 changes the rest of the line after "7½": both texts are in the same
+   place. The old one leaves when the watch's change ends, so "7½" is not alone
+   while the wheel fades in, and the new one comes when the old one has gone.
+   Going back, the same in reverse, with no wait for the watch. */
+.slidev-layout.gear-train .gt-swap {
+  display: inline-grid;
+}
+.slidev-layout.gear-train .gt-swap > span {
+  grid-area: 1 / 1;
+}
+.slidev-layout.gear-train .gt-swap-old.slidev-vclick-hidden {
+  transition-delay: var(--watch-end-delay, 0s);
+}
+.slidev-layout.gear-train .gt-swap-old:not(.slidev-vclick-hidden) {
+  transition-delay: var(--text-fade);
+}
+.slidev-layout.gear-train .gt-swap-new:not(.slidev-vclick-hidden) {
+  transition-delay: calc(var(--watch-end-delay, 0s) + var(--text-fade));
+}
 /* The old text must leave before the callout appears, even when the dim
    finishes sooner. This delay applies only while the callout is shown. */
 .slidev-layout.gear-train .gt-power:not(.slidev-vclick-hidden),
@@ -923,7 +940,7 @@ recap for anyone who missed clicks 2 and 3. -->
   --text-dim: var(--text-dimmed);
   transition-delay: var(--watch-end-delay, 0s);
 }
-/* At click 2 click 1's text dims in the same way, when the stages fade in. */
+/* At click 2 click 0's text dims in the same way, when the stages fade in. */
 .slidev-layout.gear-train .gt-staged > .gt-problem {
   --text-dim: var(--text-dimmed);
   transition-delay: var(--watch-end-delay, 0s);
@@ -1332,21 +1349,21 @@ slide. Clicks 0 and 2's texts are about the one-step wheel, so they go with
 it at click 3 (docs/watch.md, "The Hour Hand slide"). -->
 
 <div v-click.hide="3" class="hh-sentence side-text">
-  <div>12:1 gear ratio</div>
-  <div v-click="2" class="after-watch">Hour hand off center!</div>
+  <div>Hour hand<br>12 times slower</div>
+  <div v-click="2" class="after-watch">Off center,<br>turning backwards</div>
 </div>
 
 <!-- The stages stay at click 6, dimmed, above the hour hand's text: a
 recap, as on the Gear Train slide. -->
 
 <div class="hh-sentence side-text" :class="{ 'hh-recap': $clicks >= 6 }">
-  <div v-click="4" class="after-watch hh-stage text-dims">Out: 3:1</div>
+  <div v-click="4" class="after-watch hh-stage text-dims">Out, 3 times slower</div>
   <div v-click="5" class="after-watch hh-stage text-dims">
-    <div>Back: 4:1</div>
-    <div>3:1 × 4:1 = 12:1</div>
+    <div>Back, 4 times slower</div>
+    <div>3 × 4 = 12 times slower</div>
   </div>
   <div v-click="6" class="after-watch">
-    <div><span class="turn-time">Twice a day</span>,<br>in the middle.</div>
+    <div><span class="turn-time">Twice a day</span>,<br>centered & clockwise</div>
     <div>The hour hand!</div>
   </div>
 </div>
@@ -1887,7 +1904,7 @@ hide: true
 
 <MapLabel v-click="[2, 3]" class="after-watch" view="scilly" :on="[-6.3972, 49.8656]" :offset="[60, 10]">In the dark: the rocks<br>of Scilly!</MapLabel>
 
-<BigWords v-click="4">4 warships lost,<br>over <em>1,400 lives.</em></BigWords>
+<BigWords v-click="4">4 warships lost,<br>over <em>1,400 lives</em></BigWords>
 
 <!-- article
 
