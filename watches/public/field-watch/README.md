@@ -1,4 +1,4 @@
-# The World War II: Field Watch slide's clip and picture
+# The Field Watch slide's clip and picture
 
 Each file keeps its own licence (`README.md` at the repo root, "License"). The
 Questions slide in `slides.md` credits them. In the room, the slide shows an

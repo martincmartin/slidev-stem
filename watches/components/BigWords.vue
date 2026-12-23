@@ -1,9 +1,9 @@
 <template>
   <div class="big-words">
-    <!-- A few words in a screen's big type, its number in the accent (<em>),
-    and a word that qualifies it in smaller type (<small>). Alone, it is a slide's punchline, at its
-    last click (docs/slide-patterns.md, "Punchlines"): a screen of paper over
-    the whole slide, picture and all. It is not `in-figure`: an article says
+    <!-- A few words in a screen's big type, its key words larger (<em>), and a
+    word that qualifies them in smaller type (<small>). Alone, it is a slide's
+    punchline, at its last click (docs/slide-patterns.md, "Punchlines"): a
+    screen of the accent over the whole slide, picture and all. It is not `in-figure`: an article says
     the punchline in its article text, and a figure does not show the screen
     (docs/article.md). With `class="card"`, it is a card in the slide's
     layout (docs/slide-patterns.md, "A slide of words"). The class is static:
@@ -24,7 +24,8 @@
   display: grid;
   place-items: center;
   padding: 0 60px;
-  background: var(--palette-background);
+  color: var(--palette-background);
+  background: var(--palette-accent);
 }
 /* The panel is TimekeeperCard's. */
 .big-words.card {
@@ -32,6 +33,7 @@
   z-index: auto;
   padding: 16px;
   white-space: nowrap;
+  color: var(--palette-ink);
   background: var(--palette-panel);
   border: 1px solid var(--palette-border);
   border-radius: 12px;
@@ -42,11 +44,11 @@
   font-weight: 600;
   line-height: 1.1;
   text-align: center;
-  color: var(--palette-ink);
 }
+/* Larger, and in italics: a room's back row sees size better than slant. */
 .big-words-text :slotted(em) {
-  font-style: normal;
-  color: var(--palette-accent);
+  font-style: italic;
+  font-size: 1.35em;
 }
 .big-words-text :slotted(small) {
   @apply font-sans;

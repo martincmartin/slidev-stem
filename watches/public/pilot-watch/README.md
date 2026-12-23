@@ -1,4 +1,4 @@
-# The World War II: Pilot Watch slide's photo
+# The Pilot Watch slide's photo
 
 The photo keeps its own copyright (`README.md` at the repo root, "License"): it
 is not under this repository's licences. The Questions slide in `slides.md`

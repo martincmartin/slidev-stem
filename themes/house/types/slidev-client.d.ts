@@ -8,6 +8,12 @@ import type { Ref } from "vue";
 export interface SlideRoute {
   /** The slide's number (1-based). */
   readonly no: number;
+  readonly meta: {
+    readonly slide: {
+      readonly title?: string;
+      readonly frontmatter: Readonly<Record<string, unknown>>;
+    };
+  };
 }
 
 export function useNav(): {
@@ -20,5 +26,8 @@ export function useNav(): {
   readonly isPresenter: Ref<boolean>;
   next(): Promise<void>;
 };
+
+/** The slide that the component is on. */
+export function useSlideContext(): { readonly $page: Ref<number> };
 
 export function useDrawings(): { readonly drawingEnabled: Ref<boolean> };

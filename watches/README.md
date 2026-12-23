@@ -1,7 +1,7 @@
 # Springs, Scurvy, and Style: How Mechanical Watches Work, Meant Life or Death, and Look Good
 
-A [Slidev](https://github.com/slidevjs/slidev) deck for a monthly STEM meetup:
-15–20 minutes, weekday evening, back room of a bar.
+A [Slidev](https://github.com/slidevjs/slidev) deck for a talk at Lectures On
+Tap. Its length is in [AGENTS.md](AGENTS.md).
 
 ```bash
 pnpm install      # here; it installs the repo root's packages first. pnpm, not npm

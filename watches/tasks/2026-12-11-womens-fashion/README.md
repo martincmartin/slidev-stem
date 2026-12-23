@@ -51,3 +51,6 @@ buyers were girls aged 14 to 24; the handout text now says that Swatch sold to
 teenage girls and young women, and cites it. Fratello, Wristcheck and the Los
 Angeles Times (1987) are in `accuracy-review.md`, click 2. The user keeps the
 Swatches photo.
+
+2026-12-21: the title is on a heading slide of its own, before the photos, which
+now start at click 0.

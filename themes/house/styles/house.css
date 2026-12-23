@@ -124,6 +124,11 @@
   font-size: 46px;
   margin: 0;
 }
+/* Larger than a part's title: it is alone on the slide, with no picture. */
+.slidev-layout.subsection h1 {
+  font-size: 60px;
+  text-wrap: balance;
+}
 .slidev-layout.section .section-eyebrow {
   color: var(--palette-ink);
   font-family: theme("fontFamily.sans");

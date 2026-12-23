@@ -286,3 +286,6 @@ Run each tool from the talk's directory (`PLAN.md`, section 11).
   and bow in the watch case's colours, Fraunces numerals, and blued spade and poker hands. It is
   larger, at (100, 134), with "Greenwich" under it. It still has no movement
   ([the Greenwich clock task](../2026-12-21-greenwich-clock/PLAN.md)).
+- 2026-12-21: a punchline's screen is now the accent, with its words in the paper's colour and its
+  key words larger, not a screen of paper with its number in the accent. So it does not look like
+  Part 3's heading slides.

@@ -20,3 +20,18 @@ World War II: Pilot Watch slide. The other pictures, with those of the
   the microbrands' logos, their sources, and how the wall sizes them.
 - `evidence/`: a script that makes a preview of the candidates, and a search
   tool for Period Paper (`evidence/README.md`).
+
+2026-12-21: the five style slides have numbers in their titles, after a new
+heading slide, Five Watch Styles Men Still Wear. The Men's Fashion heading is
+gone: the part's slide goes straight to The Affordable Pocket Watch. A heading,
+Time Is Money, comes before the quartz slides. "World War II: Field Watch" is
+now "1. Field Watch, World War II", and "World War II: Pilot Watch" is "2. Pilot
+Watch, World War II". Travel Watch is hidden, with no number.
+
+2026-12-23: the Pilot Watch slide is hidden, with no number, and Travel Watch
+shows again. A new slide shows a diving helmet (a drawing by Stewart G. Smith)
+beside an Audemars Piguet Royal Oak of about 1972; both pictures are private.
+The heading is now Six Watch Styles Men Still Wear: 1 Field, 2 Dress, 3 Dive, 4
+Travel, 5 the Royal Oak, 6 Racing. Racing is the last, although the Royal Oak is
+from 1972: Racing's Moon landing, July 1969, leads to the quartz watch of
+Christmas 1969.

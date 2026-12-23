@@ -6,10 +6,15 @@ illustrations, WebGL, legibility, how to work in the repo) are in
 [`stem/AGENTS.md`](../../AGENTS.md), "House docs: read before you act"; keep the
 two lists in step.
 
+- [author-todo-day-of-talk.md](author-todo-day-of-talk.md): the steps to give
+  the talk, as a list to tick: before the day, on the laptop, in the room and
+  during the talk
 - [slide-patterns.md](slide-patterns.md): how a slide is built: the theme on a
-  slide, the timekeeper card, clicks, punchlines, a dark slide, slides of words,
-  two sides of a trend, a price that falls, labels on a map, speaker notes, what
-  fits, borrowed assets, a clip that loops
+  slide, the history line, the timekeeper card, clicks, punchlines, a dark
+  slide, slides of words, two sides of a trend, a price that falls, a share as a
+  row of watches, a wall of logos, a quotation in handwriting, labels on a map,
+  the facts on a slide, speaker notes, what fits, borrowed assets, a clip that
+  loops
 - [watch.md](watch.md): the live watch (files, a new layer, design, the
   escapement's contacts, rim screws, the lume, frontmatter keys, the explorer,
   zoom line widths, budgets, theme colours in private and older browsers) and

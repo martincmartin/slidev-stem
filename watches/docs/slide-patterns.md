@@ -2,17 +2,20 @@
 
 **Covers:** how a slide in this deck is built: the theme on a slide, the history
 line, the timekeeper card, clicks, punchlines, a dark slide, slides of words,
-two sides of a trend, a price that falls, a wall of logos, a quotation in
-handwriting, labels on a map, speaker notes, what fits, borrowed assets, a clip
-that loops. **Read before** you add or change a slide. For a slide that shows
-the watch or the diving board, read [watch.md](watch.md) as well. For where a
-picture and its text go, read [slide-layout.md](../../docs/slide-layout.md).
-**Tasks:**
+two sides of a trend, a price that falls, a share as a row of watches, a wall of
+logos, a quotation in handwriting, labels on a map, the facts on a slide,
+speaker notes, what fits, borrowed assets, a clip that loops. **Read before**
+you add or change a slide, or give the user a fact for one. For a slide that
+shows the watch or the diving board, read [watch.md](watch.md) as well. For
+where a picture and its text go, read
+[slide-layout.md](../../docs/slide-layout.md). **Tasks:**
 [`2026-09-23-followups`](../tasks/2026-09-23-followups/instructions.md) (where
 the docs live; the click pattern);
 [`2026-12-18-wristwatch-pictures`](../tasks/2026-12-18-wristwatch-pictures/PLAN.md),
 section 18 (the price chart, and its prices' sources), section 19 (the wall of
-logos).
+logos);
+[`2026-12-22-swiss-win-the-war`](../tasks/2026-12-22-swiss-win-the-war/PLAN.md)
+(the row of watches, and its numbers' sources).
 
 `slides.md` is the working example: the "Before clocks" slide uses every pattern
 here. It is hidden (`hide: true`), because it is not in the talk; it stays as
@@ -83,6 +86,13 @@ Watch slide's tour ends there. So does Look Good on Your Wrist (Part 3): the
 After Radium slide before it shows no watch, so the watch fades in at the
 cover's view. Each section slide starts a page of the article
 ([article.md](article.md), "The pages").
+
+**A section inside a part has a heading slide of its own:**
+`layout: subsection`, and a Markdown title. It shows the title, centred, under
+the part's label, which the layout takes from the section slide. Do not use
+`layout: section` for it: that starts a new part, in the article and in the
+handout. It shows no live watch: that is the sign of a new part. Part 3 has the
+examples, such as the Time Is Money slide.
 
 ## The history line
 
@@ -317,23 +327,29 @@ back to the cover's picture. They are described in [watch.md](watch.md).
 
 ## Punchlines
 
-**A slide told by a map ends on its punchline, a click of its own**:
-`<BigWords v-click="5">Not knowing longitude<br><em>cost 70–80 lives</em></BigWords>`.
-It is a screen of paper over the whole slide, with a few words in a screen's big
-type (Fraunces 600, 76 px), its number in the accent (`<em>`), the slide's one
-accent. The article says the punchline in its article text: the screen is not
-`in-figure`, so a figure shows the map and its labels
-([article.md](article.md)). Part 2's three slides are the examples.
+**A slide that tells a story can end on its punchline, a click of its own**:
+`<BigWords v-click="5">Not knowing longitude<br><em>costs 70–80 lives</em></BigWords>`.
+It is a screen of the accent over the whole slide, with a few words in a
+screen's big type (Fraunces 600, 76 px), in the paper's colour, and its key
+words (`<em>`) larger and in italics. No other slide has this screen, so the
+room learns that it means "remember this": keep it to about one for each story.
+A punchline is a sentence; a heading slide ([Section slides](#section-slides))
+is a topic. Italics alone are not enough: a back row sees size better than
+slant. The article says the punchline in its article text: the screen is not
+`in-figure`, so a figure shows the picture and its labels
+([article.md](article.md)). The room reads each of its lines at a glance, so
+break them where no line alone says something false. Part 2's three maps and the
+Swiss Win the War slide are the examples.
 
-**A photo can take a punchline's place.** On the A Minute Was Life or Death,
-1853 slide (the railroad crash), the daguerreotype of the wreck covers the map
-at click 3, under the title and the slide's words. The words stay: each click
-adds a paragraph in the right 40%, in the paper's outline, and the ones before
-it dim. The toll comes last, and the slide ends on it. Its number is the accent,
-in a punchline's type (Fraunces 600, 76 px), not the 48 px of a number to take
-home ([slide-layout.md](../../docs/slide-layout.md)): the toll beside the wreck
-is the punchline. It stays in the column, under the cause ("Conductor's watch 2
-min slow"), so the two read down as cause and cost, and it covers no more of the
+**A photo can take a punchline's place.** On the A Minute Is Life or Death, 1853
+slide (the railroad crash), the daguerreotype of the wreck covers the map at
+click 3, under the title and the slide's words. The words stay: each click adds
+a paragraph in the right 40%, in the paper's outline, and the ones before it
+dim. The toll comes last, and the slide ends on it. Its number is the accent, in
+a punchline's type (Fraunces 600, 76 px), not the 48 px of a number to take home
+([slide-layout.md](../../docs/slide-layout.md)): the toll beside the wreck is
+the punchline. It stays in the column, under the cause ("Conductor's watch 2 min
+slow"), so the two read down as cause and cost, and it covers no more of the
 photo. Not an oversight: the toll larger, on the left, over the photo, would
 hide the wreck that it stands beside.
 
@@ -343,7 +359,7 @@ hide the wreck that it stands beside.
 slide**, at its turn to the Radium Girls ([theme.md](../../docs/theme.md), "Dark
 palettes"). Its class is a dark palette's, and the watch follows it
 ([watch.md](watch.md#the-reading-a-watch-in-the-dark-world-war-i-slide)). It has
-no punchline screen: a screen of paper would hide the glow that it is about.
+no punchline screen: a screen would hide the glow that it is about.
 
 ## A slide of words
 
@@ -394,8 +410,8 @@ the settled screen depends only on the click.
 **A trend with a cheap side and a dear side shows a photo of each, side by side:
 the cheap one on the left, the dear one on the right.** At each click one side
 changes, or one photo takes the slide, where one watch was the whole trend. The
-Women's Fashion slide is the example. Its click 0 is its title alone, in a
-screen's big type (`BigWords`), and its photos start at click 1.
+Women's Fashion slide is the example. A heading slide with the same title comes
+before it.
 
 - **The slide gives a step for each click**, in its `<script setup>`: the photo
   across the slide (`full`), or the photo on each side (`left`, `right`). Each
@@ -516,6 +532,35 @@ years at its edges, and the chart's year at each click.
 - The chart's lines and bars are SVG; its words are HTML, in the paper's
   outline.
 
+## A share as a row of watches
+
+**A share shows as a row of a few watches, each with its maker's flag**
+(`components/WatchRow.vue`, its logic in `watch/watch-row.ts` with its tests;
+the Swiss Win the War slide is the example). The slide gives the makers, from
+the left, the number of watches in the row, and a step for each click: what the
+row counts, and each maker's share of it in percent. The room counts the
+watches, so the slide needs no percentage and no axis.
+
+- **Each step names its whole, over the row** ("After WWII: good watches sold in
+  America"). Without it, nobody knows what the share is a share of.
+- **A share that ends inside a watch cuts it.** 40% of six watches is 2.4, so
+  40% of the third watch has one flag, and the rest has the other. Not an
+  oversight: with whole watches, 40% showed as 33%. The cut is by the drawing's
+  area, to a tenth of a watch, so a share that is almost a whole watch leaves no
+  thin slice.
+- **The makers keep their order,** so at a click only the borders between them
+  move along the row, both ways. Choose the order that cuts the fewest watches:
+  on the example, the others stand between the American and the Swiss watches,
+  so the Swiss have four whole ones.
+- **The watches are drawings of no real model.** Not an oversight: each stands
+  for millions of watches of many brands. Photos of two real watches would say
+  that one brand beat the other.
+- **The flag is the dial, in its own colours in every palette,** as a logo keeps
+  its own, so the room needs no key. The strap and the case are solid, in the
+  flag's main colour, so that the watches can be counted from the back row.
+- **A watch with a flag has no hands:** on a flag they look like a check mark.
+  Several countries together have a plain dial with hands, in muted.
+
 ## A wall of logos
 
 **`components/LogoWall.vue` shows logos in rows that wrap, each of the same
@@ -613,6 +658,24 @@ this talk:
 - **The dim is the class `text-dims`** ([Text dims](#text-dims)). The place and
   the type are the house theme's class `side-text`.
 
+## The facts on a slide
+
+**Before you give the user a number, a date or a cause for a slide, read it in
+the source that counted or recorded it:** a government's table, a court's
+opinion, a company's accounts. A popular summary (Wikipedia, a museum's article,
+a newsletter, an AI summary) only shows where to look. If you find nothing
+better, say so when you give the fact. Two examples of what a summary gets
+wrong:
+
+- **A number:** a newsletter and a newspaper, each for one year, said that half
+  of the good watches sold in America before WWII were American. The Tariff
+  Commission, which counted them, has 40%.
+- **A cause:** summaries say that the Radium Girls' lawsuit set a precedent. It
+  was settled, so it set none.
+
+This rule is for the facts that you give. Do not ask the user for a source for
+their own text ([handout.md](handout.md), "The handout text").
+
 ## Speaker notes
 
 The last HTML comment on a slide becomes the presenter note. The convention in
@@ -635,8 +698,7 @@ sundial was war loot from Sicily; Pliny says Romans followed its wrong hours for
 - **`[click]` markers line up with the reveal**, so the notes and the slide
   advance together.
 - **`IF ASKED:` at the end** holds the material that is too good to delete and
-  too long to say. A 15–20 minute talk in a bar has no room for it, and the
-  questions afterwards do.
+  too long to say. The talk has no room for it, and the questions afterwards do.
 - **The article text for readers is a comment of its own**, `<!-- article -->`,
   before the notes: the notes stay the last comment, so the presenter view shows
   only them. The article (`/article`) shows the article text with live figures
@@ -655,8 +717,8 @@ The canvas is 980 × 552 CSS px. Type sizes are in
 **17 px is the floor for anything anyone has to read** and four cards in a 2 × 2
 grid is what fits with a title and a takeaway line.
 
-If a slide is overflowing, the answer is a second slide. This deck is 15–20
-minutes of a monthly meetup, not a document.
+If a slide is overflowing, the answer is a second slide: the deck is a talk, not
+a document.
 
 ## Borrowed assets
 
@@ -688,21 +750,20 @@ history.
 `README.md` gives its source. A slide shows one with
 `<PrivatePicture file="…" fallback="…" />` (`components/PrivatePicture.vue`):
 `file` is its name in that folder, and `fallback` is a picture in `public/` that
-shows when there is no such folder, as on the publish run. The World War II:
-Field Watch slide shows the Elgin A-11 this way, with the Waltham A-11 as its
-fallback. With no `fallback`, the picture's `alt` shows as text, as on the World
-War II: Pilot Watch and Dress Watch slides. The Women's Fashion slide's photos
-are private too ("Two sides of a trend"). Both find the file through
-`watch/private-media.ts`, which throws if the folder is there but the file is
-not. Before you give the talk, check that each such slide shows its private
-photo.
+shows when there is no such folder, as on the publish run. The Field Watch slide
+shows the Elgin A-11 this way, with the Waltham A-11 as its fallback. With no
+`fallback`, the picture's `alt` shows as text, as on the Pilot Watch and Dress
+Watch slides. The Women's Fashion slide's photos are private too ("Two sides of
+a trend"). Both find the file through `watch/private-media.ts`, which throws if
+the folder is there but the file is not. Before you give the talk, check that
+each such slide shows its private photo.
 
 ## A clip that loops
 
 **Show a film clip with `<LoopingClip file="…" alt="…" />`**
-(`components/LoopingClip.vue`; the World War II: Field Watch slide is the
-example, and the Dress Watch slide is the example of a private clip). It plays
-only while its slide shows, from its start each time, with no sound.
+(`components/LoopingClip.vue`; the Field Watch slide is the example, and the
+Dress Watch slide is the example of a private clip). It plays only while its
+slide shows, from its start each time, with no sound.
 
 - **The P key pauses it and resumes it**, in the presenter view and in the
   audience's window: a press in one stops both at the same frame. The pause ends

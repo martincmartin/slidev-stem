@@ -182,7 +182,9 @@ through its classes ([illustrations.md](illustrations.md)).
 
 **One accent per slide.** The accent is not "the blue one". It is _the thing you
 want them to look at_. A slide with four accented spans has none. The card's one
-big number is the canonical use.
+big number is the canonical use. A screen of the accent, with its words in the
+paper's colour, is the strongest use: the whole slide is the one thing (the
+punchlines of `watches`).
 
 **`second` is for the turn, not for decoration.** On the cards it carries the
 catch ("Freezes in winter"). Used as a second decorative accent, it is wasted.

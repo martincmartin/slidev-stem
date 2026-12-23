@@ -44,14 +44,17 @@ How the theme and the palettes fit together, and how a talk changes its palette:
   fonts, which `pnpm install` at the repo root puts outside the talk, and the
   palettes
 
-Most layouts come from Slidev's core. The theme provides two title layouts,
-`cover` (in place of Slidev's) and `section`: a part's title, with an optional
-`eyebrow: PART 1` above it. Both centre their text. With `side: left`, the text
-sits on the left, at most 480 px wide, beside an illustration on the right.
-`utils/side.ts` checks the value: with any other side the slide shows nothing,
-and the browser's console says why. Type sizes and spacing are in
-`styles/house.css`; font weights are in `styles/fonts.css`. The eyebrow uses
-`--palette-ink`. Illustrations remain the talk's responsibility.
+Most layouts come from Slidev's core. The theme provides three title layouts.
+`subsection` is the title of a section inside a part, centred, under the part's
+own label, for example `PART 3 • Look Good on Your Wrist`: `utils/part.ts` takes
+it from the part's section slide. The other two are `cover` (in place of
+Slidev's) and `section`: a part's title, with an optional `eyebrow: PART 1`
+above it. Both centre their text. With `side: left`, the text sits on the left,
+at most 480 px wide, beside an illustration on the right. `utils/side.ts` checks
+the value: with any other side the slide shows nothing, and the browser's
+console says why. Type sizes and spacing are in `styles/house.css`; font weights
+are in `styles/fonts.css`. The eyebrow uses `--palette-ink`. Illustrations
+remain the talk's responsibility.
 
 ## Rules
 

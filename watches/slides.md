@@ -3330,20 +3330,6 @@ placeholder
 -->
 
 ---
-# As on the Women's Fashion slide: click 0 is the title alone, in a screen's
-# big type (BigWords). At click 1 it leaves, and the photo bleeds across the
-# whole slide (../docs/slide-layout.md)
-layout: full
-class: mens-fashion
-title: Men’s Fashion
-# Not in the article until its article text gives its figure alt text
-# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
-articleHidden: true
----
-
-<BigWords>Men’s Fashion</BigWords>
-
----
 # One photo at a time, across the whole slide (../docs/slide-layout.md),
 # under the title, which stands on it in the paper's outline: the watch on
 # its chain, then, at click 1, the watch pocket of jeans covers it. Part 3
@@ -3529,6 +3515,28 @@ pocket watches by 1934.<sup>1</sup>
 -->
 
 ---
+# The heading of the numbered styles after it: count those that show. Racing is
+# the last, so that the Moon landing, July 1969, leads to the quartz watch of
+# Christmas 1969. The Timex slide is among them with no number: it is a change
+# in what men valued, not a style
+layout: subsection
+class: watch-styles
+title: Six Watch Styles Men Still Wear
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+---
+
+# <em>Six</em> Watch Styles Men Still Wear
+
+<style>
+.watch-styles h1 em {
+  font-style: normal;
+  color: var(--palette-accent);
+}
+</style>
+
+---
 # On the left, a clip that loops: soldiers set their watches together, in The
 # Battle of San Pietro (public/field-watch/README.md); the P key pauses it. On
 # the right, the A-11 from the front, at the slide's full height, so its strap
@@ -3543,7 +3551,7 @@ class: field-watch
 articleHidden: true
 ---
 
-# World War II: Field Watch
+# 1. Field Watch, World War II
 
 <LoopingClip class="bleed soldiers" file="field-watch/san-pietro-1945" alt="A film clip from 1945: the hands of five soldiers in a circle, each setting the watch on his wrist." />
 
@@ -3621,9 +3629,10 @@ class: pilot-watch title-beside
 # Not in the article until its article text gives its figure alt text
 # (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
 articleHidden: true
+hide: true
 ---
 
-# World War II: Pilot Watch
+# Pilot Watch, World War II
 
 <img class="bleed type-a" src="/pilot-watch/der-adler-1943.jpg" alt="A wartime photo of a German airman fastening his flying helmet. On his wrist is a big watch with a black dial and one ring of large numerals: a B-Uhr, Type A." />
 
@@ -3702,7 +3711,7 @@ class: dress-watch
 articleHidden: true
 ---
 
-# Dress Watch
+# 2. Dress Watch
 
 <PrivatePicture class="bleed" file="paul-newman.jpg" alt="A black-and-white portrait of Paul Newman, from about 1958, in a white shirt with rolled sleeves and a dark tie, his arms crossed. On his wrist is a thin, round watch with a light dial and a leather strap." />
 
@@ -3847,7 +3856,7 @@ class: dive-watch
 articleHidden: true
 ---
 
-# Dive Watch
+# 3. Dive Watch
 
 <PrivatePicture class="bleed dive-watch-bond" file="1964-goldfinger-bond-brightened.webp" alt="Sean Connery as James Bond in a bar at night, in an ivory dinner jacket with a red carnation, a cigarette in his mouth. He holds a lighter over his wrist to read his watch." />
 
@@ -3919,6 +3928,135 @@ speaker notes
 </style>
 
 ---
+# The watch for two time zones: a Glycine Airman on a map, whose dial and ring
+# both have 24 hours. The photo fills the slide. It is private
+# (stem-private/watches/media/README.md); with none, its alt text shows.
+layout: full
+class: travel-watch
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+---
+
+# 4. Travel Watch
+
+<PrivatePicture class="bleed" file="glycine-airman-map.jpg" alt="A Glycine Airman on a map of South America: a steel watch with a striped fabric strap and two crowns. Its black dial has the hours 1 to 24, and so does the steel ring around it." />
+
+<style>
+/* The photo is taller than the slide: cut at its bottom only, it leaves room
+   for the title over the watch. */
+.travel-watch .bleed {
+  width: 100%;
+  object-position: 50% 0;
+}
+</style>
+
+<!-- handout
+
+Invented in 1953. The hour hand turns once every 24 hours, not 12, and there are
+two rings of numbers 1 through 24 around the outside. The outer one is on a
+bezel you can turn, like on a dive watch, to set a second time zone. They were
+popular among pilots.
+
+> [!credit]
+> [Glycine Airman.](https://www.analogshift.com/products/glycine-airman-as01325)
+> Analog:Shift.
+
+-->
+
+<!--
+- 1953
+- Popular among pilots.
+-->
+
+---
+# On the left, a drawing of a diver's helmet; on the right, a Royal Oak of about
+# 1972, the year that Audemars Piguet launched it, cut out of its photo. Its
+# steel bracelet narrows away from the case and runs off the top and bottom
+# edges. Its dial was replaced in a service: the first ones had the logo at 6. Its designer, Gérald Genta, said that he
+# had in mind a helmet that he saw as a child in Geneva, with eight bolts and a
+# rubber seal (https://apchronicles.audemarspiguet.com/en/article/birth-of-an-icon).
+# This is not that helmet. Both are there from the start. The drawing is by S. G.
+# Smith, cropped to one of its two helmets; its signature stays. The title is on
+# one line across both parts, over the helmet, and over the bracelet. Both are
+# private (stem-private/watches/media/README.md); with none, their alt text shows.
+layout: full
+class: royal-oak
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+---
+
+# 5. Luxury Sports Watch
+
+<div class="bleed royal-oak-helmet">
+  <PrivatePicture file="siebe-gorman-helmet-sg-smith-crop.jpg" alt="A pencil drawing of an old copper diving helmet, turned a little to the right: a round front window, a barred side window, and bolts around the collar that clamps it to the diver’s suit." />
+</div>
+
+<div class="bleed royal-oak-watch">
+  <PrivatePicture file="1972-audemars-piguet-royal-oak-transparent.webp" alt="An Audemars Piguet Royal Oak of about 1972, a steel watch with a dark blue dial. Its eight-sided bezel has eight screws in view, and its steel bracelet runs straight out of the case and narrows away from it." />
+</div>
+
+<style>
+/* Each part of the slide bleeds (the house's `bleed`) and crops its picture. */
+.royal-oak .bleed {
+  overflow: hidden;
+}
+/* The drawing's own flat yellow, so its part goes on above the drawing, where
+   the title is. Its right edge leans the way the watch does, between the
+   helmet's collar and the watch. */
+.royal-oak .royal-oak-helmet {
+  width: 540px;
+  background: rgb(255 236 180);
+  clip-path: polygon(0 0, 440px 0, 100% 100%, 0 100%);
+}
+.royal-oak .royal-oak-watch {
+  left: 440px;
+  width: 540px;
+}
+.royal-oak .bleed img {
+  position: absolute;
+  width: auto;
+  max-width: none;
+  border-radius: 0;
+}
+/* With no private pictures: their alt text, under the title and clear of the
+   slanted edge. */
+.royal-oak .bleed p {
+  margin: 100px 110px 0 60px;
+}
+.royal-oak .royal-oak-helmet img {
+  top: 73px;
+  left: 30px;
+  height: 485px;
+}
+/* The photo's top edge is at the slide's, because the photo cuts the bracelet
+   there. The dial is then 39 px above the middle of the space under the title.
+   A watch large enough for the middle would lose its lower bracelet. */
+.royal-oak .royal-oak-watch img {
+  top: -1px;
+  left: 61px;
+  height: 660px;
+}
+</style>
+
+<!-- handout
+
+> [!credit]
+> [Siebe Gorman Diving Helmet, 2025.](https://north.art/product/siebe-gorman-diving-helmet/)
+> Stewart G. Smith, North Art.
+
+> [!credit]
+> [Audemars Piguet Royal Oak, reference 5402ST, c. 1972.](https://www.sothebys.com/en/buy/auction/2025/fine-watches-5/reference-5402st-jumbo-royal-oak-a-series-a)
+> Sotheby's.
+
+-->
+
+<!--
+speaker notes
+-->
+
+---
 # The racing watch that went to the Moon. On the left, an Omega Speedmaster, ST
 # 105.012, from the front: the one that NASA gave to Neil Armstrong for Apollo 11.
 # At click 1, Buzz Aldrin on the Moon, with the same model on his right wrist.
@@ -3938,7 +4076,7 @@ handoutReplaces: true
 handoutPages: [0, 2]
 ---
 
-# Racing Chronograph
+# 6. Racing Chronograph
 
 <PrivatePicture class="bleed" file="1969-armstrong-speedmaster.webp" alt="Neil Armstrong’s Omega Speedmaster from the front: a steel watch with three small dials on its black dial, two buttons beside its crown, a black bezel marked “Tachymètre” and a dark Velcro strap." />
 
@@ -4043,45 +4181,141 @@ speaker notes
 -->
 
 ---
-# The watch for two time zones: a Glycine Airman on a map, whose dial and ring
-# both have 24 hours. The photo fills the slide. It is private
-# (stem-private/watches/media/README.md); with none, its alt text shows.
-layout: full
-class: travel-watch
+layout: subsection
 # Not in the article until its article text gives its figure alt text
 # (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
 articleHidden: true
 ---
 
-# Travel Watch
+# Time Is Money
 
-<PrivatePicture class="bleed" file="glycine-airman-map.jpg" alt="A Glycine Airman on a map of South America: a steel watch with a striped fabric strap and two crowns. Its black dial has the hours 1 to 24, and so does the steel ring around it." />
+---
+# Six watches in a row, with their makers' flags: each stands for a sixth of
+# what the line over the row counts (docs/slide-patterns.md, "A share as a row
+# of watches"). Clicks 1 and 2 change the row, click 3 adds a line under it,
+# and click 4 is the slide's punchline, over all of it. The numbers, their
+# sources, and why these are drawings and not photos of real watches:
+# tasks/2026-12-22-swiss-win-the-war/PLAN.md.
+layout: full
+class: swiss-win
+clicks: 4
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+# Clicks 1 and 2 change the row, and click 4 covers it, so each has a page, and
+# its handout text replaces the last; click 3 only adds (docs/handout.md)
+handoutReplaces: true
+handoutPages: [0, 1, 3, 4]
+---
+
+# The Swiss Win the War
+
+<script setup>
+const makers = [
+  { name: "American", flag: "usa" },
+  { name: "Others", flag: "none" },
+  { name: "Swiss", flag: "switzerland" },
+];
+// The shares are in percent. A "good" watch is a jeweled one: with the cheap
+// ones, Timex's and others', American factories still had about half of the
+// American market (48% over 1946 to 1959).
+// - Before the war, 1938 to 1941: American, 39% to 40%; the rest imported,
+//   virtually all Swiss. Not an oversight: it was half (53%) in 1935, but a
+//   trade agreement cut the tariff in 1936, before the war.
+// - After it, 1946: American, 17%; the rest imported, virtually all Swiss.
+// - 1946, worldwide: Swiss, 67.5% (but 50% by 1948); American, 22.5%; five
+//   others, 10%. The others are in the middle, where they fill America's second
+//   watch, so the Swiss have four whole ones.
+const steps = [
+  { of: "Before WWII: good watches sold in America", shares: [40, 0, 60] },
+  { of: "After WWII: good watches sold in America", shares: [17, 0, 83] },
+  { of: "After WWII: all watches made worldwide", shares: [22.5, 10, 67.5] },
+];
+</script>
+
+<WatchRow :makers="makers" :steps="steps" :length="6" />
+
+<p v-click="3" class="after-row">1948: Waltham Watch Company goes bankrupt</p>
+
+<!-- The six stopped making wristwatches in America; the two left are Timex,
+     and Bulova, which made a few until the late 1970s (PLAN.md, as above). -->
+
+<BigWords v-click="4">1969: <em>6 of 8</em><br>U.S. watch companies<br>are gone</BigWords>
 
 <style>
-/* The photo is taller than the slide: cut at its bottom only, it leaves room
-   for the title over the watch. */
-.travel-watch .bleed {
-  width: 100%;
-  object-position: 50% 0;
+.swiss-win .watch-row {
+  width: 800px;
+  margin: 12px auto 0;
+}
+/* The type of text beside a picture (../docs/slide-layout.md), centred under
+   the row. */
+.slidev-layout.swiss-win .after-row {
+  margin: 18px 0 0;
+  font-size: 35px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
 }
 </style>
 
 <!-- handout
 
-Invented in 1953. The hour hand turns once every 24 hours, not 12, and there are
-two rings of numbers 1 through 24 around the outside. The outer one is on a
-bezel you can turn, like on a dive watch, to set a second time zone. They were
-popular among pilots.
+1. U.S. Senate, Committee on Armed Services,
+   ["American Horological Industry,"](https://www.govinfo.gov/app/details/CHRG-88shrg37241)
+   hearing, August 17, 1964, p. 257, Table 1: about 40% of the good watches (two
+   or more jewels inside) sold in the U.S. each year from 1938 to 1941 had
+   American-made works, or _movements_.
+2. U.S. Tariff Commission,
+   ["Watch Movements,"](https://www.usitc.gov/publications/tea/pub102.pdf#page=19)
+   July 1963, p. 15: before 1953, virtually all imported movements came from
+   Switzerland.
 
-> [!credit]
-> [Glycine Airman.](https://www.analogshift.com/products/glycine-airman-as01325)
-> Analog:Shift.
+[click]
+
+1. U.S. Senate, Committee on Armed Services,
+   ["American Horological Industry,"](https://www.govinfo.gov/app/details/CHRG-88shrg37241)
+   hearing, August 17, 1964, p. 257, Table 1: 17% of the good watches (two or
+   more jewels inside) sold in the U.S. in 1946 had American-made works, or
+   _movements_.
+2. U.S. Tariff Commission,
+   ["Watch Movements,"](https://www.usitc.gov/publications/tea/pub102.pdf#page=19)
+   July 1963, p. 15: before 1953, virtually all imported movements came from
+   Switzerland.
+
+[click]
+
+1. U.S. Tariff Commission,
+   ["Watches, Watch Movements and Watch Parts,"](https://www.usitc.gov/publications/337/pub177.pdf#page=108)
+   June 1966, Statistical Appendix, Table 1: 67.5% of the watch movements made
+   worldwide in 1946 were Swiss, and 22.5% were American.
+
+[click]
+
+2. U.S. Court of Appeals for the First Circuit,
+   [_Reconstruction Finance Corp. v. Kaplan_,](https://static.case.law/f2d/185/html/0791-01.html)
+   185 F.2d 791, December 21, 1950: the Waltham Watch Company filed for
+   bankruptcy on December 28, 1948, and again on February 3, 1950, the day it
+   shut down.
+
+[click]
+
+1. U.S. Tariff Commission,
+   ["Watch Movements,"](https://www.usitc.gov/publications/tea/pub150.pdf#page=22)
+   March 1965, p. 19: eight companies were making watches in the U.S. in 1954.
+2. U.S. International Trade Commission,
+   ["The Effectiveness of Escape Clause Relief in Promoting Adjustment to Import Competition,"](https://www.usitc.gov/publications/332/pub1229.pdf#page=72)
+   March 1982, p. 62: of the seven that had asked for a higher tariff, only
+   Timex was still making wristwatches in the U.S. by 1968. The eighth, Bulova,
+   went on making a small number until the late 1970s.
+3. Erik Slaven, Monochrome,
+   ["The ABCs of Time: The History of American Watchmaking"](https://monochrome-watches.com/the-history-of-american-watchmaking-abcs-of-time/):
+   Hamilton's U.S. operations ended in 1969.
 
 -->
 
 <!--
-- 1953
-- Popular among pilots.
+speaker notes
 -->
 
 ---
@@ -4320,15 +4554,38 @@ We'll talk about what saved the Swiss watch industry in the next section.
 -->
 
 ---
+layout: subsection
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+---
+
+# Women’s Fashion
+
+<!-- handout
+
+Women's watches haven't entered mainstream consciousness the way men's have. For
+example, in many period dramas, a man will occasionally dig out a pocket watch,
+open its cover, and read it, but women almost never do. In media depictions,
+when women's watches appear, they're jewelry.
+
+-->
+
+<!--
+speaker notes
+-->
+
+---
 # Two sides of a trend (docs/slide-patterns.md): the cheap watches on the
 # left, the dear ones on the right, and a photo across the slide where one
 # watch was the whole trend. Each photo bleeds, and the year of the newest is
 # at the bottom middle. The photos are private (stem-private/watches/media/);
-# with none, each frame shows the watch's name. Click 0 is the title alone, in a screen's big type
+# with none, each frame shows the watch's name. The heading slide before it
+# shows the title
 layout: full
 class: womens-fashion
 title: Women’s Fashion
-clicks: 10
+clicks: 9
 # Not in the article until its article text gives each figure its alt text
 # (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
 articleHidden: true
@@ -4392,7 +4649,6 @@ const dressAgain = { ...dress, year: "2026" };
 // A step for each click: the cheap side on the left, the dear side on the
 // right, or one photo across the slide.
 const steps = [
-  {},
   { full: dress },
   { left: swatches, right: dress },
   { left: swatches, right: panthere },
@@ -4406,18 +4662,9 @@ const steps = [
 ];
 </script>
 
-<BigWords v-click.hide="1">Women’s Fashion</BigWords>
-
 <PhotoSides :steps="steps" />
 
 <!-- handout
-
-Women's watches haven't entered mainstream consciousness the way men's have. For
-example, in many period dramas, a man will occasionally dig out a pocket watch,
-open its cover, and read it, but women almost never do. In media depictions,
-when women's watches appear, they're jewelry.
-
-[click]
 
 > [!credit]
 > Gold Montrose watch. Source unknown.
@@ -4682,6 +4929,8 @@ to crowdfunding, Instagram and factories taking small orders.<sup>1,2</sup> In
 succeeded.<sup>3</sup> Founders used Instagram, forums and watch blogs to reach
 buyers directly.<sup>1,3</sup>
 
+Just to be clear, I have no connection to any brands mentioned in this talk.
+
 1. Kristin Pryor,
    ["The Internet and the Rise of Microbrand Watches,"](https://tech.co/news/technology-birth-micro-brands-2016-05)
    Tech.co, May 23, 2016: microbrands rose thanks to crowdfunding; Bill McDowell
@@ -4698,7 +4947,7 @@ buyers directly.<sup>1,3</sup>
 -->
 
 <!--
-speaker notes
+- No connection to any brands in talk.
 -->
 
 ---

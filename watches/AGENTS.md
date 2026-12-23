@@ -9,11 +9,15 @@ the handout, a PDF for the same readers (`docs/handout.md`). Who reads each, and
 who writes the speaker notes and the article text: `../AGENTS.md`, "Two
 destinations: the room and the web".
 
+**Length: 45 minutes, and then 15 minutes of questions,** for Lectures On Tap.
+This replaces the 15–20 minutes of `../AGENTS.md` for this talk.
+
 ## Docs: read before you act
 
 Before you…
 
-- add or change a slide: `docs/slide-patterns.md`.
+- add or change a slide, or give the user a fact for one (a number, a date, a
+  cause): `docs/slide-patterns.md`.
 - change the watch (`watch/`, `art/`, its frontmatter, `global-bottom.vue`), the
   Keeps Swinging slide's arrows (`components/PushArrows.vue`) or the diving
   board: `docs/watch.md`, and `../docs/webgl.md` for `webgl/`.
@@ -46,8 +50,6 @@ Before you…
   `../docs/talks.md`.
 - sort a correction, or tag the talk: `docs/watchlist.md`, with the
   `learn-from-corrections` skill.
-- give the talk: `../docs/talks.md`, "Give a talk"; then
-  `docs/slide-patterns.md`, "Words that run on their own" (the song lines), "Two
-  sides of a trend" and "Borrowed assets" (the private photos), and "A clip that
-  loops" (the P key), and `docs/measurements.md`, "The timekeepers" (the room's
-  lights).
+- give the talk or rehearse it, or add something to check before it (a private
+  picture, a clip, a key for the speaker): `docs/author-todo-day-of-talk.md`,
+  and `../docs/talks.md`, "Give a talk".

@@ -35,11 +35,12 @@ user publishes it as a blog post, for example on Hacker News.
   it. **Text:** the handout text, in a comment `<!-- handout … -->` in each
   slide. How it works, in the watches talk: `watches/docs/handout.md`.
 
-**The speaker notes, the article text and the handout text are the user's to
-write.** Do not write or change them in a deck file, unless the user explicitly
-asks for that edit. To plan a slide, you can draft what the speaker would say,
-and use it to decide what the slide shows. Put that draft in the chat or in a
-task, not in a deck file.
+**The words on a slide, the speaker notes, the article text and the handout text
+are the user's to write.** Do not write or change them in a deck file, unless
+the user explicitly asks for that edit. You can write the references in the
+handout, because they copy a source's title and summarize what it says. To plan
+a slide, you can draft what the speaker would say, and use it to decide what the
+slide shows. Put that draft in the chat or in a task, not in a deck file.
 
 ## Writing for the room and the web
 

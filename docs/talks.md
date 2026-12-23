@@ -338,7 +338,8 @@ Do these steps for each talk that you give, in this order.
    at the same click.
 
 4. **Check the private content** on that laptop ("Private files"). Then do the
-   talk's own checks: its `AGENTS.md` index lists them, under "give the talk".
+   talk's own checks: its `AGENTS.md` index names the doc that lists them, under
+   "give the talk".
 
 Why a local build:
 
