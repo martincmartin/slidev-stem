@@ -5095,6 +5095,7 @@ secondsATitle: 4
   <p><em>The Battle of San Pietro</em>, John Huston, U.S. Army, 1945. Public domain.</p>
   <p>Airman with a B-Uhr, PK Speck, <em>Der Adler</em>, 1943.</p>
   <p>Cary Grant, undated. Paul Newman, c. 1958.</p>
+  <p><em>Siebe Gorman Diving Helmet</em>, Stewart G. Smith, 2025: north.art</p>
   <p>Watch brands’ logos: trademarks of their owners.</p>
   <p>Made with Slidev: sli.dev</p>
 </div>
@@ -5103,10 +5104,11 @@ secondsATitle: 4
 
 <style>
 /* The credits grow up from their bottom: a new line moves the first one
-   toward the title, so a long list needs a tighter line height. */
+   toward the title, so a long list needs a tighter line height. The song lines
+   under them, two at most, reach 96 px from the slide's bottom. */
 .slidev-layout.questions .questions-credits {
   position: absolute;
-  bottom: 132px;
+  bottom: 112px;
   left: 60px;
   font-size: 14px;
 }

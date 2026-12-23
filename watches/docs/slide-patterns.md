@@ -735,12 +735,13 @@ The Questions slide is the deck's last slide, and its Credits section credits
 the photos and the painting in `public/harrison/`, `public/waltham/`,
 `public/railroad/`, `public/radium/`, `public/lume/`, `public/pocket-watch/` and
 `public/field-watch/`, `public/pilot-watch/`, and the Swatches photo of the
-Women's Fashion slide, and the Microbrands slide's logos (trademarks of their
-owners), whose `README.md` files hold each source and licence (for the Swatches,
-`watches/media/README.md` in `stem-private`). If you add a borrowed image, add
-it to both. Its last line credits Slidev, which makes the deck. The handout
-prints the same slide, so it has the same credits, and it can have a caption
-with a link under each photo (`handout.md`, "A photo's caption").
+Women's Fashion slide, the drawing of a helmet on the Luxury Sports Watch slide,
+and the Microbrands slide's logos (trademarks of their owners), whose
+`README.md` files hold each source and licence (for the Swatches and the
+drawing, `watches/media/README.md` in `stem-private`). If you add a borrowed
+image, add it to both. Its last line credits Slidev, which makes the deck. The
+handout prints the same slide, so it has the same credits, and it can have a
+caption with a link under each photo (`handout.md`, "A photo's caption").
 `tasks/2026-09-20-animation-style/source-video/README.md` has the format and the
 history.
 
