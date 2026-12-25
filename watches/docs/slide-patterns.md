@@ -753,10 +753,13 @@ history.
 `file` is its name in that folder, and `fallback` is a picture in `public/` that
 shows when there is no such folder, as on the publish run. The Field Watch slide
 shows the Elgin A-11 this way, with the Waltham A-11 as its fallback. With no
-`fallback`, the picture's `alt` shows as text, as on the Pilot Watch and Dress
-Watch slides. The Women's Fashion slide's photos are private too ("Two sides of
-a trend"). Both find the file through `watch/private-media.ts`, which throws if
-the folder is there but the file is not. Before you give the talk, check that
+`fallback`, a panel in the picture's place shows its `alt`
+(`components/PictureStandIn.vue`), as on the Pilot Watch and Dress Watch slides.
+The slide's CSS for the picture places the panel too. A panel has no shape of
+its own, so a picture that bleeds at its file's width needs that width in
+`--photo-width`. The Women's Fashion slide's photos are private too ("Two sides
+of a trend"). Both find the file through `watch/private-media.ts`, which throws
+if the folder is there but the file is not. Before you give the talk, check that
 each such slide shows its private photo.
 
 ## A clip that loops
@@ -774,7 +777,7 @@ slide shows, from its start each time, with no sound.
   and so does a browser that does not play the clip.
 - **A clip that the public repo cannot hold** goes in `stem-private`, as a photo
   does ("Borrowed assets", above). Add `is-private`: `file` is then the two
-  files' name in `watches/media/`. With no such folder, the `alt` shows as text.
+  files' name in `watches/media/`. With no such folder, a panel shows the `alt`.
 - **Encode the clip with no sound** (`ffmpeg -an`). The player is muted too: a
   browser blocks a clip that starts by itself unless it is muted.
 - **Keep the raw video at the talk's top level**, where git and Prettier ignore

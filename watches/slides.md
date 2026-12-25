@@ -3811,6 +3811,10 @@ hide: true
   left: 692px;
   height: 354px;
 }
+/* With no private pictures: two panels side by side. */
+.pilot-watch .picture-stand-in {
+  width: 270px;
+}
 </style>
 
 <!-- handout
@@ -4169,10 +4173,10 @@ articleHidden: true
   max-width: none;
   border-radius: 0;
 }
-/* With no private pictures: their alt text, under the title and clear of the
-   slanted edge. */
-.royal-oak .bleed p {
-  margin: 100px 110px 0 60px;
+/* With no private pictures: no panels, which would hide the slanted edge. */
+.royal-oak .picture-stand-in {
+  background: none;
+  border: none;
 }
 .royal-oak .royal-oak-helmet img {
   top: 73px;
@@ -4522,6 +4526,10 @@ handoutPages: [3]
   width: 626px;
   object-position: -55px 0;
   mask-image: linear-gradient(to right, #000 476px, transparent);
+}
+/* With no private picture: no fade, which would show a part of the vignette. */
+.quartz-astron .picture-stand-in {
+  mask-image: none;
 }
 /* The house's text beside a picture (side-text), at the left of the other
    photo slides' text (the After Radium slide). Each click adds a paragraph,

@@ -17,6 +17,7 @@ import {
 } from "vue";
 import { pausePresses } from "../watch/clip-pause.ts";
 import { privateMediaUrl } from "../watch/private-media.ts";
+import PictureStandIn from "./PictureStandIn.vue";
 
 const props = defineProps<{
   /** The clip's path in public/, with no leading slash and no extension: the
@@ -24,7 +25,7 @@ const props = defineProps<{
   file: string;
   /** Whether the two files are private: `file` is then their name in the
    *  private media folder (watch/private-media.ts). With no such folder, as on
-   *  the publish run, the clip's `alt` shows as text. */
+   *  the publish run, a panel shows the clip's `alt`. */
   isPrivate?: boolean;
   /** What the clip shows. */
   alt: string;
@@ -114,5 +115,5 @@ watch(pausePresses, () => {
   >
     <source :src="clipAddress" type="video/mp4" />
   </SlidevVideo>
-  <p v-else>{{ alt }}</p>
+  <PictureStandIn v-else :alt="alt" />
 </template>
