@@ -32,6 +32,7 @@ test("the fields and their defaults", () => {
     band: "picture",
     flash: undefined,
     flashAfterMove: false,
+    afterFlash: undefined,
     later: undefined,
     cut: undefined,
     goLater: undefined,
@@ -67,6 +68,7 @@ test("the fields and their defaults", () => {
     band: "picture",
     flash: undefined,
     flashAfterMove: false,
+    afterFlash: undefined,
     later: undefined,
     cut: undefined,
     goLater: undefined,
@@ -248,7 +250,11 @@ test("a flash is of one click: the slide's at click 0, a block's at its click", 
     artFlash: ["balance wheel"],
     artClicks: {
       1: { artTilt: 20 },
-      2: { artFlash: ["third wheel", ["third arbor"]], artLater: ["lug"] },
+      2: {
+        artFlash: ["third wheel", ["third arbor"]],
+        artAfterFlash: ["crown"],
+        artLater: ["lug"],
+      },
       3: { artTilt: 0, artFlash: ["centre wheel"], artCut: ["stud"] },
     },
   };
@@ -263,6 +269,14 @@ test("a flash is of one click: the slide's at click 0, a block's at its click", 
     undefined,
   ]);
   // so is the order of the fades
+  assert.deepEqual(
+    [1, 2, 3].map((clicks) => watchState(frontmatter, clicks)?.afterFlash),
+    [undefined, ["crown"], undefined],
+  );
+  assert.throws(
+    () => watchState({ art: "all", artAfterFlash: ["crown"] }, 0),
+    /^Error: artAfterFlash: .*set only with artFlash/,
+  );
   assert.deepEqual(
     [1, 2, 3].map((clicks) => watchState(frontmatter, clicks)?.later),
     [undefined, ["lug"], undefined],
@@ -591,6 +605,7 @@ test("a field of the wrong kind throws, with its name", () => {
     ["artFlash", ""],
     ["artFlash", 2],
     ["artFlash", "stud"],
+    ["artAfterFlash", "stud"],
     ["artLater", []],
     ["artLater", "stud"],
     ["artCut", []],

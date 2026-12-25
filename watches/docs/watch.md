@@ -1188,12 +1188,11 @@ go out from the centre and come back.
 | Click | What shows                                                                                                                                                        |
 | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 0     | the whole watch as the Mainspring slide leaves it, but the hour hand, in its view: the camera does not move                                                       |
-| 1     | the cannon pinion and the one-step hour wheel fade in and flash                                                                                                   |
-| 2     | and the one-step hour hand, on that wheel's arbor: off centre                                                                                                     |
-| 3     | the one-step wheel, its hand and the cannon pinion go; the camera zooms in on the centre wheel; then all but the centre wheel, its arbor and the minute hand dims |
-| 4     | and the cannon pinion and the minute wheel, which fade in and flash                                                                                               |
-| 5     | and the minute pinion and the hour wheel, which fade in and flash                                                                                                 |
-| 6     | the camera zooms back out to click 0's view, the dim ends, and the hour hand fades in; the stages' text dims                                                      |
+| 1     | the cannon pinion and the one-step hour wheel fade in and flash; when the flash ends, the one-step hour hand fades in, on that wheel's arbor: off centre          |
+| 2     | the one-step wheel, its hand and the cannon pinion go; the camera zooms in on the centre wheel; then all but the centre wheel, its arbor and the minute hand dims |
+| 3     | and the cannon pinion and the minute wheel, which fade in and flash                                                                                               |
+| 4     | and the minute pinion and the hour wheel, which fade in and flash                                                                                                 |
+| 5     | the camera zooms back out to click 0's view, the dim ends, and the hour hand fades in; the stages' text dims                                                      |
 
 The tilt is 20 at every click, so the stack of the motion works shows.
 
@@ -1202,7 +1201,11 @@ The tilt is 20 at every click, so the stack of the motion works shows.
   too. So the eye stays on the centre wheel, the minute hand and what comes in,
   and the centre arbor shows one pinion at full colour. The dim comes after the
   zoom in, and goes after the zoom out.
-- **At click 6 the stages' text dims**, as the Gear Train slide's does, when the
+- **The one-step hand comes at the wheel's click, after its flash**
+  (`artAfterFlash`): the audience first sees the wheel that is 12 times larger,
+  and then that a hand on it is off centre, with no press between them. On a
+  step back nothing flashes, so the two fade in together.
+- **At click 5 the stages' text dims**, as the Gear Train slide's does, when the
   hour hand's text fades in.
 
 - **The one-step hour wheel** (`oneStepHourWheel` in `watch/generate.ts`) meshes
@@ -1223,19 +1226,19 @@ The tilt is 20 at every click, so the stack of the motion works shows.
   ([`2026-10-11-paper-discs`](../tasks/2026-10-11-paper-discs/PLAN.md)).
 - **The one-step hand turns backwards.** A wheel turns the other way from the
   pinion that drives it. At the mechanism's speed an hour hand moves 0.5° a
-  minute, so it does not show; click 2's text says it.
-- **The view at clicks 0 to 2 and 6 is the Mainspring slide's last view** (the
+  minute, so it does not show; click 1's text says it.
+- **The view at clicks 0, 1 and 5 is the Mainspring slide's last view** (the
   movement, from the barrel to the balance, in the slide band), so the step from
   it does not move the camera. The movement runs behind the title and the text
-  there; they have the paper's outline. Clicks 3 to 5 fit the centre wheel, in
+  there; they have the paper's outline. Clicks 2 to 4 fit the centre wheel, in
   the picture band. The text is where the Gear Train slide's is. Click 0's text,
   "Hour hand 12 times slower", states the goal: it comes with the slide, because
   nothing moves or flashes at click 0. Each later text comes after the motion of
   its click (`after-watch`).
-- **Not an oversight: click 0's and click 2's texts go at click 3**, though old
+- **Not an oversight: click 0's and click 1's texts go at click 2**, though old
   text usually stays ([`../../AGENTS.md`](../../AGENTS.md), "Writing for the
   room and the web"). "Hour hand 12 times slower" and "Off center, turning
-  backwards" are about the one-step wheel, which goes at click 3. They do not
+  backwards" are about the one-step wheel, which goes at click 2. They do not
   agree with the two stages.
 
 ## The Whole Watch slide
@@ -1649,13 +1652,13 @@ A slide gives the watch's state at click 0. A click changes it from that click
 on, with the same keys, in a block under `artClicks`; a later block changes it
 again. A block holds the keys that say a state (`CLICK_KEYS` in
 `watch/state.ts`; each is in [The keys](#the-keys)), and its step keys: the
-flash settings, `artLater`, `artCut` and `artGoLater`. These are about the step
-into their click (or into the slide, on the slide), so they do not carry on to
-later clicks. `artMoveWith` and `artMoveAlso` are about the step into the slide,
-so they are on the slide only. A value says what is so, not what to do:
-`watchAtRest: true`, not "settle". So a block can repeat what is already so, and
-the layer decides how to get there (the settle waits for the end of a swing; a
-spin waits for the fade).
+flash settings, `artAfterFlash`, `artLater`, `artCut` and `artGoLater`. These
+are about the step into their click (or into the slide, on the slide), so they
+do not carry on to later clicks. `artMoveWith` and `artMoveAlso` are about the
+step into the slide, so they are on the slide only. A value says what is so, not
+what to do: `watchAtRest: true`, not "settle". So a block can repeat what is
+already so, and the layer decides how to get there (the settle waits for the end
+of a swing; a spin waits for the fade).
 
 ### What the camera frames, and what shows
 
@@ -1766,7 +1769,8 @@ pieces on the screen while the camera moves:
    choice of look, not a limit ([webgl.md](../../docs/webgl.md), "Motion and
    slides").
 3. D becomes B, as in 1. Of the pieces that fade in, those that the click names
-   in `artLater` fade in after the others.
+   in `artLater` fade in after the others, and those in `artAfterFlash` after
+   the flash.
 
 The pieces that the click names in `artCut` do not fade: they go, or come, at
 once, before the others fade (the Mainspring slide's stud). The pieces that the
@@ -1803,7 +1807,10 @@ visually busy and confusing.** A flash of pieces that are on the screen plays
 first, and the change starts when it ends (the Hairspring slide). With
 `artFlashAfterMove: true`, it plays after the camera and fades finish (the Whole
 Watch slide). A flash of pieces that fade in plays when they are in (the Balance
-Wheel slide). `webgl/timeline.ts` holds the flash count and all durations.
+Wheel slide). The pieces that the click names in `artAfterFlash` wait for that
+flash and fade in when it ends (the Hour Hand slide's one-step hand). Nothing
+flashes on a step back, so there they fade in with the others.
+`webgl/timeline.ts` holds the flash count and all durations.
 
 ### The free spin
 
@@ -1901,10 +1908,11 @@ the watch model's own (its motion). Any other key that starts with `art` or
 | `artMoveWith: all`                                        | on the slide only: what is on the screen while the camera moves, on the step between this slide and the previous one: `common` (default), `all` or `none`                                                                                                                                                                                                                                                                      |
 | `artMoveAlso: [hour hand]`                                | on the slide only: pieces of either slide that are also on the screen while the camera moves, on the step between this slide and the previous one: they come before the camera moves into this slide, and go after it moves back. Not with `artMoveWith: all`                                                                                                                                                                  |
 | `artCut: [mainspring stud]`                               | of the pieces that go or come on a step into the slide (on the slide) or into the block's click (in `artClicks`), those that do so at once, with no fade, before the others fade; it does not carry on to later clicks                                                                                                                                                                                                         |
+| `artAfterFlash: [one-step hour hand]`                     | of the pieces that fade in on the step forward into the slide (on the slide) or into the block's click (in `artClicks`), those that fade in after the flash; only with `artFlash` at the same click, and not a piece that flashes; it does not carry on to later clicks                                                                                                                                                        |
 | `artLater: [case band]`                                   | of the pieces that fade in on a step into the slide (on the slide) or into the block's click (in `artClicks`), those that fade in after the others; it does not carry on to later clicks                                                                                                                                                                                                                                       |
 | `artGoLater: [fourth wheel drive]`                        | of the pieces that go on a step into the slide (on the slide) or into the block's click (in `artClicks`), those that stay on the screen while the camera moves, and go after it; it does not carry on to later clicks                                                                                                                                                                                                          |
 | `artLinger: [{pieces: [centre wheel drive], seconds: 1}]` | ordered outgoing groups; each pauses for its declared seconds, then fades out before the next group pauses; the camera waits for all groups; applies only at the declared click                                                                                                                                                                                                                                                |
-| `artClicks: {1: {art: […]}}`                              | on the slide only: for a click, the values of the keys that say a state (`CLICK_KEYS`) from that click on, and its flash settings, `artLater`, `artCut`, `artGoLater`, `artLinger` and `watchWind` ([A slide and a click](#a-slide-and-a-click-say-it-the-same-way))                                                                                                                                                           |
+| `artClicks: {1: {art: […]}}`                              | on the slide only: for a click, the values of the keys that say a state (`CLICK_KEYS`) from that click on, and its flash settings, `artAfterFlash`, `artLater`, `artCut`, `artGoLater`, `artLinger` and `watchWind` ([A slide and a click](#a-slide-and-a-click-say-it-the-same-way))                                                                                                                                          |
 
 `watch/state.ts` checks each key, and a key of the wrong kind stops the deck at
 load with the key's name.

@@ -70,11 +70,17 @@ inside the case.]
 
 -->
 
+<!-- handout
+
+Mechanical watches have kept time for 500 years. I think it's fascinating that
+today a fine-tuned, purely mechanical $100 device can keep time with 99.99%
+accuracy.
+
+-->
+
 <!--
-- 500 years
+- Watches have kept time for 500 years
 - $100 • 99.99% accurate
-- Meant Life or Death
-- Look Good on Wrist
 -->
 
 ---
@@ -95,6 +101,19 @@ articlePost: "https://martincmartin.com/2026/12/08/how-a-mechanical-watch-keeps-
 ---
 
 # Mechanical Marvels
+
+<!-- handout
+
+We'll talk about how they work, how they meant life or death, and how they look
+good on your wrist.
+
+-->
+
+<!--
+- How they work
+- Meant Life or Death
+- Look Good on Wrist
+-->
 
 ---
 art: [hairspring, collet, stud]
@@ -146,10 +165,10 @@ free to wrap and unwrap around it. The spring is winding and unwinding while the
 axle is rotating.]
 
 In 1675 Christiaan Huygens, a Dutch scientist, invented the _hairspring_. Like a
-metronome, it swings back and forth at a steady rate, setting the speed and
-accuracy of the watch. It's a ribbon of steel, thinner than a hair, bent into a
-spiral. The outer end is fixed (with a _stud_), while the inner end is attached
-to an axle that is free to turn. Watchmakers call axles _arbors_.
+metronome, its rate sets the rhythm for the entire watch. It's a ribbon of
+steel, thinner than a hair, bent into a spiral. The outer end is fixed (with a
+_stud_), while the inner end is attached to an axle that is free to turn.
+Watchmakers call axles _arbors_.
 
 Why does it swing? It's easier to understand for something straight, like a
 diving board. If you bend it down, it pushes back. If you let it go, it
@@ -182,12 +201,30 @@ spiral.]
 
 -->
 
+<!-- handout
+
+In 1675 Christiaan Huygens, a Dutch scientist, invented the _hairspring_. Like a
+metronome, its rate sets the rhythm for the entire watch. It's a ribbon of
+steel, the outer end is fixed, the inner end swings about the axle.
+
+[click] When bent away from straight (rest), it pushes back, overshoots, over
+and over oscillating. Swings back and forth around its rest shape.
+
+[click] Hairspring works the same way, except its rest shape is a specific
+spiral.
+
+-->
+
 <!--
 - In 1675 Christiaan Huygens, a Dutch scientist, invented
 
-- Keeps time
+- Like a metronome, sets rhythm
+
+- Ribbon of steel, outer end fixed, inner end attached to axle
 
 - Why swing?
+
+[click:3] - Twisting the axle winds it up
 -->
 
 ---
@@ -294,10 +331,27 @@ to a hundredth of a percent!
 
 -->
 
+<!-- handout
+
+On its own, the hairspring would swing much faster than we showed, wearing out,
+plus friction would affect its rhythm.
+
+[click] Hairspring provides the _restoring force_, while the balance wheel
+provides the _inertia_.
+
+[click] It's amazing to me how accurate a modern mechanical watch is. Not even
+an expensive Swiss, but an everyday.
+
+[click] If I made a table it would be all wobbly and crooked because the cuts
+would be off. It blows my mind that, for $100, I can get a purely mechanical
+system and tune it to a hundredth of a percent!
+
+-->
+
 <!--
 [click] - wrist bump or however you hold it.
 
-[click:3] - If I made a table, wobbly and crooked.
+[click:2] - If I made a table, wobbly and crooked.
 -->
 
 ---
@@ -354,6 +408,9 @@ artClicks:
     watchEscapeHand: true
 clicks: 8
 history: "c. 1275"
+# The handout's text starts again at click 8, where the topic turns to the
+# two hands (docs/handout.md)
+handoutReplaces: [8]
 # the figure of the fork alone has a button that rocks it (docs/article.md)
 article:
   2:
@@ -496,24 +553,46 @@ another wheel that turns at exactly half the escape wheel's speed.
 
 -->
 
+<!-- handout
+
+Our next goal is to drive the second hand. The balance wheel swings back and
+forth, but the hands need to turn one way.
+
+[click] There's a force trying to turn the escape wheel. We'll explain it in a
+few slides. On its own, the wheel would just spin and spin.
+
+[click] The _pallet_ stops it. Each of the fork's two prongs holds a _pallet
+stone_. One of them catches a tooth, stopping the escape wheel from turning.
+
+[click] Each rock lets one tooth _escape_, the other pallet stone catches a
+different tooth.
+
+[click:3] The _jewel_ and pallet stones are made of synthetic ruby or sapphire.
+They really are jewels!
+
+[click] This is where the tick and tock of a watch comes from.
+
+[click] If we put the second hand on the escape wheel, it turns one way! But it
+turns twice as fast as we need. We'll use gears to slow it down.
+
+-->
+
 <!--
 - second hand: turn one direction
 
 [click] turning force, explained soon
 
-[click] Stick in teeth.
+[click] _Pallet stone_ sticks in teeth.
 
-[click] Each rock lets a tooth _escape_.
+[click] Each rock lets one tooth _escape_.
 
-[click]
-
-[click]
-
-[click] Synthetic ruby or sapphire. Really is a jewel!
+[click:3] Synthetic ruby or sapphire. Really is a jewel!
 
 [click] Tooth lands on stone: tick, tock.
 
-[click]
+[click] Have wheel turning one way, but too fast.
+
+- We'll use gears to slow it down.
 -->
 
 ---
@@ -720,23 +799,30 @@ first part of the watch that we can read.
 
 -->
 
-<!--
-Have wheel turning one way, but too fast.
+<!-- handout
 
+Teeth must move at the same speed because they mesh.
+
+[click] Teeth mesh, so they move at the same speed.
+
+[click:2] Same length of rim.
+
+[click:2] Attach the small gear to the escape wheel. This is the mysterious
+force turning the escape wheel, but now the mystery is, what's pushing the big
+gear?
+
+-->
+
+<!--
 Teeth must move at same speed because they mesh.
 
 [click] These 4 teeth move at same speed.
 
-[click]
+[click:2] Same length of rim.
 
-[click] Same length of rim.
+[click:2] Attach the small gear to the escape wheel.
 
-[click]
-
-[click] Attach the small gear to the escape wheel.
-
-[click] IF ASKED: This watch ticks once a second. Most real mechanical watches
-tick 5 to 8 times a second, so their second hands seem to sweep.
+- This is what pushes the escape wheel.
 -->
 
 ---
@@ -1000,20 +1086,38 @@ the center wheel is still hidden. That comes next.
 
 -->
 
+<!-- handout
+
+Need the minute hand to turn 60 times slower. Could try the same trick, a gear
+60 times bigger.
+
+[click] There's a limit to how small you can make the small gear. Also that many
+teeth is expensive, and the big gear would turn the wrong way, because two gears
+that mesh rotate in opposite directions.
+
+[click:2] Direction reverses twice. We can put the minute hand on it.
+
+[click:2] Big gears are pushing small gears, all the way from here to the escape
+wheel. So now the mystery is, what pushes this latest big gear? That's up next.
+
+-->
+
 <!--
-Minute hand turns once an hour.
+Need minute hand to turn 60 times slower.
 
-How much slower than the second hand?
+Could use same trick, 60 times bigger.
 
-Could use same trick, this time 60:1.
-
-[click] Limit to how small you make pinion.
+[click] There's a limit to how small you make the small gear.
 
 That many teeth is expensive.
 
 Turns the wrong way, counterclockwise.
 
-[click:4] Next up, the mechanism that drives this wheel.
+[click:2] Direction reverses twice.
+
+[click:2] Big gears are pushing small gears.
+
+- Next up, the mechanism that drives this big gear.
 -->
 
 ---
@@ -1213,20 +1317,47 @@ turns six or seven times. It runs for a day or two.
 
 -->
 
+<!-- handout
+
+The hidden mechanism that's turning these gears is the _mainspring_. A spiral
+spring, like the hairspring. But instead of swinging back and forth, it unwinds
+slowly of a day or two.
+
+Its inner end is attached to an axle. We'll hold the outer end and wind it.
+
+[click] Keeps its length, so winds toward the axle. The axle only turns one way.
+
+Like the hairspring, when the mainspring is wound away from its rest shape, it
+pushes back.
+
+[click] To harness this, we put it inside a wheel.
+
+[click] We attach the outer end of the mainspring to the wheel. The spring can
+only unwind by turning the wheel, which turns the other gears. Too slow to see.
+
+[click] As the mainspring pushes the barrel, the barrel's teeth drive the center
+wheel and the rest of the gear train. The escapement paces the mechanism so
+everything runs with precise timing, like clockwork. When the mainspring is
+fully unwound, the watch stops.
+
+-->
+
 <!--
 - Like the Hairspring
 
-[click] Hold the outside end.
+- We'll hold the outside end.
+
+[click]
 
 Keeps its length.
 
 Axle only turns one way.
 
-[click] Only way to unwind: outside end.
+Like hairspring, pushes back towards rest shape.
 
-[click] Attach to inside of barrel.
+[click] Only way to unwind: outside end. Attach to inside of a wheel.
 
-Barrel's teeth drive the gear train.
+[click] Barrel's teeth drive the gear train.
 
 Currently too slow to see
 
@@ -1291,51 +1422,55 @@ artTilt: 20
 class: hour-hand
 artClicks:
   # one wheel, 12 times slower: a pinion on the centre arbor (the cannon
-  # pinion) and a wheel with 12 times its leaves. They fade in and flash
+  # pinion) and a wheel with 12 times its leaves. They fade in and flash.
+  # Then the hour hand fades in, on that wheel's arbor: off centre
   1:
-    art: [*watch, &oneStep [cannon pinion, one-step hour wheel]]
+    art:
+      [
+        *watch,
+        &oneStep [cannon pinion, one-step hour wheel],
+        one-step hour hand,
+      ]
     artFlash: *oneStep
-  # the hour hand on that wheel's arbor: off centre
-  2:
-    art: [*watch, *oneStep, one-step hour hand]
+    artAfterFlash: [one-step hour hand]
   # the one-step wheel, its hand and its pinion go; the camera zooms in on
   # the centre wheel, in the picture band, and then all but the centre wheel
   # and the minute hand dims
-  3:
+  2:
     art: *watch
     artView: [centre wheel]
     artBand: picture
     artDim: *faint
   # the cannon pinion and the minute wheel fade in, and flash: out, 3:1
-  4:
+  3:
     art: [*watch, &out [cannon pinion, minute wheel, minute arbor]]
     artFlash: [cannon pinion, minute wheel]
   # the minute pinion and the hour wheel fade in, and flash: back, 4:1
-  5:
+  4:
     art: [*watch, *out, &back [minute pinion, hour wheel]]
     artFlash: *back
   # the camera zooms back out, the dim ends, and the hour hand fades in, on
   # the hour wheel, in the middle
-  6:
+  5:
     art: [*watch, *out, *back, hour hand]
     artView: *movement
     artBand: slide
     artDim: false
-clicks: 6
+clicks: 5
 # In the article, each figure has a button that runs the watch 1440x
 # faster, so that the hour wheel and the hour hand turn once in 30 s
 # (docs/article.md)
 article:
-  2:
+  1:
+    speedUp: 1440
+  4:
     speedUp: 1440
   5:
     speedUp: 1440
-  6:
-    speedUp: 1440
 history: "Hour hand: c. 1350"
-# The handout's pages (docs/handout.md): clicks 0 to 2 only add; click 3
-# zooms in, and clicks 4 and 5 add; click 6 zooms out
-handoutPages: [2, 5, 6]
+# The handout's pages (docs/handout.md): click 1 only adds; click 2 zooms in,
+# and clicks 3 and 4 add; click 5 zooms out
+handoutPages: [1, 4, 5]
 ---
 
 # Hour Hand
@@ -1345,24 +1480,24 @@ From once an hour to twice a day
 <!-- Click 0's text states the goal, and comes with the slide: nothing moves
 or flashes at click 0. Each later text waits for the watch's change at its
 click to end, with its flash (after-watch, style.css), as on the Gear Train
-slide. Clicks 0 and 2's texts are about the one-step wheel, so they go with
-it at click 3 (docs/watch.md, "The Hour Hand slide"). -->
+slide. Clicks 0 and 1's texts are about the one-step wheel, so they go with
+it at click 2 (docs/watch.md, "The Hour Hand slide"). -->
 
-<div v-click.hide="3" class="hh-sentence side-text">
+<div v-click.hide="2" class="hh-sentence side-text">
   <div>Hour hand<br>12 times slower</div>
-  <div v-click="2" class="after-watch">Off center,<br>turning backwards</div>
+  <div v-click="1" class="after-watch">Off center,<br>turning backwards</div>
 </div>
 
-<!-- The stages stay at click 6, dimmed, above the hour hand's text: a
+<!-- The stages stay at click 5, dimmed, above the hour hand's text: a
 recap, as on the Gear Train slide. -->
 
-<div class="hh-sentence side-text" :class="{ 'hh-recap': $clicks >= 6 }">
-  <div v-click="4" class="after-watch hh-stage text-dims">Out, 3 times slower</div>
-  <div v-click="5" class="after-watch hh-stage text-dims">
-    <div>Back, 4 times slower</div>
+<div class="hh-sentence side-text" :class="{ 'hh-recap': $clicks >= 5 }">
+  <div v-click="3" class="after-watch hh-stage text-dims">Out, 3 times<br>bigger/slower</div>
+  <div v-click="4" class="after-watch hh-stage text-dims">
+    <div>Back, 4 times<br>bigger/slower</div>
     <div>3 × 4 = 12 times slower</div>
   </div>
-  <div v-click="6" class="after-watch">
+  <div v-click="5" class="after-watch">
     <div><span class="turn-time">Twice a day</span>,<br>centered & clockwise</div>
     <div>The hour hand!</div>
   </div>
@@ -1391,7 +1526,7 @@ recap, as on the Gear Train slide. -->
   transition-property: opacity;
   transition-duration: var(--text-fade);
 }
-/* At click 6 the stages dim (style.css, "TEXT DIMS"), as the Gear Train
+/* At click 5 the stages dim (style.css, "TEXT DIMS"), as the Gear Train
    slide's do, when the hour hand's text fades in: after the watch's change
    (after-watch). Their fades come with text-dims. */
 .slidev-layout.hour-hand .hh-recap > .hh-stage {
@@ -1411,11 +1546,11 @@ counterclockwise!
 
 [nofigure] [click]
 
-[figure 2: Our watch so far, with a small gear on the center wheel meshing with
+[figure 1: Our watch so far, with a small gear on the center wheel meshing with
 a gear twelve times bigger. The hour hand is mounted on the big gear's axle, far
 from the center of the watch.]
 
-[click:3] Instead, we use the same two-step trick we used for the minute hand.
+[click:2] Instead, we use the same two-step trick we used for the minute hand.
 We attach a small gear (_pinion_) to the center wheel and mesh it with the
 confusingly named _minute wheel_, which is three times bigger and off to the
 side. Three times bigger means three times slower. Then we put another small
@@ -1424,7 +1559,7 @@ and four times slower. The hour wheel sits in the middle of the case, right on
 top of the center wheel. Three times four is twelve, so the hour wheel makes a
 full turn every twelve hours, perfect for the hour hand.
 
-[figure 5: The two pairs of gears close up. The minute wheel, the hour wheel,
+[figure 4: The two pairs of gears close up. The minute wheel, the hour wheel,
 and their small gears. The rest of the watch is dimmed.]
 
 [click]
@@ -1440,19 +1575,29 @@ And that's how a mechanical watch works! The next figure has the whole thing.
 All three hands, driven by the mainspring and paced by the hairspring. Remember,
 you can drag the figure to turn it and see the parts from the side.
 
-[figure 6: The whole watch, with hour and minute hands in the middle, second
+[figure 5: The whole watch, with hour and minute hands in the middle, second
 hand, mainspring, barrel, hairspring, balance wheel and all the gears.]
 
 -->
 
+<!-- handout
+
+The last hand is the hour hand. We need it to turn once every 12 hours, 12 times
+slower than the minute hand. Unlike the 60 times for the minute hand, 12 times
+bigger is quite practical.
+
+[click:2] So we use the same two-step trick.
+
+[click:3] And that's how a mechanical watch works!
+
+-->
+
 <!--
-[click] 12:1 doable.
+12 times slower/bigger is practical.
 
-[click] Also runs backwards
+[click:2] Same two-step trick
 
-[click:4] Runs clockwise.
-
-That's how a mechanical watch works!
+[click:3] That's how a mechanical watch works!
 -->
 
 ---
@@ -1629,25 +1774,18 @@ for the people who relied on them and for the people who built them.
 
 -->
 
+<!-- handout
+
+Here's a quick recap, retracing our steps from the hour hand back to the
+hairspring. The time scale in the corner shows how fast the time lapse of each
+segment runs compared to real time.
+
+-->
+
 <!--
-Two gears run the hour hand.
+Quick recap, from the hour hand back to the hairspring.
 
-[click] Mainspring drives barrel.
-
-[click] Barrel drives center wheel & minute hand.
-
-[click] Center wheel drives third wheel.
-
-[click] Third wheel drives fourth wheel & second hand.
-
-[click] Fourth wheel drives escape wheel.
-
-[click] Escape wheel wants to turn, pallet stops it. Once/sec, a tooth escapes,
-next lands: tick.
-
-[click] Impulse jewel hits pallet, rocks it.
-
-[click] Set rate
+[click]
 -->
 
 ---
@@ -1686,8 +1824,17 @@ getting the time right could save lives, starting on the open ocean.
 
 -->
 
+<!-- handout
+
+For centuries, building an accurate watch was a matter of life and death, both
+for the people who relied on them and for the people who built them.
+
+-->
+
 <!--
-And the whole watch.
+- For centuries, an accurate watch was a matter of life and death.
+
+- Both for the people who relied on them and for the people who built them.
 -->
 
 ---

@@ -74,6 +74,8 @@
 //     the slide) or into the block's click
 //   globeFlash: of `globeMarks`, the marks that flash, on the step forward
 //     into that click (globe/voyage.ts)
+//   artAfterFlash: of the pieces that fade in on a step into that click,
+//     those that fade in after the flash (`artFlash`)
 //   artLater: of the pieces that fade in on a step into that click, those
 //     that fade in after the others
 //   artCut: of the pieces that go or come on a step into that click,
@@ -150,6 +152,9 @@ export interface WatchState {
   flash: readonly string[] | undefined;
   /** Wait for the camera and fades before flashing. */
   flashAfterMove: boolean;
+  /** The names of the pieces that fade in after the flash, on the step
+   *  forward into this click, or `undefined`. */
+  afterFlash: readonly string[] | undefined;
   /** The names of the pieces that fade in after the others, on a step into
    *  this click, or `undefined`. */
   later: readonly string[] | undefined;
@@ -416,6 +421,7 @@ type ClickValues = { [Key in ClickKey]?: ReturnType<(typeof CLICK_KEYS)[Key]> };
 const STEP_KEYS = {
   artFlash: namesOf,
   globeFlash: namesOf,
+  artAfterFlash: namesOf,
   artLater: namesOf,
   artCut: namesOf,
   artGoLater: namesOf,
@@ -634,6 +640,13 @@ export function watchState(
   if (now.watchWind === true && !unwind) {
     return wrong("watchWind", now.watchWind, "set only with watchUnwind: true");
   }
+  if (now.artAfterFlash && !now.artFlash) {
+    return wrong(
+      "artAfterFlash",
+      now.artAfterFlash,
+      "set only with artFlash, at the same click",
+    );
+  }
   if (
     lapse !== 1 &&
     ((now.watchSpin ?? null) !== null ||
@@ -689,6 +702,7 @@ export function watchState(
     band: now.artBand ?? "picture",
     flash: now.artFlash,
     flashAfterMove: now.artFlashAfterMove ?? false,
+    afterFlash: now.artAfterFlash,
     later: now.artLater,
     cut: now.artCut,
     goLater: now.artGoLater,
@@ -895,6 +909,9 @@ export function stageState(
       ? meshesOf(piecesNamed(watch, "artFlash", state.flash))
       : null,
     flashAfterMove: state.flashAfterMove,
+    afterFlash: state.afterFlash
+      ? meshesOf(piecesNamed(watch, "artAfterFlash", state.afterFlash))
+      : new Set(),
     later: state.later
       ? meshesOf(piecesNamed(watch, "artLater", state.later))
       : new Set(),

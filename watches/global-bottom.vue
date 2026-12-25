@@ -174,14 +174,15 @@ function showWatch(
   // a flash points to where the camera goes, or to what fades in: only on
   // the step forward into the slide or the click that names it. It is not
   // part of what shows, so a click that changes nothing else does not cut
-  // it. Nor is the order of the fades (`later`, `goLater`), or which pieces
-  // go at once (`cut`)
+  // it. Nor is the order of the fades (`afterFlash`, `later`, `goLater`), or
+  // which pieces go at once (`cut`)
   const flash = move === "forward" ? now?.flash : undefined;
   const picture = JSON.stringify(
     now
       ? {
           ...now,
           flash: undefined,
+          afterFlash: undefined,
           later: undefined,
           cut: undefined,
           goLater: undefined,

@@ -108,3 +108,14 @@ wants no text or source cut for its size. Other ways considered: a taller column
 on every page (more empty room on all the others), and a shorter text. No text
 can now be too tall, so the checks of the columns, in the tool and on the
 handout page, are gone. `docs/handout.md`, "The page".
+
+2026-12-23: on the user's request, `handoutReplaces` also takes a list of
+clicks: the column clears at each, and adds up between them. The Escapement
+slide clears at click 8, where the topic turns to the two hands.
+`docs/handout.md`, "The handout text".
+
+2026-12-24: on the user's request, the handout page's status, help and list of
+problems, in a rail on the right, are one line at the bottom: "Slide i / n",
+"Click j / m", and how to go to another click or slide. Each problem has a line
+of its own under it, only while there is one. `docs/handout.md`, "The handout
+page".

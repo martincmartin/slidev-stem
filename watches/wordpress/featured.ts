@@ -39,10 +39,10 @@ export interface FeaturedPicture extends SvgPicture {
 
 /** What a figure's state must be for its watch to run freely, as
  *  `stillFrame` poses it at each moment, each with why not. The other
- *  fields of `WatchState` are steps into a click (`flash`, `later`, `cut`,
- *  `goLater`, `linger`, `wind`, `move`) or what shows and from where, which
- *  `figurePicture` checks itself. A new field that moves the mechanism needs
- *  its line here. */
+ *  fields of `WatchState` are steps into a click (`flash`, `afterFlash`,
+ *  `later`, `cut`, `goLater`, `linger`, `wind`, `move`) or what shows and
+ *  from where, which `figurePicture` checks itself. A new field that moves
+ *  the mechanism needs its line here. */
 const RUNS_FREELY: readonly [(state: WatchState) => boolean, string][] = [
   [(state) => !state.settled, "its balance is settled"],
   [(state) => state.spin === null, "its train spins freely"],

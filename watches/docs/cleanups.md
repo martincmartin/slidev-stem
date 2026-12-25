@@ -14,20 +14,21 @@ has the review that found them, and the evidence;
 
 - **The list of what does not show, in `showWatch`** (`global-bottom.vue`). A
   step that changes only what is not part of the picture does not show the watch
-  again. The list is written by hand: it takes out `flash`, `later`, `cut`,
-  `goLater` and `linger`. It keeps `move`, `flashAfterMove` and `wind`, which
-  say how the step moves or what it does, not what shows. So a click that
-  changes only one of those shows the watch again. For `wind` that can be the
-  intent: it winds the spring at its click. Find out on the slides that set
-  these keys, before you change the list. If it is a bug, write the list of what
-  shows, not of what does not (a `pictureOf(state)` in `watch/state.ts`), so
-  that a new key does not show by default. Two more lists of the picture's keys
-  are written by hand: the stills' cache key (`WatchStills.of` in
-  `watch/stills.ts`) and `pictureKey` (`watch/article.ts`, which says when two
-  figures show the same picture). The three lists differ, and each can be right
-  for its use. A `pictureOf(state)` would serve all three, so it is worth more
-  than one list's fix. A fourth list is `RUNS_FREELY` (`wordpress/featured.ts`):
-  the keys that must have their free-running values for a figure to be an SVG.
+  again. The list is written by hand: it takes out `flash`, `afterFlash`,
+  `later`, `cut`, `goLater` and `linger`. It keeps `move`, `flashAfterMove` and
+  `wind`, which say how the step moves or what it does, not what shows. So a
+  click that changes only one of those shows the watch again. For `wind` that
+  can be the intent: it winds the spring at its click. Find out on the slides
+  that set these keys, before you change the list. If it is a bug, write the
+  list of what shows, not of what does not (a `pictureOf(state)` in
+  `watch/state.ts`), so that a new key does not show by default. Two more lists
+  of the picture's keys are written by hand: the stills' cache key
+  (`WatchStills.of` in `watch/stills.ts`) and `pictureKey` (`watch/article.ts`,
+  which says when two figures show the same picture). The three lists differ,
+  and each can be right for its use. A `pictureOf(state)` would serve all three,
+  so it is worth more than one list's fix. A fourth list is `RUNS_FREELY`
+  (`wordpress/featured.ts`): the keys that must have their free-running values
+  for a figure to be an SVG.
 
 ## Larger refactors
 

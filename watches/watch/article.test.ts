@@ -63,8 +63,8 @@ test("the default figures are the end of each build-up", async () => {
   // fork, rocked by hand, and the balance), and the hand and its ghost add
   // to them
   assert.deepEqual(await defaultsOf("Escapement"), [0, 8]);
-  // the camera zooms in at 3 and out at 6
-  assert.deepEqual(await defaultsOf("Hour Hand"), [2, 5, 6]);
+  // the camera zooms in at 2 and out at 5
+  assert.deepEqual(await defaultsOf("Hour Hand"), [1, 4, 5]);
 });
 
 test("a slide with no watch and no board is one run, with no box", () => {
@@ -110,7 +110,7 @@ test("a figure marks what its run flashed, but not when that is everything", asy
     [],
   );
   // both stages of the motion works
-  assert.deepEqual(figureMarks(watch, await slideFrontmatter("Hour Hand"), 5), [
+  assert.deepEqual(figureMarks(watch, await slideFrontmatter("Hour Hand"), 4), [
     "cannon pinion",
     "minute wheel",
     "minute pinion",

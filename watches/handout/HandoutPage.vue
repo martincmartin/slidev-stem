@@ -1,9 +1,10 @@
 <script setup lang="ts">
 // The handout page on the dev server, at /handout/<slide>?clicks=<click>
 // (../docs/handout.md, "The handout page"): the live deck above the column
-// of its handout text, as a page of the PDF (pdf.ts) shows them, and beside
-// them the status of the slide and a list of the handout's problems. The PDF is the handout; this page is for
-// writing it, with no wait.
+// of its handout text, as a page of the PDF (pdf.ts) shows them, and a
+// footer under them: a line with the slide, the click and the keys that go
+// to another, and under it a line for each of the handout's problems, if it
+// has any. The PDF is the handout; this page is for writing it, with no wait.
 //
 // - THE SLIDE is the deck itself, in an iframe, at the pixels it fills: it
 //   steps with its own keys, or with this page's, which are the deck's. The
@@ -16,11 +17,13 @@
 //   the text comes in the slide's frontmatter (../setup/preparser.ts). A long
 //   text makes the page taller, as in the PDF (`pageHeight`), and the page is
 //   then drawn smaller, to fit the window.
-// - THE PROBLEMS: each slide whose handout text does not parse. A part after
-//   its slide's last click shows for the slide on the page: Slidev counts a
-//   slide's clicks only as it draws it.
+// - THE PROBLEMS: those of the slide on the page, then each other slide whose
+//   handout text does not parse. A part after its slide's last click shows
+//   only for the slide on the page: Slidev counts a slide's clicks only as it
+//   draws it.
 import { useNav } from "@slidev/client";
 import {
+  useElementSize,
   useEventListener,
   useIntervalFn,
   useStyleTag,
@@ -51,7 +54,7 @@ import {
   stepOf,
   talkHandout,
 } from "./view.ts";
-import type { ChooserRow, DeckPlace, DeckStep } from "./view.ts";
+import type { ChooserRow, DeckPlace, DeckStep, SlideError } from "./view.ts";
 
 const props = defineProps<{
   /** The slide that the page starts at, and its click. */
@@ -59,9 +62,8 @@ const props = defineProps<{
   clicks: number;
 }>();
 
-/** CSS px beside the page for the status and the list of problems: the
- *  page is as tall as the window, and a window is wider than the page. */
-const STATUS_WIDTH = 280;
+/** CSS px: the footer's line. */
+const LINE_HEIGHT = 28;
 /** ms between reads of where the deck is: the deck is another document,
  *  whose changes this page's Vue does not see. */
 const READ_MS = 100;
@@ -159,29 +161,12 @@ function markMerged(): void {
 }
 watch(merged, markMerged);
 useEventListener(frame, "load", markMerged);
-/** Whether the slide's `handoutPages` end before its last click. */
-const pagesShort = computed(
-  () =>
-    slide.value !== undefined &&
-    place.value !== null &&
-    !pagesEndAt(slide.value, place.value.clicksTotal),
-);
-const title = computed(
-  () =>
-    slides.value.find((each) => each.no === place.value?.no)?.meta.slide
-      ?.title ?? "",
-);
 const pageHtml = computed(() =>
   slidelessPage(
     slide.value && place.value
       ? columnAt(slide.value, place.value.clicks)
       : { captions: [], earlier: [], newest: [] },
   ),
-);
-const late = computed(() =>
-  slide.value && place.value
-    ? lateParts(slide.value, place.value.clicksTotal)
-    : [],
 );
 /** The page's height, in its own CSS px: more than `PAGE.height` if its
  *  text needs it. */
@@ -199,8 +184,34 @@ watch(
   { immediate: true, flush: "post" },
 );
 
-/** Each slide whose handout text does not parse, and why. */
-const problems = computed(() => handout.value.errors);
+/** What is wrong with the slide on the page, and then each other slide whose
+ *  handout text does not parse. */
+const problems = computed<SlideError[]>(() => {
+  const { errors } = handout.value;
+  if (!place.value) return [...errors];
+  const { no, clicksTotal } = place.value;
+  const messages: string[] = [];
+  if (slide.value) {
+    for (const part of lateParts(slide.value, clicksTotal)) {
+      messages.push(
+        `its handout text has a part at click ${String(part.clicks)}, after its last click, ${String(clicksTotal)}`,
+      );
+    }
+    if (!pagesEndAt(slide.value, clicksTotal)) {
+      messages.push(
+        `handoutPages must end at its last click, ${String(clicksTotal)}`,
+      );
+    }
+  }
+  return [
+    ...messages.map((text) => ({
+      no,
+      message: `slide ${String(no)}: ${text}`,
+    })),
+    ...errors.filter((each) => each.no === no),
+    ...errors.filter((each) => each.no !== no),
+  ];
+});
 
 /** Each slide of the talk, for the chooser, with what the handout has of
  *  it, or its first problem. */
@@ -208,10 +219,10 @@ const rows = computed<ChooserRow[]>(() =>
   slides.value.map((route) => {
     const { no } = route;
     const title = route.meta.slide?.title ?? "";
-    const problem = problems.value.find((each) => each.no === no);
+    const error = handout.value.errors.find((each) => each.no === no);
     const inHandout = handout.value.slides.find((each) => each.no === no);
-    const note = problem
-      ? problem.message
+    const note = error
+      ? error.message
       : !inHandout
         ? "not in the handout"
         : inHandout.parts.length === 0
@@ -219,17 +230,23 @@ const rows = computed<ChooserRow[]>(() =>
           : inHandout.pages !== null
             ? `pages at clicks ${inHandout.pages.join(", ")}`
             : "";
-    return { no, title, note, problem: problem !== undefined };
+    return { no, title, note, problem: error !== undefined };
   }),
 );
 
 const { width, height } = useWindowSize();
+/** The footer's height: its problems can take more than one line. */
+const { height: footerHeight } = useElementSize(
+  useTemplateRef<HTMLElement>("footer"),
+  { width: 0, height: LINE_HEIGHT },
+  { box: "border-box" },
+);
 const scale = computed(() =>
   Math.max(
     0.1,
     Math.min(
-      (width.value - STATUS_WIDTH) / PAGE.width,
-      height.value / pageTall.value,
+      width.value / PAGE.width,
+      (height.value - footerHeight.value) / pageTall.value,
     ),
   ),
 );
@@ -246,7 +263,7 @@ const slideBox = computed(() => ({
   width: px(CANVAS.width * scale.value),
   height: px(CANVAS.height * scale.value),
 }));
-const statusBox = { width: px(STATUS_WIDTH) };
+const lineBox = { height: px(LINE_HEIGHT) };
 </script>
 
 <template>
@@ -272,47 +289,25 @@ const statusBox = { width: px(STATUS_WIDTH) };
         title="The slide"
       />
     </div>
-    <div class="slidev-layout handout-view-status" :style="statusBox">
-      <p v-if="place === null">Loading the deck…</p>
-      <template v-else>
-        <p>
-          <strong>Slide {{ place.no }}</strong> ({{ title }}), click
-          {{ place.clicks }} of {{ place.clicksTotal }}.
-          <template v-if="!slide">It is not in the handout.</template>
-          <template v-else>
-            <template v-if="merged">
-              The PDF has one page of clicks {{ merged.first }} to
-              {{ merged.last }}, at click {{ merged.last }}.
-            </template>
-            <template v-if="pageTall > PAGE.height">
-              Its text makes the page {{ pageTall - PAGE.height }} px taller
-              than the others.
-            </template>
-          </template>
-        </p>
-        <p v-if="pagesShort" class="handout-view-problem">
-          Its handoutPages must end at its last click, {{ place.clicksTotal }}.
-        </p>
-        <p v-for="part in late" :key="part.clicks" class="handout-view-problem">
-          Its handout text has a part at click {{ part.clicks }}, after its last
-          click, {{ place.clicksTotal }}.
-        </p>
-      </template>
-      <template v-if="problems.length > 0">
-        <p class="handout-view-problem">The handout's problems:</p>
-        <ul>
-          <li v-for="problem in problems" :key="problem.no">
-            <button type="button" @click="move('go', problem.no, 0)">
-              {{ problem.message }}
-            </button>
-          </li>
-        </ul>
-      </template>
-      <p class="handout-view-help">
-        The arrow keys step the deck, as in the deck.
-        <button type="button" @click="choosing = true">Choose a slide</button>
-        (O). The PDF is the handout: <code>pnpm handout</code>.
-      </p>
+    <div ref="footer" class="slidev-layout handout-view-footer">
+      <div class="handout-view-line" :style="lineBox">
+        <template v-if="place">
+          <span>Slide {{ place.no }} / {{ slides.length }}</span>
+          <span>Click {{ place.clicks }} / {{ place.clicksTotal }}</span>
+        </template>
+        <span>Previous / next click (← / →)</span>
+        <span>Previous / next slide (↑ / ↓)</span>
+        <button type="button" @click="choosing = true">
+          Choose a slide (O)
+        </button>
+      </div>
+      <ul v-if="problems.length > 0" class="handout-view-problems">
+        <li v-for="problem in problems" :key="problem.message">
+          <button type="button" @click="move('go', problem.no, 0)">
+            {{ problem.message }}
+          </button>
+        </li>
+      </ul>
     </div>
     <HandoutChooser
       v-if="choosing"
@@ -329,7 +324,8 @@ const statusBox = { width: px(STATUS_WIDTH) };
   position: fixed;
   inset: 0;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   overflow: hidden;
 }
 .handout-view-ground {
@@ -342,6 +338,7 @@ const statusBox = { width: px(STATUS_WIDTH) };
 .handout-view-page {
   position: relative;
   flex: none;
+  margin: auto 0;
   overflow: hidden;
 }
 .handout-view-scaled {
@@ -356,39 +353,50 @@ const statusBox = { width: px(STATUS_WIDTH) };
   left: 0;
   border: 0;
 }
-.handout-view-status {
+.handout-view-footer {
   position: relative;
   flex: none;
   box-sizing: border-box;
+  width: 100%;
   height: auto;
+  padding: 0 16px;
   background: none;
-  padding: 8px 16px;
-  overflow: auto;
+  color: var(--palette-muted);
   font-size: 14px;
   line-height: 1.4;
 }
-.handout-view-status p {
-  margin: 0 0 4px;
+.handout-view-line {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-.handout-view-status ul {
-  margin: 0 0 4px;
-  padding-left: 1.2em;
-}
-.handout-view-status button {
+.handout-view-footer button {
   padding: 0;
   border: 0;
   background: none;
-  color: var(--palette-accent);
+  color: inherit;
   font: inherit;
-  text-align: left;
-  text-decoration: underline;
   cursor: pointer;
 }
-.handout-view-problem {
+.handout-view-footer button:hover {
+  text-decoration: underline;
+}
+/* Many problems scroll: the page keeps most of the window. */
+.handout-view-problems {
+  max-height: 25vh;
+  margin: 0;
+  padding: 0 0 8px;
+  overflow: auto;
   color: var(--palette-accent);
   font-weight: 600;
+  list-style: none;
+  text-align: center;
 }
-.handout-view-help {
-  color: var(--palette-muted);
+.handout-view-problems li {
+  margin: 0;
+  padding: 0;
 }
 </style>

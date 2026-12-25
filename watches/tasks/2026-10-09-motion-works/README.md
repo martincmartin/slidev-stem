@@ -31,3 +31,8 @@ browsers they use (`uv run python -m playwright install chromium`).
 2026-10-24: the Hour Hand slide's "3 × 4 = 12" is now "3:1 × 4:1 = 12:1". It
 repeats click 1's "12:1", as the Gear Train slide's "7½:1 × 8:1 = 60:1" repeats
 its "60:1".
+
+2026-12-23: the Hour Hand slide's clicks 1 and 2 are one click: the one-step
+wheel fades in and flashes, and then its hand fades in, with no press between
+them. The slide has 6 clicks (0 to 5). See `docs/watch.md`, "The Hour Hand
+slide".

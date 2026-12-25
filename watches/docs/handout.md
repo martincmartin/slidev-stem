@@ -64,9 +64,10 @@ The speaker's cues, as before.
   the claim (`<sup>1</sup>`, or `<sup>1,2</sup>` for two), and a numbered list
   of the sources under the part's text: the author, the title as a link, the
   outlet and the date, with the comma inside the quotes. On a slide with
-  `handoutReplaces`, a page shows one part, so each part numbers from 1; on
-  another slide, number through the slide, so that no page shows a number twice.
-  Women's Fashion is the example.
+  `handoutReplaces: true`, a page shows one part, so each part numbers from 1;
+  on another slide, number through the slide, so that no page shows a number
+  twice, and start from 1 again at a click that clears the text. Women's Fashion
+  is the example.
 - **A mark is a `<sup>` tag, not a superscript character.** Not an oversight:
   the house font's Latin subset has `¹`, `²` and `³` only, so `⁴` would show in
   another font. A `<sup>` raises the font's own digits, so any number looks the
@@ -89,6 +90,13 @@ ink.
 click's text replaces the last. Use it where a click changes the slide's picture
 rather than adding to it, such as Women's Fashion, where each click changes a
 watch.
+
+**`handoutReplaces: [8]` clears the text at click 8 only**, and the parts add up
+before it and after it. Use it where a click starts a new topic on the slide,
+such as the Escapement slide's two hands. List more than one click to clear at
+each. The column clears at the click even if the click has no part, so give it
+one. With `handoutPages`, the click must be the first of its page: the tool
+fails otherwise, because the page would lose its earlier text.
 
 ### A photo's caption
 
@@ -119,9 +127,10 @@ The text, as before.
   top padding, so it does not move the text. A longer row wraps, and moves the
   text down. A row holds about 135 characters, for all its captions.
 - **The captions add up over the clicks**, as the photos do. On a slide with
-  `handoutReplaces`, a page shows only the captions of the click whose text it
-  shows, so each click gives the caption of every photo on the slide then, also
-  of one that the click before it had.
+  `handoutReplaces: true`, a page shows only the captions of the click whose
+  text it shows, so each click gives the caption of every photo on the slide
+  then, also of one that the click before it had. A click in a `handoutReplaces`
+  list clears the captions too, so it does the same.
 - A click can have a caption and no text of its own: the text so far stays in
   ink.
 - If a photo's source is not recorded, the caption says so. A caption gives
@@ -143,7 +152,7 @@ handoutPages: [4, 6] # Gears: one page for clicks 0 to 4, one for 5 and 6
   flash is not a change: it ends. A camera's move, a photo that covers the
   slide, a callout that goes, or a mechanism that moves to a new state, is. Lip,
   Dip, Paint has one page (`[3]`): each click adds a paragraph beside the photo.
-  Hour Hand has three (`[2, 5, 6]`): clicks 3 and 6 move the camera.
+  Hour Hand has three (`[1, 4, 5]`): clicks 2 and 5 move the camera.
 - **Nothing on the slide dims on a page of more than one click.** The page shows
   them at once, so no text is the newest. Text from an earlier page does not dim
   either: the column mutes its part. The tool puts the class `handout-merged`
@@ -167,9 +176,10 @@ it. A slide with no handout text gets its pages, with an empty column.
 
 On the dev server (`pnpm dev`, which prints the page's URL),
 `/handout/27?clicks=3` shows slide 27 at click 3 above its column, as a page of
-the PDF shows them, as tall as the window, and the handout's problems beside
-them. A save of the handout text shows at once. The PDF is the handout: the page
-is for writing it, with no wait.
+the PDF shows them, as tall as the window but for one line at the bottom: the
+slide, the click, and how to go to another click or slide. A save of the handout
+text shows at once. The PDF is the handout: the page is for writing it, with no
+wait.
 
 - **The slide is the live deck**, in an iframe, at the pixels it fills. The
   arrow keys, the space bar and Page Up and Down step it, as in the deck (with
@@ -179,24 +189,28 @@ is for writing it, with no wait.
   differ from the PDF's printed slide: the PDF's build has no song lines, for
   example.
 - **O chooses a slide** (and the deck's other keys for it, `` ` `` and G), on
-  the page or in the slide, or "Choose a slide" beside the page: every slide of
+  the page or in the slide, or "Choose a slide" under the page: every slide of
   the talk, with what the handout has of it (no text, not in the handout, or why
   its text does not parse). Type a slide's number, or words of its title, then
   Enter, or click one. Slidev's own overview would open in the slide's frame,
   too small to read (`handout/HandoutChooser.vue`).
 - **The column is the PDF page's own HTML and style** (`handout/page.ts`), laid
   out at the page's size and scaled. A long text makes the page taller, as in
-  the PDF ([The page](#the-page)): the status beside it says by how much, and
-  the page is drawn smaller, to fit the window.
+  the PDF ([The page](#the-page)): the page is then drawn smaller, to fit the
+  window.
 - **A slide with `handoutPages`**
   ([One page for clicks that only add](#one-page-for-clicks-that-only-add))
   steps through its clicks as in the deck. At a click whose page has more than
-  one, nothing on the slide dims, its page's parts are in ink, and the status
-  beside the page says which clicks the PDF's page shows. The chooser lists the
-  slide's pages, and the status says if they do not end at its last click.
-- **The problems:** each slide whose handout text does not parse; a click on one
-  goes to it. A part after the last click of the slide on the page shows too:
-  Slidev counts a slide's clicks only as it draws the slide.
+  one, nothing on the slide dims, and its page's parts are in ink. The chooser
+  lists the slide's pages.
+- **Each problem has a line of its own under the footer's line, only while there
+  is one**, because a slide whose text does not parse has an empty column. The
+  page is then drawn smaller, to make room. First come the problems of the slide
+  on the page: its text does not parse, a part comes after its last click, or
+  its `handoutPages` do not end there. Then comes each other slide whose text
+  does not parse. A click on a problem goes to its slide. A part after the last
+  click of another slide does not show: Slidev counts a slide's clicks only as
+  it draws the slide.
 
 How it works (`handout/HandoutPage.vue`, `handout/view.ts`): a preparser puts
 each slide's handout text in its frontmatter, on the dev server only

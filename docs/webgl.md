@@ -299,28 +299,31 @@ these additions.
   `together`. A named view can carry the angles that it is made for
   (`View.angles`): a talk's slide that names it and sets no angles gets them. Of
   the meshes that fade in as D becomes B, those in `StageState.later` fade in
-  after the others. The meshes in `StageState.cut` go or come at once, with no
-  fade. The meshes in `StageState.goLater` stay on the screen while the camera
-  moves, and go after it. The meshes of either state in `StageState.moveAlso`
-  are on the screen while the camera moves: those that come, come before it, and
-  those that go, go after it, so the step back is the step forward, reversed.
-  `StageState.linger` lists outgoing groups in their fade order. Meshes outside
-  the groups fade first. Each group then pauses for its declared seconds and
-  fades out. Later groups remain visible until their turn. The camera waits
-  until all groups have faded out. Each pause starts when the preceding fade
-  ends. A jump skips it; a new target cancels the remaining pause. A dim
-  (`StageState.dim`) eases in step 3, after the meshes that go have faded out
-  and before the others fade in. With nothing on the screen, the camera jumps. A
-  key press during a change starts from what is on the screen: a fade cut short
-  ends first. A talk's layer makes a key press during a change a jump
-  ([`navigation.md`](navigation.md), "A press during a move"). The timeline has
-  no DOM and no WebGL, so its tests (`timeline.test.ts`) drive it with made-up
-  times. `Stage` (`webgl/stage.ts`) holds the renderer, the model and the frame
-  loop. The watch talk's slides are the examples
-  ([`watches/docs/watch.md`](../watches/docs/watch.md), "The one rule").
+  after the others, and those in `StageState.afterFlash` after the flash. The
+  meshes in `StageState.cut` go or come at once, with no fade. The meshes in
+  `StageState.goLater` stay on the screen while the camera moves, and go after
+  it. The meshes of either state in `StageState.moveAlso` are on the screen
+  while the camera moves: those that come, come before it, and those that go, go
+  after it, so the step back is the step forward, reversed. `StageState.linger`
+  lists outgoing groups in their fade order. Meshes outside the groups fade
+  first. Each group then pauses for its declared seconds and fades out. Later
+  groups remain visible until their turn. The camera waits until all groups have
+  faded out. Each pause starts when the preceding fade ends. A jump skips it; a
+  new target cancels the remaining pause. A dim (`StageState.dim`) eases in step
+  3, after the meshes that go have faded out and before the others fade in. With
+  nothing on the screen, the camera jumps. A key press during a change starts
+  from what is on the screen: a fade cut short ends first. A talk's layer makes
+  a key press during a change a jump ([`navigation.md`](navigation.md), "A press
+  during a move"). The timeline has no DOM and no WebGL, so its tests
+  (`timeline.test.ts`) drive it with made-up times. `Stage` (`webgl/stage.ts`)
+  holds the renderer, the model and the frame loop. The watch talk's slides are
+  the examples ([`watches/docs/watch.md`](../watches/docs/watch.md), "The one
+  rule").
 - **A state can flash meshes during a change** (`StageState.flash`). If they are
   on the screen, the flash plays first, and the change starts as soon as it
-  ends; if they fade in, it plays when they are in. With
+  ends; if they fade in, it plays when they are in. The meshes in
+  `StageState.afterFlash` fade in when that flash ends (the watch talk's Hour
+  Hand slide); with no flash, they fade in with the others. With
   `StageState.flashAfterMove`, it waits for the camera and fades to finish. The
   watch talk uses this option only on the Whole Watch slide. It flashes only in
   a transition that changes a channel, not in a state shown at once. A key press

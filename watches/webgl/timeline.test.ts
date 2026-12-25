@@ -258,6 +258,76 @@ test("the later meshes fade in after the others, and then the flash plays", () =
   assert.equal(timeline.endAt(9000), 9000);
 });
 
+test("the after-flash meshes fade in when the flash ends, and the change ends with them", () => {
+  const timeline = timelineAt(state({ view: WIDE, shown: set(SPRING) }));
+  const seconds = timeline.show(
+    state({
+      view: WIDE,
+      shown: ALL,
+      flash: set(BALANCE),
+      afterFlash: set(CASE),
+    }),
+    0,
+  );
+  const flashEnd = FADE + FLASH_SECONDS * 1000;
+  assert.equal(seconds, flashEnd / 1000);
+  assert.deepEqual(timeline.valuesAt(FADE / 2).fade, set(BALANCE));
+  assert.deepEqual(timeline.flashingAt(FADE), set(BALANCE));
+  for (const time of [FADE, flashEnd - 1]) {
+    assert.equal(timeline.phaseAt(time), "flash");
+    assert.deepEqual(timeline.valuesAt(time).keep, set(SPRING, BALANCE));
+    assert.deepEqual(timeline.valuesAt(time).fade, set());
+  }
+  const coming = timeline.valuesAt(flashEnd + FADE / 2);
+  assert.deepEqual(coming.keep, set(SPRING, BALANCE));
+  assert.deepEqual(coming.fade, set(CASE));
+  assert.equal(coming.rest, 0.5);
+  assert.deepEqual(timeline.valuesAt(flashEnd + FADE).keep, ALL);
+  assert.equal(timeline.endAt(0), flashEnd + FADE);
+});
+
+test("with no flash, the after-flash meshes fade in with the others", () => {
+  const timeline = timelineAt(state({ view: WIDE, shown: set(SPRING) }));
+  timeline.show(state({ view: WIDE, shown: ALL, afterFlash: set(CASE) }), 0);
+  assert.deepEqual(timeline.valuesAt(FADE / 2).fade, set(BALANCE, CASE));
+  assert.equal(timeline.endAt(0), FADE);
+});
+
+test("a flash that plays before the change, or that goes on, is not waited for twice", () => {
+  const change = {
+    shown: ALL,
+    flash: set(SPRING),
+    afterFlash: set(CASE),
+  };
+  const before = timelineAt(state({ view: WIDE, shown: set(SPRING) }));
+  before.show(state({ view: WIDE, ...change }), 0);
+  const flashEnd = FLASH_SECONDS * 1000;
+  assert.deepEqual(
+    before.valuesAt(flashEnd + FADE / 2).fade,
+    set(BALANCE, CASE),
+  );
+  assert.equal(before.endAt(0), flashEnd + FADE);
+  // a click 1 s into the flash asks for another view
+  before.show(state({ view: CLOSE, ...change }), 1000);
+  assert.equal(before.endAt(1000), flashEnd + MOVE + FADE);
+});
+
+test("a mesh cannot fade in after its own flash", () => {
+  const timeline = timelineAt(state({ view: WIDE, shown: set(SPRING) }));
+  assert.throws(
+    () =>
+      timeline.show(
+        state({
+          view: WIDE,
+          flash: set(BALANCE, CASE),
+          afterFlash: set(CASE),
+        }),
+        0,
+      ),
+    /after its own flash/,
+  );
+});
+
 test("valuesAt before any state throws", () => {
   assert.throws(() => new Timeline(SLIDE).valuesAt(0), /no state/);
 });

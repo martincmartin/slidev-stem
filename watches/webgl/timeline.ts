@@ -35,7 +35,10 @@
 // plays before the change, and the change waits for it: it points to where
 // the camera goes. If not, it plays when the change ends, on the meshes that
 // have faded in. `flashAfterMove` waits for the change even if the meshes
-// are already visible. A new state with the same flash lets a flash that has
+// are already visible. The meshes in `StageState.afterFlash` wait for the
+// flash: it plays when the rest of the change ends, and then they fade in. With
+// no flash, they fade in with the others. So a step back, which does not
+// flash, does not wait. A new state with the same flash lets a flash that has
 // started go on, and places one that is still waiting again. Only in a
 // transition: a state shown at once, or one that changes nothing,
 // does not flash. The caller names a flash only on the step forward into its
@@ -100,6 +103,9 @@ export interface StageState extends CameraAngles {
   flash: ReadonlySet<Mesh> | null;
   /** Wait for the camera and fades before flashing. Default: false. */
   flashAfterMove?: boolean;
+  /** Of the meshes that fade in at the end of the change, these fade in
+   *  after the flash. Default: none. */
+  afterFlash?: ReadonlySet<Mesh>;
   /** Of the meshes that fade in at the end of the change, these fade in
    *  after the others. */
   later: ReadonlySet<Mesh>;
@@ -546,8 +552,35 @@ export class Timeline {
         move();
       }
     }
+    // Only fully visible meshes can flash first; an explicit request waits.
+    const flashFirst =
+      state.flash !== null &&
+      !state.flashAfterMove &&
+      within(state.flash, current.keep);
+    // a flash of the same meshes that has started goes on: a click during it
+    // does not start it again. One that is still waiting is placed again.
+    const goesOn =
+      running &&
+      state.flash &&
+      sameSet(running.meshes, state.flash) &&
+      running.start <= now &&
+      now < running.start + FLASH_SECONDS * 1000
+        ? running
+        : null;
+    // a flash that plays before the change leaves nothing to wait for
+    const afterFlash =
+      state.flash && !flashFirst && !goesOn
+        ? (state.afterFlash ?? NOTHING)
+        : NOTHING;
+    check(
+      ![...afterFlash].some((mesh) => state.flash?.has(mesh)),
+      "a mesh cannot fade in after its own flash",
+    );
+    const waiting = new Set(
+      [...minus(state.shown, shown)].filter((mesh) => afterFlash.has(mesh)),
+    );
     const dimTo = state.dim ?? UNDIMMED;
-    become(state.shown, state.later, () => {
+    become(minus(state.shown, waiting), state.later, () => {
       if (sameDim(current.dim, dimTo)) return;
       add({
         channel: "dim",
@@ -557,20 +590,13 @@ export class Timeline {
         seconds: DIM_SECONDS,
       });
     });
+    const flashAfter = start;
+    if (waiting.size > 0) {
+      start += FLASH_SECONDS * 1000;
+      become(state.shown);
+    }
     if (!state.flash || this.phases.length === 0) return 0;
-    // Only fully visible meshes can flash first; an explicit request waits.
-    const flashFirst =
-      !state.flashAfterMove && within(state.flash, current.keep);
-    // a flash of the same meshes that has started goes on: a click during it
-    // does not start it again. One that is still waiting is placed again.
-    const goesOn =
-      running &&
-      sameSet(running.meshes, state.flash) &&
-      running.start <= now &&
-      now < running.start + FLASH_SECONDS * 1000
-        ? running
-        : null;
-    const flashStart = goesOn ? goesOn.start : flashFirst ? now : start;
+    const flashStart = goesOn ? goesOn.start : flashFirst ? now : flashAfter;
     this.flash = { meshes: state.flash, start: flashStart };
     // flashing and moving never happen together
     if (flashFirst || goesOn) {

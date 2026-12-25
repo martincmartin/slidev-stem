@@ -23,9 +23,10 @@ import {
 export const TEXT_KEY = "handoutText";
 /** The frontmatter key that leaves a slide out of the handout. */
 export const HIDDEN_KEY = "handoutHidden";
-/** The frontmatter key that makes a slide's column show only its newest
- *  parts: each click's text replaces the last, where the click changes the
- *  slide's picture rather than adding to it. */
+/** The frontmatter key that clears a slide's column, where a click changes
+ *  the slide's picture rather than adding to it. `true`: the column shows
+ *  only its newest parts, so each click's text replaces the last. A list of
+ *  clicks: the column clears at each of them, and adds up between them. */
 export const REPLACES_KEY = "handoutReplaces";
 /** The frontmatter key that lists the clicks of a slide that get a page,
  *  in order, the slide's last click last: each page shows the clicks since
@@ -136,8 +137,9 @@ export interface HandoutSlide extends HandoutText {
   readonly no: number;
   readonly title: string;
   /** Whether a page's parts replace the earlier ones in the column
-   *  (`handoutReplaces`), rather than add to them. */
-  readonly replaces: boolean;
+   *  (`handoutReplaces`), rather than add to them; or the clicks that clear
+   *  the column, in order, where the parts add up between them. */
+  readonly replaces: boolean | readonly number[];
   /** The clicks that get a page (`handoutPages`), in order, or `null`: each
    *  click gets one. */
   readonly pages: readonly number[] | null;
@@ -213,6 +215,30 @@ function pagesOf(slide: HandoutSlideInput): readonly number[] | null {
   return value;
 }
 
+/** What clears the column of `slide` (`handoutReplaces`), whose pages are
+ *  `pages`. Throws if a click in its list is not the first of its page: the
+ *  page would lose the text of its clicks before it. */
+function replacesOf(
+  slide: HandoutSlideInput,
+  pages: readonly number[] | null,
+): boolean | readonly number[] {
+  const value = slide.frontmatter[REPLACES_KEY];
+  if (value === undefined) return false;
+  if (typeof value === "boolean") return value;
+  if (!isClicks(value)) {
+    throw new Error(
+      `slide ${String(slide.no)}: ${REPLACES_KEY} must be true, false or a list of clicks, in order, such as [8]`,
+    );
+  }
+  const inside = value.find((click) => pageOf({ pages }, click).first < click);
+  if (inside !== undefined) {
+    throw new Error(
+      `slide ${String(slide.no)}: ${REPLACES_KEY} clears the text at click ${String(inside)}, which must be the first click of a page (${PAGES_KEY})`,
+    );
+  }
+  return value;
+}
+
 /** Whether `value` is a list of one or more clicks, each after the one
  *  before it. */
 function isClicks(value: unknown): value is number[] {
@@ -230,8 +256,8 @@ function isClicks(value: unknown): value is number[] {
 /** `slide` with the parts and the captions of its handout text. */
 function handoutSlide(slide: HandoutSlideInput): HandoutSlide {
   const text = slide.handoutText;
-  const replaces = flag(slide, REPLACES_KEY);
   const pages = pagesOf(slide);
+  const replaces = replacesOf(slide, pages);
   try {
     return {
       no: slide.no,
@@ -254,7 +280,8 @@ function handoutSlide(slide: HandoutSlideInput): HandoutSlide {
  *  clicks have no part keeps the last part newest. A slide whose parts
  *  replace each other shows no earlier ones. The captions are those of the
  *  photos on the slide: all so far, or, where the parts replace each other,
- *  those of the newest click that has a part or a caption. */
+ *  those of the newest click that has a part or a caption. A click that
+ *  clears the column takes away the parts and the captions before it. */
 export interface Column {
   readonly captions: readonly HandoutPart[];
   readonly earlier: readonly HandoutPart[];
@@ -271,15 +298,23 @@ type ColumnSlide = Pick<
  *  handout page, at a click that the page shows. */
 export function columnAt(slide: ColumnSlide, click: number): Column {
   const { first } = pageOf(slide, click);
-  const said = slide.parts.filter((part) => part.clicks <= click);
-  const captions = slide.captions.filter((caption) => caption.clicks <= click);
+  const { replaces } = slide;
+  const cleared =
+    typeof replaces === "boolean"
+      ? 0
+      : (replaces.findLast((clear) => clear <= click) ?? 0);
+  const inColumn = (part: HandoutPart): boolean =>
+    part.clicks >= cleared && part.clicks <= click;
+  const said = slide.parts.filter(inColumn);
+  const captions = slide.captions.filter(inColumn);
   const from = Math.min(first, lastClickOf(said));
   const captionsFrom = Math.min(first, lastClickOf([...said, ...captions]));
   return {
-    captions: slide.replaces
-      ? captions.filter((caption) => caption.clicks >= captionsFrom)
-      : captions,
-    earlier: slide.replaces ? [] : said.filter((part) => part.clicks < from),
+    captions:
+      replaces === true
+        ? captions.filter((caption) => caption.clicks >= captionsFrom)
+        : captions,
+    earlier: replaces === true ? [] : said.filter((part) => part.clicks < from),
     newest: said.filter((part) => part.clicks >= from),
   };
 }

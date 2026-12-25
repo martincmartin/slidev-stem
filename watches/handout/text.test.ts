@@ -191,6 +191,38 @@ test("a slide whose parts replace each other shows only the newest", () => {
   });
 });
 
+test("a list of clicks clears the column at each, and the parts add up between them", () => {
+  const [first, second, third, fourth] = [0, 2, 4, 5].map((clicks) => ({
+    clicks,
+    markdown: `- Part ${String(clicks)}`,
+  }));
+  assert.ok(first && second && third && fourth);
+  const photo = { clicks: 0, markdown: "Photo" };
+  const parts = [first, second, third, fourth];
+  const slide = { parts, captions: [photo], replaces: [4], pages: null };
+  assert.deepEqual(columnAt(slide, 3), {
+    captions: [photo],
+    earlier: [first],
+    newest: [second],
+  });
+  assert.deepEqual(columnAt(slide, 4), {
+    captions: [],
+    earlier: [],
+    newest: [third],
+  });
+  assert.deepEqual(columnAt(slide, 5), {
+    captions: [],
+    earlier: [third],
+    newest: [fourth],
+  });
+  // a click with no text of its own clears the column too
+  assert.deepEqual(columnAt({ ...slide, replaces: [2, 3] }, 3), {
+    captions: [],
+    earlier: [],
+    newest: [],
+  });
+});
+
 test("handoutPages: a page shows the clicks since the page before it, its parts newest", () => {
   const first = { clicks: 0, markdown: "- First" };
   const second = { clicks: 2, markdown: "- Second" };
@@ -297,16 +329,37 @@ test("a slide's parts come from its comment; an error names the slide", () => {
   });
 });
 
-test("handoutReplaces is a flag, false when it is not there", () => {
-  const [adds, replaces] = handoutSlides(
-    [slide(1), slide(2, { handoutReplaces: true })],
+test("handoutReplaces is a flag or a list of clicks, false when it is not there", () => {
+  const [adds, replaces, clears] = handoutSlides(
+    [
+      slide(1),
+      slide(2, { handoutReplaces: true }),
+      slide(3, { handoutReplaces: [3, 8] }),
+    ],
     1,
   );
   assert.equal(adds?.replaces, false);
   assert.equal(replaces?.replaces, true);
-  assert.throws(() => handoutSlides([slide(9, { handoutReplaces: 1 })], 1), {
-    message: /slide 9: handoutReplaces must be true or false/,
-  });
+  assert.deepEqual(clears?.replaces, [3, 8]);
+  for (const wrong of [1, "true", [], [8, 3]]) {
+    assert.throws(
+      () => handoutSlides([slide(9, { handoutReplaces: wrong })], 1),
+      { message: /slide 9: handoutReplaces must be true, false or a list/ },
+    );
+  }
+});
+
+test("a click that clears the column must be the first of its page", () => {
+  const pages = { handoutPages: [4, 6] };
+  const [clears] = handoutSlides(
+    [slide(1, { ...pages, handoutReplaces: [5] })],
+    1,
+  );
+  assert.deepEqual(clears?.replaces, [5]);
+  assert.throws(
+    () => handoutSlides([slide(9, { ...pages, handoutReplaces: [6] })], 1),
+    { message: /slide 9: handoutReplaces clears the text at click 6/ },
+  );
 });
 
 test("handoutPages is a list of clicks in order, null when it is not there", () => {
