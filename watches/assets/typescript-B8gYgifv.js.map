@@ -1,0 +1,1 @@
+{"version":3,"file":"typescript-B8gYgifv.js","names":["__esmMin","typescript_default","init_typescript$1","init_typescript"],"sources":["../../watches/node_modules/.pnpm/shiki@4.6.1/node_modules/shiki/dist/langs/typescript.mjs"],"sourcesContent":["export { default } from '@shikijs/langs/typescript'\n"],"ignoreList":[0],"mappings":""}

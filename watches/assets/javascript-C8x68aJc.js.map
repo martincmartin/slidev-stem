@@ -1,0 +1,1 @@
+{"version":3,"file":"javascript-C8x68aJc.js","names":["__esmMin","javascript_default","init_javascript$1","init_javascript"],"sources":["../../watches/node_modules/.pnpm/shiki@4.6.1/node_modules/shiki/dist/langs/javascript.mjs"],"sourcesContent":["export { default } from '@shikijs/langs/javascript'\n"],"ignoreList":[0],"mappings":""}

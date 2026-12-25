@@ -1,0 +1,25 @@
+import{n as e}from"./rolldown-runtime-CGguqr29.js";import{Fr as t,Ir as n,Lr as r}from"./watches-Cn6Tsvge.js";import{L as i,S as a,St as o,Z as s,_ as c,_t as l,b as u,bt as d,d as f,g as p,h as m,t as h,v as g,w as _,xt as v,z as y}from"./modules/vue-D1QJdiGR.js";import{n as b,t as x}from"./_plugin-vue_export-helper-B2OEX_uI.js";import{n as S,t as C}from"./slidev/full-DNbn0Edc.js";import{n as w,t as T}from"./private-media-Dbe6KW1K.js";import{n as E,r as D}from"./photo-sides-B-knNuIY.js";function O(e,t){if(!(e>0))throw Error(`LogoWall: aspect ${String(e)}`);if(!(t.area>0&&t.maxHeight>0))throw Error(`LogoWall: area ${String(t.area)}, maxHeight ${String(t.maxHeight)}`);let n=Math.min(Math.sqrt(t.area/e),t.maxHeight);return{width:n*e,height:n}}var k,A,j;function M(){return(M=e((()=>{h(),n(),D(),T(),k=[`data-waitfor`],A=[`src`,`alt`,`onLoad`],j=a({__name:`LogoWall`,props:{logos:{},size:{}},setup(e){let{$slidev:t,$nav:n,$clicksContext:a,$clicks:s,$page:u,$renderContext:d,$frontmatter:p}=r(),m=e,h=m.logos.map(e=>({logo:e,source:w(e.file,`LogoWall`),...O(e.aspect,m.size)}));function _(e,t){let n=t.currentTarget;if(n instanceof HTMLImageElement&&!E(e,n.naturalWidth,n.naturalHeight))throw Error(`LogoWall: ${e.file} is ${String(n.naturalWidth)} × ${String(n.naturalHeight)}, not of aspect ${String(e.aspect)}`)}return(e,t)=>(i(),g(`div`,{class:`logo-wall`,"data-waitfor":l(h).some(e=>e.source)?`img`:void 0},[c(" This comment is inside the root: before it, a build gives the\n    component two roots (the slidev-practices skill). `data-waitfor` makes\n    `slidev export` wait for the logos, as PhotoSides does. "),(i(!0),g(f,null,y(l(h),(e,t)=>(i(),g(f,{key:t},[e.source===void 0?(i(),g(`div`,{key:1,class:`wall-logo wall-stand-in`,style:v({width:`${e.width}px`,height:`${e.height}px`})},o(e.logo.name),5)):(i(),g(`img`,{key:0,class:`wall-logo`,src:e.source,alt:e.logo.name,style:v({width:`${e.width}px`,height:`${e.height}px`}),onLoad:t=>_(e.logo,t)},null,44,A))],64))),128))],8,k))}})})))()}var N;function P(){return(P=e((()=>{M(),b(),N=x(j,[[`__scopeId`,`data-v-c3602919`]])})))()}var F,I;function L(){return(L=e((()=>{P(),h(),S(),n(),b(),F={__name:`slides.md__slidev_45`,setup(e){let{$slidev:n,$nav:a,$clicksContext:o,$clicks:f,$page:h,$renderContext:g,$frontmatter:v}=r();o.setup();let y=[{file:`logo-sinn.svg`,name:`Sinn`,aspect:4.101},{file:`logo-doxa.png`,name:`Doxa`,aspect:3.051},{file:`logo-daniel-wellington.png`,name:`Daniel Wellington`,aspect:14.509},{file:`logo-mvmt.svg`,name:`MVMT`,aspect:5.567},{file:`logo-baltic.svg`,name:`Baltic`,aspect:5.38},{file:`logo-christopher-ward.png`,name:`Christopher Ward`,aspect:5.296},{file:`logo-studio-underd0g.svg`,name:`Studio Underd0g`,aspect:2.123},{file:`logo-furlan-marri.svg`,name:`Furlan Marri`,aspect:13},{file:`logo-serica.png`,name:`Serica`,aspect:1.67},{file:`logo-san-martin.png`,name:`San Martin`,aspect:.859},{file:`logo-merkur.jpg`,name:`Merkur`,aspect:3.534},{file:`logo-boderry.png`,name:`Boderry`,aspect:2.042},{file:`logo-sea-gull.png`,name:`Sea-Gull`,aspect:3.59},{file:`logo-parnis.png`,name:`Parnis`,aspect:1.962},{file:`logo-pagani-design.png`,name:`Pagani Design`,aspect:2.932},{file:`logo-formex.png`,name:`Formex`,aspect:1.653},{file:`logo-traska.png`,name:`Traska`,aspect:1.515},{file:`logo-lorier.svg`,name:`Lorier`,aspect:1.871},{file:`logo-addiesdive.png`,name:`Addiesdive`,aspect:1.651},{file:`logo-islander.png`,name:`Islander`,aspect:6.82}];return(e,n)=>{let r=N;return i(),p(C,d(_(l(t)(l(v),44))),{default:s(()=>[n[0]||=m(`h1`,null,`Microbrands`,-1),u(r,{class:`microbrand-logos`,logos:y,size:{area:5200,maxHeight:72}}),c(` handout
+
+Hundreds of microbrands took off over the last 15 years starting in 2012 thanks
+to crowdfunding, Instagram and factories taking small orders.<sup>1,2</sup> In
+2012 only two watch projects succeeded on Kickstarter, but by 2015 87 projects
+succeeded.<sup>3</sup> Founders used Instagram, forums and watch blogs to reach
+buyers directly.<sup>1,3</sup>
+
+Just to be clear, I have no connection to any brands mentioned in this talk.
+
+1. Kristin Pryor,
+   ["The Internet and the Rise of Microbrand Watches,"](https://tech.co/news/technology-birth-micro-brands-2016-05)
+   Tech.co, May 23, 2016: microbrands rose thanks to crowdfunding; Bill McDowell
+   reached his backers through Facebook, Instagram, watch blogs and forums.
+2. F. Jacquerye,
+   ["Two pivotal changes that enabled the micro-brands boom,"](https://blog.watchprojects.com/insight/2022/05/two-pivotal-changes-that-enabled-the-micro-brands-boom)
+   Watch Projects, May 3, 2022: factories opened up to outside clients, and one
+   assembly line serves ten or more microbrands.
+3. Stefan Herrick,
+   ["The times they are a-changing,"](https://www.anz.com.au/bluenotes/2016/02/the-times-they-are-a-changing/)
+   ANZ BlueNotes, February 29, 2016: watch projects on Kickstarter, two in 2012
+   and 87 in 2015.
+
+`)]),_:1},16)}}},I=x(F,[[`__scopeId`,`data-v-d530fc1b`]])})))()}function R(){return(R=e((()=>{L()})))()}R();export{I as default};
+//# sourceMappingURL=md-VDibRLGT.js.map

@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-CGguqr29.js";function t(e,t){if(!i)return;let a=r[`${n}${e}`];if(a===void 0)throw Error(`${t}: no ${e} in ${n}`);return a}var n,r,i;function a(){return(a=e((()=>{n=`../../../stem-private/watches/media/`,r={},i=Object.keys(r).length>0})))()}export{t as n,a as t};
+//# sourceMappingURL=private-media-Dbe6KW1K.js.map

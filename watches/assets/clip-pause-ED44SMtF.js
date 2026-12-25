@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-CGguqr29.js";import{ct as t,ht as n,p as r,t as i}from"./modules/vue-d-7lyv4h.js";function a(...e){return r(()=>e.every(e=>n(e)))}function o(e){return r(()=>!n(e))}function s(...e){return r(()=>e.some(e=>n(e)))}var c,l,u;function d(){return(d=e((()=>{i(),c=a,l=o,u=s})))()}var f;function p(){return(p=e((()=>{i(),f=t(0)})))()}export{l as a,d as i,f as n,u as o,c as r,p as t};
+//# sourceMappingURL=clip-pause-ED44SMtF.js.map

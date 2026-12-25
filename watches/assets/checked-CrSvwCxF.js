@@ -1,0 +1,2 @@
+import{n as e}from"./rolldown-runtime-CGguqr29.js";function t(e,t){if(!Number.isInteger(t)||t<0||t>=e.length)throw RangeError(`index ${String(t)} is outside 0..${String(e.length)}`);if(!Object.hasOwn(e,t))throw RangeError(`index ${String(t)} is an empty slot`);return e[t]}function n(e){return typeof e==`object`&&!!e&&!Array.isArray(e)}function r(e,t){if(!e)throw Error(t)}function i(e,t){for(let n of e)r(Number.isFinite(n),`${t} has ${String(n)}`)}function a(){return(a=e((()=>{})))()}export{n as a,a as i,r as n,i as r,t};
+//# sourceMappingURL=checked-CrSvwCxF.js.map
