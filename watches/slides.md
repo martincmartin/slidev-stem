@@ -11,10 +11,13 @@ articleSource: https://github.com/martincmartin/slidev-stem/tree/main/watches
 # The article: the talk for readers, a blog post for each part, with its
 # article text and live figures; on the dev server at /article/1, /article/2
 # and so on (docs/article.md).
+# The handout: a PDF for readers, and /handout on the dev server
+# (docs/handout.md).
 # "@/" is this talk's directory: a relative path would start at its parent.
 addons:
   - palette-ledger
   - "@/addons/article"
+  - handout
 # The favicon is in index.html, under the deck's base. Without this line
 # Slidev links its own icon, on a CDN.
 favicon: false

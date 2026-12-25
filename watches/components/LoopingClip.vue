@@ -50,9 +50,9 @@ function addressOf(extension: string): string | undefined {
 
 const clipAddress = addressOf("mp4");
 const posterAddress = addressOf("jpg");
-// The handout's pages do not move, and its tool steps through the deck too
+// The handout's pages do not move, and its tool goes through the slides too
 // fast to play a clip: a stop before the first frame is a page error, which
-// fails the tool (docs/handout.md, "Make a handout").
+// fails the tool (docs/handout.md, "This talk's rules").
 const inHandout = import.meta.env.VITE_HANDOUT_BUILD === "1";
 const player = useTemplateRef<ComponentPublicInstance>("player");
 const { $page, $renderContext } = useSlideContext();

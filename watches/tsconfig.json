@@ -39,8 +39,6 @@
     "addons/**/*.vue",
     "art/**/*.ts",
     "wordpress/**/*.ts",
-    "handout/**/*.ts",
-    "handout/**/*.vue",
     "setup/*.ts",
     "types/*.d.ts",
     "vite.config.ts",

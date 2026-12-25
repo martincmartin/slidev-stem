@@ -149,29 +149,6 @@ function quoteBody(lines: readonly string[], index: number): string[] {
   return body;
 }
 
-/** `text` without its `> [!credit]` blocks, and the Markdown of each, in
- *  order: the handout shows them apart from its text
- *  (../../handout/text.ts). */
-export function splitCredits(text: string): {
-  readonly text: string;
-  readonly credits: readonly string[];
-} {
-  const lines = text.split("\n");
-  const rest: string[] = [];
-  const credits: string[] = [];
-  for (let index = 0; index < lines.length; index++) {
-    const line = lines[index] ?? "";
-    if (!CREDIT.test(line.trim())) {
-      rest.push(line);
-      continue;
-    }
-    const body = quoteBody(lines, index);
-    index += body.length;
-    credits.push(body.join("\n").trim());
-  }
-  return { text: rest.join("\n"), credits };
-}
-
 /** The prose, the asides, the quotes and the credits of `text`, in order. */
 function textBlocks(
   text: string,
@@ -265,17 +242,16 @@ function partOf(clicks: number, text: string): ArticleTextPart {
   return { clicks, blocks, noFigure };
 }
 
-/** A piece of a comment that is said from one click on. */
-export interface ClickPart {
+/** A piece of the article text that is said from one click on. */
+interface ClickPart {
   /** The click from which the piece is said. */
   readonly clicks: number;
   readonly text: string;
 }
 
 /** `text` split at its `[click]` and `[click:N]` markers, as Slidev splits
- *  the notes: each piece, empty ones too, in order. The article text and
- *  the handout text (../../handout/text.ts) split so. */
-export function clickParts(text: string): ClickPart[] {
+ *  the notes: each piece, empty ones too, in order. */
+function clickParts(text: string): ClickPart[] {
   const parts: ClickPart[] = [];
   let clicks = 0;
   let start = 0;

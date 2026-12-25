@@ -33,13 +33,12 @@ two lists in step.
   animated SVG), tests on the live site, the stills, the deck's site's pages
   that forward to the posts, the text export and the word count, and how a part
   prints
-- [handout.md](handout.md): the handout, a PDF of a part with the bullet points
-  of each click under the slide: the handout text, its markers, its sources and
-  its photos' captions, a slide whose text replaces itself at each click or
-  clears at some (`handoutReplaces`), one page for clicks that only add
-  (`handoutPages`), which slides make a part (`handoutHidden`), the handout page
-  on the dev server (`/handout/N`), how to check it (`pnpm handout --check`) and
-  make it (`pnpm handout`), and the page
+- [handout.md](handout.md): the handout, a PDF of the talk or a part with the
+  bullet points of each click under the slide: how this talk writes the handout
+  text, its sources and its photos' captions, which clicks share a page
+  (`handoutPages`) or replace the text (`handoutReplaces`), how to see, check
+  and make it, and what it shows in its own way (the private photos, no song
+  lines). The tool's own doc is in the repo slidev-tools
 - [measurements.md](measurements.md): what the timekeepers, the cover watch,
   balance rim motion, and the diving board measure at the back row
 - [rough-slides.md](rough-slides.md): the talk's outline, as working notes.

@@ -1,8 +1,8 @@
 // The talk's own Vite config, which Slidev merges with its own and the
 // addons'. It prints the URLs of the talk's own pages on the dev server: the
-// article (docs/article.md), the handout page (docs/handout.md) and the
-// explorer (docs/watch.md, "The explorer"). And it watches the private files,
-// which are outside the talk.
+// article (docs/article.md) and the explorer (docs/watch.md, "The explorer").
+// The handout's addon prints its own (docs/handout.md). And it watches the
+// private files, which are outside the talk.
 
 import { join } from "node:path";
 import { styleText } from "node:util";
@@ -12,7 +12,6 @@ import { defineConfig } from "vite";
  *  name: each one's label, and its path after the base. */
 const DEV_PAGES = [
   { label: "article", path: "article" },
-  { label: "handout", path: "handout" },
   { label: "watch explorer", path: "watch/explorer/" },
 ] as const;
 

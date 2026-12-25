@@ -119,3 +119,10 @@ problems, in a rail on the right, are one line at the bottom: "Slide i / n",
 "Click j / m", and how to go to another click or slide. Each problem has a line
 of its own under it, only while there is one. `docs/handout.md`, "The handout
 page".
+
+2026-12-25: on the user's request, the talk uses the shared tool
+`slidev-addon-handout`, from the repo slidev-tools, in place of its own
+`handout/`. The tool came from that code (at `0a682cea`), so that the
+Bogleheads talks can have a handout too. The options and the checks:
+`handout/tasks/2026-12-25-shared-handout/PLAN.md` in that repo. The prototypes
+in `tools/` import the old code: they run at `bc30bc3e`.

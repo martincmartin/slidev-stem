@@ -65,7 +65,8 @@ Each tool, with what it needs in brackets, and what it answers:
   Slidev parser of the talk that holds a deck, for `prettier-slidev.ts` and
   `spellcheck.ts`
 - `talkcheck.py` (stdlib, pnpm): does a talk have its own `pnpm-workspace.yaml`,
-  and does Prettier read each of its deck files with the Slidev parser
+  with no package linked to a working copy, and does Prettier read each of its
+  deck files with the Slidev parser
 - `vuecheck.ts` (@vue/compiler-sfc): does each Vue component keep the class and
   `v-click` that a slide gives it in a build: no comment beside its one root
   element; is each lint disable in its template narrow (a block disable has its

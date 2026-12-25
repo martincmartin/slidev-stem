@@ -1,11 +1,11 @@
 # Talks as projects: versions, upgrades and checks
 
 **Covers:** each talk as its own project: the layout, setting up a clone, why
-each talk keeps its own versions, how to change a house item, how to give a
-talk, how to upgrade a talk's packages, and how to publish a talk on GitHub
-Pages. **Read before** you set up a clone, upgrade, validate, give, tag, retire,
-build or publish a talk, start a new talk, add a deck file, or change a house
-item. **Tasks:**
+each talk keeps its own versions, how to change a house item or a shared Slidev
+tool, how to give a talk, how to upgrade a talk's packages, and how to publish a
+talk on GitHub Pages. **Read before** you set up a clone, upgrade, validate,
+give, tag, retire, build or publish a talk, start a new talk, add a deck file,
+or change a house item or a shared Slidev tool. **Tasks:**
 [`tasks/2026-09-28-per-talk-dependencies/`](../tasks/2026-09-28-per-talk-dependencies/PLAN.md),
 [`tasks/2026-09-28-validate/`](../tasks/2026-09-28-validate/PLAN.md),
 [`tasks/2026-10-06-validation-speed/`](../tasks/2026-10-06-validation-speed/PLAN.md),
@@ -46,7 +46,9 @@ without it). Copy these files from the newest talk: `pnpm-workspace.yaml`,
 `preinstall` script. Then run `pnpm install` and `uv sync` in the new talk's
 directory. A talk links the theme with
 `"slidev-theme-house": "link:../themes/house"`, and each palette with
-`"slidev-addon-palette-<name>": "link:../themes/palettes/<name>"`.
+`"slidev-addon-palette-<name>": "link:../themes/palettes/<name>"`. A talk that
+has a handout also adds that tool
+([The shared Slidev tools](#the-shared-slidev-tools)).
 
 ## Add a deck file
 
@@ -314,6 +316,37 @@ it is a week from its date. Then copy the item to a new directory with a version
 number, for example `themes/house-2/`. Make the change in the copy, and point
 only the other talk at it. When no talk in progress uses the old copy, delete
 it. The tags keep it.
+
+## The shared Slidev tools
+
+A tool that the user's talks in other repos use too is not a house item. It is
+in the public repo
+[slidev-tools](https://github.com/martincmartin/slidev-tools), and a talk gets
+it from GitHub, as a normal dependency at a fixed commit. So `pnpm install` is
+all that a clone needs, and a talk changes only when you move it. The watches
+talk has one: `slidev-addon-handout`, the handout
+([`watches/docs/handout.md`](../watches/docs/handout.md)).
+
+- **To move a talk to a newer version**, run in the talk's directory, with the
+  commit's full hash:
+
+  ```bash
+  pnpm add "github:martincmartin/slidev-tools#<commit>&path:/handout"
+  ```
+
+- **To change the tool**, change it in its own repo (`~/Develop/slidev/tools/`
+  on the user's laptop), and push it. Then move each talk that needs the change.
+- **To try a change on a talk before you push it**, link the talk to the working
+  copy, and unlink it after:
+
+  ```bash
+  pnpm link ~/Develop/slidev/tools/work1/handout
+  pnpm unlink slidev-addon-handout
+  ```
+
+  The link changes `pnpm-workspace.yaml` and `pnpm-lock.yaml`, with a path that
+  is only on your computer, so do not commit it. `tools/talkcheck.py` fails
+  while it is there.
 
 ## Give a talk
 
@@ -621,15 +654,16 @@ Full validation runs every check and exits non-zero if any check fails:
   handout text (`handout:check`), if it has one. It checks that files generated
   by the talk's scripts match what the scripts write (`art:generated`). It
   checks the two silent traps in `../AGENTS.md`, a missing `pnpm-workspace.yaml`
-  and a deck file that `.prettierrc` misses (`talkcheck`), and the talk's Vue
-  components with `vuecheck`, as the root run does. It checks the spelling of
-  the text that the audience and the readers see, in each deck file
-  (`spellcheck.ts`): no word that US English does not know, and no British
-  spelling. A word that is right but unknown, such as a name, goes in the talk's
-  `spelling-words.txt`. If codespell takes a right word for a typo, it also goes
-  in the talk's `codespell-words.txt`, in lower case (`spellcheck.ts`). It
-  builds the deck, and then walks every slide and click in Chromium, Firefox,
-  and WebKit with `smokecheck.ts`, with every outside request blocked.
+  and a deck file that `.prettierrc` misses, and that no package is linked to a
+  working copy (`talkcheck`), and the talk's Vue components with `vuecheck`, as
+  the root run does. It checks the spelling of the text that the audience and
+  the readers see, in each deck file (`spellcheck.ts`): no word that US English
+  does not know, and no British spelling. A word that is right but unknown, such
+  as a name, goes in the talk's `spelling-words.txt`. If codespell takes a right
+  word for a typo, it also goes in the talk's `codespell-words.txt`, in lower
+  case (`spellcheck.ts`). It builds the deck, and then walks every slide and
+  click in Chromium, Firefox, and WebKit with `smokecheck.ts`, with every
+  outside request blocked.
 
 ### The print check
 

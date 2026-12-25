@@ -406,8 +406,8 @@ def phone_checks(directory: Path, deck: Path) -> list[Check]:
 
 def handout_checks(directory: Path) -> list[Check]:
     """Check the talk's handout text, if the talk supplies a check
-    (`handout:check`): that each column fits, and that no part comes after its
-    slide's last click. It builds a deck of its own, so it needs no other
+    (`handout:check`): that each slide's text parses, and that no part comes
+    after its slide's last click. It builds a deck of its own, so it needs no other
     check."""
     if "handout:check" not in scripts_of(directory):
         return []

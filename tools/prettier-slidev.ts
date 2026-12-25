@@ -37,7 +37,8 @@ import { slidevParserFor } from "./slidev-parser.ts";
 const READER_WORDS = "article|handout";
 /** A comment for readers in a slide's content, its first word, and its body
  *  after the word, as the article and the handout read them
- *  (watches/addons/article/comment.ts, watches/handout/text.ts). */
+ *  (watches/addons/article/comment.ts, and src/text.ts of
+ *  slidev-addon-handout). */
 const READER_COMMENT = new RegExp(
   `<!--\\s*(${READER_WORDS})\\s*\\n([\\s\\S]*?)-->`,
   "gi",

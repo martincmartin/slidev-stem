@@ -37,6 +37,14 @@ def test_a_talk_without_its_own_workspace_fails(tmp_path: Path) -> None:
     assert "pnpm-workspace.yaml is missing" in found[0]
 
 
+def test_a_talk_linked_to_a_working_copy_fails(tmp_path: Path) -> None:
+    workspace = "packages: []\n\noverrides:\n  slidev-addon-handout: link:../../x\n"
+    write(tmp_path / "pnpm-workspace.yaml", workspace)
+    found = talkcheck.problems(tmp_path, lambda _: "slidev")
+    assert len(found) == 1
+    assert "pnpm unlink slidev-addon-handout" in found[0]
+
+
 def test_a_deck_file_that_prettier_reads_as_markdown_fails(tmp_path: Path) -> None:
     write(tmp_path / "pnpm-workspace.yaml", "shamefullyHoist: true\n")
     write(tmp_path / "slides.md", DECK)

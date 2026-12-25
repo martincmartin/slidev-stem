@@ -5,7 +5,7 @@ Tap. Its length is in [AGENTS.md](AGENTS.md).
 
 ```bash
 pnpm install      # here; it installs the repo root's packages first. pnpm, not npm
-pnpm dev          # http://localhost:3030; it also prints the URLs of the article, the handout page and the explorer (vite.config.ts)
+pnpm dev          # http://localhost:3030; it also prints the URLs of the article, the explorer (vite.config.ts) and the handout
 pnpm export       # a PDF of the deck: a page for each click (the watch is a still on each page)
 pnpm format       # prettier; run after editing any file
 pnpm typecheck    # vue-tsc, strict

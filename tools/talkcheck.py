@@ -3,8 +3,8 @@
 
     uv run tools/talkcheck.py watches
 
-Two mistakes give no error (`docs/talks.md`, "Start a new talk" and "Add a
-deck file"), so this tool looks for them:
+Three mistakes give no error (`docs/talks.md`, "Start a new talk", "Add a deck
+file" and "The shared Slidev tools"), so this tool looks for them:
 
   * a talk with no `pnpm-workspace.yaml`: pnpm then uses the root's workspace,
     installs nothing for the talk, and says nothing;
@@ -12,7 +12,10 @@ deck file"), so this tool looks for them:
     file is a Markdown file of the talk that starts with `---` (frontmatter),
     other than the docs, the tasks and the READMEs. Prettier's Markdown parser
     reads a slide's frontmatter as a thematic break and a paragraph, and
-    rewrites it, so the slide breaks. `.prettierrc` must list the file.
+    rewrites it, so the slide breaks. `.prettierrc` must list the file;
+  * a package that `pnpm link` replaced with a working copy: the link's path is
+    only on this computer, and pnpm installs a link to a missing folder with no
+    error.
 
 Prettier says which parser it uses (`prettier --file-info`, in the talk's own
 project, with its own settings). Needs the talk's `pnpm install`. It exits
@@ -22,6 +25,7 @@ non-zero on a failure.
 import argparse
 import json
 import pathlib
+import re
 import subprocess
 import sys
 from collections.abc import Callable
@@ -32,6 +36,9 @@ SLIDEV_PARSER = "slidev"
 # Not deck files, even if one starts with `---`.
 SKIPPED_DIRECTORIES = frozenset({"node_modules", "dist", "docs", "tasks", ".venv"})
 SKIPPED_FILES = frozenset({"README.md", "AGENTS.md"})
+# A line of `overrides` in pnpm-workspace.yaml, as `pnpm link` writes it. The
+# theme's and the palettes' links are in package.json, inside the repository.
+LINKED = re.compile(r"""^\s+["']?(?P<name>[^\s"']+)["']?:\s*["']?link:""", re.MULTILINE)
 
 
 def deck_files(talk: pathlib.Path) -> list[pathlib.Path]:
@@ -68,9 +75,16 @@ def problems(
     """What is wrong with the talk's setup. `parser_of` says which Prettier
     parser reads a file."""
     found = []
-    if not (talk / "pnpm-workspace.yaml").is_file():
+    workspace = talk / "pnpm-workspace.yaml"
+    if workspace.is_file():
+        found += [
+            f"{workspace} links {match['name']} to a working copy, whose path is "
+            f"only on this computer: run `pnpm unlink {match['name']}`"
+            for match in LINKED.finditer(workspace.read_text())
+        ]
+    else:
         found.append(
-            f"{talk}/pnpm-workspace.yaml is missing: pnpm would use the root's "
+            f"{workspace} is missing: pnpm would use the root's "
             "workspace and install nothing for the talk"
         )
     for file in deck_files(talk):
@@ -96,7 +110,7 @@ def main() -> int:
         print(f"FAIL  {problem}")
     if not found:
         print(
-            f"ok    {talk}: has pnpm-workspace.yaml; "
+            f"ok    {talk}: has pnpm-workspace.yaml, with no linked package; "
             f"{len(deck_files(talk))} deck file(s) use the {SLIDEV_PARSER} parser"
         )
     return 1 if found else 0

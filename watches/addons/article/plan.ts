@@ -297,7 +297,7 @@ export function articlePages<S extends PagedSlide>(
 
 /** A slide as Slidev's routes give it: the part of a route that the split
  *  into pages reads. */
-export interface RoutedSlide {
+interface RoutedSlide {
   readonly no: number;
   readonly meta: {
     readonly slide?: {
