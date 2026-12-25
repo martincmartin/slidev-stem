@@ -1785,6 +1785,8 @@ segment runs compared to real time.
 <!--
 Quick recap, from the hour hand back to the hairspring.
 
+- Time scale in corner: time lapse
+
 [click]
 -->
 
