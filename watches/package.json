@@ -70,7 +70,7 @@
     "playwright-firefox": "1.66.0",
     "playwright-webkit": "1.66.0",
     "prettier": "^3.10.3",
-    "prettier-plugin-slidev": "^1.0.5",
+    "slidev-prettier": "github:martincmartin/slidev-tools#58399f2860212024945efb5036cc1e143c49699b&path:/prettier",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",
     "vue-tsc": "^3.4.1"

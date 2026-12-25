@@ -52,18 +52,8 @@ Each tool, with what it needs in brackets, and what it answers:
   declared positions, and work offline
 - `navcheck.ts` (Playwright): diagnostic for suspected navigation problems:
   continuity and direct-load equality ([navigation.md](../docs/navigation.md))
-- `prettier-math.ts` (Prettier's Markdown parser): a Prettier plugin, not a
-  script. `.prettierrc` loads it, so that each run of Prettier first refuses a
-  Markdown file with `*` in its math (write `\ast`)
-- `prettier-slidev.ts` (prettier-plugin-slidev, the talk's Slidev parser): a
-  Prettier plugin, not a script. `.prettierrc` loads it for each deck file: it
-  reads the deck with the talk's own Slidev parser, refuses `*` in math too, and
-  wraps the prose of each slide's speaker notes, article text and handout text,
-  as its option `commentProseWrap` says ([talks.md](../docs/talks.md), "Add a
-  deck file")
 - `slidev-parser.ts` (the talk's Slidev parser): not a script. It loads the
-  Slidev parser of the talk that holds a deck, for `prettier-slidev.ts` and
-  `spellcheck.ts`
+  Slidev parser of the talk that holds a deck, for `spellcheck.ts`
 - `talkcheck.py` (stdlib, pnpm): does a talk have its own `pnpm-workspace.yaml`,
   with no package linked to a working copy, and does Prettier read each of its
   deck files with the Slidev parser

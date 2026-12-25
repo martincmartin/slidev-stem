@@ -52,19 +52,21 @@ has a handout also adds that tool
 
 ## Add a deck file
 
-`.prettierrc` sends Slidev decks to `prettier-plugin-slidev` (the
-`parser: "slidev"` override). All other Markdown goes to Prettier's normal
-Markdown parser, which breaks a slide's frontmatter with no error (the
-`slidev-practices` skill, "Prettier").
+`.prettierrc` loads one Prettier plugin, `slidev-prettier`, which the user's
+talks in other repos use too
+([The shared Slidev tools](#the-shared-slidev-tools)). What it does to a deck,
+and what it refuses, is in its
+[`docs/format.md`](https://github.com/martincmartin/slidev-tools/blob/main/prettier/docs/format.md).
+`.prettierrc` sends each deck to its Slidev parser (the `parser: "slidev"`
+override). All other Markdown goes to Prettier's normal Markdown parser, which
+breaks a slide's frontmatter with no error (the `slidev-practices` skill,
+"Prettier").
 
-`tools/prettier-slidev.ts` reads each deck with the Slidev parser of the talk
-that holds it (`tools/slidev-parser.ts`), and `prettier-plugin-slidev` prints
-it. The plugin brings an old Slidev parser of its own. It ends a slide at a line
-that starts with `---`, even in a comment, and takes a line that starts with
-` ``` ` there as the start of code, so the next format drops text. Each talk has
-`@slidev/parser` in its `devDependencies`, at its Slidev's version; the spell
-check reads it too. A deck outside a talk gets the root's, which the tools'
-tests use.
+The plugin reads each deck with the Slidev parser of the talk that holds it.
+Each talk has `@slidev/parser` in its `devDependencies`, at its Slidev's
+version; the spell check reads it too. The root has the plugin for its own
+files, and each talk has it too, because Prettier looks for a plugin from the
+directory where it runs. Keep the two at the same commit.
 
 The override globs are `slides.md`, `slides-*.md` and `**/pages/*.md`, in any
 talk. If a new deck file does not match them, add its name to the `files` array
@@ -73,30 +75,11 @@ Prettier corrupts it. `tools/talkcheck.py` fails if a Markdown file of a talk
 that starts with frontmatter (other than the docs, the tasks and the READMEs)
 does not get the Slidev parser.
 
-`.prettierrc` also loads `tools/prettier-math.ts` at the top level, and
-`tools/prettier-slidev.ts` in the deck override, after `prettier-plugin-slidev`
-(an override's `plugins` replace the top-level list). Both refuse a file with
-`*` in its math, before Prettier changes it: Prettier reads two `*` in one
-paragraph as emphasis, also inside `$…$`, and writes them as `_`, with no error.
-Write `\ast` instead. If you add an override with its own `plugins`, name the
-right one there too.
-
-`tools/prettier-slidev.ts` also wraps the prose of a slide's speaker notes, its
-article text (`<!-- article … -->`) and its handout text (`<!-- handout … -->`)
-at the print width. Its option `commentProseWrap` says so in `.prettierrc`,
-beside the deck's `proseWrap`. Prettier copies any other HTML comment as it is.
-Both are Markdown, so the wrap changes the file, not what anyone sees. A quote
-block's marker line (`> [!aside] Title`, `> [!credit]`) stays as it is, and a
-pull quote (`> [!quote]`) keeps every line.
-
-A wrap can move a word that is Markdown syntax to the start or the end of a
-line. For example, a spaced dash (`--`) alone on a line under text is a
-heading's underline, `~~~` opens code, and a backslash at the end of a line is a
-line break. Prettier keeps some of these words on the line of the word next to
-them (`-`, `#`, `>`, `1.`), and the plugin keeps the others there. So a line can
-run one word past the print width. Code in a note or an article comment is not
-formatted. If a reader would still see the text otherwise, as Prettier's
-Markdown parser reads it, the format fails: rewrite the text.
+The plugin refuses a file with `*` in its math: write `\ast`. It wraps the prose
+of a slide's speaker notes, its article text (`<!-- article … -->`) and its
+handout text (`<!-- handout … -->`) at the print width. A line can run one word
+past it, where a wrap would turn a word into Markdown syntax. If a reader would
+still see the text otherwise, the format fails: rewrite the text.
 
 Other comments are not wrapped: they are notes for whoever edits the deck, and
 some hold lists or sketches that a wrap would join. The decision and its check
@@ -323,16 +306,24 @@ A tool that the user's talks in other repos use too is not a house item. It is
 in the public repo
 [slidev-tools](https://github.com/martincmartin/slidev-tools), and a talk gets
 it from GitHub, as a normal dependency at a fixed commit. So `pnpm install` is
-all that a clone needs, and a talk changes only when you move it. The watches
-talk has one: `slidev-addon-handout`, the handout
-([`watches/docs/handout.md`](../watches/docs/handout.md)).
+all that a clone needs, and a talk changes only when you move it. There are two:
 
-- **To move a talk to a newer version**, run in the talk's directory, with the
-  commit's full hash:
+- `slidev-addon-handout`, the handout, in the watches talk
+  ([`watches/docs/handout.md`](../watches/docs/handout.md));
+- `slidev-prettier`, the Prettier plugin, at the root and in each talk
+  ([Add a deck file](#add-a-deck-file)).
+
+To work with them:
+
+- **To move to a newer version**, run in the talk's directory, with the commit's
+  full hash:
 
   ```bash
   pnpm add "github:martincmartin/slidev-tools#<commit>&path:/handout"
+  pnpm add -D "github:martincmartin/slidev-tools#<commit>&path:/prettier"
   ```
+
+  For the second, run it at the root too.
 
 - **To change the tool**, change it in its own repo (`~/Develop/slidev/tools/`
   on the user's laptop), and push it. Then move each talk that needs the change.
@@ -346,7 +337,7 @@ talk has one: `slidev-addon-handout`, the handout
 
   The link changes `pnpm-workspace.yaml` and `pnpm-lock.yaml`, with a path that
   is only on your computer, so do not commit it. `tools/talkcheck.py` fails
-  while it is there.
+  while it is there, in the talk or at the root.
 
 ## Give a talk
 

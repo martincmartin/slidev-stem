@@ -11,8 +11,8 @@ allowBuilds:
   playwright-chromium: true
   playwright-firefox: true
   playwright-webkit: true
-# The formatter's tests read decks with Slidev's parser
-# (tools/prettier-slidev.ts). It runs without its types package, which brings
+# The tests of .prettierrc format a deck with Slidev's parser
+# (tools/prettierrc.test.ts). It runs without its types package, which brings
 # Vite, Vue and more.
 overrides:
   "@slidev/parser>@slidev/types": "-"

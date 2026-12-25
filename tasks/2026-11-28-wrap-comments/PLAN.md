@@ -5,7 +5,8 @@ other Markdown too (`proseWrap: "always"`); decks keep `"preserve"`, because
 a wrap splits a slide's component markup (85 lines of `watches/slides.md`).
 The current rules are in
 [`docs/talks.md`](../../docs/talks.md), "Add a deck file", and
-[`docs/export.md`](../../docs/export.md), "Rules that hold now".
+[`docs/export.md`](../../docs/export.md), "Rules that hold now". 2026-12-25: the code moved to
+the shared plugin, `slidev-prettier`, with the same output.
 
 ## Request (2026-11-28)
 

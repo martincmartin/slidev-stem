@@ -1,8 +1,7 @@
 // The Slidev parser of a deck: the parser of the talk that holds the deck.
 // The house does not depend on Slidev, and each talk has its own version, so
 // a house tool that reads a deck's slides reads them as the talk's own Slidev
-// does. A file outside a talk gets the root's parser, which the house tools'
-// tests use (docs/talks.md, "Add a deck file").
+// does.
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";

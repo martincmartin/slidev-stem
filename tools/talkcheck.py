@@ -13,9 +13,9 @@ file" and "The shared Slidev tools"), so this tool looks for them:
     other than the docs, the tasks and the READMEs. Prettier's Markdown parser
     reads a slide's frontmatter as a thematic break and a paragraph, and
     rewrites it, so the slide breaks. `.prettierrc` must list the file;
-  * a package that `pnpm link` replaced with a working copy: the link's path is
-    only on this computer, and pnpm installs a link to a missing folder with no
-    error.
+  * a package that `pnpm link` replaced with a working copy, in the talk or at
+    the root: the link's path is only on this computer, and pnpm installs a link
+    to a missing folder with no error.
 
 Prettier says which parser it uses (`prettier --file-info`, in the talk's own
 project, with its own settings). Needs the talk's `pnpm install`. It exits
@@ -68,6 +68,16 @@ def prettier_parser(talk: pathlib.Path, file: pathlib.Path) -> str:
     return str(json.loads(result.stdout)["inferredParser"])
 
 
+def linked_packages(workspace: pathlib.Path) -> list[str]:
+    """What is wrong with the links of `workspace`, a pnpm-workspace.yaml: one
+    problem for each package that is linked to a working copy."""
+    return [
+        f"{workspace} links {match['name']} to a working copy, whose path is "
+        f"only on this computer: run `pnpm unlink {match['name']}`"
+        for match in LINKED.finditer(workspace.read_text())
+    ]
+
+
 def problems(
     talk: pathlib.Path,
     parser_of: Callable[[pathlib.Path], str],
@@ -77,11 +87,7 @@ def problems(
     found = []
     workspace = talk / "pnpm-workspace.yaml"
     if workspace.is_file():
-        found += [
-            f"{workspace} links {match['name']} to a working copy, whose path is "
-            f"only on this computer: run `pnpm unlink {match['name']}`"
-            for match in LINKED.finditer(workspace.read_text())
-        ]
+        found += linked_packages(workspace)
     else:
         found.append(
             f"{workspace} is missing: pnpm would use the root's "
@@ -105,7 +111,10 @@ def main() -> int:
     talk: pathlib.Path = arguments.talk
     if not talk.is_dir():
         sys.exit(f"{talk} is not a directory")
-    found = problems(talk, lambda file: prettier_parser(talk, file))
+    found = [
+        *problems(talk, lambda file: prettier_parser(talk, file)),
+        *linked_packages(lib.ROOT / "pnpm-workspace.yaml"),
+    ]
     for problem in found:
         print(f"FAIL  {problem}")
     if not found:

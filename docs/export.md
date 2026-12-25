@@ -55,10 +55,9 @@ that reads the article text. The task's `PLAN.md` has their sizes.
   skill, "Speaker notes"). The notes become cues for the speaker. The handout
   text is a comment there too: `<!-- handout ... -->`.
 - **Prettier wraps the article text, the handout text and the speaker notes**,
-  as Markdown, at the print width (`tools/prettier-slidev.ts`;
-  [talks.md](talks.md), "Add a deck file"). Write a paragraph at any width. A
-  line break that must stay is a pull quote's (`> [!quote]`) or a Markdown hard
-  break.
+  as Markdown, at the print width ([talks.md](talks.md), "Add a deck file").
+  Write a paragraph at any width. A line break that must stay is a pull quote's
+  (`> [!quote]`) or a Markdown hard break.
 - **A given talk can still change.** Its tag keeps the version that you gave;
   the article text and the page can improve after the talk
   ([`../AGENTS.md`](../AGENTS.md), "Given talks, retired talks and versions").
