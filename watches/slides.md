@@ -1208,7 +1208,7 @@ artClicks:
     artFlash: [barrel, centre pinion]
     watchMainspring: barrel
     artView:
-      &movement [
+      [
         barrel,
         centre wheel,
         third wheel,
