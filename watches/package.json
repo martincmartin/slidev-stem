@@ -72,6 +72,7 @@
     "playwright-firefox": "1.66.0",
     "playwright-webkit": "1.66.0",
     "prettier": "^3.10.3",
+    "slidev-cspell": "github:martincmartin/slidev-tools#ad4edb55c3923fcaaf09fa1a7a61c1d5aee188dd&path:/cspell",
     "slidev-prettier": "github:martincmartin/slidev-tools#58399f2860212024945efb5036cc1e143c49699b&path:/prettier",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.75.0",

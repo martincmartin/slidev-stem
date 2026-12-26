@@ -60,9 +60,6 @@ Each tool, with what it needs in brackets, and what it answers:
   `v-click` that a slide gives it in a build: no comment beside its one root
   element; is each lint disable in its template narrow (a block disable has its
   enable), named and explained
-- `cspell.json`: not a tool. It holds the spelling rules of all the talks, and
-  each talk's `cspell.json` imports it
-  ([talks.md](../docs/talks.md#the-spelling-check))
 - `check_python.py` (ruff, mypy, pyright): do these Python files pass the
   house's checks (default: every tool here)
 - `doccheck.py` (stdlib): do the docs' links and anchors resolve, does each

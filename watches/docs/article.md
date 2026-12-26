@@ -332,7 +332,7 @@ uses it too (`slideInput` in `addons/article/plan.ts`). Use it where the slide's
 title is for the room, not for a reader. For a section, it sets the page title
 ("The pages", above). Quote the value, as for the history line: a value that is
 not text is an error (`frontmatterText` in `addons/article/frontmatter.ts`), and
-the spelling check reads it (`ignoreRegExpList` in `../../tools/cspell.json`).
+the spelling check reads it (`ignoreRegExpList` in `../cspell.json`).
 
 **`articleTitle: false` gives a slide no heading in the article**: no line in
 the table of contents, and its text goes on under the heading before it. Use it

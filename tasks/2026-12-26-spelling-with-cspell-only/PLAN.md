@@ -67,3 +67,7 @@ The house list is in `tools/`, not in each talk, because American spelling is a
 rule for all the talks. aspell and Harper were tried on 2026-10-27: aspell found
 as much, but no lockfile pins it; Harper found as much, with about 100 false
 reports.
+
+Later on 2026-12-26: the word list and the patterns moved from `tools/cspell.json`
+to the package `slidev-cspell`, in the repository slidev-tools, which the
+Bogleheads talks use too. The frontmatter pattern moved to `watches/cspell.json`.

@@ -2,10 +2,27 @@
   // The spelling check of the text that people see (`pnpm check:spelling`):
   // ../docs/talks.md, "The spelling check".
   "version": "0.2",
-  "import": ["../tools/cspell.json"],
+  // US English, the British spellings and typos that cspell accepts, and the
+  // "deck-" patterns: the package slidev-cspell, which other talks share.
+  "import": ["slidev-cspell/cspell.json"],
   // The deck files: the globs of the Slidev override in ../.prettierrc.
   "files": ["slides.md", "slides-*.md", "pages/*.md"],
-  // Correct words that cspell does not know: names and terms.
+  // What the audience and the readers do not see. A mistake here hides text from
+  // the check with no error: watch/spelling.test.ts tests it.
+  "ignoreRegExpList": [
+    // The frontmatter, apart from the values that show, on a slide or in the article.
+    // A new key whose value shows goes in this list.
+    "/(?<=^---\\n(?:.+\\n)*)^(?!(?:title|author|eyebrow|history|articleTitle|articleDocumentTitle|articleDescription|articleSubtitle):).+$/gm",
+    "deck-comments",
+    "deck-styles",
+    "deck-scripts",
+    "deck-code-blocks",
+    "deck-inline-code",
+    "deck-tags",
+    "deck-expressions"
+  ],
+  // Correct words that cspell does not know: names, terms, and the article
+  // text's markers.
   "words": [
     "Alessia",
     "Anson",
@@ -40,6 +57,7 @@
     "Dorgan",
     "Doxa",
     "Elgin",
+    "endcaptions",
     "Farmelo",
     "Fernández",
     "Ginza",
@@ -79,6 +97,7 @@
     "Mudge",
     "Müller",
     "NAWCC",
+    "nofigure",
     "Panek",
     "Panthère",
     "Pawtucket",

@@ -43,7 +43,7 @@ A new talk needs its own `pnpm-workspace.yaml` (the `slidev-practices` skill,
 "pnpm", says why; `tools/talkcheck.py`, run by the talk's `validate.py`, fails
 without it). Copy these files from the newest talk: `pnpm-workspace.yaml`,
 `pyproject.toml`, `.python-version`, `.prettierignore`, `tsconfig.json`,
-`eslint.config.js`, `cspell.json` with an empty `words` list
+`eslint.config.js`, `cspell.json` without the other talk's `words`
 ([The spelling check](#the-spelling-check)), and `package.json` with its
 `devEngines` and its `preinstall` and `check:spelling` scripts. Then run
 `pnpm install` and `uv sync` in the new talk's directory. A talk links the theme
@@ -310,12 +310,15 @@ A tool that the user's talks in other repos use too is not a house item. It is
 in the public repo
 [slidev-tools](https://github.com/martincmartin/slidev-tools), and a talk gets
 it from GitHub, as a normal dependency at a fixed commit. So `pnpm install` is
-all that a clone needs, and a talk changes only when you move it. There are two:
+all that a clone needs, and a talk changes only when you move it. There are
+three:
 
 - `slidev-addon-handout`, the handout, in the watches talk
   ([`watches/docs/handout.md`](../watches/docs/handout.md));
 - `slidev-prettier`, the Prettier plugin, at the root and in each talk
-  ([Add a deck file](#add-a-deck-file)).
+  ([Add a deck file](#add-a-deck-file));
+- `slidev-cspell`, the spelling rules, in each talk
+  ([The spelling check](#the-spelling-check)).
 
 To work with them:
 
@@ -325,6 +328,7 @@ To work with them:
   ```bash
   pnpm add "github:martincmartin/slidev-tools#<commit>&path:/handout"
   pnpm add -D "github:martincmartin/slidev-tools#<commit>&path:/prettier"
+  pnpm add -D "github:martincmartin/slidev-tools#<commit>&path:/cspell"
   ```
 
   For the second, run it at the root too.
@@ -664,16 +668,17 @@ spelling. It is cspell alone, as in the user's other talks.
 
 - **The talk's `cspell.json`** names its deck files (`files`) and holds its own
   correct words that cspell does not know, such as names (`words`).
-- **`tools/cspell.json`** holds the rules of all the talks, and each talk's file
-  imports it. `flagWords` lists the British spellings and the likely typos that
-  cspell accepts, each with its correction (`centre->center`): cspell reports
-  the other ones itself. `ignoreRegExpList` leaves out the text of a deck file
-  that does not show.
-- **To allow a word that `flagWords` refuses**, such as a "Centre" in a name,
-  put it in `ignoreWords` in the talk's `cspell.json`.
-- **When you add a frontmatter key whose value shows**, add it to the first
-  pattern in `ignoreRegExpList`. Without it, its value is not checked, with no
-  error. `tools/cspell.test.ts` tests the patterns.
+- **`slidev-cspell`**, a package that each talk's file imports, holds the rules
+  that the user's talks in other repos share: US English, the British spellings
+  and the likely typos that cspell accepts, and named patterns for the parts of
+  a deck that do not show ([The shared Slidev tools](#the-shared-slidev-tools)).
+  `ignoreRegExpList` in the talk's file names the patterns that the talk uses.
+- **To allow a word that the shared rules refuse**, such as a "Centre" in a
+  name, put it in `ignoreWords` in the talk's `cspell.json`.
+- **When you add a frontmatter key whose value shows**, add it to the
+  frontmatter pattern in the talk's `ignoreRegExpList`. Without it, its value is
+  not checked, with no error. In the watches talk,
+  `watches/watch/spelling.test.ts` tests that pattern.
 
 It does not check the text that a component or the talk's code writes (a
 slider's label, a button's word). Why there is no second checker, and the check
