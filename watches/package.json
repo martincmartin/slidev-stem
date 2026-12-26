@@ -7,12 +7,12 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "26.15.0",
+      "version": "26.15.1",
       "onFail": "download"
     },
     "packageManager": {
       "name": "pnpm",
-      "version": "12.29.0",
+      "version": "12.31.0",
       "onFail": "download"
     }
   },
@@ -44,9 +44,9 @@
   },
   "dependencies": {
     "@fontsource/italianno": "5.3.1",
-    "@slidev/cli": "^53.3.1",
-    "earcut": "^3.2.4",
-    "slidev-addon-handout": "github:martincmartin/slidev-tools#57206fa2cc9cec501cab3520f5db8cdc3a3a8e7f&path:/handout",
+    "@slidev/cli": "53.4.0",
+    "earcut": "^3.3.0",
+    "slidev-addon-handout": "github:martincmartin/slidev-tools#ad4edb55c3923fcaaf09fa1a7a61c1d5aee188dd&path:/handout",
     "slidev-addon-palette-after-hours": "link:../themes/palettes/after-hours",
     "slidev-addon-palette-beacon": "link:../themes/palettes/beacon",
     "slidev-addon-palette-campfire": "link:../themes/palettes/campfire",
@@ -55,27 +55,27 @@
     "slidev-addon-palette-kraft-ink": "link:../themes/palettes/kraft-ink",
     "slidev-addon-palette-ledger": "link:../themes/palettes/ledger",
     "slidev-theme-house": "link:../themes/house",
-    "vue": "^3.5.47"
+    "vue": "^3.5.48"
   },
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@eslint/js": "^10.0.1",
-    "@slidev/parser": "53.3.1",
+    "@slidev/parser": "53.4.0",
     "@types/node": "^26.6.12",
     "cspell": "^10.7.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
-    "eslint-plugin-vue": "^10.13.0",
-    "globals": "^17.15.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "globals": "^17.15.1",
     "parse5": "^8.1.1",
-    "playwright-chromium": "1.66.0",
-    "playwright-firefox": "1.66.0",
-    "playwright-webkit": "1.66.0",
+    "playwright-chromium": "1.66.1",
+    "playwright-firefox": "1.66.1",
+    "playwright-webkit": "1.66.1",
     "prettier": "^3.10.3",
     "slidev-cspell": "github:martincmartin/slidev-tools#ad4edb55c3923fcaaf09fa1a7a61c1d5aee188dd&path:/cspell",
     "slidev-prettier": "github:martincmartin/slidev-tools#58399f2860212024945efb5036cc1e143c49699b&path:/prettier",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0",
-    "vue-tsc": "^3.4.1"
+    "typescript-eslint": "^8.77.0",
+    "vue-tsc": "^3.4.4"
   }
 }

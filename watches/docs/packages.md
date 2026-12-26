@@ -18,6 +18,15 @@ browser builds. The three JS packages must also share one `playwright-core`, or
 the art checks start two copies of Playwright. The talk itself has no Python
 Playwright.
 
+Keep `@slidev/cli` and `@slidev/parser` below 53.5, as exact versions, here and
+at the root. From 53.5, an addon in Slidev puts the drawing canvas in its
+`global-top.vue`. Each figure of the article draws the global layers
+(`PrintSlideClick`, in `addons/article/components/ArticleFigure.vue`). So each
+figure mounts the one shared canvas again, and logs the error
+`[drauu] already mounted`. The phone check (`art:phone`) finds this. Before you
+move to 53.5 or later, keep that canvas out of the figures, or make sure that
+Slidev does.
+
 The resolved UnoCSS directive transformer includes the
 [upstream fix](https://github.com/unocss/unocss/pull/5375) for duplicate CSS. It
 can use the current magic-string release without an override. The

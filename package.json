@@ -5,12 +5,12 @@
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "26.15.0",
+      "version": "26.15.1",
       "onFail": "download"
     },
     "packageManager": {
       "name": "pnpm",
-      "version": "12.29.0",
+      "version": "12.31.0",
       "onFail": "download"
     }
   },
@@ -28,18 +28,18 @@
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@eslint/js": "^10.0.1",
-    "@slidev/parser": "53.3.1",
+    "@slidev/parser": "53.4.0",
     "@types/node": "^26.6.12",
-    "@vue/compiler-core": "^3.5.47",
-    "@vue/compiler-sfc": "^3.5.47",
+    "@vue/compiler-core": "^3.5.48",
+    "@vue/compiler-sfc": "^3.5.48",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
-    "playwright-chromium": "1.66.0",
-    "playwright-firefox": "1.66.0",
-    "playwright-webkit": "1.66.0",
+    "playwright-chromium": "1.66.1",
+    "playwright-firefox": "1.66.1",
+    "playwright-webkit": "1.66.1",
     "prettier": "^3.10.3",
     "slidev-prettier": "github:martincmartin/slidev-tools#58399f2860212024945efb5036cc1e143c49699b&path:/prettier",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.77.0"
   }
 }
