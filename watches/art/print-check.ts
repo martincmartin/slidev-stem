@@ -35,6 +35,10 @@
 // (global-bottom.vue), and a printed page's is the page's own
 // (slide-bottom.vue). A page with no board shows none.
 //
+// So is the paper: the background behind the slide. A slide of the watch is
+// see-through, and the layer under it paints the paper. A layer that paints
+// none leaves the browser's white.
+//
 // --browser runs it in Firefox or in Playwright's WebKit, which is not Safari
 // itself.
 //
@@ -90,9 +94,10 @@ export interface BoardPose {
 }
 
 /** What a page shows: the watch's state, its `data-watch` ("null" for no
- *  watch), and the diving board. */
+ *  watch), the diving board, and the paper (`paperBehind`). */
 export interface PrintedView {
   readonly watch: string;
+  readonly paper: string;
   readonly board: BoardPose | null;
 }
 
@@ -167,6 +172,11 @@ export function pageProblems(
         `${where}: the printed page shows ${page.watch}, the live slide ${view.watch}`,
       );
     }
+    if (page.paper !== view.paper) {
+      problems.push(
+        `${where}: the printed page's paper is ${page.paper}, the live slide's ${view.paper}`,
+      );
+    }
     problems.push(
       ...boardProblems(view.board, page.board).map(
         (problem) => `${where}: ${problem}`,
@@ -228,6 +238,32 @@ async function watchState(page: Page, selector: string): Promise<string> {
   return state ?? "null";
 }
 
+/** The background that a page paints behind slide `slide` (a gradient, or a
+ *  colour): the slide's own, or, where the slide is see-through, that of the
+ *  layer under it, which `layer` finds. "none" where neither paints one: the
+ *  browser's white shows. */
+async function paperBehind(
+  page: Page,
+  slide: number,
+  layer: string,
+): Promise<string> {
+  return page.evaluate(
+    (selectors) => {
+      for (const selector of selectors) {
+        const element = document.querySelector(selector);
+        if (!element) continue;
+        const style = getComputedStyle(element);
+        if (style.visibility !== "visible") continue;
+        if (style.backgroundImage !== "none") return style.backgroundImage;
+        if (style.backgroundColor !== "rgba(0, 0, 0, 0)")
+          return style.backgroundColor;
+      }
+      return "none";
+    },
+    [`${slideSelector(slide)} .slidev-layout`, layer],
+  );
+}
+
 /** The diving board that `selector` finds, or null if there is none. */
 async function boardPose(
   page: Page,
@@ -273,12 +309,14 @@ async function walkLive(browser: Browser, deck: string) {
   for (let url = live.page.url(); views.length < STEP_LIMIT;) {
     const address = new URL(url);
     const board = await boardPose(live.page, LIVE_BOARD);
+    const slide = Number(address.pathname.slice(1));
     views.push({
       position: {
-        slide: Number(address.pathname.slice(1)),
+        slide,
         click: Number(address.searchParams.get("clicks") ?? 0),
       },
       watch: await watchState(live.page, ".watch-canvas"),
+      paper: await paperBehind(live.page, slide, ".watch-layer"),
       board,
     });
     // only while the board shows: elsewhere a jump shows the same state
@@ -308,6 +346,7 @@ async function printedView(
   const page = slideSelector(slide);
   return {
     watch: await watchState(printed.page, `${page} .watch-still`),
+    paper: await paperBehind(printed.page, slide, `${page} .watch-still`),
     board: await boardPose(printed.page, `${page} .diving-board`),
   };
 }

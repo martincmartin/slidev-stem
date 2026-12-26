@@ -11,10 +11,12 @@
 // art/print-check.ts. The diving board is posed the same way, at its pose for
 // this page's click (components/ DivingBoard.vue with `live` false); the live
 // board is in global-bottom.vue. While the posed board's picture shows, it
-// covers the still, as the live board covers the live watch. This layer is
-// outside the slide's `.slidev-layout`, so it takes the slide's palette as
-// global-bottom.vue does: the still is drawn in its colours, and the board gets
-// its variables. With the still, the time scale at the page's click
+// covers the still, as the live board covers the live watch. The still's layer
+// paints the paper, as the live layer does, also while its still is covered:
+// the slide over it is see-through. This layer is outside the slide's
+// `.slidev-layout`, so it takes the slide's palette as global-bottom.vue does:
+// the still is drawn in its colours, and the board gets its variables. With
+// the still, the time scale at the page's click
 // (components/ TimeScale.vue), where the slide shows it (`watchTimeScale`),
 // and the pushes' arrows (components/PushArrows.vue), where it shows them
 // (`watchPushes`), at the still's moment of the mechanism. A
@@ -122,16 +124,12 @@ onChange(
     v-if="needsStill"
     class="watch-still"
     :class="{ 'watch-still-covered': covered }"
+    :style="palette.variables"
     :data-watch="JSON.stringify(state)"
     data-waitfor=".watch-still-image"
   >
     <img v-if="source" class="watch-still-image" :src="source" alt="" />
-    <StoryMaps
-      v-if="pose"
-      :pose="pose"
-      :voyage="voyage"
-      :style="palette.variables"
-    />
+    <StoryMaps v-if="pose" :pose="pose" :voyage="voyage" />
   </div>
   <PushArrows
     v-if="pushes"

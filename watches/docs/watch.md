@@ -1960,6 +1960,8 @@ load with the key's name.
   slide is see-through. When the watch hides (no `art:`, or the diving board
   covers it), only the canvas fades; the layer stays. Fading the whole layer
   left the page's white behind the Hairspring slide while the watch was hidden.
+  The still's layer (`slide-bottom.vue`) does the same in print and in the
+  overview: where the board covers the still, only the still hides.
 - **The slide's text paints over the watch** because the slide's layout is
   positioned. A slide with its own layout must keep that.
 
@@ -2263,9 +2265,10 @@ except for the real spring's stud and collet. The swing never damps, on purpose.
 - **The watch's still follows the click of its page.** `slide-bottom.vue` reads
   the slide's `$clicks`, not the global nav (a printed page has a nav of its
   own), and the PDF has a page for each click (`pnpm export`).
-  `pnpm art:print DECK` compares each page's state with the live slide's. It
-  runs in Chromium; `--browser firefox` and `--browser webkit` (Playwright's
-  WebKit, not Safari itself) pass too, as of 2026-10-23. Why:
+  `pnpm art:print DECK` compares each page's state, and the paper behind the
+  slide, with the live slide's. It runs in Chromium; `--browser firefox` and
+  `--browser webkit` (Playwright's WebKit, not Safari itself) pass too, as of
+  2026-10-23. Why:
   [`tasks/2026-10-03-narrated-export/`](../../tasks/2026-10-03-narrated-export/PLAN.md),
   "The watches talk: what the still forms need".
 - **A printed page draws one still.** A page of one slide (`/N?print=clicks`,

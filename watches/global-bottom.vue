@@ -474,11 +474,13 @@ onMounted(() => {
   background: transparent;
   position: relative;
 }
+/* the paper, as .watch-layer paints it: only the still hides, not its layer */
 .watch-still {
   position: absolute;
   inset: 0;
+  background: var(--palette-background);
 }
-.watch-still-covered {
+.watch-still-covered > * {
   visibility: hidden;
 }
 .watch-still img {
