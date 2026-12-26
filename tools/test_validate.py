@@ -279,18 +279,17 @@ def test_with_fix_ruff_and_prettier_are_a_phase_before_the_checks_that_read(
         assert "lint" in {item.label for item in items_of(rest)}
 
 
-def test_spelling_checks_the_deck_files_only(tmp_path: Path) -> None:
-    talk = tmp_path / "talk"
-    (talk / "docs").mkdir(parents=True)
-    (talk / "slides.md").write_text("---\ntitle: A\n---\n")
-    (talk / "part.md").write_text("---\nlayout: b\n---\n")
-    (talk / "README.md").write_text("---\nnot: a deck file\n---\n")
-    (talk / "docs" / "notes.md").write_text("---\nnot: a deck file\n---\n")
-    check = validate.spellcheck(talk)
-    talk_path, *files = check.command[3:]
-    assert check.command[:3] == ("pnpm", "--silent", "spellcheck")
-    assert Path(talk_path).resolve() == talk.resolve()
-    assert sorted(Path(file).name for file in files) == ["part.md", "slides.md"]
+def test_every_talk_runs_its_spelling_check_also_one_without_the_script(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "package.json").write_text('{"scripts": {}}')
+    (tmp_path / "pyproject.toml").write_text('[tool.mypy]\nfiles = ["art"]\n')
+    phases = validate.talk_phases(
+        tmp_path, tmp_path / "deck", tmp_path / "work", False, True
+    )
+    checks = [item for item in items_of(phases) if item.label == "spelling"]
+    assert checks == [validate.spelling(tmp_path)]
+    assert validate.spelling(tmp_path).command[-1] == "check:spelling"
 
 
 def test_json_report_exposes_timings_and_failures(

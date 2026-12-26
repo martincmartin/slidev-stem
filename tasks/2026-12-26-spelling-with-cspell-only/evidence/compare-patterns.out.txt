@@ -1,0 +1,48 @@
+254 versions, 2 the same, 732666 shown words in all; 0 distinct words that only the script checks, 148 that only the patterns check; 630 ms in patterns
+-- ONLY SCRIPT
+-- ONLY PATTERNS
+title  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:7 title: "Springs, Scurvy, and Style: How Mechanical Watches Work, Meant Life or Death, and 
+author  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:8 author: Martin C. Martin
+article  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:55 <!-- article
+figure  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:71 [figure: The whole watch, running: its wheels, its balance wheel and its hands,
+handout  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:76 <!-- handout
+eyebrow  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:92 eyebrow: PART 1
+articleTitle  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:99 articleTitle: "How a Mechanical Watch Keeps Time"
+articleSubtitle  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:100 articleSubtitle: "Piece by piece"
+articleDocumentTitle  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:101 articleDocumentTitle: "How a Mechanical Watch Keeps Time (Interactive 3D)"
+articleDescription  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:102 articleDescription: "How a mechanical watch keeps time, piece by piece: the hairspring, th
+history  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:158 history: "c. 1675"
+click  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:183 [click]
+2  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:194 [figure 2: Starts as the diving board, then as you drag the slider to the right,
+3  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:201 [figure 3: a hairspring at rest, as you drag the slider it curls up around the
+nofigure  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:494 [nofigure]
+4  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:516 [click:4] We attach a tiny peg, called an _impulse jewel_, to the balance wheel.
+aside  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:770 > [!aside] Must the teeth be the same size?
+5  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:779 [click:5]
+1  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:1552 [figure 1: Our watch so far, with a small gear on the center wheel meshing with
+0  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:1749 [figure 0-8 play: A tour of the watch's train, from the motion works to the
+8  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:1749 [figure 0-8 play: A tour of the watch's train, from the motion works to the
+play  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:1749 [figure 0-8 play: A tour of the watch's train, from the motion works to the
+endcaptions  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:1772 [endcaptions]
+6  <- 96ab4f9d7eeedc02fdbbaff62df6793dc862c88d 2026-12-25 watches/slides.md:5469 [figure 3-6: The pallet fork moves, the contact between the escape wheel and
+Read  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:6 # Read docs/legibility.md ("The known risk in the current choice") before
+docs  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:6 # Read docs/legibility.md ("The known risk in the current choice") before
+legibility  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:6 # Read docs/legibility.md ("The known risk in the current choice") before
+md  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:6 # Read docs/legibility.md ("The known risk in the current choice") before
+The  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:6 # Read docs/legibility.md ("The known risk in the current choice") before
+known  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:6 # Read docs/legibility.md ("The known risk in the current choice") before
+risk  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:6 # Read docs/legibility.md ("The known risk in the current choice") before
+in  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:6 # Read docs/legibility.md ("The known risk in the current choice") before
+the  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:6 # Read docs/legibility.md ("The known risk in the current choice") before
+current  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:6 # Read docs/legibility.md ("The known risk in the current choice") before
+choice  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:6 # Read docs/legibility.md ("The known risk in the current choice") before
+before  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:6 # Read docs/legibility.md ("The known risk in the current choice") before
+swapping  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:7 # swapping the art for anything else -- in particular, this set tolerates about
+art  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:7 # swapping the art for anything else -- in particular, this set tolerates about
+for  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:7 # swapping the art for anything else -- in particular, this set tolerates about
+anything  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:7 # swapping the art for anything else -- in particular, this set tolerates about
+else  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:7 # swapping the art for anything else -- in particular, this set tolerates about
+particular  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:7 # swapping the art for anything else -- in particular, this set tolerates about
+this  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:7 # swapping the art for anything else -- in particular, this set tolerates about
+set  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:7 # swapping the art for anything else -- in particular, this set tolerates about
+tolerates  <- 38a363c48894b64742c7afb955a2b4ac3712a5cd 2026-09-23 watches/slides.md:7 # swapping the art for anything else -- in particular, this set tolerates about

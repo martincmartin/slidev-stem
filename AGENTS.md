@@ -58,8 +58,9 @@ slide shows. Put that draft in the chat or in a task, not in a deck file.
   For example, "color", "center", "forever", "counterclockwise" and "around",
   not "colour", "centre", "for ever", "anticlockwise" and "round". The audience
   is American. Code, its comments and the frontmatter's names keep their British
-  spelling ("colour", "centre wheel"): only the shown text changes. Validation
-  checks the shown text (`docs/talks.md`, "Check your work").
+  spelling ("colour", "centre wheel"): only the shown text changes.
+  `pnpm check:spelling`, in a talk's directory, checks the shown text, and
+  validation runs it (`docs/talks.md`, "The spelling check").
 - Write an en dash as `--` in a slide's Markdown, its article text and its
   handout text: Markdown shows it as `–`. A range has no spaces: `4--6`. Where
   no Markdown renders the text, type `–`. These places are a slide's title (the

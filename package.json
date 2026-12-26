@@ -21,7 +21,6 @@
     "lint": "eslint --max-warnings 0 tools",
     "test": "node --test \"tools/*.test.ts\"",
     "vuecheck": "node tools/vuecheck.ts",
-    "spellcheck": "node tools/spellcheck.ts",
     "smokecheck": "node tools/smokecheck.ts",
     "navcheck": "node tools/navcheck.ts",
     "offline-check": "node tools/offline-check.ts"

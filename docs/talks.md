@@ -12,7 +12,8 @@ or change a house item or a shared Slidev tool. **Tasks:**
 [`tasks/2026-10-07-validation-reuse/`](../tasks/2026-10-07-validation-reuse/PLAN.md),
 [`tasks/2026-10-10-cloud-validation/`](../tasks/2026-10-10-cloud-validation/README.md),
 [`tasks/2026-10-27-publish-on-push/`](../tasks/2026-10-27-publish-on-push/PLAN.md),
-[`tasks/2026-11-08-dependency-upgrade/`](../tasks/2026-11-08-dependency-upgrade/PLAN.md).
+[`tasks/2026-11-08-dependency-upgrade/`](../tasks/2026-11-08-dependency-upgrade/PLAN.md),
+[`tasks/2026-12-26-spelling-with-cspell-only/`](../tasks/2026-12-26-spelling-with-cspell-only/PLAN.md).
 
 Each talk is a separate project, with its own package versions. A talk that you
 gave is tagged, and a talk that you retired is frozen. This page tells you why,
@@ -42,10 +43,11 @@ A new talk needs its own `pnpm-workspace.yaml` (the `slidev-practices` skill,
 "pnpm", says why; `tools/talkcheck.py`, run by the talk's `validate.py`, fails
 without it). Copy these files from the newest talk: `pnpm-workspace.yaml`,
 `pyproject.toml`, `.python-version`, `.prettierignore`, `tsconfig.json`,
-`eslint.config.js`, and `package.json` with its `devEngines` and its
-`preinstall` script. Then run `pnpm install` and `uv sync` in the new talk's
-directory. A talk links the theme with
-`"slidev-theme-house": "link:../themes/house"`, and each palette with
+`eslint.config.js`, `cspell.json` with an empty `words` list
+([The spelling check](#the-spelling-check)), and `package.json` with its
+`devEngines` and its `preinstall` and `check:spelling` scripts. Then run
+`pnpm install` and `uv sync` in the new talk's directory. A talk links the theme
+with `"slidev-theme-house": "link:../themes/house"`, and each palette with
 `"slidev-addon-palette-<name>": "link:../themes/palettes/<name>"`. A talk that
 has a handout also adds that tool
 ([The shared Slidev tools](#the-shared-slidev-tools)).
@@ -64,13 +66,14 @@ breaks a slide's frontmatter with no error (the `slidev-practices` skill,
 
 The plugin reads each deck with the Slidev parser of the talk that holds it.
 Each talk has `@slidev/parser` in its `devDependencies`, at its Slidev's
-version; the spell check reads it too. The root has the plugin for its own
-files, and each talk has it too, because Prettier looks for a plugin from the
-directory where it runs. Keep the two at the same commit.
+version. The root has the plugin for its own files, and each talk has it too,
+because Prettier looks for a plugin from the directory where it runs. Keep the
+two at the same commit.
 
 The override globs are `slides.md`, `slides-*.md` and `**/pages/*.md`, in any
 talk. If a new deck file does not match them, add its name to the `files` array
-in `.prettierrc` in the same change. If you format a deck without that entry,
+in `.prettierrc` in the same change, and to `files` in the talk's `cspell.json`,
+or its spelling is not checked. If you format a deck without that entry,
 Prettier corrupts it. `tools/talkcheck.py` fails if a Markdown file of a talk
 that starts with frontmatter (other than the docs, the tasks and the READMEs)
 does not get the Slidev parser.
@@ -157,7 +160,8 @@ installs the root first (`pnpm install --frozen-lockfile` at the root, the
 talk's `preinstall` script), but only when the talk's own packages change. When
 the talk is up to date, pnpm runs no script, so a new package of the root's is
 missing. Not an oversight: on 2026-10-27 a worktree that installed only in the
-talk had no `cspell`, and its spelling check could not run.
+talk had no `cspell`, which was then the root's package, and its spelling check
+could not run.
 
 The theme's fonts are the root's packages, so a talk does not build without
 them. So are the packages of the house tools in TypeScript
@@ -647,14 +651,34 @@ Full validation runs every check and exits non-zero if any check fails:
   checks the two silent traps in `../AGENTS.md`, a missing `pnpm-workspace.yaml`
   and a deck file that `.prettierrc` misses, and that no package is linked to a
   working copy (`talkcheck`), and the talk's Vue components with `vuecheck`, as
-  the root run does. It checks the spelling of the text that the audience and
-  the readers see, in each deck file (`spellcheck.ts`): no word that US English
-  does not know, and no British spelling. A word that is right but unknown, such
-  as a name, goes in the talk's `spelling-words.txt`. If codespell takes a right
-  word for a typo, it also goes in the talk's `codespell-words.txt`, in lower
-  case (`spellcheck.ts`). It builds the deck, and then walks every slide and
-  click in Chromium, Firefox, and WebKit with `smokecheck.ts`, with every
-  outside request blocked.
+  the root run does. It runs the talk's spelling check (`check:spelling`,
+  below), and fails if the talk has none. It builds the deck, and then walks
+  every slide and click in Chromium, Firefox, and WebKit with `smokecheck.ts`,
+  with every outside request blocked.
+
+### The spelling check
+
+`pnpm check:spelling`, in a talk's directory, checks the text that the audience
+and the readers see: no word that US English does not know, and no British
+spelling. It is cspell alone, as in the user's other talks.
+
+- **The talk's `cspell.json`** names its deck files (`files`) and holds its own
+  correct words that cspell does not know, such as names (`words`).
+- **`tools/cspell.json`** holds the rules of all the talks, and each talk's file
+  imports it. `flagWords` lists the British spellings and the likely typos that
+  cspell accepts, each with its correction (`centre->center`): cspell reports
+  the other ones itself. `ignoreRegExpList` leaves out the text of a deck file
+  that does not show.
+- **To allow a word that `flagWords` refuses**, such as a "Centre" in a name,
+  put it in `ignoreWords` in the talk's `cspell.json`.
+- **When you add a frontmatter key whose value shows**, add it to the first
+  pattern in `ignoreRegExpList`. Without it, its value is not checked, with no
+  error. `tools/cspell.test.ts` tests the patterns.
+
+It does not check the text that a component or the talk's code writes (a
+slider's label, a button's word). Why there is no second checker, and the check
+of the patterns on each version of the watches deck:
+[`tasks/2026-12-26-spelling-with-cspell-only/`](../tasks/2026-12-26-spelling-with-cspell-only/PLAN.md).
 
 ### The print check
 

@@ -45,7 +45,7 @@ TALK_UNREAD = (
     "*.py",
     "pyproject.toml",
     "uv.lock",
-    "spelling-words.txt",
+    "cspell.json",
     "eslint.config.js",
 )
 # The files outside the talks that no talk's build reads. Anything else (the

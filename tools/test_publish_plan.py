@@ -31,7 +31,7 @@ def test_a_talks_docs_tests_and_scripts_do_not_render() -> None:
         "art/diving_board.py",
         "art/print-check.ts",
         "uv.lock",
-        "spelling-words.txt",
+        "cspell.json",
     ):
         assert not publish_plan.talk_renders(path), path
 

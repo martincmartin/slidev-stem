@@ -74,7 +74,6 @@ from check_python import (
     run,
     uv_run,
 )
-from talkcheck import deck_files
 
 
 def prettier(directory: Path, fix: bool) -> Check:
@@ -118,15 +117,11 @@ def vuecheck(path: str) -> Check:
     return Check("vue roots", STEM, ("pnpm", "--silent", "vuecheck", path))
 
 
-def spellcheck(directory: Path) -> Check:
-    """The spelling check (spellcheck.ts) of the talk's deck files: the text
-    that the audience and the readers see."""
-    files = (str(lib.display_path(file)) for file in deck_files(directory))
-    return Check(
-        "spelling",
-        STEM,
-        ("pnpm", "--silent", "spellcheck", str(lib.display_path(directory)), *files),
-    )
+def spelling(directory: Path) -> Check:
+    """The talk's spelling check (`check:spelling`) of the text that the
+    audience and the readers see. Every talk has one: a talk without the script
+    fails."""
+    return Check("spelling", directory, ("pnpm", "--silent", "check:spelling"))
 
 
 def source_phases(
@@ -502,7 +497,7 @@ def talk_phases(
         *typescript_checks(directory),
         *generation_checks(directory, work),
         Check("palette", STEM, uv_run("tools/palette.py", "--talk", talk)),
-        spellcheck(directory),
+        spelling(directory),
         vuecheck(talk),
         Check("talk setup", STEM, uv_run("tools/talkcheck.py", talk)),
         doccheck(directory, DOC_PATHS),
