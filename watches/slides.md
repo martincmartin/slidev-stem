@@ -212,14 +212,14 @@ spiral.]
 <!-- handout
 
 In 1675 Christiaan Huygens, a Dutch scientist, invented the _hairspring_. Like a
-metronome, its rate sets the rhythm for the entire watch. It's a ribbon of
-steel, the outer end is fixed, and the inner end swings about the axle. But why
-does it swing?
+metronome, it sets the rhythm for the entire watch. It is a ribbon of steel with
+its outer end fixed, while the inner end swings back and forth with the axle.
+But why does it swing?
 
 [click] It's easier to understand with something straight, like a diving board.
-When bent away from straight (rest), it pushes back. When you let it go, it
-moves back to its rest shape, but then momentum carries it through and it
-overshoots. At its topmost position it stops and heads back down, then
+Bend it down away from its straight rest shape, and it pushes back. When you let
+go, it moves back up to its rest shape, but momentum carries it past and it
+overshoots. At the top of its swing, it stops and heads back down, then
 overshoots again. It swings back and forth around its rest shape.
 
 [click]
@@ -355,15 +355,16 @@ to a hundredth of a percent!
 
 <!-- handout
 
-On its own, the hairspring would swing much faster than we showed, causing
-rubbing parts to wear out, and friction would throw off its rhythm.
+On its own, the hairspring would swing much faster than we showed, wearing out
+rubbing parts, and with so little mass, friction would easily throw off its
+rhythm.
 
 [click] The hairspring provides the _restoring force_, while the balance wheel
-provides the _inertia_.
+provides the _inertia_, making it harder for friction or bumps to disturb the
+swing.
 
-[click] It's amazing to me how accurate a modern mechanical watch is. You don't
-even need an expensive Swiss watch to get this accurate, an everyday one can do
-it.
+[click] You don't even need an expensive Swiss watch to get this amazing
+accuracy, an everyday Seiko or Citizen can do it.
 
 [click] If I made a table it would be all wobbly and crooked because the cuts
 would be off. It blows my mind that, for $100, I can get a purely mechanical
@@ -586,8 +587,8 @@ wheel, with its slanted, pointed teeth, turns counterclockwise in small steps.]
 Our next goal is to drive the second hand. The balance wheel swings back and
 forth, but the hands need to turn one way.
 
-[click] There's a force trying to turn the escape wheel. We'll explain it in a
-few slides. On its own, the wheel would just spin and spin.
+[click] A hidden force is trying to turn the _escape wheel_, we'll see where
+that force comes from later. On its own, the wheel would just spin and spin.
 
 [click]
 
@@ -595,8 +596,8 @@ few slides. On its own, the wheel would just spin and spin.
 stops. The red pallet stone on the fork's lower arm blocks a tooth. The curved
 arrow still shows the force trying to turn the wheel.]
 
-The _pallet_ stops it. Each of the fork's two arms holds a _pallet stone_. One
-of them catches a tooth, stopping the escape wheel from turning.
+The _pallet_ stops it. Each of its two arms holds a _pallet stone_. One of them
+catches a tooth, stopping the escape wheel from turning.
 
 [click]
 
@@ -620,7 +621,7 @@ another small step, and the upper stone catches a tooth.]
 The jewel and pallet stones are made of synthetic ruby or sapphire. They really
 are jewels!
 
-[click] This is where the tick and tock of a watch comes from.
+[click] This is where the tick and tock of a watch come from.
 
 [click] If we put the second hand on the escape wheel, it turns one way! But it
 turns twice as fast as we need. We'll use gears to slow it down.
@@ -851,18 +852,18 @@ first part of the watch that we can read.
 
 <!-- handout
 
-Teeth must move at the same speed because they mesh.
+The teeth must move at the same speed because they mesh.
 
 [click] Four teeth are highlighted on each gear.
 
-[click] Same length of rim passes in the same amount of time.
+[click] The same length of rim passes in the same amount of time.
 
-[click] The big gear's rim is twice as big, so it takes twice as long to make
-one full circle.
+[click] The big gear's circumference is twice as long, so it takes twice as long
+to turn once.
 
-[click:2] Attach the small gear to the escape wheel. This is the mysterious
-force turning the escape wheel, but now the mystery has moved to what's pushing
-the big gear.
+[click:2] We attach the small gear to the escape wheel. Now the hidden force
+turns the big gear, which drives the escape wheel. That leaves the question of
+what drives the big gear.
 
 -->
 
@@ -1150,10 +1151,10 @@ Our next challenge is the minute hand. It needs to turn 60 times slower than the
 second hand. We could try the same trick, but this time the gear would need to
 be 60 times bigger.
 
-[click] There's a limit to how small you can make the small gear, which
-therefore limits how small the big gear can be. Also, that many teeth is
-expensive, and the big gear would turn the wrong way, because two gears that
-mesh rotate in opposite directions.
+[click] You can only make the small gear so tiny, and a gear 60 times bigger
+than that won't fit in the case. Also, a gear with that many teeth is expensive,
+and the big gear would turn the wrong way, because two gears that mesh rotate in
+opposite directions.
 
 [click] So instead, we slow down in two stages.
 
@@ -1402,9 +1403,9 @@ Its inner end is attached to an axle. We'll hold the outer end and wind it.
 [visual: A stud now holds the outer end of the mainspring, and a dashed line
 shows its rest shape. A key turns the axle, and the spring winds in toward it.]
 
-It keeps its length, so it winds toward the axle. The axle only turns one way.
-Like the hairspring, when the mainspring is wound away from its rest shape, it
-pushes back.
+It keeps its length, so it winds toward the axle. The axle only turns one way,
+so it can't unwind yet. Like the hairspring, when the mainspring is wound away
+from its rest shape, it pushes back.
 
 [click]
 
@@ -1422,13 +1423,13 @@ teeth mesh with a small gear on the center wheel's axle. A key winds the spring,
 and the watch starts to run.]
 
 To harness that energy, we attach its outer end to a wheel called the _barrel_.
-The spring can only unwind by turning the wheel, which turns the other gears.
-It's currently too slow to see.
+The spring can only unwind by turning the barrel, which drives the other gears.
+It's turning too slowly to see.
 
-[click] In this time lapse you can see that as the mainspring pushes the barrel,
-the barrel's teeth drive the _center wheel_ and the rest of the gear train. The
-escapement paces the mechanism so everything runs with precise timing, like
-clockwork. When the mainspring is fully unwound, the watch stops.
+[click] In this time lapse, the mainspring pushes the barrel, and its teeth
+drive the _center wheel_, which carries the minute hand. The escapement paces
+the mechanism so everything runs with precise timing, like clockwork. When the
+mainspring is fully unwound, the watch stops.
 
 In this simplified model it only lasts 6 hours, but a typical watch runs for 40
 hours when fully wound.
@@ -1676,10 +1677,10 @@ hand, mainspring, barrel, hairspring, balance wheel and all the gears.]
 <!-- handout
 
 The last hand is the hour hand. We need it to turn once every 12 hours, 12 times
-slower than the minute hand. Unlike the 60 times for the minute hand, 12 times
-bigger is quite practical.
+slower than the minute hand. Unlike a gear 60 times bigger for the minute hand,
+one 12 times bigger is quite practical.
 
-[click:2] So we use the same two-step trick.
+[click:2] So we use the same two-stage trick.
 
 [click:3] And that's how a mechanical watch works!
 
@@ -1869,9 +1870,8 @@ for the people who relied on them and for the people who built them.
 
 <!-- handout
 
-Here's a quick recap, retracing our steps from the hour hand back to the
-hairspring. The time scale in the corner shows how fast the time lapse of each
-segment runs compared to real time.
+We'll retrace our steps from the hour hand back to the hairspring. The time
+scale in the corner shows how much each segment is sped up.
 
 [click]
 
@@ -2069,8 +2069,8 @@ artView: south america
 
 From the mid-1400s on, sailors could find their _latitude_ (north-south) from
 the height of the sun at noon or, at night in the northern hemisphere, from the
-North Star. But they had no reliable way to tell their _longitude_ (east-west)
-at sea. Ships could be 500 miles or more off course.
+height of the North Star. But they had no reliable way to tell their _longitude_
+(east-west) at sea. Ships could be 500 miles or more off course.
 
 -->
 
@@ -2078,6 +2078,10 @@ at sea. Ships could be 500 miles or more off course.
 
 [visual: A globe with South America in the middle, the Pacific on the left, the
 Atlantic on the right, and the west coast of Africa at the right edge.]
+
+Sailors could tell _latitude_ (north-south) from the height of the sun at noon
+or the height of the North Star. But they had no reliable way to tell their
+_longitude_ (east-west) at sea. Ships could be 500 miles or more off course.
 
 -->
 
