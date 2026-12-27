@@ -1116,7 +1116,7 @@ A file that the talk's code fetches must be under the base:
 
 ## Export the text
 
-The handout's text has the same command with the same options, and two more,
+The handout's text has the same command with the same options, and three more,
 `pnpm handout:text` ([handout.md](handout.md#export-the-text)).
 
 ```bash
@@ -1131,6 +1131,8 @@ pnpm article:text --authored              # only your prose that a reader reads,
 pnpm article:text --count                 # each part's words, and the time to read and to say them
 pnpm article:text --part 2 --count        # the same, for one part; or with --section or --through
 pnpm article:text --help                  # the options
+pnpm article:prose --part 2               # --authored --copy: only your prose, on the clipboard, for an AI-text detector
+pnpm article:review --part 2              # the message for a chat's review, on the clipboard
 ```
 
 For a reader that takes text, such as a chatbot asked for feedback on the
@@ -1162,6 +1164,20 @@ those titles, a slide on each line, with its title on the slide after it when
 the two differ. A copy of the page is not the same: it has no figures, because
 alt text is not copied, and it loses the headings' levels, the italics and the
 asides' marks. A print of the page is for paper ("Print", below).
+
+### A review in a chat
+
+`pnpm article:review` and `pnpm handout:review` put a message on the clipboard,
+to paste into a web chat: the prompt, the text, and the format of the reply.
+They take `--part`, `--section` and `--through`. The prompts and the steps of a
+review are in the `review-editor` project of
+[slidev-tools](https://github.com/martincmartin/slidev-tools/tree/main/review-editor),
+which runs `article:text` or `handout:text --live` for the text. It is a tool of
+the author's, not a package of the talk: the script finds it at
+`~/Develop/slidev/tools/main`, by a path relative to the talk. Nothing else in
+the talk needs it.
+
+### The forms of the text
 
 **On the clipboard** (`--copy`): for a paste into an editor that shows
 formatting, such as TextEdit, Pages, Mail or a web page's editor. The headings

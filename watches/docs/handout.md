@@ -61,6 +61,8 @@ The speaker's cues, as before.
   reads the slide first, above it, and text that says the same again annoys
   them. It holds all that the speaker says at that click, also what the speaker
   will remember and the notes leave out (`slide-patterns.md`, "Speaker notes").
+  So it is held to the standard of good speaker notes, not of an article's
+  prose: one short sentence can be all that a click needs.
 - **A part is Markdown**, usually a list, rendered as the article text is: `--`
   is an en dash, and quotes are smart. A link works in the PDF.
 - **Sources are optional.** The user decides if a claim gets one. A source makes
@@ -183,26 +185,37 @@ pnpm handout --out other.pdf
 pnpm handout:text > handout.md            # the whole handout, in about 8 seconds
 pnpm handout:text --part 3                # one part
 pnpm handout:text --section "2. dress"    # one slide's text
+pnpm handout:text --live                  # click by click, as the live page, not the PDF's pages
 pnpm handout:text --no-slides             # without what the slides show, at once
 pnpm handout:text --missing               # the drawings that have no description
 pnpm handout:text --count                 # each part's words, and the time to read them
-pnpm handout:text --authored              # only your prose, for an AI-text detector
 pnpm handout:text --help                  # the options
+pnpm handout:prose --part 1               # only your prose, on the clipboard: for an AI-text detector
+pnpm handout:review --part 1              # the message for a chat's review, on the clipboard
 ```
 
 The command is the article's, with the same options
 ([article.md](article.md#export-the-text) says how each works; `--through`,
-`--list-sections` and `--copy` too) and two of its own. It gives each slide's
-title, and then, for each page of the PDF, what the slide shows, and the page's
-handout text with its sources, and each photo's caption after "Credit:". The
-handout tool's own code reads the text (`watch/handout-text.ts`), so the export
-has the slides, the parts and the pages of the PDF.
+`--list-sections` and `--copy` too) and three of its own. `handout:prose` is
+`--authored --copy`, and `handout:review` is in
+[article.md](article.md#a-review-in-a-chat). It gives each slide's title, and
+then, for each page of the PDF, what the slide shows, and the page's handout
+text with its sources, and each photo's caption after "Credit:". The handout
+tool's own code reads the text (`watch/handout-text.ts`), so the export has the
+slides, the parts and the pages of the PDF.
 
 **What the slide shows** is in square brackets, for a reader that cannot see the
 slide, such as a chatbot: the handout text adds to the slide, and does not make
 sense without it. The first page of a slide has `[Slide: …]`, and each later
 page has `[Slide changes: …]`, with only what differs from the page before. A
 page where nothing changes has none.
+
+**Click by click** (`--live`): the live page shows one click at a time, but a
+page of the PDF can join some clicks (`handoutPages`). With `--live`, each click
+that has text or changes the slide has its own block, such as
+`[Click 2. Slide changes: …]`. A drawing's description is written for a page of
+the PDF, so an earlier click of that page says "described at click 4". A review
+in a chat uses this form.
 
 - **The words** come from the slide on the screen, not from `slides.md`: many
   are in components and in `<script setup>`. So this part of the export needs a

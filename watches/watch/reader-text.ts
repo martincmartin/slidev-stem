@@ -39,7 +39,7 @@ import {
   handoutWords,
   undescribedPages,
 } from "./handout-text.ts";
-import type { SlideViews } from "./handout-text.ts";
+import type { HandoutSteps, SlideViews } from "./handout-text.ts";
 import { seenSlides } from "./seen-slides.ts";
 import { TITLE_PREFIX_LENGTH, WHOLE_TEXT } from "./text-extract.ts";
 import type {
@@ -57,8 +57,11 @@ interface ReaderText {
   /** For a text that does not say itself what the slides show; else
    *  `null`. */
   readonly withSlides: {
-    /** The text, with what the slides show. */
-    readonly text: (extract: TextExtract) => Promise<string>;
+    /** The text, with what the slides show at each of the steps. */
+    readonly text: (
+      extract: TextExtract,
+      steps: HandoutSteps,
+    ) => Promise<string>;
     /** The slides, a line for each, with a drawing that has no
      *  description. */
     readonly missing: (extract: TextExtract) => Promise<readonly string[]>;
@@ -107,7 +110,7 @@ interface ReaderDocument {
    *  it. */
   readonly columns: readonly Column[];
   readonly notes: readonly string[];
-  /** Whether it takes `--no-slides` and `--missing`
+  /** Whether it takes `--live`, `--no-slides` and `--missing`
    *  (`ReaderText.withSlides`). */
   readonly slidesOptions: boolean;
   /** What `--help` says of the text and of its options that differ. */
@@ -165,12 +168,13 @@ const HANDOUT: ReaderDocument = {
     text: (extract, words) => handoutText(slides, extract, words),
     words: (extract) => handoutWords(slides, extract),
     withSlides: {
-      text: async (extract) =>
+      text: async (extract, steps) =>
         handoutText(
           slides,
           extract,
           "described",
           await slideViews(slides, extract),
+          steps,
         ),
       missing: async (extract) =>
         undescribedPages(slides, extract, await slideViews(slides, extract)),
@@ -322,12 +326,14 @@ function wordTable(
 /** The usage of the command for `document`, the text called `name`. */
 const usage = (name: string, { slidesOptions }: ReaderDocument): string =>
   `usage: pnpm ${name}:text [--part N | [--section TITLE] [--through TITLE]]
-                         ${slidesOptions ? "[--count | --missing | [--copy] [--authored | --no-slides]]" : "[--count | [--copy] [--authored]]"}
+                         ${slidesOptions ? "[--count | --missing | [--copy] [--authored | --live | --no-slides]]" : "[--count | [--copy] [--authored]]"}
        pnpm ${name}:text --list-sections
        pnpm ${name}:text --help`;
 
 /** The help of the options for what the slides show. */
-const SLIDES_HELP = `  --no-slides        without what each slide shows ([Slide: ...],
+const SLIDES_HELP = `  --live             what the slide shows at each click, as the live handout
+                     steps through them, not on each page of the PDF
+  --no-slides        without what each slide shows ([Slide: ...],
                      [Slide changes: ...]): at once, with no build and no
                      browser
   --missing          the slides with a drawing that has no description,
@@ -368,8 +374,9 @@ type Request =
       readonly kind: "text" | "copy";
       readonly extract: TextExtract;
       readonly words: TextWords;
-      /** With what the slides show, if the text has that. */
-      readonly slides: boolean;
+      /** With what the slides show at each of these, if the text has that;
+       *  `null`: without. */
+      readonly slides: HandoutSteps | null;
     }
   | { readonly kind: "count" | "missing"; readonly extract: TextExtract }
   | { readonly kind: "wrong"; readonly reason: string };
@@ -387,6 +394,7 @@ function request(argv: readonly string[], document: ReaderDocument): Request {
         count: { type: "boolean" },
         copy: { type: "boolean" },
         authored: { type: "boolean" },
+        live: { type: "boolean" },
         "no-slides": { type: "boolean" },
         missing: { type: "boolean" },
         "list-sections": { type: "boolean" },
@@ -428,15 +436,26 @@ function request(argv: readonly string[], document: ReaderDocument): Request {
     return { kind: "wrong", reason: "give --count or --authored, not both" };
   }
   const noSlides = values["no-slides"] === true;
+  const live = values.live === true;
   const missing = values.missing === true;
-  if ((noSlides || missing) && !document.slidesOptions) {
+  if ((live || noSlides || missing) && !document.slidesOptions) {
     return {
       kind: "wrong",
-      reason: "only the handout has --no-slides and --missing",
+      reason: "only the handout has --live, --no-slides and --missing",
     };
   }
-  if (missing && (values.count ?? values.copy ?? values.authored ?? noSlides)) {
+  if (
+    missing &&
+    (values.count ?? values.copy ?? values.authored ?? (live || noSlides))
+  ) {
     return { kind: "wrong", reason: "--missing takes only an extract" };
+  }
+  if (live && (values.count ?? values.authored ?? noSlides)) {
+    return {
+      kind: "wrong",
+      reason:
+        "--live is of what the slides show: not with --count, --authored or --no-slides",
+    };
   }
   let extract: TextExtract = WHOLE_TEXT;
   if (values.section?.trim() === "") {
@@ -464,7 +483,7 @@ function request(argv: readonly string[], document: ReaderDocument): Request {
     extract,
     words,
     // the authored words are never the slide's
-    slides: words === "described" && !noSlides,
+    slides: words === "authored" || noSlides ? null : live ? "clicks" : "pages",
   };
 }
 
@@ -492,7 +511,7 @@ async function output(
     case "copy": {
       const markdown =
         asked.slides && text.withSlides
-          ? await text.withSlides.text(asked.extract)
+          ? await text.withSlides.text(asked.extract, asked.slides)
           : text.text(asked.extract, asked.words);
       if (asked.kind === "text") return markdown;
       copyRich(markdown);

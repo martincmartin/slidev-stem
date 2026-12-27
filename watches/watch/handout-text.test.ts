@@ -244,6 +244,63 @@ At the end.
   );
 });
 
+test("in the live handout, each click with text or a change has its own block", () => {
+  assert.equal(
+    handoutText(WHEELS, undefined, "described", WHEEL_VIEWS, "clicks"),
+    `### Wheels
+
+[Slide: "Wheels"; "Small". Visual: Two wheels, turning.]
+
+Two wheels.
+
+[Click 1. Slide changes: Visual: The big wheel stops.]
+
+It stops.
+
+[Click 2. Slide changes: Adds "Never on a page". Removes "Small".]
+
+[Click 3. Slide changes: Adds "Big". Removes "Never on a page". Visual: the drawing changes, not described.]
+
+[Click 4. Slide changes: Picture: A photo of a very old wheel, in a museum in London.]
+
+At the end.
+`,
+  );
+  // a page of the PDF for both clicks, described at its last
+  assert.match(
+    handoutText(
+      [slide("Two", "[click] [visual: Two.]", { handoutPages: "last" })],
+      undefined,
+      "described",
+      {
+        seen: new Map([
+          [
+            1,
+            [
+              seenClick([], { drawing: "one" }),
+              seenClick([], { drawing: "two" }),
+            ],
+          ],
+        ]),
+        described: new Map(),
+      },
+      "clicks",
+    ),
+    /\[Slide: Visual: a drawing, described at click 1\.\]\n\n\[Click 1\. Slide changes: Visual: Two\.\]/,
+  );
+  const same = seenClick(["Two"]);
+  assert.equal(
+    handoutText(
+      [slide("Two", "One.\n\n[click:2] Two.", { handoutPages: "last" })],
+      undefined,
+      "described",
+      { seen: new Map([[1, [same, same, same]]]), described: new Map() },
+      "clicks",
+    ),
+    '### Two\n\n[Slide: "Two".]\n\nOne.\n\n[Click 2. The slide does not change.]\n\nTwo.\n',
+  );
+});
+
 test("without it, and in the authored words, the slides are not there", () => {
   const text = "### Wheels\n\nTwo wheels.\n\nIt stops.\n\nAt the end.\n";
   assert.equal(handoutText(WHEELS), text);

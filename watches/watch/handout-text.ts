@@ -48,6 +48,10 @@ export interface SlideViews {
   readonly described: ReadonlyMap<number, ReadonlyMap<number, string>>;
 }
 
+/** What the export with the slides goes through: the pages of the PDF, or the
+ *  clicks of the live handout, which shows each click by itself. */
+export type HandoutSteps = "pages" | "clicks";
+
 /** A title of the handout, with its slides: one, or more if the slides after
  *  it have the same title, as a heading slide and the slide that follows it
  *  can (docs/slide-patterns.md, "Two sides of a trend"). */
@@ -181,7 +185,8 @@ function describedTexts({
   return [...credits, ...parts].sort((one, other) => one.clicks - other.clicks);
 }
 
-/** A page of the handout, with what its slide shows. */
+/** A page of the handout, or a click of the live handout, with what its slide
+ *  shows. */
 interface SeenPage {
   readonly slide: HandoutTool.HandoutSlide;
   readonly run: HandoutTool.PageRun;
@@ -198,11 +203,15 @@ interface SeenPage {
   readonly descriptions: readonly string[];
 }
 
-/** The pages of `slide`. Throws if its handout does not fit its clicks. */
+/** The pages of `slide`, or its clicks. Throws if its handout does not fit its
+ *  clicks. */
 function seenPages(
-  slide: HandoutTool.HandoutSlide,
+  paged: HandoutTool.HandoutSlide,
   { seen, described }: SlideViews,
+  steps: HandoutSteps,
 ): SeenPage[] {
+  const slide: HandoutTool.HandoutSlide =
+    steps === "clicks" ? { ...paged, pages: "each" } : paged;
   const clicks = seen.get(slide.no) ?? [];
   const last = clicks.length - 1;
   const [problem] = slideProblems(slide, last);
@@ -261,9 +270,17 @@ const sentence = (text: string): string =>
   /[.!?…]["”)]?$/.test(text) ? text : `${text}.`;
 
 /** What the slide shows on `page`, or what changes on it from the page
- *  before, in brackets; nothing if nothing changes. */
-function slideBlock(page: SeenPage): string[] {
-  const { now, before, newPictures, drawingChanges, descriptions } = page;
+ *  before, in brackets; nothing if nothing changes. A click of the live
+ *  handout has its number, and one with text (`hasText`) always has a block,
+ *  so that the texts of two clicks do not look like one. `describedAt` is the
+ *  later click that describes what is drawn, if this one does not. */
+function slideBlock(
+  page: SeenPage,
+  steps: HandoutSteps,
+  hasText: boolean,
+  describedAt: number | null,
+): string[] {
+  const { run, now, before, newPictures, drawingChanges, descriptions } = page;
   const words = missingFrom(now.words, before?.words);
   const goneWords = missingFrom(before?.words ?? [], now.words);
   const gonePictures = missingFrom(before?.pictures ?? [], now.pictures);
@@ -275,31 +292,56 @@ function slideBlock(page: SeenPage): string[] {
     ...descriptions.map((text) => `Visual: ${sentence(text)}`),
     ...(drawingChanges && descriptions.length === 0
       ? [
-          `Visual: ${before ? "the drawing changes" : "a drawing"}, not described.`,
+          `Visual: ${before ? "the drawing changes" : "a drawing"}, ${describedAt === null ? "not described" : `described at click ${String(describedAt)}`}.`,
         ]
       : []),
   ];
-  if (facts.length === 0) return [];
-  return [`[${before ? "Slide changes" : "Slide"}: ${facts.join(" ")}]`];
+  const click = `Click ${String(run.last)}. `;
+  if (facts.length === 0) {
+    return steps === "clicks" && before && hasText
+      ? [`[${click}The slide does not change.]`]
+      : [];
+  }
+  const label = before ? "Slide changes" : "Slide";
+  return [
+    `[${steps === "clicks" && before ? click : ""}${label}: ${facts.join(" ")}]`,
+  ];
 }
 
-/** The texts of a section's slides, in order. With `views`, each page of the
- *  handout starts with what its slide shows (`slideBlock`). */
+/** The texts of a section's slides, in order. With `views`, each of the
+ *  handout's `steps` starts with what its slide shows (`slideBlock`). */
 function sectionTexts(
   { slides }: HandoutSection,
   views: SlideViews | null,
+  steps: HandoutSteps,
 ): string[] {
   return slides.flatMap((slide) => {
     const texts = describedTexts(slide);
     if (!views) return texts.map(({ markdown }) => markdown);
-    return seenPages(slide, views).flatMap((page) => [
-      ...slideBlock(page),
-      ...texts
-        .filter(
-          ({ clicks }) => clicks >= page.run.first && clicks <= page.run.last,
-        )
-        .map(({ markdown }) => markdown),
-    ]);
+    const pages = seenPages(slide, views, steps);
+    const last = pages.at(-1)?.run.last ?? 0;
+    return pages.flatMap((page) => {
+      // a description is written for a page of the PDF, at its last click
+      const pdfPage = pageOf(slide, page.run.last, last);
+      const describing = pages.find(
+        ({ run, descriptions }) =>
+          run.last > page.run.last &&
+          run.last <= pdfPage.last &&
+          descriptions.length > 0,
+      );
+      const said = texts.filter(
+        ({ clicks }) => clicks >= page.run.first && clicks <= page.run.last,
+      );
+      return [
+        ...slideBlock(
+          page,
+          steps,
+          said.length > 0,
+          describing?.run.last ?? null,
+        ),
+        ...said.map(({ markdown }) => markdown),
+      ];
+    });
   });
 }
 
@@ -323,7 +365,7 @@ export function undescribedPages(
   return extracted(handoutParts(slides), extract)
     .flatMap((section) => section.slides)
     .flatMap((slide) => {
-      const clicks = seenPages(slide, views)
+      const clicks = seenPages(slide, views, "pages")
         .filter((page) => page.drawingChanges && page.descriptions.length === 0)
         .map((page) => String(page.run.last));
       return clicks.length === 0
@@ -341,19 +383,20 @@ function heading({ layout, line }: HandoutSection): string {
 }
 
 /** The handout as Markdown, for `extract`, in `words`: each section's title,
- *  and its slides' handout text; and, with `views`, what each page's slide
- *  shows, but not in the authored words. */
+ *  and its slides' handout text; and, with `views`, what the slide shows at
+ *  each of the `steps`, but not in the authored words. */
 export function handoutText(
   slides: readonly DeckSlide[],
   extract: TextExtract = WHOLE_TEXT,
   words: TextWords = "described",
   views: SlideViews | null = null,
+  steps: HandoutSteps = "pages",
 ): string {
   const chunks = extracted(handoutParts(slides), extract).flatMap((section) => [
     heading(section),
     ...(words === "authored"
       ? section.slides.flatMap(authoredTexts)
-      : sectionTexts(section, views)),
+      : sectionTexts(section, views, steps)),
   ]);
   // a caption or a source that is taken out leaves its empty lines
   return `${chunks.join("\n\n").replace(/\n{3,}/g, "\n\n")}\n`;
