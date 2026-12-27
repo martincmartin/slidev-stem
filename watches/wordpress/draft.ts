@@ -25,11 +25,11 @@ import {
 } from "../addons/article/post.ts";
 import type { FigureHandling, Media } from "../addons/article/post.ts";
 import { makeGlobe } from "../globe/model.ts";
-import { htmlParts, shownSlides } from "../watch/article-text.ts";
+import { htmlParts } from "../watch/article-text.ts";
 import type { HtmlPart } from "../watch/article-text.ts";
 import { pictureKey } from "../watch/article.ts";
 import { makeArt } from "../watch/art.ts";
-import { deckSlides, TALK } from "../watch/deck.ts";
+import { deckSlides, shownSlides, TALK } from "../watch/deck.ts";
 import type { DeckSlide } from "../watch/deck.ts";
 import { isRecord } from "../webgl/checked.ts";
 import { figureSvg, talkPalette } from "./featured.ts";

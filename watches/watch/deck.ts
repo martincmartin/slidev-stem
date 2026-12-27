@@ -28,6 +28,11 @@ export async function deckSlides(talk: string = TALK): Promise<DeckSlide[]> {
   }));
 }
 
+/** The slides that show: Slidev leaves the hidden ones out. */
+export function shownSlides(slides: readonly DeckSlide[]): DeckSlide[] {
+  return slides.filter((slide) => slide.frontmatter["hide"] !== true);
+}
+
 /** The frontmatter of the first slide with this title. Throws if none has. */
 export async function slideFrontmatter(
   title: string,

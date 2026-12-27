@@ -3,10 +3,11 @@
 **Covers:** the handout of the talk, or of one part of it, for people who did
 not see it or who want to remember it: a PDF with the slide on top and its
 bullet points so far under it. How this talk writes the handout text, its
-sources and its photos' captions, which clicks share a page, and what this
-talk's handout shows in its own way. **Read before** you change a slide's
-handout text (only when the user asks), mark a slide `handoutHidden`,
-`handoutReplaces` or `handoutPages`, or check or make a handout. **Tasks:**
+sources and its photos' captions, which clicks share a page, how to export its
+text and count its words, and what this talk's handout shows in its own way.
+**Read before** you change a slide's handout text (only when the user asks),
+mark a slide `handoutHidden`, `handoutReplaces` or `handoutPages`, check or make
+a handout, or export its text. **Tasks:**
 [`tasks/2026-12-10-handout/`](../tasks/2026-12-10-handout/PLAN.md) (the name,
 the layout, the crop, and how the PDF is made).
 
@@ -70,6 +71,9 @@ The speaker's cues, as before.
   on another slide, number through the slide, so that no page shows a number
   twice, and start from 1 again at a click that clears the text. Women's Fashion
   is the example.
+- **A numbered list is a list of sources,** with marks or without: the text
+  export leaves it out of the prose ("Export the text"). Give any other list
+  bullets.
 - **A mark is a `<sup>` tag, not a superscript character.** Not an oversight:
   the house font's Latin subset has `¹`, `²` and `³` only, so `⁴` would show in
   another font. A `<sup>` raises the font's own digits, so any number looks the
@@ -167,6 +171,37 @@ pnpm handout --out other.pdf
   put a part after the slide's last click.
 - The slides, and so the pages, can change after each edit: make the PDF again
   from the commit that you send.
+
+## Export the text
+
+```bash
+pnpm handout:text > handout.md            # the whole handout
+pnpm handout:text --part 3                # one part
+pnpm handout:text --section "dress watch" # one slide's text
+pnpm handout:text --count                 # each part's words, and the time to read them
+pnpm handout:text --authored              # only your prose, for an AI-text detector
+pnpm handout:text --help                  # the options
+```
+
+The command is the article's, with the same options
+([article.md](article.md#export-the-text) says how each works; `--through`,
+`--list-sections` and `--copy` too), and it also needs no build and no browser.
+It gives each slide's title, and then its handout text in the order of its
+clicks, with the sources, and each photo's caption after "Credit:". The handout
+tool's own code reads the text (`watch/handout-text.ts`), so the export has the
+slides and the parts of the PDF.
+
+- **It does not have the slide:** its words, its pictures, or what a click
+  changes. The handout text adds to the slide, so a reader of the export alone
+  misses that. The plan to add it:
+  [`tasks/2026-12-26-slide-in-handout-text/`](../tasks/2026-12-26-slide-in-handout-text/PLAN.md).
+- **A slide with the title of the slide before it goes on with that slide's
+  section,** with no second heading: Women's Fashion is a heading slide and the
+  slide after it.
+- **`--authored` and `--count` leave out the sources, their marks and the
+  captions,** as the article's leave out its photos' credits: they are not
+  prose. The sources are the numbered lists, and a mark is a `<sup>` tag with
+  only numbers in it. The titles count.
 
 ## This talk's rules
 

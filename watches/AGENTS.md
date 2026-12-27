@@ -37,8 +37,9 @@ Before you…
   the live site (martincmartin.com), export its text, count its words, or change
   how a part prints: `docs/article.md`, and `../docs/export.md`.
 - change a slide's handout text (only when the user asks), mark a slide
-  `handoutHidden`, `handoutReplaces` or `handoutPages`, or check or make a
-  handout: `docs/handout.md`, and `../docs/export.md`.
+  `handoutHidden`, `handoutReplaces` or `handoutPages`, check or make a handout,
+  export its text or count its words: `docs/handout.md`, and
+  `../docs/export.md`.
 - change the handout's tool, or move the talk to a newer version of it:
   `../docs/talks.md`, "The shared Slidev tools".
 - change a drawing, or claim that one is legible: `docs/measurements.md`,

@@ -740,7 +740,8 @@ support".
 | `setup/main.ts`                                               | makes the page's art before the app mounts, with the globe only where the page shows it ("What a page loads"), and gives the article the talk's rules (`ARTICLE_HOOKS`)                                                                                                          |
 | `watch/article.ts`                                            | the talk's rules: default figures, a picture's key and box, the camera's key, marks, the `article` settings, the controls' words                                                                                                                                                 |
 | `addons/article/text.ts`                                      | the page plan as Markdown, for the text export                                                                                                                                                                                                                                   |
-| `watch/article-text.ts`                                       | the text export (`pnpm article:text`, and its options in "Export the text") and its word count, and the page that the talk's tests check, from `slides.md`                                                                                                                       |
+| `watch/article-text.ts`                                       | the article from `slides.md`, with its text in Markdown, for the text export and the talk's tests, or in HTML, for its posts                                                                                                                                                     |
+| `watch/reader-text.ts`, `watch/text-extract.ts`               | the text export's command, for the article (`pnpm article:text`) and the handout (`pnpm handout:text`), with its options ("Export the text") and its word count; and how it finds a slide by its title                                                                           |
 | `global-bottom.vue`, `components/FigureLayer.vue`             | in a figure, the layer is the figure's: the watch at the figure's click, the board, "tick" and "tock", the time scale                                                                                                                                                            |
 | `webgl/shared.ts`, `watch/instance.ts`                        | one renderer, one WebGL context, for all the figures (`sharedStage`)                                                                                                                                                                                                             |
 
@@ -1115,6 +1116,9 @@ A file that the talk's code fetches must be under the base:
 
 ## Export the text
 
+The handout's text has the same command with the same options,
+`pnpm handout:text` ([handout.md](handout.md#export-the-text)).
+
 ```bash
 pnpm article:text > article.md            # the whole article, as one page, in under a second
 pnpm article:text --part 2 > part-2.md    # one page, as the reader gets it
@@ -1146,7 +1150,7 @@ the talk. A section (`--section`) is one slide: its heading and what follows it,
 up to the next slide's heading. It finds the slide by its title in the article
 (`articleTitle`) or on the slide, in any case. If no title is the same, it takes
 the start of a title, of at least `TITLE_PREFIX_LENGTH` characters
-(`watch/article-text.ts`): `--section "hunt for"` is the Hunt for Juan Fernández
+(`watch/text-extract.ts`): `--section "hunt for"` is the Hunt for Juan Fernández
 Island slide. A whole title wins over a longer one that starts with it. It fails
 with the article's titles if no slide matches, or with the matches if more than
 one does. `--through` takes the same titles, and gives that slide's part as
@@ -1165,12 +1169,12 @@ are headings, `_italics_` are italics and the links are links, with no Markdown
 marks. It renders the Markdown as the page renders the article text (`MARKDOWN`
 in `addons/article/comment.ts`, with curly quotes), and macOS's `textutil`
 converts the HTML to RTF and to plain text. It puts all three on the clipboard,
-as an editor's copy does (`copyRich` in `watch/article-text.ts`): an editor
-takes the form that it can show, and a box for plain text takes the text. So
-`--copy` works on macOS only. It writes the clipboard itself, not through
-`pbcopy`, and this is not an oversight: from RTF, `pbcopy` stores only the RTF,
-with empty plain text, and GPTZero's box pasted nothing. A relative link, such
-as `../2/`, goes nowhere outside the page.
+as an editor's copy does (`copyRich` in `watch/reader-text.ts`): an editor takes
+the form that it can show, and a box for plain text takes the text. So `--copy`
+works on macOS only. It writes the clipboard itself, not through `pbcopy`, and
+this is not an oversight: from RTF, `pbcopy` stores only the RTF, with empty
+plain text, and GPTZero's box pasted nothing. A relative link, such as `../2/`,
+goes nowhere outside the page.
 
 **Only the author's text** (`--authored`): for an AI-text detector, such as
 GPTZero, which must judge only what the author wrote. It has each text that

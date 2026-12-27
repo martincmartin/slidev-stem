@@ -1,0 +1,34 @@
+Springs, Scurvy, and Style: pages 0; drawing changes at 0; described at 0
+Mechanical Marvels: pages 0; drawing changes at 0; described at none
+Hairspring: pages 0,1,2,3; drawing changes at 0,2,3; described at 0,2,3
+Balance Wheel: pages 3; drawing changes at 3; described at 3
+Escapement: pages 0,1,2,3,4,5,6,7,8; drawing changes at 0,1,2,3,4,5,6,7,8; described at 1,2,6,7,8
+Gears: pages 4,6; drawing changes at 4,6; described at 4,6
+Gear Train: pages 0,1,2,4,5; drawing changes at 0,1,2,4,5; described at 1,2,4
+Mainspring: pages 0,1,2,3,4; drawing changes at 0,1,2,3,4; described at 0,1,2,4
+Hour Hand: pages 1,4,5; drawing changes at 1,4,5; described at 1,4,5
+The Whole Watch: pages 0,1,2,3,4,5,6,7,8; drawing changes at 0,1,2,3,4,5,6,7,8; described at 0
+Meant Life or Death: pages 0; drawing changes at 0; described at 0
+Age of Sail: Longitude Was Guesswork: pages 0; drawing changes at 0; described at none
+Hunt for Juan Fernández Island, 1741: pages 0,1,2,3,4,5; drawing changes at 0,1,2,3,4; described at 0,1
+  (no watch, map or photo: The Longitude Prize, 1714, 1 pages)
+Longitude From Time: pages 0,1,3; drawing changes at 0,1,3; described at 0
+  (no watch, map or photo: How Accurate Did the Watch Need to Be?, 1 pages)
+  (no watch, map or photo: Sir Isaac Newton’s Doubts, 1714, 1 pages)
+  (no watch, map or photo: Did Harrison Win the Prize?, 1 pages)
+A Minute Is Life or Death, 1853: pages 2,4; drawing changes at 2; described at 2
+World War I, Trenches at Night, 1917: pages 1,2; drawing changes at 1,2; described at 2
+Look Good on Your Wrist: pages 0; drawing changes at 0; described at none
+  (no watch, map or photo: Six Watch Styles Men Still Wear, 1 pages)
+  (no watch, map or photo: Time Is Money, 1 pages)
+  (no watch, map or photo: The Swiss Win the War, 4 pages)
+  (no watch, map or photo: “Someday All Watches Will Be Made This Way”, 3 pages)
+  (no watch, map or photo: Women’s Fashion, 1 pages)
+  (no watch, map or photo: Questions?, 1 pages)
+{
+  pages: 106,
+  drawn: 53,
+  described: 29,
+  words: 1115,
+  pictureWords: 997
+}

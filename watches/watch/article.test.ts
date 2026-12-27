@@ -26,13 +26,12 @@ import {
   stepSettings,
 } from "./article.ts";
 import {
-  articleHtml,
   articleSections,
   articleText,
   articleWords,
-  copyRich,
   markdownPage,
 } from "./article-text.ts";
+import { copyRich, readerHtml } from "./reader-text.ts";
 import type { PageBlock } from "../addons/article/plan.ts";
 import { historyOf } from "../addons/article/history.ts";
 import { deckSlides, slideFrontmatter } from "./deck.ts";
@@ -431,7 +430,7 @@ test("each relative link in the article text goes to a part's page, and to an an
 
 test("the rich text export has headings and italics, not Markdown's marks", () => {
   const text = articleText(slides, watch, { kind: "part", number: 1 });
-  const html = articleHtml(text);
+  const html = readerHtml(text);
   const headings = text.match(/^### .*/gm) ?? [];
   assert.ok(headings.length > 0, "part 1 has headings");
   assert.equal(html.match(/<h3>/g)?.length, headings.length);
@@ -508,9 +507,9 @@ test("the text export finds one slide's section by its title, in any case", () =
   assert.equal(counted.title, "Hour Hand");
   assert.ok(counted.words.body > 0, "the section has words");
   const part1 = articleSections(slides, watch).find(
-    (section) => section.input.title === "How a Mechanical Watch Keeps Time",
+    ({ input }) => input.title === "How a Mechanical Watch Keeps Time",
   );
-  assert.equal(part1?.slideTitle, "Mechanical Marvels", "--list-sections");
+  assert.ok(part1?.titles.includes("Mechanical Marvels"), "--list-sections");
   assert.deepEqual(
     markdownPage(slides, watch, {
       kind: "sections",
