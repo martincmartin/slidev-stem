@@ -107,13 +107,13 @@ articlePost: "https://martincmartin.com/2026/12/08/how-a-mechanical-watch-keeps-
 
 <!-- handout
 
-We'll talk about how they work, how they meant life or death, and how they look
-good on your wrist.
+We'll talk about how watches work, how they meant life or death, and how they
+look good on your wrist.
 
 -->
 
 <!--
-- How they work
+- How watches work
 - Meant Life or Death
 - Look Good on Wrist
 -->
@@ -208,12 +208,16 @@ spiral.]
 
 In 1675 Christiaan Huygens, a Dutch scientist, invented the _hairspring_. Like a
 metronome, its rate sets the rhythm for the entire watch. It's a ribbon of
-steel, the outer end is fixed, the inner end swings about the axle.
+steel, the outer end is fixed, and the inner end swings about the axle. But why
+does it swing?
 
-[click] When bent away from straight (rest), it pushes back, overshoots, over
-and over oscillating. Swings back and forth around its rest shape.
+[click] It's easier to understand with something straight, like a diving board.
+When bent away from straight (rest), it pushes back. When you let it go, it
+moves back to its rest shape, but then momentum carries it through and it
+overshoots. At its topmost position it stops and heads back down, then
+overshoots again. It swings back and forth around its rest shape.
 
-[click] Hairspring works the same way, except its rest shape is a specific
+[click] The hairspring works the same way, except its rest shape is a specific
 spiral.
 
 -->
@@ -336,14 +340,15 @@ to a hundredth of a percent!
 
 <!-- handout
 
-On its own, the hairspring would swing much faster than we showed, wearing out,
-plus friction would affect its rhythm.
+On its own, the hairspring would swing much faster than we showed, causing
+rubbing parts to wear out, and friction would throw off its rhythm.
 
-[click] Hairspring provides the _restoring force_, while the balance wheel
+[click] The hairspring provides the _restoring force_, while the balance wheel
 provides the _inertia_.
 
-[click] It's amazing to me how accurate a modern mechanical watch is. Not even
-an expensive Swiss, but an everyday.
+[click] It's amazing to me how accurate a modern mechanical watch is. You don't
+even need an expensive Swiss watch to get this accurate, an everyday one can do
+it.
 
 [click] If I made a table it would be all wobbly and crooked because the cuts
 would be off. It blows my mind that, for $100, I can get a purely mechanical
@@ -411,9 +416,9 @@ artClicks:
     watchEscapeHand: true
 clicks: 8
 history: "c. 1275"
-# The handout's text starts again at click 8, where the topic turns to the
-# two hands (docs/handout.md)
-handoutReplaces: [8]
+# The handout's text starts again at click 6, where the balance comes back
+# and its jewel rocks the fork (docs/handout.md)
+handoutReplaces: [6]
 # the figure of the fork alone has a button that rocks it (docs/article.md)
 article:
   2:
@@ -505,13 +510,13 @@ figure to rock the pallet fork.
 a tooth of the wheel, and a button "Rock the fork" rocks the pallet fork,
 causing a single tooth to escape.]
 
-Each of the fork's two prongs holds a _pallet stone_. One of them catches a
-tooth, stopping the escape wheel from turning. When the pallet fork rocks, it
-moves the stone out of the way so the wheel can turn. The tooth _escapes_, and
-that's where the escapement gets its name. At the same time, the other stone
-moves in to catch another tooth. The stones are made of synthetic ruby or
-sapphire, which is harder than any steel, so they slide with very little
-friction and barely wear down.
+Each of the fork's two arms holds a _pallet stone_. One of them catches a tooth,
+stopping the escape wheel from turning. When the pallet fork rocks, it moves the
+stone out of the way so the wheel can turn. The tooth _escapes_, and that's
+where the escapement gets its name. At the same time, the other stone moves in
+to catch another tooth. The stones are made of synthetic ruby or sapphire, which
+is harder than any steel, so they slide with very little friction and barely
+wear down.
 
 [click:4] We attach a tiny peg, called an _impulse jewel_, to the balance wheel.
 Like the pallet stones, it's made of synthetic ruby or sapphire, so it really is
@@ -564,14 +569,15 @@ forth, but the hands need to turn one way.
 [click] There's a force trying to turn the escape wheel. We'll explain it in a
 few slides. On its own, the wheel would just spin and spin.
 
-[click] The _pallet_ stops it. Each of the fork's two prongs holds a _pallet
+[click] The _pallet_ stops it. Each of the fork's two arms holds a _pallet
 stone_. One of them catches a tooth, stopping the escape wheel from turning.
 
-[click] Each rock lets one tooth _escape_, the other pallet stone catches a
+[click] Each rock lets one tooth _escape_, and the other pallet stone catches a
 different tooth.
 
-[click:3] The _jewel_ and pallet stones are made of synthetic ruby or sapphire.
-They really are jewels!
+[click:3] The _impulse jewel_ is attached to the balance wheel and rocks the
+fork. The jewel and pallet stones are made of synthetic ruby or sapphire. They
+really are jewels!
 
 [click] This is where the tick and tock of a watch comes from.
 
@@ -806,13 +812,16 @@ first part of the watch that we can read.
 
 Teeth must move at the same speed because they mesh.
 
-[click] Teeth mesh, so they move at the same speed.
+[click] Four teeth are highlighted on each gear.
 
-[click:2] Same length of rim.
+[click] Same length of rim passes in the same amount of time.
+
+[click] The big gear's rim is twice as big, so it takes twice as long to make
+one full circle.
 
 [click:2] Attach the small gear to the escape wheel. This is the mysterious
-force turning the escape wheel, but now the mystery is, what's pushing the big
-gear?
+force turning the escape wheel, but now the mystery has moved to what's pushing
+the big gear.
 
 -->
 
@@ -1091,14 +1100,19 @@ the center wheel is still hidden. That comes next.
 
 <!-- handout
 
-Need the minute hand to turn 60 times slower. Could try the same trick, a gear
-60 times bigger.
+Our next challenge is the minute hand. It needs to turn 60 times slower than the
+second hand. We could try the same trick, but this time the gear would need to
+be 60 times bigger.
 
-[click] There's a limit to how small you can make the small gear. Also that many
-teeth is expensive, and the big gear would turn the wrong way, because two gears
-that mesh rotate in opposite directions.
+[click] There's a limit to how small you can make the small gear, which
+therefore limits how small the big gear can be. Also, that many teeth is
+expensive, and the big gear would turn the wrong way, because two gears that
+mesh rotate in opposite directions.
 
-[click:2] Direction reverses twice. We can put the minute hand on it.
+[click] So instead, we slow down in two stages.
+
+[click] The direction reverses twice, so we're back to clockwise. We can put the
+minute hand on it!
 
 [click:2] Big gears are pushing small gears, all the way from here to the escape
 wheel. So now the mystery is, what pushes this latest big gear? That's up next.
@@ -1225,6 +1239,9 @@ artClicks:
 clicks: 4
 class: mainspring
 history: "c. 1430"
+# The handout's text starts again at click 3, where the bare spring goes into
+# the barrel and the watch comes back (docs/handout.md)
+handoutReplaces: [3]
 ---
 
 # Mainspring
@@ -1322,26 +1339,30 @@ turns six or seven times. It runs for a day or two.
 
 <!-- handout
 
-The hidden mechanism that's turning these gears is the _mainspring_. A spiral
-spring, like the hairspring. But instead of swinging back and forth, it unwinds
-slowly of a day or two.
+The hidden mechanism that's turning these gears is the _mainspring_. It's a
+spiral spring, like the hairspring. But instead of swinging back and forth, it
+unwinds slowly over a day or two.
 
 Its inner end is attached to an axle. We'll hold the outer end and wind it.
 
-[click] Keeps its length, so winds toward the axle. The axle only turns one way.
+[click] It keeps its length, so it winds toward the axle. The axle only turns
+one way. Like the hairspring, when the mainspring is wound away from its rest
+shape, it pushes back.
 
-Like the hairspring, when the mainspring is wound away from its rest shape, it
-pushes back.
+[click] We let go of the outer end. It whips around, releasing the energy we
+just put in.
 
-[click] To harness this, we put it inside a wheel.
+[click] To harness that energy, we attach its outer end to a wheel called the
+_barrel_. The spring can only unwind by turning the wheel, which turns the other
+gears. It's currently too slow to see.
 
-[click] We attach the outer end of the mainspring to the wheel. The spring can
-only unwind by turning the wheel, which turns the other gears. Too slow to see.
+[click] In this time lapse you can see that as the mainspring pushes the barrel,
+the barrel's teeth drive the _center wheel_ and the rest of the gear train. The
+escapement paces the mechanism so everything runs with precise timing, like
+clockwork. When the mainspring is fully unwound, the watch stops.
 
-[click] As the mainspring pushes the barrel, the barrel's teeth drive the center
-wheel and the rest of the gear train. The escapement paces the mechanism so
-everything runs with precise timing, like clockwork. When the mainspring is
-fully unwound, the watch stops.
+In this simplified model it only lasts 6 hours, but a typical watch runs for 40
+hours when fully wound.
 
 -->
 

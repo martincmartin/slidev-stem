@@ -87,9 +87,9 @@ The speaker's cues, as before.
 
 **`handoutReplaces: true`** is for a slide where each click changes the picture,
 such as Women's Fashion, where each click changes a watch. **A list, such as
-`handoutReplaces: [8]`**, is for a click that starts a new topic on the slide,
-such as the Escapement slide's two hands. The column clears at the click even if
-the click has no part, so give it one.
+`handoutReplaces: [6]`**, is for a click that starts a new topic on the slide,
+such as the return of the Escapement slide's balance. The column clears at the
+click even if the click has no part, so give it one.
 
 ### A photo's caption
 
