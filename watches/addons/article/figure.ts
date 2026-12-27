@@ -1,6 +1,6 @@
 // What the article (views/ArticlePage.vue) and a talk's own layers say to
 // each other. The article draws each figure as the slide at a click, with the
-// talk's global and slide layers (Slidev's print component); a layer that
+// talk's bottom and slide layers (components/FigureSlide.vue); a layer that
 // finds `FIGURE` knows that it draws a figure, not the talk's live slide, and
 // which click to show. The talk gives the article its rules with
 // `ARTICLE_HOOKS` (in its setup/main.ts); without them, each slide is one

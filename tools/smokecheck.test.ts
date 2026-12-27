@@ -14,9 +14,13 @@ const FAST: SmokeLimits = {
   visitMs: 10,
 };
 
+/** Slidev's buttons that turn its pen on and off. */
+const PEN = `<button title="Show drawing toolbar"></button>
+  <button title="Hide drawing toolbar"></button>`;
+
 /** A deck of one slide with one click, whose navigation has `fault`. */
 function deck(fault: string): string {
-  return `<div class="slidev-layout">slide</div><script>
+  return `<div class="slidev-layout">slide</div>${PEN}<script>
     const fault = ${JSON.stringify(fault)};
     let click = 0;
     window.slideNavigation = () => ({ slide: 1, click, clicksTotal: 1,
@@ -26,10 +30,12 @@ function deck(fault: string): string {
     if (fault === "page error") setTimeout(() => { throw Error("fixture") }, 0);
     if (fault === "console error") console.error("fixture");
     if (fault === "outside") fetch("https://outside.test/image").catch(() => {});
+    const step = () => { click = 1; history.pushState({}, "", "/1?clicks=1") };
     addEventListener("keydown", () => {
       if (fault === "stall") return;
-      setTimeout(() => { click = 1; history.pushState({}, "", "/1?clicks=1") }, 80);
+      setTimeout(step, 80);
     });
+    addEventListener("mouseup", () => { if (fault === "stroke") step() });
   </script>`;
 }
 
@@ -52,6 +58,7 @@ test("the walk passes a good deck, and fails each fault", async () => {
   const faults = [
     "none",
     "stall",
+    "stroke",
     "early",
     "missing",
     "page error",
@@ -82,7 +89,7 @@ test("with canvas reads blocked, a deck that reads one fails", async () => {
   const walks = await Promise.all(
     cases.map(({ engine, reads }) =>
       walkOf(
-        `<div class="slidev-layout">slide</div><script>
+        `<div class="slidev-layout">slide</div>${PEN}<script>
           window.slideNavigation = () => ({ slide: 1, click: 0, clicksTotal: 0,
             lastSlide: 1, next: null });
           if (${String(reads)}) {

@@ -17,11 +17,14 @@ declare module "@slidev/client/composables/useClicks.ts" {
 }
 
 declare module "@slidev/client/composables/useNav.ts" {
+  import type { Ref } from "vue";
   import type { SlideRoute } from "@slidev/client";
   import type { ClicksContext } from "@slidev/client/composables/useClicks.ts";
   /** A nav that shows one slide at its clicks, and goes nowhere. */
   export interface SlidevContextNav {
-    readonly __fixed: true;
+    readonly currentSlideRoute: Ref<SlideRoute>;
+    readonly currentSlideNo: Ref<number>;
+    readonly clicks: Ref<number>;
   }
   export function useFixedNav(
     route: SlideRoute,
@@ -43,14 +46,27 @@ declare module "@slidev/client/env.ts" {
   export const slideWidth: Ref<number>;
   export const slideHeight: Ref<number>;
   /** The headmatter's settings. */
-  export const configs: { title: string; author?: string };
+  export const configs: {
+    title: string;
+    author?: string;
+    themeConfig: Record<string, unknown>;
+  };
 }
 
-declare module "@slidev/client/internals/PrintSlideClick.vue" {
+declare module "@slidev/client/internals/SlideWrapper.vue" {
   import type { DefineComponent } from "vue";
-  import type { SlidevContextNav } from "@slidev/client/composables/useNav.ts";
-  /** One slide at one click, with the global and slide layers, as an export
-   *  draws it. */
-  const component: DefineComponent<{ nav: SlidevContextNav }>;
+  import type { SlideRoute } from "@slidev/client";
+  import type { ClicksContext } from "@slidev/client/composables/useClicks.ts";
+  /** One slide at its clicks, with its slide layers. */
+  const component: DefineComponent<{
+    clicksContext: ClicksContext;
+    route: SlideRoute;
+  }>;
   export default component;
+}
+
+declare module "#slidev/global-layers" {
+  import type { DefineComponent } from "vue";
+  /** The global-bottom.vue of the talk, its theme and its addons. */
+  export const GlobalBottom: DefineComponent;
 }

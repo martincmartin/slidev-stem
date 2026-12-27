@@ -86,7 +86,7 @@ that reads the article text. The task's `PLAN.md` has their sizes.
   `@/addons/article` or a package name.
 - **A still follows the click of its page.** See [webgl.md](webgl.md), "Mistakes
   that were made once".
-- **The addon uses some Slidev internals** (`PrintSlideClick`, `useFixedNav`,
+- **The addon uses some Slidev internals** (`SlideWrapper`, `useFixedNav`,
   `createFixedClicks`). They changed 1–10 times in two years. Each talk pins its
   own Slidev, so an upgrade breaks nothing until a talk chooses it.
 

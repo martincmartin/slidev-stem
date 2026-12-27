@@ -17,7 +17,8 @@
 // Each press of the right arrow must reach the next position that it declares,
 // and the walk must end at the last slide's last click. A page error or a
 // logged error (browser.ts), a request to another host, missing or wrong
-// navigation data, and a stall fail.
+// navigation data, and a stall fail. So does a stroke of Slidev's pen on slide 1
+// that goes to the next click, as a mouse click on the slide does.
 // It does not check animations, going back, or loading a place directly: run
 // navcheck.ts when you suspect a navigation problem. It exits 1 on a failure,
 // and 2 on a usage error.
@@ -114,6 +115,29 @@ async function navigation(page: Page): Promise<SlideNavigation> {
   );
 }
 
+/** Draw a stroke with Slidev's pen on slide 1. Throws if the stroke goes on to
+ *  the next click: a stroke ends in a click, and the house theme goes on at a
+ *  click, but not while the pen is on (../themes/house/setup/root.ts). */
+async function drawStroke(page: Page, limits: SmokeLimits): Promise<void> {
+  const pen = (action: "Show" | "Hide") =>
+    page
+      .getByTitle(`${action} drawing toolbar`)
+      .first()
+      .dispatchEvent("click", undefined, { timeout: limits.moveTimeoutMs });
+  await pen("Show");
+  const { width, height } = DECK_VIEWPORT;
+  await page.mouse.move(width / 3, height / 3);
+  await page.mouse.down();
+  await page.mouse.move(width / 2, height / 2, { steps: 5 });
+  await page.mouse.up();
+  await page.waitForTimeout(limits.visitMs);
+  const state = await navigation(page);
+  if (!same(state, FIRST)) {
+    throw new Error(`a stroke of the pen went to ${named(state)}`);
+  }
+  await pen("Hide");
+}
+
 /** Press the right arrow from slide 1 to the end. Returns the positions, or
  *  throws at the first that is not the declared one. */
 async function walk(page: Page, limits: SmokeLimits): Promise<Position[]> {
@@ -122,6 +146,7 @@ async function walk(page: Page, limits: SmokeLimits): Promise<Position[]> {
   if (!same(state, FIRST)) {
     throw new Error(`the walk started at ${named(state)}, not 1:0`);
   }
+  await drawStroke(page, limits);
   const positions: Position[] = [FIRST];
   while (state.next !== null) {
     if (positions.length >= MOST_POSITIONS) {

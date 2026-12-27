@@ -1,5 +1,6 @@
 import { useDrawings, useNav } from "@slidev/client";
-import { onBeforeUnmount } from "vue";
+import { onBeforeUnmount, onMounted } from "vue";
+import type { Ref } from "vue";
 import type { SlideNavigation } from "../navigation.ts";
 
 /** What a click must not move past: it works on these itself. */
@@ -42,14 +43,20 @@ function setupNavigationProbe(): void {
 // docs/navigation.md, "Mouse clicks".
 function setupClickToAdvance(): void {
   const navigation = useNav();
-  const { drawingEnabled } = useDrawings();
+  // Once the app is mounted, not now. From Slidev 53.5, the pen is an addon's,
+  // whose setup runs after the theme's. Until then, `useDrawings` gives a pen
+  // that is never on, and each stroke went to the next click.
+  let drawingEnabled: Ref<boolean> | undefined;
+  onMounted(() => {
+    ({ drawingEnabled } = useDrawings());
+  });
   const onClick = (event: MouseEvent) => {
     if (event.button !== 0) return;
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
       return;
     }
     if (!navigation.isPlaying.value && !navigation.isPresenter.value) return;
-    if (drawingEnabled.value) return;
+    if (drawingEnabled?.value) return;
     const target = event.target;
     if (!(target instanceof Element)) return;
     // the slide on the screen (in the presenter view, not the next slide), or

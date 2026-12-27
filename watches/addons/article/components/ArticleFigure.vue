@@ -1,7 +1,7 @@
 <script setup lang="ts">
-// One figure of the article: the slide at a click, live, drawn by Slidev's
-// print component with the talk's own layers, cropped to the picture's box
-// and scaled to the page. The talk's layers find `FIGURE` and draw the
+// One figure of the article: the slide at a click, live, with the talk's own
+// layers (FigureSlide.vue), cropped to the picture's box and scaled to the
+// page. The talk's layers find `FIGURE` and draw the
 // figure's click (../figure.ts).
 //
 // A figure with steps has a control for each step; the talk's layers move
@@ -42,10 +42,7 @@
 // gives no box, a slide's `in-figure` elements are its picture (a painting,
 // a photo): the figure is cropped to them, and hides the slide's text. A
 // slide with neither is the whole slide.
-import { createFixedClicks } from "@slidev/client/composables/useClicks.ts";
-import { useFixedNav } from "@slidev/client/composables/useNav.ts";
 import { slideHeight, slideWidth } from "@slidev/client/env.ts";
-import PrintSlideClick from "@slidev/client/internals/PrintSlideClick.vue";
 import type { SlideRoute } from "@slidev/client";
 import {
   computed,
@@ -68,6 +65,7 @@ import type {
 } from "../figure.ts";
 import type { FigureBlock } from "../plan.ts";
 import { PRINT_FIGURE } from "../post.ts";
+import FigureSlide from "./FigureSlide.vue";
 
 const props = defineProps<{
   figure: FigureBlock;
@@ -107,7 +105,6 @@ const TOUCH_SLOP = 10;
 
 const step = ref(0);
 const clicks = computed(() => props.steps[step.value] ?? 0);
-const nav = useFixedNav(props.route, createFixedClicks(props.route, clicks));
 const near = ref(false);
 const pausedByReader = ref(false);
 const paused = computed(() => props.pausedByPage || pausedByReader.value);
@@ -219,7 +216,7 @@ const LABELS_WAIT_MS = 4000;
  *  callout is), and an <svg> may draw past its box: their parts say where
  *  they draw. */
 function measureLabels(): void {
-  const slide = frame.value?.querySelector(".print-slide-container");
+  const slide = frame.value?.querySelector(".article-figure-slide");
   if (!slide) return;
   const origin = slide.getBoundingClientRect();
   const ratio = origin.width / slideWidth.value;
@@ -428,12 +425,12 @@ watch(picture, measureSoon);
         @pointercancel="endTurn"
         @lostpointercapture="endTurn"
       >
-        <div
+        <FigureSlide
           class="article-figure-slide"
           :class="{ 'article-figure-picture': picture }"
-        >
-          <PrintSlideClick :nav="nav" />
-        </div>
+          :route="route"
+          :clicks="clicks"
+        />
       </div>
       <!-- over the picture's corner, where the labels were: they hide
            while the picture is turned -->
@@ -605,8 +602,11 @@ watch(picture, measureSoon);
 }
 /* While the picture is turned, the slide's own content (the labels and
    their leaders) fades out: it is drawn for the step's view. The canvas is
-   in the talk's global layer, outside .slidev-page. */
+   in the talk's global layer, outside .slidev-page. `contain`, as on Slidev's
+   print page: a browser does not split the unscaled slide across the pages of
+   a print. */
 .article-figure-slide .slidev-page {
+  contain: size;
   transition: opacity 0.25s ease;
 }
 .article-figure-turned .slidev-page {
@@ -640,10 +640,6 @@ watch(picture, measureSoon);
 .article-figure-caption {
   -webkit-user-select: text;
   user-select: text;
-}
-/* Slidev's print page puts each slide on a page of its own; a figure flows. */
-.article-figure-slide .print-slide-container {
-  break-after: auto;
 }
 /* A figure of a picture shows the picture and its labels, not the slide's
    text: the prose says it (figure.ts, "IN A FIGURE OF A PICTURE"). */

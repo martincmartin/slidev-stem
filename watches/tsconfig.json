@@ -26,7 +26,7 @@
       "@slidev/client/composables/useNav.ts": ["./types/slidev-internals.d.ts"],
       "@slidev/client/env.ts": ["./types/slidev-internals.d.ts"],
       "@slidev/client/logic/slides.ts": ["./types/slidev-internals.d.ts"],
-      "@slidev/client/internals/PrintSlideClick.vue": [
+      "@slidev/client/internals/SlideWrapper.vue": [
         "./types/slidev-internals.d.ts"
       ]
     }

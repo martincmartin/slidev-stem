@@ -104,6 +104,7 @@ has no browser walk. The smoke check blocks outside requests and walks forward
 through each slide and click in all three supported engines. It checks startup,
 page errors and logged errors, each declared next position, and the declared
 final position. It rejects navigation stalls and walks that exceed their limit.
+First it draws a stroke with Slidev's pen, which must not go to the next click.
 It does not wait for animations or compare their settled states.
 
 The house theme supplies `window.slideNavigation()` from

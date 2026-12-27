@@ -6,4 +6,5 @@ export interface Ref<T> {
   value: T;
 }
 
+export function onMounted(hook: () => void): void;
 export function onBeforeUnmount(hook: () => void): void;

@@ -773,14 +773,22 @@ talk's type check, lint and tests cover it, with the talk's stubs of Slidev's
 types (`types/`). Move it to the house when a second talk uses it.
 
 **The addon uses Slidev internals** (`types/slidev-internals.d.ts`):
-`PrintSlideClick`, `useFixedNav`, `createFixedClicks`, `slideWidth`,
-`slideHeight` and `configs`; and the talk's `setup/main.ts` uses `slides`
-(`logic/slides.ts`), to find a page's slides before the app mounts. The page
-sets its `<title>` through Slidev's head manager, unhead, and the embed build
-stops unhead's writes: both inject it by unhead's key (`"usehead"`), in
-`addons/article/head.ts`. unhead writes the title, and overwrites one set on
-`document`. An upgrade of Slidev can change them. After an upgrade, open
-`/article/1` and `/article/2` and look.
+`SlideWrapper`, `GlobalBottom`, `useFixedNav`, `createFixedClicks`, the keys
+that a slide injects (`constants.ts`), `slideWidth`, `slideHeight` and
+`configs`; and the talk's `setup/main.ts` uses `slides` (`logic/slides.ts`), to
+find a page's slides before the app mounts. The page sets its `<title>` through
+Slidev's head manager, unhead, and the embed build stops unhead's writes: both
+inject it by unhead's key (`"usehead"`), in `addons/article/head.ts`. unhead
+writes the title, and overwrites one set on `document`. An upgrade of Slidev can
+change them. After an upgrade, open `/article/1` and `/article/2` and look.
+
+**A figure has no top layer.** `components/FigureSlide.vue` draws the talk's
+`global-bottom.vue` and the slide with its slide layers. Not an oversight, and
+not Slidev's own `PrintSlideClick`, which draws `global-top.vue` too: from 53.5,
+Slidev puts its drawing canvas there. The page has one such canvas, so each
+figure mounted it again and logged `[drauu] already mounted`. `art:phone` finds
+an error that a figure logs. If the talk gets a `global-top.vue` that a figure
+must show, draw that file in `FigureSlide.vue`.
 
 **The addon's routes are `/article/<part>/`, routes of the deck.** The slides
 keep their own routes. A page at `/reading/3` would not work (`docs/export.md`,

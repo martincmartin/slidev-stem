@@ -44,7 +44,7 @@
   },
   "dependencies": {
     "@fontsource/italianno": "5.3.1",
-    "@slidev/cli": "53.4.0",
+    "@slidev/cli": "^53.5.2",
     "earcut": "^3.3.0",
     "slidev-addon-handout": "github:martincmartin/slidev-tools#ad4edb55c3923fcaaf09fa1a7a61c1d5aee188dd&path:/handout",
     "slidev-addon-palette-after-hours": "link:../themes/palettes/after-hours",
@@ -60,7 +60,7 @@
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
     "@eslint/js": "^10.0.1",
-    "@slidev/parser": "53.4.0",
+    "@slidev/parser": "53.5.2",
     "@types/node": "^26.6.12",
     "cspell": "^10.7.0",
     "eslint": "^10.17.0",

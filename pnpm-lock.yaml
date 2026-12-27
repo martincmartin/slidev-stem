@@ -195,8 +195,8 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0(jiti@2.7.0))
       '@slidev/parser':
-        specifier: 53.4.0
-        version: 53.4.0
+        specifier: 53.5.2
+        version: 53.5.2
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
@@ -370,8 +370,8 @@ packages:
     resolution: {integrity: sha512-KvqOEhIFuMDu8CjAsehMNKlAnnmAn2TRHiEymc3CMadid05oWa5zgTxqEyMxUl2rjWpYs3A1yDiendZsGYs3HA==}
     engines: {node: '>=18.0.0'}
 
-  '@slidev/parser@53.4.0':
-    resolution: {integrity: sha512-Wg85P6i0RTB3tE5cwnQWTRT8xVOikjivlZSyMcXDTUde2wscMEUL1ZTP6IOhS/cQW16Ps67tmKnnzXPfOBNhmw==}
+  '@slidev/parser@53.5.2':
+    resolution: {integrity: sha512-pg+Mmab5VlAqIac5C0Zm1+yoNorMuyZrisvU6N5LBt/YCj3hArHpKbZu0XrBjGOhBYrupH0+94LfoFCEOyZy0w==}
     engines: {node: '>=22.12.0'}
 
   '@types/estree@1.0.11':
@@ -1067,7 +1067,7 @@ snapshots:
     dependencies:
       js-yaml: 4.3.3
 
-  '@slidev/parser@53.4.0':
+  '@slidev/parser@53.5.2':
     dependencies:
       '@antfu/utils': 9.3.0
       pathe: 2.0.3
