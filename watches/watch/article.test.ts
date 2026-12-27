@@ -33,7 +33,7 @@ import {
 } from "./article-text.ts";
 import { copyRich, readerHtml } from "./reader-text.ts";
 import type { PageBlock } from "../addons/article/plan.ts";
-import { historyOf } from "../addons/article/history.ts";
+import { historyOf } from "../addons/article/frontmatter.ts";
 import { deckSlides, slideFrontmatter } from "./deck.ts";
 import { voyageState } from "./state.ts";
 import { makeGlobe } from "../globe/model.ts";

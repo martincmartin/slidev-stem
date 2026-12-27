@@ -20,8 +20,7 @@
 // the text export show it after the paragraph, or beside it in the margin.
 
 import type { ArticleHooks } from "./figure.ts";
-import { frontmatterText } from "./frontmatter.ts";
-import { historyOf } from "./history.ts";
+import { frontmatterText, historyOf } from "./frontmatter.ts";
 import type { EndCaptionsMarker, FigureMarker, QuoteBlock } from "./comment.ts";
 
 /** The frontmatter key for a slide's title in the article, in place of its
@@ -122,7 +121,7 @@ export interface SlideInput extends PagedSlide {
   /** A section's line under its page's title (`articleSubtitle`), or
    *  `null`. */
   readonly subtitle: string | null;
-  /** The slide's history line (history.ts), or `null`. */
+  /** The slide's history line (frontmatter.ts), or `null`. */
   readonly history: string | null;
   /** The article text, or `null` if the slide has none. */
   readonly parts: readonly RenderedPart[] | null;

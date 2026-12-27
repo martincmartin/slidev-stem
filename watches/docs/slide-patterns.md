@@ -116,7 +116,7 @@ history: "Minute hand: c. 1656"
   on the Gear Train slide, and "Hour hand: c. 1350" on the Hour Hand slide,
   which is about its gears.
 - **Quote the value.** YAML reads a bare `1675` as a number, and a value with
-  `: ` as a map. `historyOf` (`addons/article/history.ts`) throws on a value
+  `: ` as a map. `historyOf` (`addons/article/frontmatter.ts`) throws on a value
   that is not text, and `watch/article.test.ts` checks every slide, and that
   each year has its "c.".
 - **On the slide**, `slide-top.vue` shows it in the lower left corner, in ink at
