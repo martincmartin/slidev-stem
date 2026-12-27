@@ -49,7 +49,7 @@ Each tool, with what it needs in brackets, and what it answers:
 - `offline-check.ts` (Playwright): does a built deck make any outside request,
   and does it start and show its slides; its fonts and colours per slide
 - `smokecheck.ts` (Playwright): does the built deck start, navigate through its
-  declared positions, and work offline
+  declared positions, show Slidev's icons, and work offline
 - `navcheck.ts` (Playwright): diagnostic for suspected navigation problems:
   continuity and direct-load equality ([navigation.md](../docs/navigation.md))
 
@@ -170,12 +170,12 @@ WebKit. Each uses a fresh non-persistent context, and Chromium draws on the GPU
 ([browser support](../docs/talks.md#browser-support)). Full validation blocks 2D
 canvas pixel reads as a privacy regression check. See
 [browser support](../docs/talks.md#browser-support) for the requirements and
-limits. It checks startup, page errors, outside requests, navigation stalls, and
-completion. If a talk has an `art:privacy` script, full validation also runs its
-live-art startup check with canvas pixel reads blocked. If it has an `art:phone`
-script, full validation runs it on the built deck: a check at a phone's size.
-The house theme supplies the next and final positions from Slidev navigation.
-Quick validation has no browser walk.
+limits. It checks startup, page errors, outside requests, navigation stalls,
+Slidev's icons, and completion. If a talk has an `art:privacy` script, full
+validation also runs its live-art startup check with canvas pixel reads blocked.
+If it has an `art:phone` script, full validation runs it on the built deck: a
+check at a phone's size. The house theme supplies the next and final positions
+from Slidev navigation. Quick validation has no browser walk.
 
 `navcheck.ts` is diagnostic only. Run it when a navigation problem is found or
 suspected. No validation mode runs exhaustive navigation. Do not run it

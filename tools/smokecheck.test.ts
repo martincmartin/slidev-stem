@@ -18,9 +18,11 @@ const FAST: SmokeLimits = {
 const PEN = `<button title="Show drawing toolbar"></button>
   <button title="Hide drawing toolbar"></button>`;
 
-/** A deck of one slide with one click, whose navigation has `fault`. */
+/** A deck of one slide with one click, whose navigation or icon has `fault`. */
 function deck(fault: string): string {
-  return `<div class="slidev-layout">slide</div>${PEN}<script>
+  const mask = fault === "icon" ? "none" : "linear-gradient(red, red)";
+  return `<div class="slidev-layout">slide</div>${PEN}
+  <div class="i-carbon:pen" style="mask-image: ${mask}"></div><script>
     const fault = ${JSON.stringify(fault)};
     let click = 0;
     window.slideNavigation = () => ({ slide: 1, click, clicksTotal: 1,
@@ -59,6 +61,7 @@ test("the walk passes a good deck, and fails each fault", async () => {
     "none",
     "stall",
     "stroke",
+    "icon",
     "early",
     "missing",
     "page error",

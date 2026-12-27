@@ -18,7 +18,8 @@
 // and the walk must end at the last slide's last click. A page error or a
 // logged error (browser.ts), a request to another host, missing or wrong
 // navigation data, and a stall fail. So does a stroke of Slidev's pen on slide 1
-// that goes to the next click, as a mouse click on the slide does.
+// that goes to the next click, as a mouse click on the slide does, and an icon
+// of Slidev's controls that shows nothing.
 // It does not check animations, going back, or loading a place directly: run
 // navcheck.ts when you suspect a navigation problem. It exits 1 on a failure,
 // and 2 on a usage error.
@@ -115,10 +116,25 @@ async function navigation(page: Page): Promise<SlideNavigation> {
   );
 }
 
-/** Draw a stroke with Slidev's pen on slide 1. Throws if the stroke goes on to
- *  the next click: a stroke ends in a click, and the house theme goes on at a
- *  click, but not while the pen is on (../themes/house/setup/root.ts). */
-async function drawStroke(page: Page, limits: SmokeLimits): Promise<void> {
+/** The classes of the icons on the page that show nothing. Slidev's icon is an
+ *  empty element with a class such as `i-carbon:pen`, and UnoCSS's rule for the
+ *  class gives it a picture, as a mask or a background. With no rule, nothing
+ *  else fails. It runs in the page. */
+function emptyIcons(): string[] {
+  return [...document.querySelectorAll("[class*='i-']")].flatMap((element) => {
+    const icon = [...element.classList].find((name) => /^i-[a-z]/.test(name));
+    if (icon === undefined) return [];
+    const { maskImage, backgroundImage } = getComputedStyle(element);
+    return maskImage === "none" && backgroundImage === "none" ? [icon] : [];
+  });
+}
+
+/** Show Slidev's drawing toolbar on slide 1, and draw a stroke with its pen.
+ *  Throws if the stroke goes on to the next click: a stroke ends in a click,
+ *  and the house theme goes on at a click, but not while the pen is on
+ *  (../themes/house/setup/root.ts). Throws also if an icon of the toolbar, or
+ *  of the navigation bar, shows nothing. */
+async function checkDrawing(page: Page, limits: SmokeLimits): Promise<void> {
   const pen = (action: "Show" | "Hide") =>
     page
       .getByTitle(`${action} drawing toolbar`)
@@ -135,6 +151,10 @@ async function drawStroke(page: Page, limits: SmokeLimits): Promise<void> {
   if (!same(state, FIRST)) {
     throw new Error(`a stroke of the pen went to ${named(state)}`);
   }
+  const empty = await page.evaluate(emptyIcons);
+  if (empty.length > 0) {
+    throw new Error(`icons with no picture: ${[...new Set(empty)].join(", ")}`);
+  }
   await pen("Hide");
 }
 
@@ -146,7 +166,7 @@ async function walk(page: Page, limits: SmokeLimits): Promise<Position[]> {
   if (!same(state, FIRST)) {
     throw new Error(`the walk started at ${named(state)}, not 1:0`);
   }
-  await drawStroke(page, limits);
+  await checkDrawing(page, limits);
   const positions: Position[] = [FIRST];
   while (state.next !== null) {
     if (positions.length >= MOST_POSITIONS) {

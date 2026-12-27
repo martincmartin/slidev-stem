@@ -571,6 +571,15 @@ directly in regular and private windows when it is available. State which tests
 were run and identify any test that could not be run. Do not disable privacy
 protection to make a test pass.
 
+**Slidev's icons.** The buttons of the navigation bar and of the drawing toolbar
+take their icons from UnoCSS, which writes each one into the deck's CSS from an
+installed package, so they need no network. UnoCSS writes none, with no error,
+when the environment variable `VSCODE_ESM_ENTRYPOINT` says that it runs in VS
+Code's extension host. Claude Code's VS Code extension passes that variable to
+its commands, so the house theme removes it for each dev server, build and
+export (`iconsUnderVsCode` in `themes/house/vite.config.mts`). The smoke check
+fails if an icon shows nothing.
+
 **Android.** Playwright's engines are the newest, and the phone sizes that a
 talk's check gives them are emulation. The Android emulator runs a real Chrome
 for Android, of the version that its system image has, often older: it finds

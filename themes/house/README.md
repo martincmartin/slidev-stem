@@ -42,7 +42,8 @@ How the theme and the palettes fit together, and how a talk changes its palette:
   ([`docs/navigation.md`](../../docs/navigation.md))
 - `vite.config.mts`: lets a talk's dev server and `slidev export` serve the
   fonts, which `pnpm install` at the repo root puts outside the talk, and the
-  palettes
+  palettes; and keeps Slidev's icons in a build that VS Code's extension host
+  starts ([`docs/talks.md`](../../docs/talks.md), "Browser support")
 
 Most layouts come from Slidev's core. The theme provides three title layouts.
 `subsection` is the title of a section inside a part, centred, under the part's

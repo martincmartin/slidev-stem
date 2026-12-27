@@ -60,6 +60,20 @@ const metaQuotes = {
   },
 };
 
+/** UnoCSS's icon preset does not read the icon packages when this variable
+ *  says that it runs in VS Code's extension host: it is then VS Code's UnoCSS
+ *  extension, not a build. But Claude Code's VS Code extension passes the
+ *  variable to each command that it runs, so a server or a build that it
+ *  starts had no rule for Slidev's icons, with no error: its buttons were
+ *  empty. The preset has no option for this. It reads the variable at the
+ *  first icon, which is after this hook (docs/talks.md, "Browser support"). */
+const iconsUnderVsCode = {
+  name: "house:icons-under-vscode",
+  config(): void {
+    delete process.env["VSCODE_ESM_ENTRYPOINT"];
+  },
+};
+
 /** A log of the build, as Rolldown gives it to `onLog`: the fields that
  *  `quietSlidevMaps` reads. */
 interface BuildLog {
@@ -83,7 +97,11 @@ function quietSlidevMaps<Level>(
 }
 
 export default {
-  plugins: [metaQuotes, completeLicenses(VITE_LICENSES, LICENSES)],
+  plugins: [
+    metaQuotes,
+    iconsUnderVsCode,
+    completeLicenses(VITE_LICENSES, LICENSES),
+  ],
   build: {
     sourcemap: true,
     license: { fileName: VITE_LICENSES },
