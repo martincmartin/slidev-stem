@@ -4,9 +4,10 @@
 // under it. The Sun is on the Equator on the noon line. It is under the globe
 // on the slide, so it fits, and the night is where it would be: a crescent
 // whose inner edge is the half ellipse through the North Pole. It also has the
-// clock's numerals and the word under it: the clock is a pocket watch on the
-// canvas (globe/noon.ts), and keeps Greenwich's time. In an article's figure,
-// the clock is beside the globe (`FIGURE_CLOCK_AT`).
+// clock's numerals, which the handout's text export leaves out (`data-scale`;
+// docs/handout.md, "Export the text"), and the word under it: the clock is a
+// pocket watch on the canvas (globe/noon.ts), and keeps Greenwich's time. In an
+// article's figure, the clock is beside the globe (`FIGURE_CLOCK_AT`).
 import { radians } from "../webgl/math.ts";
 import { inject } from "vue";
 import { FIGURE } from "../addons/article/figure.ts";
@@ -100,6 +101,7 @@ const rays = [-34, -17, 0, 17, 34].map((offset) => {
       v-for="numeral in numerals"
       :key="numeral.hour"
       class="noon-clock-numeral"
+      data-scale
       :x="numeral.x"
       :y="numeral.y"
     >

@@ -740,7 +740,7 @@ support".
 | `setup/main.ts`                                               | makes the page's art before the app mounts, with the globe only where the page shows it ("What a page loads"), and gives the article the talk's rules (`ARTICLE_HOOKS`)                                                                                                          |
 | `watch/article.ts`                                            | the talk's rules: default figures, a picture's key and box, the camera's key, marks, the `article` settings, the controls' words                                                                                                                                                 |
 | `addons/article/text.ts`                                      | the page plan as Markdown, for the text export                                                                                                                                                                                                                                   |
-| `watch/article-text.ts`                                       | the article from `slides.md`, with its text in Markdown, for the text export and the talk's tests, or in HTML, for its posts                                                                                                                                                     |
+| `watch/article-text.ts`                                       | the article from `slides.md`, with its text in Markdown, for the text export and the talk's tests, or in HTML, for its posts; its figures' alt text, for the handout's export                                                                                                    |
 | `watch/reader-text.ts`, `watch/text-extract.ts`               | the text export's command, for the article (`pnpm article:text`) and the handout (`pnpm handout:text`), with its options ("Export the text") and its word count; and how it finds a slide by its title                                                                           |
 | `global-bottom.vue`, `components/FigureLayer.vue`             | in a figure, the layer is the figure's: the watch at the figure's click, the board, "tick" and "tock", the time scale                                                                                                                                                            |
 | `webgl/shared.ts`, `watch/instance.ts`                        | one renderer, one WebGL context, for all the figures (`sharedStage`)                                                                                                                                                                                                             |
@@ -1116,7 +1116,7 @@ A file that the talk's code fetches must be under the base:
 
 ## Export the text
 
-The handout's text has the same command with the same options,
+The handout's text has the same command with the same options, and two more,
 `pnpm handout:text` ([handout.md](handout.md#export-the-text)).
 
 ```bash

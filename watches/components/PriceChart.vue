@@ -9,6 +9,9 @@
 // change, a click during a move, a printed page or a preview, shows the
 // click's year at once.
 //
+// The handout's text export leaves out the scales' numbers (`data-scale`;
+// docs/handout.md, "Export the text").
+//
 // At a click with a bar set (`clickBars`), the price lines dim behind it, and
 // their words and price scale fade out; the bars and their own scale fade in
 // when the old words are gone (docs/slide-patterns.md, "Text fades").
@@ -312,6 +315,7 @@ const right = computed(() => props.plot.left + props.plot.width);
         v-for="tick in tickMarks"
         :key="tick.price"
         class="price-tick"
+        data-scale
         :style="{
           right: `${980 - plot.left + 14}px`,
           top: `${tick.y}px`,
@@ -322,6 +326,7 @@ const right = computed(() => props.plot.left + props.plot.width);
       </div>
       <div
         class="price-tick"
+        data-scale
         :style="{ right: `${980 - plot.left + 14}px`, top: `${bottom}px` }"
       >
         $0
@@ -354,12 +359,14 @@ const right = computed(() => props.plot.left + props.plot.width);
         v-for="tick in layer.ticks"
         :key="tick.value"
         class="price-tick"
+        data-scale
         :style="{ right: `${980 - plot.left + 14}px`, top: `${tick.y}px` }"
       >
         {{ tick.text }}
       </div>
       <div
         class="price-tick"
+        data-scale
         :style="{ right: `${980 - plot.left + 14}px`, top: `${bottom}px` }"
       >
         0

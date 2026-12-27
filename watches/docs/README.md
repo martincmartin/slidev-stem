@@ -37,9 +37,10 @@ two lists in step.
   bullet points of each click under the slide: how this talk writes the handout
   text, its sources and its photos' captions, which clicks share a page
   (`handoutPages`) or replace the text (`handoutReplaces`), how to see, check
-  and make it, how to export its text and count its words, and what it shows in
-  its own way (the private photos, no song lines). The tool's own doc is in the
-  repo slidev-tools
+  and make it, how to export its text, with what the slides show, and count its
+  words, how to describe a drawing (`[visual: …]`), and what it shows in its own
+  way (the private photos, no song lines). The tool's own doc is in the repo
+  slidev-tools
 - [measurements.md](measurements.md): what the timekeepers, the cover watch,
   balance rim motion, and the diving board measure at the back row
 - [rough-slides.md](rough-slides.md): the talk's outline, as working notes.

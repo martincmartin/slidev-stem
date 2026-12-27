@@ -8,7 +8,9 @@
 // and a reader reads, for an AI-text detector. `--count`: its words, and the
 // time to read them. `--help`: the options. For a reader that takes text, such
 // as a chatbot asked for feedback (docs/article.md and docs/handout.md, "Export
-// the text"). It reads slides.md as the tests do: no build and no browser.
+// the text"). It reads slides.md as the tests do: no build and no browser. Only
+// what the handout's export says of the slides needs both (`--no-slides`: not
+// that; `--missing`: the drawings that it cannot describe).
 //
 // What each text holds is in article-text.ts and handout-text.ts.
 
@@ -22,10 +24,23 @@ import {
 import type { PageWords } from "../addons/article/text.ts";
 import { makeGlobe } from "../globe/model.ts";
 import { makeArt } from "./art.ts";
-import { articleSections, articleText, articleWords } from "./article-text.ts";
+import {
+  articleSections,
+  articleText,
+  articleWords,
+  figureDescriptions,
+} from "./article-text.ts";
 import { deckSlides } from "./deck.ts";
 import type { DeckSlide } from "./deck.ts";
-import { handoutSections, handoutText, handoutWords } from "./handout-text.ts";
+import {
+  handoutSections,
+  handoutSlideNumbers,
+  handoutText,
+  handoutWords,
+  undescribedPages,
+} from "./handout-text.ts";
+import type { SlideViews } from "./handout-text.ts";
+import { seenSlides } from "./seen-slides.ts";
 import { TITLE_PREFIX_LENGTH, WHOLE_TEXT } from "./text-extract.ts";
 import type {
   CountedText,
@@ -39,6 +54,15 @@ interface ReaderText {
   readonly sections: () => readonly TextSection[];
   readonly text: (extract: TextExtract, words: TextWords) => string;
   readonly words: (extract: TextExtract) => readonly CountedText[];
+  /** For a text that does not say itself what the slides show; else
+   *  `null`. */
+  readonly withSlides: {
+    /** The text, with what the slides show. */
+    readonly text: (extract: TextExtract) => Promise<string>;
+    /** The slides, a line for each, with a drawing that has no
+     *  description. */
+    readonly missing: (extract: TextExtract) => Promise<readonly string[]>;
+  } | null;
 }
 
 /** A column of the word table. */
@@ -83,6 +107,9 @@ interface ReaderDocument {
    *  it. */
   readonly columns: readonly Column[];
   readonly notes: readonly string[];
+  /** Whether it takes `--no-slides` and `--missing`
+   *  (`ReaderText.withSlides`). */
+  readonly slidesOptions: boolean;
   /** What `--help` says of the text and of its options that differ. */
   readonly help: {
     readonly doc: string;
@@ -99,8 +126,10 @@ const ARTICLE: ReaderDocument = {
       sections: () => articleSections(slides, watch),
       text: (extract, words) => articleText(slides, watch, extract, words),
       words: (extract) => articleWords(slides, watch, extract),
+      withSlides: null,
     };
   },
+  slidesOptions: false,
   columns: [WORDS, READING, WORDS_WITH_ASIDES, READING_WITH_ASIDES, SPEAKING],
   notes: [
     `Reading: at ${String(READING_WORDS_PER_MINUTE)} words a minute. Speaking: the words without the asides, at ${String(SPEAKING_WORDS_PER_MINUTE.slow)} to ${String(SPEAKING_WORDS_PER_MINUTE.fast)} words a minute; the article text is close to what the talk says, but a rehearsal with a clock gives the real time.`,
@@ -119,12 +148,35 @@ const ARTICLE: ReaderDocument = {
   },
 };
 
+/** What the slides of the handout that `extract` covers show. */
+async function slideViews(
+  slides: readonly DeckSlide[],
+  extract: TextExtract,
+): Promise<SlideViews> {
+  return {
+    seen: await seenSlides(handoutSlideNumbers(slides, extract)),
+    described: figureDescriptions(slides, makeArt(makeGlobe).art),
+  };
+}
+
 const HANDOUT: ReaderDocument = {
   read: (slides) => ({
     sections: () => handoutSections(slides),
     text: (extract, words) => handoutText(slides, extract, words),
     words: (extract) => handoutWords(slides, extract),
+    withSlides: {
+      text: async (extract) =>
+        handoutText(
+          slides,
+          extract,
+          "described",
+          await slideViews(slides, extract),
+        ),
+      missing: async (extract) =>
+        undescribedPages(slides, extract, await slideViews(slides, extract)),
+    },
   }),
+  slidesOptions: true,
   columns: [WORDS, READING],
   notes: [
     `Reading: at ${String(READING_WORDS_PER_MINUTE)} words a minute.`,
@@ -267,16 +319,25 @@ function wordTable(
   return [lines.join("\n"), "", ...notes, ""].join("\n");
 }
 
-/** The usage of the command for the text called `name`. */
-const usage = (name: string): string =>
+/** The usage of the command for `document`, the text called `name`. */
+const usage = (name: string, { slidesOptions }: ReaderDocument): string =>
   `usage: pnpm ${name}:text [--part N | [--section TITLE] [--through TITLE]]
-                         [--count | [--copy] [--authored]]
+                         ${slidesOptions ? "[--count | --missing | [--copy] [--authored | --no-slides]]" : "[--count | [--copy] [--authored]]"}
        pnpm ${name}:text --list-sections
        pnpm ${name}:text --help`;
 
+/** The help of the options for what the slides show. */
+const SLIDES_HELP = `  --no-slides        without what each slide shows ([Slide: ...],
+                     [Slide changes: ...]): at once, with no build and no
+                     browser
+  --missing          the slides with a drawing that has no description,
+                     and the clicks of the pages
+`;
+
 /** The help of the command for `document`, the text called `name`. */
-const helpText = (name: string, { help }: ReaderDocument): string =>
-  `${usage(name)}
+const helpText = (name: string, document: ReaderDocument): string => {
+  const { help, slidesOptions } = document;
+  return `${usage(name, document)}
 
 The ${name} as Markdown, on standard output or on the clipboard as rich
 text (--copy), from slides.md (${help.doc}, "Export the text").
@@ -295,27 +356,26 @@ ${help.count}
                      marks: a paste has headings, italics and links
                      (macOS only)
 ${help.authored}
-  --help             this help
+${slidesOptions ? SLIDES_HELP : ""}  --help             this help
 `;
+};
 
 /** What the options ask for, or why they are wrong. */
 type Request =
   | { readonly kind: "help" }
   | { readonly kind: "list sections" }
   | {
-      readonly kind: "text";
+      readonly kind: "text" | "copy";
       readonly extract: TextExtract;
       readonly words: TextWords;
+      /** With what the slides show, if the text has that. */
+      readonly slides: boolean;
     }
-  | {
-      readonly kind: "copy";
-      readonly extract: TextExtract;
-      readonly words: TextWords;
-    }
-  | { readonly kind: "count"; readonly extract: TextExtract }
+  | { readonly kind: "count" | "missing"; readonly extract: TextExtract }
   | { readonly kind: "wrong"; readonly reason: string };
 
-function request(argv: readonly string[]): Request {
+/** The request of the options `argv`, for `document`. */
+function request(argv: readonly string[], document: ReaderDocument): Request {
   let parsed;
   try {
     parsed = parseArgs({
@@ -327,6 +387,8 @@ function request(argv: readonly string[]): Request {
         count: { type: "boolean" },
         copy: { type: "boolean" },
         authored: { type: "boolean" },
+        "no-slides": { type: "boolean" },
+        missing: { type: "boolean" },
         "list-sections": { type: "boolean" },
         help: { type: "boolean" },
       },
@@ -365,6 +427,17 @@ function request(argv: readonly string[]): Request {
     // the word count already counts no word that the export adds
     return { kind: "wrong", reason: "give --count or --authored, not both" };
   }
+  const noSlides = values["no-slides"] === true;
+  const missing = values.missing === true;
+  if ((noSlides || missing) && !document.slidesOptions) {
+    return {
+      kind: "wrong",
+      reason: "only the handout has --no-slides and --missing",
+    };
+  }
+  if (missing && (values.count ?? values.copy ?? values.authored ?? noSlides)) {
+    return { kind: "wrong", reason: "--missing takes only an extract" };
+  }
   let extract: TextExtract = WHOLE_TEXT;
   if (values.section?.trim() === "") {
     return { kind: "wrong", reason: "--section needs a title" };
@@ -383,10 +456,16 @@ function request(argv: readonly string[]): Request {
     }
     extract = { kind: "part", number };
   }
-  const words = values.authored === true ? "authored" : "described";
   if (values.count === true) return { kind: "count", extract };
-  if (values.copy === true) return { kind: "copy", extract, words };
-  return { kind: "text", extract, words };
+  if (missing) return { kind: "missing", extract };
+  const words = values.authored === true ? "authored" : "described";
+  return {
+    kind: values.copy === true ? "copy" : "text",
+    extract,
+    words,
+    // the authored words are never the slide's
+    slides: words === "described" && !noSlides,
+  };
 }
 
 /** The output for `asked`, which is not wrong and not help, of `document`;
@@ -405,11 +484,20 @@ async function output(
         .join("");
     case "count":
       return wordTable(text.words(asked.extract), document);
+    case "missing": {
+      const lines = (await text.withSlides?.missing(asked.extract)) ?? [];
+      return lines.map((line) => `${line}\n`).join("");
+    }
     case "text":
-      return text.text(asked.extract, asked.words);
-    case "copy":
-      copyRich(text.text(asked.extract, asked.words));
+    case "copy": {
+      const markdown =
+        asked.slides && text.withSlides
+          ? await text.withSlides.text(asked.extract)
+          : text.text(asked.extract, asked.words);
+      if (asked.kind === "text") return markdown;
+      copyRich(markdown);
       return "";
+    }
   }
 }
 
@@ -417,16 +505,19 @@ async function output(
 async function main([name = "", ...options]: readonly string[]): Promise<void> {
   const document = DOCUMENTS.get(name);
   if (!document) {
-    const names = [...DOCUMENTS.keys()];
-    console.error(names.map(usage).join("\n"));
+    console.error(
+      [...DOCUMENTS].map(([name, each]) => usage(name, each)).join("\n"),
+    );
     process.exitCode = 2;
     return;
   }
-  const asked = request(options);
+  const asked = request(options, document);
   if (asked.kind === "help") {
     process.stdout.write(helpText(name, document));
   } else if (asked.kind === "wrong") {
-    console.error(`${asked.reason}\n${usage(name)}\n(--help for more)`);
+    console.error(
+      `${asked.reason}\n${usage(name, document)}\n(--help for more)`,
+    );
     process.exitCode = 2;
   } else {
     try {

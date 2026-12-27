@@ -272,6 +272,23 @@ export function articleText(
   );
 }
 
+/** The alt text of the article's figures, by the slide's place in
+ *  `shownSlides`, from 1, and the click that the figure starts at. */
+export function figureDescriptions(
+  slides: readonly DeckSlide[],
+  watch: Watch,
+): ReadonlyMap<number, ReadonlyMap<number, string>> {
+  const descriptions = new Map<number, Map<number, string>>();
+  for (const block of markdownPage(slides, watch)) {
+    if (block.kind !== "figure" || block.alt === null) continue;
+    const [click] = block.steps;
+    if (click === undefined) continue;
+    const ofSlide = descriptions.get(block.slide) ?? new Map<number, string>();
+    descriptions.set(block.slide, ofSlide.set(click, block.alt));
+  }
+  return descriptions;
+}
+
 /** The words that a reader reads (`pageWords`) of each page that
  *  `extract` covers, in order, each with a row name and its title: every
  *  part's page for the whole article; else the one part, or the

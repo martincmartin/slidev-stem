@@ -3,13 +3,16 @@
 **Covers:** the handout of the talk, or of one part of it, for people who did
 not see it or who want to remember it: a PDF with the slide on top and its
 bullet points so far under it. How this talk writes the handout text, its
-sources and its photos' captions, which clicks share a page, how to export its
-text and count its words, and what this talk's handout shows in its own way.
-**Read before** you change a slide's handout text (only when the user asks),
-mark a slide `handoutHidden`, `handoutReplaces` or `handoutPages`, check or make
-a handout, or export its text. **Tasks:**
+sources, its photos' captions and its descriptions of the drawings, which clicks
+share a page, how to export its text, with what the slides show, and count its
+words, and what this talk's handout shows in its own way. **Read before** you
+change a slide's handout text (only when the user asks), mark a slide
+`handoutHidden`, `handoutReplaces` or `handoutPages`, check or make a handout,
+or export its text. **Tasks:**
 [`tasks/2026-12-10-handout/`](../tasks/2026-12-10-handout/PLAN.md) (the name,
-the layout, the crop, and how the PDF is made).
+the layout, the crop, and how the PDF is made),
+[`tasks/2026-12-26-slide-in-handout-text/`](../tasks/2026-12-26-slide-in-handout-text/PLAN.md)
+(what the slides show, in the text export).
 
 **The tool is shared by all the user's Slidev talks**: the addon
 `slidev-addon-handout`, from the repo
@@ -81,6 +84,8 @@ The speaker's cues, as before.
   apart.
 - **A photo's caption is a `> [!credit]` block**, as in the article text
   ([A photo's caption](#a-photos-caption)).
+- **A `[visual: …]` marker describes a drawing** for the text export, and the
+  PDF does not show it ([Export the text](#export-the-text)).
 - Case does not matter in the comment's first word or in a marker. Prettier
   wraps the text as Markdown and writes the first word in lower case
   (`../../docs/talks.md`, "Add a deck file"). The spelling check reads it.
@@ -175,9 +180,11 @@ pnpm handout --out other.pdf
 ## Export the text
 
 ```bash
-pnpm handout:text > handout.md            # the whole handout
+pnpm handout:text > handout.md            # the whole handout, in about 8 seconds
 pnpm handout:text --part 3                # one part
-pnpm handout:text --section "dress watch" # one slide's text
+pnpm handout:text --section "2. dress"    # one slide's text
+pnpm handout:text --no-slides             # without what the slides show, at once
+pnpm handout:text --missing               # the drawings that have no description
 pnpm handout:text --count                 # each part's words, and the time to read them
 pnpm handout:text --authored              # only your prose, for an AI-text detector
 pnpm handout:text --help                  # the options
@@ -185,16 +192,48 @@ pnpm handout:text --help                  # the options
 
 The command is the article's, with the same options
 ([article.md](article.md#export-the-text) says how each works; `--through`,
-`--list-sections` and `--copy` too), and it also needs no build and no browser.
-It gives each slide's title, and then its handout text in the order of its
-clicks, with the sources, and each photo's caption after "Credit:". The handout
-tool's own code reads the text (`watch/handout-text.ts`), so the export has the
-slides and the parts of the PDF.
+`--list-sections` and `--copy` too) and two of its own. It gives each slide's
+title, and then, for each page of the PDF, what the slide shows, and the page's
+handout text with its sources, and each photo's caption after "Credit:". The
+handout tool's own code reads the text (`watch/handout-text.ts`), so the export
+has the slides, the parts and the pages of the PDF.
 
-- **It does not have the slide:** its words, its pictures, or what a click
-  changes. The handout text adds to the slide, so a reader of the export alone
-  misses that. The plan to add it:
-  [`tasks/2026-12-26-slide-in-handout-text/`](../tasks/2026-12-26-slide-in-handout-text/PLAN.md).
+**What the slide shows** is in square brackets, for a reader that cannot see the
+slide, such as a chatbot: the handout text adds to the slide, and does not make
+sense without it. The first page of a slide has `[Slide: …]`, and each later
+page has `[Slide changes: …]`, with only what differs from the page before. A
+page where nothing changes has none.
+
+- **The words** come from the slide on the screen, not from `slides.md`: many
+  are in components and in `<script setup>`. So this part of the export needs a
+  build, the PDF's own, and a browser (`watch/seen-slides.ts`).
+- **`Picture:`** is the alt text of a photo, a clip or a labelled drawing.
+- **`Visual:`** describes what is drawn: the watch, a map, a chart. It is the
+  page's `[visual: …]` marker, or else the alt text of the article's figure of
+  the same click, if the page has no new photo. "Not described" means that there
+  is neither. `--missing` lists those pages: a slide on each line, with their
+  clicks.
+- **The numbers of a scale are left out:** a chart's prices, a clock's hours.
+  They have the attribute `data-scale` in their component. Give it to the
+  numbers of a new scale.
+- **`--authored` and `--count` never have what the slide shows,** so they need
+  no build.
+
+**To describe a drawing,** put a `[visual: …]` marker in the handout text, after
+the `[click]` of the page that it describes. It is the user's to write, as the
+handout text is. The PDF does not show it, and the live page does not either.
+Its words have no `[` or `]`. If a page has a marker, the export does not use
+the article's description: write one where the article's names a control that
+the slide does not have, such as a slider or a button.
+
+```md
+[click]
+
+[visual: The fork rocks once, and one tooth of the escape wheel gets past it.]
+
+Each rock lets one tooth _escape_.
+```
+
 - **A slide with the title of the slide before it goes on with that slide's
   section,** with no second heading: Women's Fashion is a heading slide and the
   slide after it.
@@ -202,6 +241,10 @@ slides and the parts of the PDF.
   captions,** as the article's leave out its photos' credits: they are not
   prose. The sources are the numbered lists, and a mark is a `<sup>` tag with
   only numbers in it. The titles count.
+
+The options that decided this design (the label, the marker's place, a block for
+each page) are in
+[`tasks/2026-12-26-slide-in-handout-text/`](../tasks/2026-12-26-slide-in-handout-text/PLAN.md).
 
 ## This talk's rules
 

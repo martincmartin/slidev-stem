@@ -5,7 +5,15 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { deckSlides, shownSlides } from "./deck.ts";
 import type { DeckSlide } from "./deck.ts";
-import { handoutSections, handoutText, handoutWords } from "./handout-text.ts";
+import {
+  handoutSections,
+  handoutSlideNumbers,
+  handoutText,
+  handoutWords,
+  undescribedPages,
+} from "./handout-text.ts";
+import type { SlideViews } from "./handout-text.ts";
+import type { SeenClick } from "./seen-slides.ts";
 
 /** A slide with `title`, handout text and frontmatter. */
 function slide(
@@ -156,4 +164,144 @@ test("each slide of the talk's handout can be exported by its title", async () =
 test("the talk's authored handout has no source, no mark and no caption", async () => {
   const text = handoutText(await deckSlides(), { kind: "all" }, "authored");
   assert.ok(!/<sup>|\*\*Credit:|^\d+\. /m.test(text));
+});
+
+/** What a slide shows at a click: `words`, and no picture or drawing if not
+ *  given. */
+function seenClick(
+  words: readonly string[],
+  { pictures = [], drawing = null }: Partial<SeenClick> = {},
+): SeenClick {
+  return { words, pictures, drawing };
+}
+
+const WHEELS: readonly DeckSlide[] = [
+  slide(
+    "Wheels",
+    `
+Two wheels.
+
+[click]
+
+[visual: The big wheel
+stops.]
+
+It stops.
+
+[click:3]
+
+At the end.`,
+    // one page for clicks 2 and 3
+    { handoutPages: [0, 1, 3, 4] },
+  ),
+];
+const WHEEL_VIEWS: SlideViews = {
+  seen: new Map([
+    [
+      1,
+      [
+        seenClick(["Wheels", "Small"], { drawing: "turning" }),
+        seenClick(["Wheels", "Small"], { drawing: "stopped" }),
+        seenClick(["Wheels", "Never on a page"], { drawing: "stopped" }),
+        seenClick(["Wheels", "Big"], { drawing: "one wheel" }),
+        seenClick(["Wheels", "Big"], {
+          pictures: ["A photo of a very old wheel, in a museum in London"],
+        }),
+      ],
+    ],
+  ]),
+  described: new Map([
+    [
+      1,
+      new Map([
+        [0, "Two wheels,\nturning."],
+        [1, "Not used: the slide has its own"],
+        [4, "Not used: the photo describes itself"],
+      ]),
+    ],
+  ]),
+};
+
+test("with what the slides show, each page starts with it, and then with what changes", () => {
+  assert.equal(
+    handoutText(WHEELS, undefined, "described", WHEEL_VIEWS),
+    `### Wheels
+
+[Slide: "Wheels"; "Small". Visual: Two wheels, turning.]
+
+Two wheels.
+
+[Slide changes: Visual: The big wheel stops.]
+
+It stops.
+
+[Slide changes: Adds "Big". Removes "Small". Visual: the drawing changes, not described.]
+
+[Slide changes: Picture: A photo of a very old wheel, in a museum in London.]
+
+At the end.
+`,
+  );
+});
+
+test("without it, and in the authored words, the slides are not there", () => {
+  const text = "### Wheels\n\nTwo wheels.\n\nIt stops.\n\nAt the end.\n";
+  assert.equal(handoutText(WHEELS), text);
+  assert.equal(handoutText(WHEELS, undefined, "authored", WHEEL_VIEWS), text);
+});
+
+test("a picture that goes is named by the start of its alt text", () => {
+  const views: SlideViews = {
+    seen: new Map([
+      [
+        1,
+        [
+          seenClick([], {
+            pictures: [
+              "A wheel.",
+              "A small gold watch with an oval face, 1950",
+            ],
+          }),
+          seenClick([]),
+        ],
+      ],
+    ]),
+    described: new Map(),
+  };
+  const text = handoutText([slide("Go", "")], undefined, "described", views);
+  assert.ok(
+    text.endsWith(
+      '[Slide changes: Removes the picture "A wheel". Removes the picture "A small gold watch with an oval face,…".]\n',
+    ),
+    text,
+  );
+});
+
+test("the drawings with no description are listed, with their pages' clicks", () => {
+  assert.deepEqual(undescribedPages(WHEELS, { kind: "all" }, WHEEL_VIEWS), [
+    "Wheels: 3",
+  ]);
+});
+
+test("handout text that does not fit the slide's clicks is an error", () => {
+  const short: SlideViews = {
+    seen: new Map([[1, [seenClick(["Wheels"])]]]),
+    described: new Map(),
+  };
+  assert.throws(
+    () => handoutText(WHEELS, undefined, "described", short),
+    /^Error: Wheels: its handout text has a part at click 1, after its last click, 0/,
+  );
+});
+
+test("an extract reads only its own slides, by their numbers in the talk", () => {
+  assert.deepEqual(
+    handoutSlideNumbers(DECK, {
+      kind: "sections",
+      first: "part two",
+      last: "fash",
+    }),
+    // not the hidden slide, which has no number, or slide 4, the backup
+    [5, 6, 7],
+  );
 });
