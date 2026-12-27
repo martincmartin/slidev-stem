@@ -107,6 +107,11 @@ articlePost: "https://martincmartin.com/2026/12/08/how-a-mechanical-watch-keeps-
 
 <!-- handout
 
+[visual: A wristwatch, running. Its dial is only a ring of hour marks, so the
+mechanism shows in the middle: the mainspring coiled in its toothed barrel at
+the bottom, the gears above it, and at the top left the balance wheel, swinging
+on its hairspring. The hour, minute and second hands turn above them.]
+
 We'll talk about how watches work, how they meant life or death, and how they
 look good on your wrist.
 
@@ -217,8 +222,18 @@ moves back to its rest shape, but then momentum carries it through and it
 overshoots. At its topmost position it stops and heads back down, then
 overshoots again. It swings back and forth around its rest shape.
 
-[click] The hairspring works the same way, except its rest shape is a specific
-spiral.
+[click]
+
+[visual: The pool fades away, and the diving board curls up into a hairspring.
+Its dashed rest shape curls with it, from a straight line into a spiral.]
+
+The hairspring works the same way, except its rest shape is a specific spiral.
+
+[click]
+
+[visual: The hairspring winds and unwinds, swinging back and forth around its
+dashed rest spiral. In the words beside it, "Bend" is crossed out for "Wind",
+and "straight" for "this spiral".]
 
 -->
 
@@ -563,21 +578,47 @@ another wheel that turns at exactly half the escape wheel's speed.
 
 <!-- handout
 
+[visual: The balance wheel, the pallet fork and the escape wheel, running. On
+the left, the balance wheel swings on its hairspring and carries a red jewel. In
+the middle, the pallet fork rocks from side to side. On the right, the escape
+wheel, with its slanted, pointed teeth, turns counterclockwise in small steps.]
+
 Our next goal is to drive the second hand. The balance wheel swings back and
 forth, but the hands need to turn one way.
 
 [click] There's a force trying to turn the escape wheel. We'll explain it in a
 few slides. On its own, the wheel would just spin and spin.
 
-[click] The _pallet_ stops it. Each of the fork's two arms holds a _pallet
-stone_. One of them catches a tooth, stopping the escape wheel from turning.
+[click]
 
-[click] Each rock lets one tooth _escape_, and the other pallet stone catches a
+[visual: The pallet fork fades in to the left of the escape wheel, and the wheel
+stops. The red pallet stone on the fork's lower arm blocks a tooth. The curved
+arrow still shows the force trying to turn the wheel.]
+
+The _pallet_ stops it. Each of the fork's two arms holds a _pallet stone_. One
+of them catches a tooth, stopping the escape wheel from turning.
+
+[click]
+
+[visual: The fork rocks. Its lower stone lets go of the tooth, the escape wheel
+turns a small step, and the stone on the upper arm catches another tooth.]
+
+Each rock lets one tooth _escape_, and the other pallet stone catches a
 different tooth.
 
-[click:3] The _impulse jewel_ is attached to the balance wheel and rocks the
-fork. The jewel and pallet stones are made of synthetic ruby or sapphire. They
-really are jewels!
+[click]
+
+[visual: The fork rocks back. The upper stone lets go, the wheel turns another
+small step, and the lower stone catches a tooth.]
+
+[click]
+
+[visual: The fork rocks once more. The lower stone lets go, the wheel turns
+another small step, and the upper stone catches a tooth.]
+
+[click] The _impulse jewel_ is attached to the balance wheel and rocks the fork.
+The jewel and pallet stones are made of synthetic ruby or sapphire. They really
+are jewels!
 
 [click] This is where the tick and tock of a watch comes from.
 
@@ -1100,6 +1141,11 @@ the center wheel is still hidden. That comes next.
 
 <!-- handout
 
+[visual: The watch so far, running: the balance wheel, the pallet fork, and the
+escape wheel with a small gear on its axle. The small gear meshes with a gear
+twice its size, the fourth wheel, which carries the second hand. A curved arrow
+shows the force turning the fourth wheel clockwise.]
+
 Our next challenge is the minute hand. It needs to turn 60 times slower than the
 second hand. We could try the same trick, but this time the gear would need to
 be 60 times bigger.
@@ -1114,8 +1160,14 @@ mesh rotate in opposite directions.
 [click] The direction reverses twice, so we're back to clockwise. We can put the
 minute hand on it!
 
-[click:2] Big gears are pushing small gears, all the way from here to the escape
-wheel. So now the mystery is, what pushes this latest big gear? That's up next.
+[click:2]
+
+[visual: The rest of the watch dims, leaving only the center wheel, the gear
+whose axle carries the minute hand. A curved arrow shows the force turning it
+clockwise.]
+
+Big gears are pushing small gears, all the way from here to the escape wheel. So
+now the mystery is, what pushes this latest big gear? That's up next.
 
 -->
 
@@ -1345,16 +1397,33 @@ unwinds slowly over a day or two.
 
 Its inner end is attached to an axle. We'll hold the outer end and wind it.
 
-[click] It keeps its length, so it winds toward the axle. The axle only turns
-one way. Like the hairspring, when the mainspring is wound away from its rest
-shape, it pushes back.
+[click]
 
-[click] We let go of the outer end. It whips around, releasing the energy we
-just put in.
+[visual: A stud now holds the outer end of the mainspring, and a dashed line
+shows its rest shape. A key turns the axle, and the spring winds in toward it.]
 
-[click] To harness that energy, we attach its outer end to a wheel called the
-_barrel_. The spring can only unwind by turning the wheel, which turns the other
-gears. It's currently too slow to see.
+It keeps its length, so it winds toward the axle. The axle only turns one way.
+Like the hairspring, when the mainspring is wound away from its rest shape, it
+pushes back.
+
+[click]
+
+[visual: The stud disappears. The outer end of the spring whips around, and the
+spring uncoils to its rest shape.]
+
+We let go of the outer end. It whips around, releasing the energy we just put
+in.
+
+[click]
+
+[visual: The view pulls back to the whole watch, which has no hour hand yet. The
+mainspring is now inside the barrel, a wheel with teeth around its rim. Those
+teeth mesh with a small gear on the center wheel's axle. A key winds the spring,
+and the watch starts to run.]
+
+To harness that energy, we attach its outer end to a wheel called the _barrel_.
+The spring can only unwind by turning the wheel, which turns the other gears.
+It's currently too slow to see.
 
 [click] In this time lapse you can see that as the mainspring pushes the barrel,
 the barrel's teeth drive the _center wheel_ and the rest of the gear train. The
@@ -1804,6 +1873,51 @@ Here's a quick recap, retracing our steps from the hour hand back to the
 hairspring. The time scale in the corner shows how fast the time lapse of each
 segment runs compared to real time.
 
+[click]
+
+[visual: The barrel, close up, with the mainspring coiled inside it. The spring
+uncoils, and the barrel turns with it.]
+
+[click]
+
+[visual: The barrel from low down, almost edge-on. Its teeth push the small gear
+on the center wheel's axle. The minute hand, on the same axle, sweeps around
+above them.]
+
+[click]
+
+[visual: Back above the watch, looking down at an angle. The center wheel's
+teeth push the small gear in the middle of the third wheel, which turns faster
+and in the opposite direction.]
+
+[click]
+
+[visual: The third wheel's teeth push the small gear in the middle of the fourth
+wheel. The second hand is on the fourth wheel's axle and sweeps around with it.]
+
+[click]
+
+[visual: The fourth wheel's teeth push the small gear on the escape wheel's
+axle. The second hand passes over both wheels.]
+
+[click]
+
+[visual: The pallet fork, seen from the escape wheel's side. As the fork rocks,
+its two red pallet stones take turns catching the escape wheel's teeth, so the
+wheel turns in steps.]
+
+[click]
+
+[visual: The other end of the pallet fork, where its two prongs reach over the
+middle of the balance wheel. At each swing, the red jewel on the balance wheel
+passes between the prongs and knocks the fork to its other side.]
+
+[click]
+
+[visual: The view pulls back to the balance wheel, swinging back and forth on
+its hairspring. To its right are the pallet fork, the escape wheel and the
+second hand, all moving in time with it.]
+
 -->
 
 <!--
@@ -1960,6 +2074,13 @@ at sea. Ships could be 500 miles or more off course.
 
 -->
 
+<!-- handout
+
+[visual: A globe with South America in the middle, the Pacific on the left, the
+Atlantic on the right, and the west coast of Africa at the right edge.]
+
+-->
+
 <!--
 Sailors could tell _latitude_ (north/south), but not _longitude_ (east/west).
 -->
@@ -2037,6 +2158,33 @@ days to sail back the distance they had covered in just two days.
 At dawn on the twelfth day, they finally saw the island. Not knowing their
 longitude sent them on a detour that cost 70 to 80 lives. They had been only a
 few hours from the island when they turned the wrong way.
+
+-->
+
+<!-- handout
+
+[click]
+
+[visual: The ship sails north to a horizontal dashed line, the latitude of the
+island.]
+
+[click]
+
+[visual: The ship sails east along the dashed line, almost to the coast of
+Chile, with the wind behind it. A dot on its track marks each day, and the death
+count climbs.]
+
+[click]
+
+[visual: The ship turns back and sails west, against the wind. The dots for
+these nine days are much closer together than those of the two days east. The
+track ends just past the point where the ship first turned east.]
+
+[click]
+
+[visual: Two small islands appear on the dashed line. The nearer one is just
+west of the point where the ship first turned east. The ship sails the last
+short stretch to them.]
 
 -->
 
@@ -2261,6 +2409,22 @@ difference in hours between local time and your Greenwich watch, times 15, gives
 you your longitude.
 
 [click] [nofigure]
+
+-->
+
+<!-- handout
+
+[click]
+
+[visual: One hour later, the Earth has turned 15 degrees. The noon line now runs
+down the meridian 15 degrees west of Greenwich, and the clock that keeps
+Greenwich time says 1 o'clock. The noon line has not reached the ship yet.]
+
+[click:2]
+
+[visual: After another hour, the Earth has turned 15 degrees more. The noon line
+now runs through the ship, 30 degrees west of Greenwich, and the Greenwich clock
+says 2 o'clock.]
 
 -->
 
@@ -3158,6 +3322,15 @@ Demand for glowing watches and instruments surged during the war.
 
 -->
 
+<!-- handout
+
+[click]
+
+[visual: A dark slide with the faint outline of a wristwatch. Its hands and hour
+marks are lost in the dark.]
+
+-->
+
 <!--
 [click:2] Radium found by the Curies in 1898
 -->
@@ -3497,6 +3670,13 @@ articleDescription: "Why wear a mechanical watch today, when your phone keeps be
 ---
 
 # Look Good on Your Wrist
+
+<!-- handout
+
+[visual: The whole watch, running: its wheels, its balance wheel and its hands,
+inside the case.]
+
+-->
 
 <!--
 placeholder
@@ -4438,6 +4618,10 @@ const steps = [
 
 <!-- handout
 
+[visual: A row of six watches stands for all the good watches sold in America.
+Almost two and a half have the American flag as a dial, and the rest are red
+with a white Swiss cross.]
+
 1. U.S. Senate, Committee on Armed Services,
    ["American Horological Industry,"](https://www.govinfo.gov/app/details/CHRG-88shrg37241)
    hearing, August 17, 1964, p. 257, Table 1: about 40% of the good watches (two
@@ -4449,6 +4633,9 @@ const steps = [
    Switzerland.
 
 [click]
+
+[visual: Now only one of the six watches is American, and the other five are
+Swiss.]
 
 1. U.S. Senate, Committee on Armed Services,
    ["American Horological Industry,"](https://www.govinfo.gov/app/details/CHRG-88shrg37241)
@@ -4468,6 +4655,10 @@ const steps = [
    worldwide in 1946 were Swiss, and 22.5% were American.
 
 [click]
+
+[visual: The six watches now stand for all the watches made in the world. Four
+are Swiss, about one and a third are American, and the rest of the second watch,
+in gray, is all other countries.]
 
 2. U.S. Court of Appeals for the First Circuit,
    [_Reconstruction Finance Corp. v. Kaplan_,](https://static.case.law/f2d/185/html/0791-01.html)
@@ -4677,7 +4868,14 @@ const jobs = {
 The title is the advertising slogan used by Seiko for its quartz
 watches.<sup>1</sup>
 
-[click] And the quartz watch is far more accurate and never needs winding.
+[click]
+
+[visual: A line chart of watch prices from 1969 to 1986, in 2026 dollars. The
+price of a quartz watch falls from $11,400 to $77, and the scale zooms in to
+follow it down. A mass-market Swiss watch goes from $119 to $87. The quartz
+watch becomes the cheaper one between 1985 and 1986.]
+
+And the quartz watch is far more accurate and never needs winding.
 
 1. ["The Astron History,"](https://www.seikowatches.com/uk-en/products/astron/astron-history)
    Seiko Watch Corporation: "Someday all watches will be made this way," Seiko's
@@ -4707,13 +4905,23 @@ watches.<sup>1</sup>
    Statistics: the prices in 2026 dollars (CPI-U), at ¥360 to the dollar and
    $1.92 to the pound.
 
-[click] Two-thirds of Swiss watch companies close or merge.
+[click]
+
+[visual: The price lines dim, and two bars show the number of Swiss watch
+companies: 1,600 in 1970 and 600 in the mid-1980s.]
+
+Two-thirds of Swiss watch companies close or merge.
 
 1. ["The Quartz Crisis and Recovery of Swiss Watches,"](https://museum.seiko.co.jp/en/knowledge/relation_11/)
    The Seiko Museum Ginza: over 1,600 Swiss watch companies in 1970, fewer than
    600 by the mid-1980s.
 
-[click] Almost two-thirds of Swiss watch jobs are lost.
+[click]
+
+[visual: The bars change to the number of Swiss watch jobs: 90,000 in 1970 and
+33,000 in the mid-1980s.]
+
+Almost two-thirds of Swiss watch jobs are lost.
 
 We'll talk about what saved the Swiss watch industry in the next section.
 

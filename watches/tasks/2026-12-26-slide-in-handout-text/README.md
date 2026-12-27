@@ -7,10 +7,14 @@ click changes.
   Differences from the plan: the numbers of a scale have `data-scale`, not
   `aria-hidden`, because the maps' labels are in `aria-hidden` drawings; and
   `pnpm handout:text --missing` lists 30 pages with no description, not 31.
-  Step 5, the descriptions, is open.
+  Step 5, the descriptions, is also done: the user approved the drafts, and 36
+  are in `slides.md`. `--missing` lists no page, and the PDF is the same as
+  before, in text and in pixels.
   The handout's prose is 2,100 words, not the plan's 2,102.
 
 - [PLAN.md](PLAN.md): the options, the data, the recommendation and the steps.
+- [descriptions.md](descriptions.md): step 5's drafts: the 30 missing
+  descriptions and 6 replacements.
 - `tools/words.ts`: the prototype. It walks a built deck and gives the words and
   the pictures' alt text at each click:
   `node words.ts <dist> <out.json>`, from `tools/`.
