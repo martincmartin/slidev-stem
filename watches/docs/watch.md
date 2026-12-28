@@ -1237,7 +1237,7 @@ The tilt is 20 at every click, so the stack of the motion works shows.
   its click (`after-watch`).
 - **Not an oversight: click 0's and click 1's texts go at click 2**, though old
   text usually stays ([`../../AGENTS.md`](../../AGENTS.md), "Writing for the
-  room and the web"). "Hour hand 12 times slower" and "Off center, turning
+  room and the web"). "Hour hand 12 times slower" and "Off-center, turning
   backwards" are about the one-step wheel, which goes at click 2. They do not
   agree with the two stages.
 
