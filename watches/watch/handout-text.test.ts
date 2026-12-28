@@ -170,9 +170,9 @@ test("the talk's authored handout has no source, no mark and no caption", async 
  *  given. */
 function seenClick(
   words: readonly string[],
-  { pictures = [], drawing = null }: Partial<SeenClick> = {},
+  { pictures = [], drawing = null, covered = false }: Partial<SeenClick> = {},
 ): SeenClick {
-  return { words, pictures, drawing };
+  return { words, pictures, drawing, covered };
 }
 
 const WHEELS: readonly DeckSlide[] = [
@@ -241,6 +241,36 @@ It stops.
 
 At the end.
 `,
+  );
+});
+
+test("big words that cover the slide are all that it says", () => {
+  const views: SlideViews = {
+    seen: new Map([
+      [
+        1,
+        [
+          seenClick(["Ship", "2 days"], { pictures: ["A ship"], drawing: "a" }),
+          seenClick(["80 lives"], { covered: true }),
+        ],
+      ],
+    ]),
+    // the article's figure does not show the big words
+    described: new Map([[1, new Map([[1, "Not used: the map is covered"]])]]),
+  };
+  const ship = (text: string) => [slide("Ship", text)];
+  assert.match(
+    handoutText(ship("One.\n\n[click] Two."), undefined, "described", views),
+    /\n\n\[Slide changes: Big words cover the whole slide: "80 lives"\.\]\n\nTwo\.\n$/,
+  );
+  assert.match(
+    handoutText(
+      ship("One.\n\n[click] [visual: On blue.] Two."),
+      undefined,
+      "described",
+      views,
+    ),
+    /slide: "80 lives"\. Visual: On blue\.\]/,
   );
 });
 

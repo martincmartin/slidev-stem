@@ -33,6 +33,9 @@ export interface SeenClick {
   /** A name for what is drawn with no alt text (the watch, a map, a chart):
    *  the same for the same drawing. `null`: nothing is. */
   readonly drawing: string | null;
+  /** Whether big words cover the whole slide (`BigWords`). Then its words are
+   *  only those: what is under them does not show. */
+  readonly covered: boolean;
 }
 
 /** Tabs that read slides at once. */
@@ -61,11 +64,17 @@ interface PageReading extends Omit<SeenClick, "drawing"> {
 
 /** Reads the slide on the screen. It runs in the page. */
 async function readPage(): Promise<PageReading> {
-  const shows = (element: Element): boolean =>
+  const visible = (element: Element): boolean =>
     element.checkVisibility({
       opacityProperty: true,
       visibilityProperty: true,
     });
+  // big words, but not on a card, are a screen over the whole slide
+  const cover = [...document.querySelectorAll(".big-words:not(.card)")].find(
+    visible,
+  );
+  const shows = (element: Element): boolean =>
+    visible(element) && (!cover || cover.contains(element));
   const onScreen = ({ width, right, bottom, left, top }: DOMRect): boolean =>
     width > 0 &&
     right > 0 &&
@@ -153,6 +162,7 @@ async function readPage(): Promise<PageReading> {
         : [...new Uint8Array(digest)]
             .map((byte) => byte.toString(16).padStart(2, "0"))
             .join(""),
+    covered: cover !== undefined,
   };
 }
 
@@ -202,8 +212,8 @@ async function readSlide(tab: Page, slide: number): Promise<SeenClick[]> {
     if (click === 0) {
       last = await tab.evaluate(() => window.__handout__?.lastClick() ?? 0);
     }
-    const { words, pictures, ...drawn } = await tab.evaluate(readPage);
-    clicks.push({ words, pictures, drawing: drawingOf(drawn) });
+    const { words, pictures, covered, ...drawn } = await tab.evaluate(readPage);
+    clicks.push({ words, pictures, covered, drawing: drawingOf(drawn) });
   }
   return clicks;
 }

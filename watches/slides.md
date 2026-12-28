@@ -443,7 +443,7 @@ article:
 
 # Escapement
 
-From back-and-forth to turning one-way
+From back-and-forth to turning one way
 
 <script setup>
 import { useSlideContext } from "@slidev/client";
@@ -617,9 +617,9 @@ small step, and the lower stone catches a tooth.]
 [visual: The fork rocks once more. The lower stone lets go, the wheel turns
 another small step, and the upper stone catches a tooth.]
 
-[click] The _impulse jewel_ is attached to the balance wheel and rocks the fork.
-The jewel and pallet stones are made of synthetic ruby or sapphire. They really
-are jewels!
+[click] The _impulse jewel_ is attached to the balance wheel and rocks the
+pallet. The jewel and pallet stones are made of synthetic ruby or sapphire. They
+really are jewels!
 
 [click] This is where the tick and tock of a watch come from.
 
@@ -1579,7 +1579,7 @@ it at click 2 (docs/watch.md, "The Hour Hand slide"). -->
 
 <div v-click.hide="2" class="hh-sentence side-text">
   <div>Hour hand<br>12 times slower</div>
-  <div v-click="1" class="after-watch">Off center,<br>turning backwards</div>
+  <div v-click="1" class="after-watch">Off-center,<br>turning backwards</div>
 </div>
 
 <!-- The stages stay at click 5, dimmed, above the hour hand's text: a
@@ -1966,7 +1966,7 @@ getting the time right could save lives, starting on the open ocean.
 
 <!-- handout
 
-For centuries, building an accurate watch was a matter of life and death, both
+For centuries, building accurate watches was a matter of life and death, both
 for the people who relied on them and for the people who built them.
 
 -->
@@ -2079,7 +2079,7 @@ height of the North Star. But they had no reliable way to tell their _longitude_
 [visual: A globe with South America in the middle, the Pacific on the left, the
 Atlantic on the right, and the west coast of Africa at the right edge.]
 
-Sailors could tell _latitude_ (north-south) from the height of the sun at noon
+Sailors could tell _latitude_ (north-south) from the height of the Sun at noon
 or the height of the North Star. But they had no reliable way to tell their
 _longitude_ (east-west) at sea. Ships could be 500 miles or more off course.
 
@@ -2087,6 +2087,8 @@ _longitude_ (east-west) at sea. Ships could be 500 miles or more off course.
 
 <!--
 Sailors could tell _latitude_ (north/south), but not _longitude_ (east/west).
+
+- Could be >500 miles off course.
 -->
 
 ---
@@ -2112,6 +2114,7 @@ artClicks:
   3: { globeLeg: west }
   4: { globeLeg: found, globeMarks: [scale, parallel, wind, count, islands] }
 clicks: 5
+handoutReplaces: [3]
 ---
 
 # Hunt for Juan Fernández Island, 1741
@@ -2167,10 +2170,20 @@ few hours from the island when they turned the wrong way.
 
 <!-- handout
 
+In 1741, HMS _Centurion_, Commodore George Anson's flagship, was low on fresh
+water and provisions, with scurvy ravaging the crew. Their survival depended on
+finding Juan Fernández Island. They used a common tactic, sailing north to the
+island's latitude and then heading east or west along it. Sailors called this
+_running down the latitude_.
+
 [click]
 
 [visual: The ship sails north to a horizontal dashed line, the latitude of the
 island.]
+
+When they reached the island's latitude, Anson thought he saw land to the west,
+but his officers thought it was a cloud. With scurvy killing four to six sailors
+a day, they sailed east.
 
 [click]
 
@@ -2178,17 +2191,30 @@ island.]
 Chile, with the wind behind it. A dot on its track marks each day, and the death
 count climbs.]
 
+Two days later, when they saw land, it wasn't the island. It was Spanish Chile,
+enemy territory.
+
 [click]
 
 [visual: The ship turns back and sails west, against the wind. The dots for
 these nine days are much closer together than those of the two days east. The
 track ends just past the point where the ship first turned east.]
 
+They turned around and headed west. With unfavorable winds, it took them nine
+days to sail back the distance they had covered in just two days.
+
 [click]
 
 [visual: Two small islands appear on the dashed line. The nearer one is just
 west of the point where the ship first turned east. The ship sails the last
 short stretch to them.]
+
+At dawn on the twelfth day, they finally saw the island.
+
+[click]
+
+The detour cost 70 to 80 lives. They had been only a few hours from the island
+when they turned the wrong way.
 
 -->
 
@@ -2320,11 +2346,11 @@ handoutPages: [2]
 
 <!-- article
 
-About thirty years before Anson's ordeal, a string of maritime disasters pushed
-the British Parliament to pass the Longitude Act in 1714. It offered a fortune
-for a method to reliably find longitude at sea. If you could find your longitude
-to within 70 miles, you'd get £10,000. Within 35 miles (half a degree), the
-prize doubled to £20,000, roughly $4.6 million in 2026.
+Thirty years before Anson's ordeal, a string of maritime disasters pushed the
+British Parliament to pass the Longitude Act in 1714. It offered a fortune for a
+method to reliably find longitude at sea. If you could find your longitude to
+within 70 miles, you'd get £10,000. Within 35 miles (half a degree), the prize
+doubled to £20,000, roughly $4.6 million in 2026.
 
 [nofigure]
 
@@ -2337,7 +2363,17 @@ degree, £20,000.]
 
 -->
 
+<!-- handout
+
+Thirty years earlier, a string of maritime disasters pushed the British
+Parliament to pass the Longitude Act in 1714. It offered a fortune for a method
+to reliably find longitude at sea. Anyone could enter.
+
+-->
+
 <!--
+30 years earlier.
+
 Britain's Parliament
 
 Anyone can enter.
@@ -2418,13 +2454,30 @@ you your longitude.
 
 <!-- handout
 
+What does this have to do with watches? Noon comes to different places at
+different times, which is why we have time zones. When it's noon at the Royal
+Observatory in Greenwich, England, a ship 30° to the west hasn't reached noon
+yet.
+
 [click]
 
 [visual: One hour later, the Earth has turned 15 degrees. The noon line now runs
 down the meridian 15 degrees west of Greenwich, and the clock that keeps
 Greenwich time says 1 o'clock. The noon line has not reached the ship yet.]
 
-[click:2]
+The Earth turns 360° in 24 hours, which is 15° per hour, so it takes two hours
+for noon to reach the ship.
+
+[click]
+
+Sailors tell local noon by watching for the Sun's highest point in the sky. So
+if our ship could carry a watch that keeps Greenwich time, at local noon it
+would read 2 p.m.
+
+[click]
+
+In general, the difference in hours between local time and your Greenwich watch,
+times 15, gives you your longitude.
 
 [visual: After another hour, the Earth has turned 15 degrees more. The noon line
 now runs through the ship, 30 degrees west of Greenwich, and the Greenwich clock
@@ -2512,6 +2565,19 @@ day.
 
 -->
 
+<!-- handout
+
+To win the Longitude Act's top prize, you had to compute the longitude to within
+half a degree. The Earth turns 1° every 4 minutes, so that's two minutes'
+accuracy over the entire voyage.
+
+[click]
+
+So for a six-week voyage, the watch could only gain or lose _3 seconds_ a day.
+That's 0.003% error, 99.997% accuracy.
+
+-->
+
 <!--
 60 minutes ÷ 15 degrees: 4 min/degree.
 
@@ -2528,8 +2594,10 @@ How hard could that consistency be?
 # (docs/slide-patterns.md, "A quotation in handwriting")
 class: newton-1714
 clicks: 3
-# Each click only adds: one page in the handout (docs/handout.md)
-handoutPages: [3]
+# The handout's text starts again at click 1, so click 0 has a page of its
+# own; clicks 2 and 3 only add (docs/handout.md)
+handoutPages: [0, 3]
+handoutReplaces: [1]
 ---
 
 # Sir Isaac Newton’s Doubts, 1714
@@ -2622,6 +2690,33 @@ ordinary steel, and stainless steel wasn't invented for another 200 years.
 
 -->
 
+<!-- handout
+
+In 1714, Parliament consulted Sir Isaac Newton, the most famous scientist alive,
+on the longitude problem. He said a watch that keeps exact time was one way to
+find longitude.
+
+On land, pendulum clocks were far more accurate than watches, because
+temperature changed their rate a twentieth as much as a watch's, and their
+heavier pendulums were less affected by friction. But at sea, a ship rolls and
+pitches, making pendulums useless. A watch's _balance wheel_ swings on a
+_hairspring_ instead, but each roll still jostles it.
+
+[click]
+
+Heat is worse. As a steel hairspring warms, it gets softer, and the watch loses
+6 seconds a day for each degree Fahrenheit. A temperature change of more than
+half a degree is already past the prize's limit of 3 seconds a day. On a voyage
+from the tropics to the English cold, the animal and vegetable oils that
+lubricated the watch went rancid in the heat and thickened in the cold.
+
+[click]
+
+Salt spray rusts ordinary steel, and stainless steel wasn't invented for another
+200 years.
+
+-->
+
 <!--
 Most famous living scientist.
 
@@ -2700,6 +2795,21 @@ Lincolnshire. Over 300 years later, it still runs without oil.
 
 -->
 
+<!-- handout
+
+Around the time Parliament consulted Newton, John Harrison, a village carpenter
+by trade, was teaching himself to build clocks. Starting in 1713, he built his
+first clocks, almost entirely of wood. Clocks had to be stopped to be cleaned
+and oiled, so he made the bearings from _lignum vitae_, a tropical hardwood that
+oils itself.
+
+[click]
+
+In about 1722, he built a wooden clock for the tower at Brocklesby Park, in
+Lincolnshire. Over 300 years later, it still runs without oil.
+
+-->
+
 <!--
 It started as a side project, and it changed the world.
 
@@ -2719,6 +2829,7 @@ Began as side project; from 1737 the Board of Longitude paid him.
 layout: full
 class: four-clocks
 clicks: 5
+handoutReplaces: [3]
 ---
 
 # Thirty Years, Four Tries
@@ -2880,6 +2991,60 @@ end of the third's.]
 
 -->
 
+<!-- handout
+
+At 37 years old, Harrison began work on a clock for the prize, taking on
+Newton's obstacles. His first attempt took five years and, like his wooden
+clocks, needed no oil.
+
+[click]
+
+[visual: The photo shrinks and moves to the left, to the start of a blue bar.
+The bar is on a timeline from 1730 to 1760, and runs from 1730 to 1735.]
+
+On a test at sea, it did poorly on the way out, but on the way home, it got the
+longitude right when the ship's navigator was 70 miles off. That wasn't enough
+to win the prize, but it was enough for the Board of Longitude to pay him to
+build a better one. What started as a side project was now his day job.
+
+[click]
+
+[visual: Two large photos, side by side, cover most of the timeline. The first
+clock's bar turns gray.]
+
+After two years on his second clock, he realized the time was affected by the
+ship turning, which it did often while zigzagging into the wind (_tacking_). He
+started over and the second clock never sailed.
+
+[click]
+
+[visual: The two photos shrink, and each moves to the start of its own blue bar,
+one row below the other. The second clock's bar is short, from 1737 to 1739. The
+third's runs from 1740 to 1759, almost two-thirds of the timeline.]
+
+He spent almost two decades on his third clock. Along the way, he invented the
+_bimetallic strip_, which bends with temperature, compensating for the
+hairspring's softening. He also invented the _caged roller bearing_, which cuts
+friction. Both are still in wide use today. But he couldn't get the clock to
+keep time reliably in all conditions.
+
+[click]
+
+[visual: One large photo covers the middle of the timeline. The bars of the
+first three clocks are all gray now.]
+
+After 23 years of heavy, table-sized _clocks_, the third was still not good
+enough. Then in 1753, he found that a _watch_ could work. The smaller balance
+wheel beat five times faster, and a fast-beating balance resists a ship's motion
+far better.
+
+[click]
+
+So he built an oversized pocket watch, just five inches across. In 1761, the
+watch went to sea.
+
+-->
+
 <!--
 37 years old, began work.
 
@@ -2900,12 +3065,15 @@ bimetallic strip, caged roller bearing.
 
 ---
 # The two numbers in a punchline's type, and then how it ended
-# (docs/slide-patterns.md, "A slide of words")
+# (docs/slide-patterns.md, "A slide of words"). Click 3 is the punchline of
+# the whole longitude story, over all of it
 layout: full
 class: h4-prize
-clicks: 2
-# Each click only adds: one page in the handout (docs/handout.md)
-handoutPages: [2]
+clicks: 3
+# The handout's text starts again at click 2, so click 1 has a page of its
+# own; click 3 covers the slide, so it has one too (docs/handout.md)
+handoutPages: [1, 2, 3]
+handoutReplaces: [3]
 ---
 
 # Did Harrison Win the Prize?
@@ -2921,6 +3089,8 @@ handoutPages: [2]
   </div>
   <div v-click="2">King George III:<br>“By God, Harrison, I will see you righted!”<br>Last payment 43 years after start. Age 80.</div>
 </div>
+
+<BigWords v-click="3">A carpenter’s watch<br><em>solved longitude</em></BigWords>
 
 <style>
 .slidev-layout.h4-prize .prize-words {
@@ -2973,10 +3143,45 @@ In the end, the Board never officially awarded the full prize to Harrison, or to
 anyone else. Instead, in 1773, 43 years after he started, Harrison got his final
 payment from Parliament. He was 80 years old. He died three years later.
 
+[click]
+
+[nofigure]
+
 Watchmakers soon copied and simplified Harrison's design. Within a few decades,
 sailors no longer had to run down the latitude, and longitude at sea was solved.
 
 ---
+
+-->
+
+<!-- handout
+
+To win the top prize, a watch had to stay within 2 minutes over 6 weeks, or 3
+seconds a day.
+
+[click]
+
+After an 81-day voyage to Jamaica, Harrison's watch was 5 _seconds_ slow, or
+0.06 seconds a day.
+
+Suspecting the result was a fluke, the Board sent the watch for a second trial.
+The watch passed again, and the Board agreed it had met the Act's strictest
+limit. Even then, it paid only half the prize, holding the rest until Harrison
+proved his watch could be copied. Harrison handed over all four timekeepers, and
+another watchmaker made a working copy of the fourth, but the Board still
+stalled.
+
+[click]
+
+Finally, Harrison appealed to King George III. In the end, the Board never
+awarded the full prize to Harrison, or to anyone. Instead, 43 years after he
+started, Harrison got his final payment from Parliament. He was 80 years old. He
+died three years later.
+
+[click]
+
+Watchmakers soon copied and simplified Harrison's design. Within a few decades,
+sailors no longer had to run down the latitude, and longitude at sea was solved.
 
 -->
 
@@ -3019,6 +3224,7 @@ clicks: 4
 # The handout's pages (docs/handout.md): clicks 0 to 2 only add; the photo
 # covers the map at click 3, and click 4 adds
 handoutPages: [2, 4]
+handoutReplaces: [3]
 ---
 
 # A Minute Is Life or Death, 1853
@@ -3141,6 +3347,43 @@ Observatory. In effect, the shared clock was America's first time zone.
 
 -->
 
+<!-- handout
+
+On land, for the next 80 years, a minute here or there didn't matter. Then came
+the railroads. On a ship, an accurate watch was essential equipment, yet
+railroads expected their conductors to use their own everyday pocket watches to
+time their trains. And every city used local noon to set its clocks, so even
+nearby cities were often a few minutes apart.
+
+[click]
+
+On August 12, 1853, a train of the Providence and Worcester Railroad left
+Uxbridge, Massachusetts, heading south. Eight cars carried 475 people to the
+beaches of Narragansett Bay, Rhode Island. The conductor thought he had enough
+time to reach the stretch with double track. But his watch was two minutes slow.
+
+[click]
+
+Just south of Valley Falls, Rhode Island, his train collided head-on with a
+northbound train.
+
+[click]
+
+A photographer arrived ten minutes after the crash and took this daguerreotype.
+It's the first known photograph of a train wreck.
+
+[click]
+
+Three days earlier, another collision of two trains in New Jersey had killed
+four people. The two crews' watches were two and a half minutes apart.
+
+The public was outraged. Railroads set new standards for watches and paid for
+repairs. All the railroads of New England standardized on Boston time,
+synchronized by telegraph from the Harvard College Observatory. In effect, the
+shared clock was America's first time zone.
+
+-->
+
 <!--
 80 years later
 
@@ -3238,6 +3481,34 @@ became an everyday thing, for railroad workers, soldiers and the general public.
 
 -->
 
+<!-- handout
+
+A reliable watch, the kind railroads needed, cost $150 ($5,000 in 2026). Each
+was handmade by craftsmen.
+
+In the 1850s, the Waltham Watch Company pioneered the mass production of
+precision watches using machines and standardized parts. By 1876, the factory
+made 2,200 watches a week.
+
+[click]
+
+And the watches were good. Waltham's everyday watch, the P.S. Bartlett, kept
+time within 10 to 15 seconds a day.
+
+[click]
+
+It was also far cheaper, just $25 ($800 in 2026). An accurate watch became an
+everyday thing.
+
+[click]
+
+Steam engines turned long shafts under the ceiling, and belts from the shafts
+drove rows of machines that cut to tolerances finer than a hair. Waltham is
+still Watch City, and every Mother's Day weekend it hosts the Watch City
+Steampunk Festival.
+
+-->
+
 <!--
 Existing watches, each part made by hand.
 
@@ -3328,10 +3599,24 @@ Demand for glowing watches and instruments surged during the war.
 
 <!-- handout
 
+World War I made the synchronized assault routine, helping to popularize the
+phrase "synchronize watches." Soldiers needed to tell time at a glance, which
+pushed watches out of pockets and onto wrists.
+
 [click]
 
 [visual: A dark slide with the faint outline of a wristwatch. Its hands and hour
 marks are lost in the dark.]
+
+But in a dark trench at night, striking a match to read your watch invited a
+sniper's bullet.
+
+[click]
+
+Watchmakers turned to self-glowing paint made with _radium_, a radioactive
+element. A company later named U.S. Radium called its paint _Undark_. It glowed
+constantly and showed the time all night. Demand for glowing watches and
+instruments surged during the war.
 
 -->
 
@@ -3347,8 +3632,10 @@ marks are lost in the dark.]
 layout: full
 class: lip-dip-paint title-beside
 clicks: 3
-# Each click only adds: one page in the handout (docs/handout.md)
-handoutPages: [3]
+# The handout's text starts again at click 2, so clicks 0 and 1 have a page of
+# their own; each click only adds to the slide (docs/handout.md)
+handoutPages: [1, 3]
+handoutReplaces: [2]
 ---
 
 # Lip, Dip, Paint
@@ -3435,6 +3722,43 @@ too.
 
 -->
 
+<!-- handout
+
+Thousands of young women were hired to paint watch and instrument dials. It was
+an elite factory job because the work was cleaner and better paid.
+
+People knew large doses of radiation would kill you, but thought small amounts
+of radium were good for you. Doctors sometimes administered it, and people drank
+radium water for health, the way we drink mineral water today.
+
+[click]
+
+So the dial painters were told the paint was harmless. Some of the women even
+painted their nails and teeth for fun, since they would glow in the dark after
+work. Supervisors taught them to shape the brush to a fine point with their lips
+before each stroke, a routine called _lip, dip, paint_. Each time, the women
+swallowed a little more radium.
+
+[click]
+
+After a few years, they started to fall ill. The human body mistakes radium for
+calcium and replaces some of the calcium in the bones with radium. Its radiation
+kills the bone marrow that makes blood, and the cells that repair the bone.
+Their teeth ached and came loose, their jaws rotted, and their hips and ankles
+shattered under their own weight. Dozens died of severe anemia or bone cancer.
+
+[click]
+
+At first, U.S. Radium didn't think the paint was to blame. It brought in a team
+of Harvard specialists to study the factory, but the team concluded that radium
+really was the problem. So the company doctored the report and sent it to state
+regulators, claiming that every woman was in "perfect condition." It blamed the
+deaths on syphilis to smear the women's reputations, even after its own chief
+chemist died of radium poisoning. In 1928, Undark's inventor, Sabin von
+Sochocky, died of it too.
+
+-->
+
 <!--
 Elite factory job, clean and paid well
 
@@ -3518,7 +3842,8 @@ waved hair and a pearl necklace.]
 
 [click:3]
 
-At their first court appearance in 1928, all five were too weak to raise their
+At their first court appearance in 1928, two of them were bedridden, so they
+couldn't appear in person, while the other three were too weak to raise their
 arms to take the oath. Public outrage forced the company to settle out of court.
 Each woman got $10,000 ($200,000 in 2026), as well as medical costs and a
 pension of $600 a year ($12,000 in 2026) for life.
@@ -3528,6 +3853,32 @@ Grace Fryer died in 1933, age 34.
 At the time, most states made companies liable for immediate accidents like a
 lost finger. Cases like the Radium Girls' pushed states to pass laws making
 companies liable for slow poisons as well.
+
+Over a thousand former dial painters let scientists measure the radium in their
+bodies, or study their bones after they died. Those findings are still used to
+set safe limits for radioactive metals in bone.
+
+-->
+
+<!-- handout
+
+Former dial painter Grace Fryer fought back. Wearing a steel brace because
+radium had weakened her spine, she sued U.S. Radium in 1927 along with four
+co-workers. The press dubbed them the "Radium Girls."
+
+[click]
+
+At their first court appearance in 1928, two of them were bedridden, so they
+couldn't appear in person, while the other three were too weak to raise their
+arms to take the oath. Public outrage forced the company to settle out of court.
+Each woman got $10,000 ($200,000 in 2026), as well as medical costs and a
+pension of $600 a year ($12,000 in 2026) for life.
+
+[click:2]
+
+At the time, most states made companies liable for immediate accidents like a
+lost finger. Cases like the Radium Girls' prompted state laws making companies
+liable for slow poisons as well.
 
 Over a thousand former dial painters let scientists measure the radium in their
 bodies, or study their bones after they died. Those findings are still used to
@@ -3592,19 +3943,26 @@ handoutPages: [2]
 
 <!-- handout
 
-Tritium: radioactive isotope of hydrogen. Trace amounts in nature, made in
-nuclear reactors for hydrogen bombs. 1960s is 40 years after Radium Girls sued.
+Radium paint was still used for 40 years after the Radium Girls sued. In the
+1960s, watchmakers switched to tritium, a radioactive form of hydrogen. It's
+used in hydrogen bombs, and there are only trace amounts in nature, so it's made
+in nuclear reactors.
 
-Radium largely safe for _wearers_ of watches, unsafe for _makers_. Tritium
-safer: radiation weaker, and body disposes of it in days or weeks. Body keeps
-radium for life. No documented cases of getting sick from working with tritium.
+Radium was largely safe for _wearers_ of watches, but unsafe for the _makers_.
+Tritium is much safer, because its radiation is very weak and the body disposes
+of it in days or weeks, while radium stays in bones for life. There are no
+documented cases of people getting sick from working with tritium paint.
 
-[click] In 1993 new glow-in-the-dark pigments glowed ten times brighter and
-longer, replaced tritium paint by late 1990s. But only glows 3 to 5 hours, well
-short of an 8-hour night.
+[click]
 
-[click] Tritium not in paint, but inside tiny glass tubes, then glued onto dials
-as hour markers and onto watch hands. Glow continuously without charging.
+In 1993, non-radioactive, light-storing pigments finally became bright enough
+for watches, and by the late 1990s had replaced tritium paint. But they only
+glow for 3 to 5 hours, well short of an 8-hour night.
+
+[click]
+
+Tritium survives, not in paint, but as a gas sealed inside tiny glass tubes
+glued onto dials and hands. They glow continuously without charging.
 
 -->
 
@@ -4780,7 +5138,7 @@ In Japan it was about the price of a Toyota Corolla.<sup>2,3</sup>
 1. ["The Story of 1969 Quartz Astron and GPS solar Astron,"](https://www.seikowatches.com/my-en/products/astron/special/story_qa50th_1)
    Seiko Watch Corporation: the "59A Project" of 1959, ±5 seconds a month, and
    the price, ¥450,000.
-2. ["Stage 3 (1960s -- 1980s),"](https://museum.seiko.co.jp/en/seiko_history/company/company/003/)
+2. ["Stage 3 (1960s--1980s),"](https://museum.seiko.co.jp/en/seiko_history/company/company/003/)
    The Seiko Museum Ginza: ¥450,000, about the price of a car.
 3. [Yomiuri Shimbun, November 13, 2005,](https://web.archive.org/web/20110917112838/http://www.yomiuri.co.jp/atcars/nichiyou/20051113ni_01.htm)
    via the Internet Archive: the Toyota Corolla's price at its launch in 1966,
@@ -5082,8 +5440,8 @@ For six decades, women mostly wore dainty dress watches.<sup>1,2</sup>
 
 Then, in the mid-1980s, something interesting happened. Swatch, the Swiss answer
 to the quartz crisis,<sup>1</sup> sold cheap quartz watches to teenage girls and
-young women.<sup>2</sup> The market split into low end with fun, cheap fashion
-accessories and high end status symbols.<sup>3</sup>
+young women.<sup>2</sup> The market split into a low end of fun, cheap fashion
+accessories and a high end of status symbols.<sup>3</sup>
 
 1. Jake Rossen,
    ["A Timeless History of the Swatch Watch,"](https://www.mentalfloss.com/article/581875/swatch-watch-history)

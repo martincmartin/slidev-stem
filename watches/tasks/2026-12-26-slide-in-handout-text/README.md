@@ -11,6 +11,11 @@ click changes.
   are in `slides.md`. `--missing` lists no page, and the PDF is the same as
   before, in text and in pixels.
   The handout's prose is 2,100 words, not the plan's 2,102.
+- 2026-12-27: the export says when big words cover the whole slide (the Hunt for
+  Juan Fernández Island and The Swiss Win the War slides). `--missing` did not
+  find these clicks: it looks for changes in the watch, the globe and SVG, and
+  the big words are HTML. The bars of the Thirty Years, Four Tries timeline are
+  HTML too.
 
 - [PLAN.md](PLAN.md): the options, the data, the recommendation and the steps.
 - [descriptions.md](descriptions.md): step 5's drafts: the 30 missing

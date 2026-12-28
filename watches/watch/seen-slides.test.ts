@@ -58,6 +58,7 @@ test("each click has its words, its pictures and its drawing", async () => {
     words: ["Wheels & gears, turning", "One two", "Fades", "Of a layer"],
     pictures: [],
     drawing: null,
+    covered: false,
   });
   assert.deepEqual(second?.words, [
     "Wheels & gears, turning",
@@ -67,6 +68,25 @@ test("each click has its words, its pictures and its drawing", async () => {
   assert.deepEqual(second.pictures, ["A photo."]);
   assert.notEqual(second.drawing, null);
   assert.equal(more.length, 0);
+});
+
+test("big words that cover the slide hide the rest of it, and those on a card do not", async () => {
+  const bigWords = (classes: string) =>
+    DECK.replace(
+      "</h1>",
+      `</h1><div class="big-words ${classes}"><p>80 <em>lives</em></p></div>`,
+    );
+  const [, covered] = await seenOn(bigWords(""));
+  assert.deepEqual(covered, {
+    words: ["80 lives"],
+    pictures: [],
+    drawing: null,
+    covered: true,
+  });
+  const [, card] = await seenOn(bigWords("card"));
+  assert.equal(card?.covered, false);
+  assert.deepEqual(card.pictures, ["A photo."]);
+  assert.ok(card.words.includes("80 lives") && card.words.includes("One two"));
 });
 
 test("a deck that breaks, or asks another host for something, is an error", async () => {

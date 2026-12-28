@@ -147,9 +147,9 @@ handoutPages: [4, 6] # Gears: one page for clicks 0 to 4, one for 5 and 6
 ```
 
 - A flash is not a change: it ends. A camera's move, a photo that covers the
-  slide, a callout that goes, or a mechanism that moves to a new state, is. Lip,
-  Dip, Paint has one page (`[3]`): each click adds a paragraph beside the photo.
-  Hour Hand has three (`[1, 4, 5]`): clicks 2 and 5 move the camera.
+  slide, a callout that goes, or a mechanism that moves to a new state, is.
+  Waltham Watch Company has one page (`[3]`): each click adds a paragraph beside
+  the photo. Hour Hand has three (`[1, 4, 5]`): clicks 2 and 5 move the camera.
 - **Nothing on the slide dims on a page of more than one click**, because the
   page shows them at once, so no text is the newest: `style.css` sets
   `--text-dimmed` to 0% under the tool's class `handout-merged`, as in the
@@ -226,6 +226,9 @@ in a chat uses this form.
   the same click, if the page has no new photo. "Not described" means that there
   is neither. `--missing` lists those pages: a slide on each line, with their
   clicks.
+- **Big words that cover the whole slide** (`BigWords`, but not on a card) are
+  all that the export gives of it: `Big words cover the whole slide: "…"`. What
+  is under them does not show, so the page needs no `[visual: …]`.
 - **The numbers of a scale are left out:** a chart's prices, a clock's hours.
   They have the attribute `data-scale` in their component. Give it to the
   numbers of a new scale.

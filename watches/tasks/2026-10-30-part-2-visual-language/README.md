@@ -289,3 +289,6 @@ Run each tool from the talk's directory (`PLAN.md`, section 11).
 - 2026-12-21: a punchline's screen is now the accent, with its words in the paper's colour and its
   key words larger, not a screen of paper with its number in the accent. So it does not look like
   Part 3's heading slides.
+- 2026-12-27: the Did Harrison Win the Prize? slide has a third click, a punchline's screen: "A
+  carpenter's watch solved longitude". It ends the longitude story, which the Juan Fernández
+  slide's screen starts ([the railroad task](../2026-11-08-railroad/README.md), 2026-12-27).

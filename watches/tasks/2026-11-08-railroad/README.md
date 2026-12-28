@@ -63,3 +63,10 @@ Providence, and within 4.5 px of Blackstone, Woonsocket and Lonsdale; the
 crash is 1.2 px from it. Through all nine towns, it bent at a 9.6 px radius
 and the ties met on the inside of the bend; through these six, at 18.5 px,
 the most of any subset that keeps Pawtucket (a search of all 64).
+
+2026-12-27: the Did Harrison Win the Prize? slide now ends on a punchline's
+screen, "A carpenter's watch solved longitude", at a click of its own, the
+user's choice. The slide of H4 with "Longitude: solved", considered on
+2026-11-14, was to keep the audience from taking this slide's map for one
+more longitude story, and the title does that. The screen is for another
+reason: nothing on a slide said that the longitude story had ended.

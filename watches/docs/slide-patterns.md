@@ -338,8 +338,10 @@ is a topic. Italics alone are not enough: a back row sees size better than
 slant. The article says the punchline in its article text: the screen is not
 `in-figure`, so a figure shows the picture and its labels
 ([article.md](article.md)). The room reads each of its lines at a glance, so
-break them where no line alone says something false. Part 2's three maps and the
-Swiss Win the War slide are the examples.
+break them where no line alone says something false. Part 2's three maps, the
+Did Harrison Win the Prize? slide and the Swiss Win the War slide are the
+examples. The longitude story is long, so it has two: what not knowing longitude
+cost, near its start, and that a watch solved it, at its end.
 
 **A photo can take a punchline's place.** On the A Minute Is Life or Death, 1853
 slide (the railroad crash), the daguerreotype of the wreck covers the map at

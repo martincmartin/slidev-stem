@@ -199,7 +199,7 @@ interface SeenPage {
   readonly drawingChanges: boolean;
   /** The descriptions of what is drawn, if there are any: those of the
    *  page's clicks, or else the article's, if a picture of the page does not
-   *  describe itself. */
+   *  describe itself, and big words do not cover what the article shows. */
   readonly descriptions: readonly string[];
 }
 
@@ -236,7 +236,10 @@ function seenPages(
       drawingChanges:
         now.drawing !== null && now.drawing !== (before?.drawing ?? null),
       descriptions:
-        visuals.length === 0 && newPictures.length === 0 && article
+        visuals.length === 0 &&
+        newPictures.length === 0 &&
+        !now.covered &&
+        article
           ? [article]
           : visuals,
     });
@@ -284,11 +287,17 @@ function slideBlock(
   const words = missingFrom(now.words, before?.words);
   const goneWords = missingFrom(before?.words ?? [], now.words);
   const gonePictures = missingFrom(before?.pictures ?? [], now.pictures);
-  const facts = [
+  const changes = [
     ...(words.length > 0 ? [`${before ? "Adds " : ""}${quoted(words)}.`] : []),
     ...(goneWords.length > 0 ? [`Removes ${quoted(goneWords)}.`] : []),
     ...newPictures.map((alt) => `Picture: ${sentence(alt)}`),
     ...gonePictures.map((alt) => `Removes the picture "${pictureName(alt)}".`),
+  ];
+  const facts = [
+    // a list of all that they cover would hide the point
+    ...(now.covered && !before?.covered
+      ? [`Big words cover the whole slide: ${quoted(now.words)}.`]
+      : changes),
     ...descriptions.map((text) => `Visual: ${sentence(text)}`),
     ...(drawingChanges && descriptions.length === 0
       ? [

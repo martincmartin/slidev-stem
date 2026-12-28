@@ -5,7 +5,8 @@
     punchline, at its last click (docs/slide-patterns.md, "Punchlines"): a
     screen of the accent over the whole slide, picture and all. It is not `in-figure`: an article says
     the punchline in its article text, and a figure does not show the screen
-    (docs/article.md). With `class="card"`, it is a card in the slide's
+    (docs/article.md). The handout's text export knows the screen by this class
+    (watch/seen-slides.ts). With `class="card"`, it is a card in the slide's
     layout (docs/slide-patterns.md, "A slide of words"). The class is static:
     a :class here would drop v-click's classes. This comment is inside the
     root: before it, the build gives the component two roots, and the slide's
