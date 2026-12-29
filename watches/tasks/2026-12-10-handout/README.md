@@ -126,3 +126,7 @@ page".
 Bogleheads talks can have a handout too. The options and the checks:
 `handout/tasks/2026-12-25-shared-handout/PLAN.md` in that repo. The prototypes
 in `tools/` import the old code: they run at `bc30bc3e`.
+
+2026-12-28: the handout text is full sentences, not the bullet points of
+`PLAN.md`: a rough guide to what the speaker says, not held to the standard of a
+published article (`docs/handout.md`, "The handout text"). The user's decision.

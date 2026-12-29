@@ -26,10 +26,10 @@ a person who did not see the talk. A form for readers shows the article text
   and how to write for it:
   [`watches/docs/article.md`](../watches/docs/article.md).
 - **The handout** (the watches talk): a PDF of the talk or of a part, with a
-  page for each click of each slide, and under the slide the bullet points that
-  a usual deck shows on it: the handout text. A Slidev addon from another repo
-  makes it ([talks.md](talks.md), "The shared Slidev tools"). How to write for
-  it: [`watches/docs/handout.md`](../watches/docs/handout.md).
+  page for each click of each slide, and under the slide a rough guide to what
+  the speaker says there, in full sentences: the handout text. A Slidev addon
+  from another repo makes it ([talks.md](talks.md), "The shared Slidev tools").
+  How to write for it: [`watches/docs/handout.md`](../watches/docs/handout.md).
 - Slidev's own exports: a PDF, PNG images, and `--format md`. They have no
   article text. Without `--with-clicks`, a slide is one page at its last click.
   With it, a slide is one page for each click, and in `--format md` a slide's

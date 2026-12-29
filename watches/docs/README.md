@@ -33,8 +33,8 @@ two lists in step.
   animated SVG), tests on the live site, the stills, the deck's site's pages
   that forward to the posts, the text export and the word count, and how a part
   prints
-- [handout.md](handout.md): the handout, a PDF of the talk or a part with the
-  bullet points of each click under the slide: how this talk writes the handout
+- [handout.md](handout.md): the handout, a PDF of the talk or a part with a
+  short text for each click under the slide: how this talk writes the handout
   text, its sources and its photos' captions, which clicks share a page
   (`handoutPages`) or replace the text (`handoutReplaces`), how to see, check
   and make it, how to export its text, with what the slides show, and count its

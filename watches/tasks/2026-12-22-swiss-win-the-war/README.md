@@ -17,3 +17,7 @@ row of six watches with their makers' flags, where a share can cut a watch.
   watches (`row-length.webp`); four ways to cut a watch (`cut.webp`); the count
   of cut watches for each length of the row (`splits.py`); and mock-ups of a slide
   for the world in 1967, which was not made (`storyboard.webp`).
+
+- 2026-12-28: the eight companies of 1954 are on p. 18 of TC Publication 150
+  (PDF page 22), not p. 19 as `PLAN.md` says. The slide's handout has the right
+  page.

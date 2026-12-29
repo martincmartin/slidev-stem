@@ -1156,12 +1156,29 @@ than that won't fit in the case. Also, a gear with that many teeth is expensive,
 and the big gear would turn the wrong way, because two gears that mesh rotate in
 opposite directions.
 
-[click] So instead, we slow down in two stages.
+[click]
 
-[click] The direction reverses twice, so we're back to clockwise. We can put the
-minute hand on it!
+[visual: The view closes in again, and the giant gear is gone. The small gear on
+the fourth wheel's axle now meshes with a bigger gear below it, the third wheel.
+The curved arrow is on the third wheel now, and points counterclockwise.]
 
-[click:2]
+So instead, we slow down in two stages.
+
+[click]
+
+[visual: A second pair of gears joins the first: a small gear on the third
+wheel's axle, and the center wheel, which it meshes with. The curved arrow is on
+the center wheel now, and points clockwise.]
+
+The direction reverses twice, so we're back to clockwise. We can put the minute
+hand on it!
+
+[click]
+
+[visual: The minute hand is on the center wheel's axle. Around the gears are the
+ring of hour marks and the case.]
+
+[click]
 
 [visual: The rest of the watch dims, leaving only the center wheel, the gear
 whose axle carries the minute hand. A curved arrow shows the force turning it
@@ -1870,6 +1887,10 @@ for the people who relied on them and for the people who built them.
 
 <!-- handout
 
+[visual: The gears under the watch's hands, close up, from an angle. The small
+gear in the middle of the minute wheel pushes the hour wheel. The hour wheel
+turns around the same center as the minute hand, and carries the hour hand.]
+
 We'll retrace our steps from the hour hand back to the hairspring. The time
 scale in the corner shows how much each segment is sped up.
 
@@ -2170,6 +2191,10 @@ few hours from the island when they turned the wrong way.
 
 <!-- handout
 
+[visual: A map of the west coast of South America, with the Pacific on the left.
+A small sailing ship is at the bottom of the map, heading north. No island is in
+sight.]
+
 In 1741, HMS _Centurion_, Commodore George Anson's flagship, was low on fresh
 water and provisions, with scurvy ravaging the crew. Their survival depended on
 finding Juan Fernández Island. They used a common tactic, sailing north to the
@@ -2454,6 +2479,11 @@ you your longitude.
 
 <!-- handout
 
+[visual: A globe from above the Equator, with the Atlantic in the middle and a
+meridian every 15 degrees. The Sun is under the globe, and a line runs from the
+pole down the meridian through Greenwich. It is noon in Greenwich, and a clock
+beside the globe says so. The ship is 30 degrees to the west.]
+
 What does this have to do with watches? Noon comes to different places at
 different times, which is why we have time zones. When it's noon at the Royal
 Observatory in Greenwich, England, a ship 30° to the west hasn't reached noon
@@ -2470,6 +2500,10 @@ for noon to reach the ship.
 
 [click]
 
+[visual: After another hour, the Earth has turned 15 degrees more. The noon line
+now runs through the ship, 30 degrees west of Greenwich, and the Greenwich clock
+says 2 o'clock.]
+
 Sailors tell local noon by watching for the Sun's highest point in the sky. So
 if our ship could carry a watch that keeps Greenwich time, at local noon it
 would read 2 p.m.
@@ -2478,10 +2512,6 @@ would read 2 p.m.
 
 In general, the difference in hours between local time and your Greenwich watch,
 times 15, gives you your longitude.
-
-[visual: After another hour, the Earth has turned 15 degrees more. The noon line
-now runs through the ship, 30 degrees west of Greenwich, and the Greenwich clock
-says 2 o'clock.]
 
 -->
 
@@ -3599,14 +3629,14 @@ Demand for glowing watches and instruments surged during the war.
 
 <!-- handout
 
+[visual: A dark slide with the faint outline of a wristwatch. Its hands and hour
+marks are lost in the dark.]
+
 World War I made the synchronized assault routine, helping to popularize the
 phrase "synchronize watches." Soldiers needed to tell time at a glance, which
 pushed watches out of pockets and onto wrists.
 
 [click]
-
-[visual: A dark slide with the faint outline of a wristwatch. Its hands and hour
-marks are lost in the dark.]
 
 But in a dark trench at night, striking a match to read your watch invited a
 sniper's bullet.
@@ -4038,11 +4068,27 @@ articleDescription: "Why wear a mechanical watch today, when your phone keeps be
 [visual: The whole watch, running: its wheels, its balance wheel and its hands,
 inside the case.]
 
+For centuries, watches were expensive tools and status symbols for the rich.
+Once ordinary people could afford one, watches became part of how you dressed,
+and soon part of how you wanted to be seen.
+
 -->
 
 <!--
 placeholder
 -->
+
+---
+# The heading of the men's watches, up to the Time Is Money slide, as Women's
+# Fashion is of the women's: without it, nothing says that Part 3 starts with
+# the men's
+layout: subsection
+# Not in the article until its article text gives its figure alt text
+# (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
+articleHidden: true
+---
+
+# Men’s Fashion
 
 ---
 # One photo at a time, across the whole slide (../docs/slide-layout.md),
@@ -4082,8 +4128,8 @@ articleHidden: true
 > [Pocket watch on a vest,](https://unsplash.com/photos/person-holding-round-gold-colored-pocket-watch-MiyP6ezrPfw)
 > Sam Mgrdichian, 2018. Unsplash License.
 
-Thanks to Waltham Watch Company, pocket watches became affordable by the middle
-class (2--4 weeks' wages).<sup>1</sup>
+Thanks to the Waltham Watch Company, pocket watches became affordable for the
+middle class (2--4 weeks' wages).<sup>1</sup>
 
 1. Jacques David,
    ["American and Swiss Watchmaking in 1876,"](https://watkinsr.id.au/david.pdf)
@@ -4096,12 +4142,10 @@ class (2--4 weeks' wages).<sup>1</sup>
 > rawpixel. CC0.
 
 In 1873, merchant Levi Strauss and tailor Jacob Davis patented the _riveted work
-pants_ which they called "waist overalls", later called blue jeans.<sup>1</sup>
+pants_ which they called "waist overalls," later called blue jeans.<sup>1</sup>
 
-The small pocket was for a pocket watch.<sup>2</sup>
-
-I'd worn jeans my whole life and didn't know what that pocket was for until I
-was researching this talk.
+The small pocket was for a pocket watch.<sup>2</sup> I've worn jeans my whole
+life and didn't know what that pocket was for until I was researching this talk.
 
 1. Joseph Stromberg,
    ["The Origin of Blue Jeans,"](https://www.smithsonianmag.com/smithsonian-institution/the-origin-of-blue-jeans-89612175/)
@@ -4214,9 +4258,9 @@ articleHidden: true
 > [Cartier Tank, c. 1920.](https://www.sothebys.com/buy/d06f6849-d64f-49ce-a2f7-eb17f0715b40/lots/2f327211-2300-413b-b385-53c0d758ce4b)
 > Sotheby's. Not Grant's watch.
 
-In the 1920s and 1930s, mostly small watches in Art Deco style, in shapes like
-rectangles, squares and barrels.<sup>1</sup> Wristwatch production surpassed
-pocket watches by 1934.<sup>1</sup>
+In the 1920s and 1930s, men's watches were mostly small, in Art Deco style, in
+shapes like rectangles, squares and barrels.<sup>1</sup> By 1934, more
+wristwatches were made than pocket watches.<sup>1</sup>
 
 1. Randy Jaye,
    ["Progression of Wristwatch Styles, Part 2,"](https://www.historyspeak.com/_files/ugd/d18b88_bfab23c7950d435da490e26103a9abc5.pdf)
@@ -4309,9 +4353,9 @@ U.S. military standards.<sup>1</sup> Pulling out the crown to set the time
 stopped the second hand, allowing watches to be synchronized to the
 second.<sup>1</sup> That feature is called _hacking_.
 
-Switzerland traded with both the Axis and Allies, dominating the global
-wristwatch market.<sup>1</sup> Watchmaking's share of Swiss exports went from
-15% at the start of the war to 33% by the end.<sup>2</sup>
+Meanwhile, Switzerland traded with both the Axis and the Allies, and came to
+dominate the global wristwatch market.<sup>1</sup> Watchmaking's share of Swiss
+exports went from 15% at the start of the war to 33% by the end.<sup>2</sup>
 
 1. Randy Jaye,
    ["Progression of Wristwatch Styles, Part 3,"](https://www.historyspeak.com/_files/ugd/d18b88_168aea2c21834b6b87916006328945c8.pdf)
@@ -4471,8 +4515,8 @@ articleHidden: true
 > BhamWatchCo, Etsy.
 
 Thin and gold with simple markings, the dress watch was the classic prestige
-watch,<sup>1</sup> often gifted to employees who had worked 25 years at the same
-company,<sup>2</sup> or upon retirement.<sup>1</sup>
+watch,<sup>1</sup> often given to employees after 25 years at a
+company<sup>2</sup> or upon retirement.<sup>1</sup>
 
 1. Josh Sims,
    ["The revival of the gold watch,"](https://www.acollectedman.com/blogs/journal/revival-gold-watch)
@@ -4529,13 +4573,13 @@ articleHidden: true
 
 <!-- handout
 
-Before Timex, watches were jewelry, bought from a jeweler who typically doubled
-the price.<sup>1,2</sup> Timex turned toughness and cheapness into selling
-points through print and TV ads built around torture tests.<sup>2</sup> It
-offered only a 50% markup,<sup>2</sup> and most jewelers refused.<sup>1</sup> So
-Timex sold through drugstores, hardware stores, tobacco stands and department
-stores.<sup>1,2</sup> By the end of the 1950s, one in three watches sold in the
-U.S. was a Timex.<sup>2</sup>
+Before the 1950s, watches were usually bought from a jeweler, who typically
+doubled the price.<sup>2</sup> Then Timex turned toughness and cheapness into
+selling points through print and TV ads built around torture tests.<sup>2</sup>
+It offered only a 50% markup,<sup>2</sup> and most jewelers refused to carry its
+watches.<sup>1</sup> So Timex sold through drugstores, hardware stores, tobacco
+stands and department stores.<sup>1,2</sup> By the end of the 1950s, one in
+three watches sold in the U.S. was a Timex.<sup>2</sup>
 
 1. Scott Lewis and Charity Anne Dorgan,
    ["Timex Corporation,"](https://www.encyclopedia.com/books/politics-and-business-magazines/timex-corporation)
@@ -4583,21 +4627,20 @@ articleHidden: true
 
 <!-- handout
 
-Popularized by James Bond in _Goldfinger_ (1964), 1970s scuba culture, 1980s
-yacht and golf clubs.<sup>1</sup>
+The dive watch is another style valued for its toughness. It was popularized by
+James Bond in _Goldfinger_ (1964), 1970s scuba culture, and 1980s yacht and golf
+clubs.<sup>1</sup>
 
 The most popular style of men's watch,<sup>2</sup> wearable with everything
-except a suit (use a dress watch for that).<sup>3</sup>
+except a suit,<sup>3</sup> unless you're James Bond.
 
-Water resistant to a depth of at least 100 meters, with a bold, high-contrast,
-easy-to-read face, often with large hands and large hour batons.
+It's water resistant to a depth of at least 100 meters, with a bold,
+high-contrast, easy-to-read face and large hands and hour markers.
 
-The bezel rotates. When you start your dive, you turn it so the zero points at
-the minute hand. From then on, the minute hand points to how many minutes you've
-been underwater, which lets you deduce when you're getting close to running out
-of air. The bezel only rotates counterclockwise, so that if you bump it when
-you're down, you end your dive early, rather than staying under too long with
-potentially disastrous consequences.
+The ring around the dial (_bezel_) rotates. When you start your dive, you turn
+it so the zero mark points at the minute hand. From then on, the minute hand
+points to how many minutes you've been underwater, so you can tell when you're
+getting low on air.
 
 1. Allen Farmelo,
    ["Rolex, Blancpain, and the ascent of dive watches,"](https://fortune.com/longform/dive-watches-luxury-timepieces/)
@@ -4672,10 +4715,10 @@ articleHidden: true
 
 <!-- handout
 
-Invented in 1953. The hour hand turns once every 24 hours, not 12, and there are
-two rings of numbers 1 through 24 around the outside. The outer one is on a
-bezel you can turn, like on a dive watch, to set a second time zone. They were
-popular among pilots.
+The modern travel watch was invented in 1953. On this one, the hour hand turns
+once every 24 hours, not 12, and there are two rings of numbers 1 through 24,
+one on the dial and the other on a bezel you can turn, like on a dive watch, to
+set a second time zone. It was popular among pilots.
 
 > [!credit]
 > [Glycine Airman.](https://www.analogshift.com/products/glycine-airman-as01325)
@@ -4760,6 +4803,24 @@ articleHidden: true
 </style>
 
 <!-- handout
+
+Luxury sports watches arrived in the 1970s<sup>1</sup> and were designed to go
+from sport to evening wear.<sup>2</sup> This first one, inspired by the bolts
+and seal of a diving helmet,<sup>2</sup> was a stainless steel watch that cost
+more than a gold one.<sup>2</sup> Exposed screws, angular geometry, alternating
+brushed and polished surfaces<sup>3,4</sup> and the bracelet flowing out of the
+case<sup>4</sup> turned industrial design into men's jewelry.<sup>2,4</sup>
+
+1. Ross Povey,
+   ["We're All One: The Integrated Bracelet Sports Watch Story,"](https://revolutionwatch.com/were-all-one-the-integrated-bracelet-sports-watch-story/)
+   Revolution, September 13, 2021.
+2. ["Birth of an Icon,"](https://apchronicles.audemarspiguet.com/en/article/birth-of-an-icon)
+   AP Chronicles, Audemars Piguet: CHF 3,300 for the steel Royal Oak in 1972,
+   and CHF 2,990 for a gold Audemars Piguet.
+3. ["The First Royal Oak Cases,"](https://apchronicles.audemarspiguet.com/en/article/the-first-royal-oak-cases)
+   AP Chronicles, Audemars Piguet.
+4. ["Royal Oak Bracelets,"](https://apchronicles.audemarspiguet.com/en/article/royal-oak-bracelets)
+   AP Chronicles, Audemars Piguet.
 
 > [!credit]
 > [Siebe Gorman Diving Helmet, 2025.](https://north.art/product/siebe-gorman-diving-helmet/)
@@ -4850,10 +4911,10 @@ icons in the 1960s.<sup>1</sup> The stopwatch uses three hands: the big center
 hand counts seconds, the right subdial minutes, and the bottom one
 hours.<sup>2</sup> The left subdial is the watch's normal second hand.
 
-On the outside dial (_bezel_) is a _tachymeter_, showing 3600 (the number of
-seconds in an hour) divided by the elapsed seconds. If you use the stopwatch to
-time how long something takes to go one mile, this shows the speed in miles per
-hour.<sup>2,3</sup>
+On the ring around the dial (_bezel_) is a _tachymeter_, showing 3,600 (the
+number of seconds in an hour) divided by the elapsed seconds. If you time how
+long something takes to go one mile, the center second hand points to the speed
+in miles per hour.<sup>2,3</sup>
 
 1. Johnny Brayson,
    ["The Most Iconic Chronograph Watches of All Time,"](https://www.gearpatrol.com/watches/iconic-chronograph-watches/)
@@ -4866,10 +4927,10 @@ hour.<sup>2,3</sup>
 
 [click]
 
-This particular watch, an Omega Speedmaster reference ST 105.012, was worn **on
-the moon** by Neil Armstrong, the first person to set foot on the moon. This
-shows his crewmate Buzz Aldrin wearing the same model on a moon
-walk.<sup>1,2</sup>
+This particular watch, an Omega Speedmaster, went **to the moon** with Neil
+Armstrong, the first person to set foot on it. Armstrong left his inside the
+lunar module as a backup timer, and this photo shows his crewmate Buzz Aldrin
+wearing his own on a moonwalk.<sup>1,2</sup>
 
 During Apollo 13 in April 1970, astronaut Jack Swigert used the Speedmaster's
 chronograph to time a critical 14-second engine burn after onboard computers
@@ -4927,7 +4988,7 @@ handoutReplaces: true
 handoutPages: [0, 1, 3, 4]
 ---
 
-# The Swiss Win the War
+# The Swiss Won the War
 
 <script setup>
 const makers = [
@@ -4984,6 +5045,11 @@ const steps = [
 Almost two and a half have the American flag as a dial, and the rest are red
 with a white Swiss cross.]
 
+A "good" watch uses jewels in its mechanism, reducing friction, which makes it
+more accurate and last longer than a cheap (_pin-lever_) watch.
+
+Before WWII, 60% of the jeweled watches sold in America were Swiss.
+
 1. U.S. Senate, Committee on Armed Services,
    ["American Horological Industry,"](https://www.govinfo.gov/app/details/CHRG-88shrg37241)
    hearing, August 17, 1964, p. 257, Table 1: about 40% of the good watches (two
@@ -4999,6 +5065,11 @@ with a white Swiss cross.]
 [visual: Now only one of the six watches is American, and the other five are
 Swiss.]
 
+Remember that during the war American companies made watches for the military to
+fixed standards, but the Swiss traded with both sides and kept innovating.
+Between that and much cheaper labor in Switzerland, the Swiss made five of every
+six good watches sold in the U.S.
+
 1. U.S. Senate, Committee on Armed Services,
    ["American Horological Industry,"](https://www.govinfo.gov/app/details/CHRG-88shrg37241)
    hearing, August 17, 1964, p. 257, Table 1: 17% of the good watches (two or
@@ -5011,16 +5082,18 @@ Swiss.]
 
 [click]
 
+[visual: The six watches now stand for all the watches made in the world. Four
+are Swiss, about one and a third are American, and the rest of the second watch,
+in gray, is all other countries.]
+
+And two of every three watches made worldwide.
+
 1. U.S. Tariff Commission,
    ["Watches, Watch Movements and Watch Parts,"](https://www.usitc.gov/publications/337/pub177.pdf#page=108)
    June 1966, Statistical Appendix, Table 1: 67.5% of the watch movements made
    worldwide in 1946 were Swiss, and 22.5% were American.
 
 [click]
-
-[visual: The six watches now stand for all the watches made in the world. Four
-are Swiss, about one and a third are American, and the rest of the second watch,
-in gray, is all other countries.]
 
 2. U.S. Court of Appeals for the First Circuit,
    [_Reconstruction Finance Corp. v. Kaplan_,](https://static.case.law/f2d/185/html/0791-01.html)
@@ -5030,9 +5103,13 @@ in gray, is all other countries.]
 
 [click]
 
+"Gone" means no longer making wristwatches in America. Some, like Hamilton,
+continued as companies but made their watches in Switzerland. Timex and Bulova
+were the two still manufacturing in the U.S.
+
 1. U.S. Tariff Commission,
    ["Watch Movements,"](https://www.usitc.gov/publications/tea/pub150.pdf#page=22)
-   March 1965, p. 19: eight companies were making watches in the U.S. in 1954.
+   March 1965, p. 18: eight companies were making watches in the U.S. in 1954.
 2. U.S. International Trade Commission,
    ["The Effectiveness of Escape Clause Relief in Promoting Adjustment to Import Competition,"](https://www.usitc.gov/publications/332/pub1229.pdf#page=72)
    March 1982, p. 62: of the seven that had asked for a higher tariff, only
@@ -5133,11 +5210,19 @@ handoutPages: [3]
 > [Seiko Quartz-Astron, 1969.](https://teddybaldassarre.com/blogs/watches/seiko-astron-guide)
 > Seiko, via Teddy Baldassarre.
 
+1. ["The Story of 1969 Quartz Astron and GPS solar Astron,"](https://www.seikowatches.com/my-en/products/astron/special/story_qa50th_1)
+   Seiko Watch Corporation: the Seiko Quartz Astron, "the first quartz watch in
+   the world to be released on to the market," on December 25, 1969; the "59A
+   Project" of 1959; and ±5 seconds a month.
+
+[click:2]
+
+The Longitude Prize needed ±3 sec per _day_.
+
+[click]
+
 In Japan it was about the price of a Toyota Corolla.<sup>2,3</sup>
 
-1. ["The Story of 1969 Quartz Astron and GPS solar Astron,"](https://www.seikowatches.com/my-en/products/astron/special/story_qa50th_1)
-   Seiko Watch Corporation: the "59A Project" of 1959, ±5 seconds a month, and
-   the price, ¥450,000.
 2. ["Stage 3 (1960s--1980s),"](https://museum.seiko.co.jp/en/seiko_history/company/company/003/)
    The Seiko Museum Ginza: ¥450,000, about the price of a car.
 3. [Yomiuri Shimbun, November 13, 2005,](https://web.archive.org/web/20110917112838/http://www.yomiuri.co.jp/atcars/nichiyou/20051113ni_01.htm)
@@ -5165,12 +5250,9 @@ clicks: 3
 # Not in the article until its article text gives its figure alt text
 # (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
 articleHidden: true
-# Clicks 2 and 3 change the chart to bars, so its handout text replaces the
-# last (docs/handout.md)
+# Each click changes the chart, so it has a page of its own, and its handout
+# text replaces the last (docs/handout.md)
 handoutReplaces: true
-# The first page is the whole price chart, after click 1: click 0 is only its
-# start (the user's choice). Then a page for each bar chart
-handoutPages: [1, 2, 3]
 ---
 
 # “Someday All Watches Will Be Made This Way”
@@ -5227,8 +5309,27 @@ const jobs = {
 
 <!-- handout
 
+[visual: The start of a chart of watch prices, in 2026 dollars, with the years
+1969 to 1986 along the bottom. There are only two dots, both at 1969: a quartz
+watch near the top, at $11,400, and a mass-market Swiss watch almost at the
+bottom, at $119.]
+
 The title is the advertising slogan used by Seiko for its quartz
 watches.<sup>1</sup>
+
+Quartz watches started out fabulously expensive, but over the next 15 years,
+their price dropped. _A lot._
+
+1. ["The Astron History,"](https://www.seikowatches.com/uk-en/products/astron/astron-history)
+   Seiko Watch Corporation: "Someday all watches will be made this way," Seiko's
+   words at the Astron's launch.
+2. Pierre-Yves Donzé,
+   ["The History of Quartz Weekend: Part 1 -- The Seiko Revolution,"](https://www.watchonista.com/articles/history/history-quartz-weekend-part-1-seiko-revolution)
+   Watchonista, June 8, 2018: the Seiko Astron, ¥450,000 (1969).
+3. [Sears Christmas catalog, 1969:](https://archive.org/details/1969-sears-christmas-wish-book_202208)
+   the cheapest men's watch with a Swiss movement, $12.99.
+4. ["Consumer Price Index,"](https://www.bls.gov/cpi/) U.S. Bureau of Labor
+   Statistics: the prices in 2026 dollars (CPI-U), at ¥360 to the dollar.
 
 [click]
 
@@ -5237,20 +5338,18 @@ price of a quartz watch falls from $11,400 to $77, and the scale zooms in to
 follow it down. A mass-market Swiss watch goes from $119 to $87. The quartz
 watch becomes the cheaper one between 1985 and 1986.]
 
-And the quartz watch is far more accurate and never needs winding.
+The price dropped over 99%. And the quartz watch is far more accurate than the
+mass-market Swiss watch and never needs winding.
 
-1. ["The Astron History,"](https://www.seikowatches.com/uk-en/products/astron/astron-history)
-   Seiko Watch Corporation: "Someday all watches will be made this way," Seiko's
-   words at the Astron's launch.
-2. Pierre-Yves Donzé,
+1. Pierre-Yves Donzé,
    ["The History of Quartz Weekend: Part 1 -- The Seiko Revolution,"](https://www.watchonista.com/articles/history/history-quartz-weekend-part-1-seiko-revolution)
    Watchonista, June 8, 2018: the Seiko Astron, ¥450,000 (1969), and the Seiko
    38SQ, ¥135,000 (1971).
-3. ["Seiko Superior -- The quartz crisis begins,"](https://www.vintageseikos.nl/the-projects/superior)
+2. ["Seiko Superior -- The quartz crisis begins,"](https://www.vintageseikos.nl/the-projects/superior)
    VintageSeikos.NL: the steel Seiko 38SQW, ¥150,000 (1974).
-4. [Argos catalog No. 10, 1978--79,](https://www.radios-tv.co.uk/Argos/No.10%201978-79%20Argos%20Catalogue.pdf#page=36)
+3. [Argos catalog No. 10, 1978--79,](https://www.radios-tv.co.uk/Argos/No.10%201978-79%20Argos%20Catalogue.pdf#page=36)
    page 36: a men's quartz watch with hands, £22.75.
-5. Sears Christmas catalogs, the cheapest men's watches:
+4. Sears Christmas catalogs, the cheapest men's watches:
    [1969](https://archive.org/details/1969-sears-christmas-wish-book_202208),
    [1972](https://archive.org/details/1972-sears-christmas-wishbook) and
    [1975](https://archive.org/details/1975-sears-christmas-wishbook), Swiss
@@ -5263,7 +5362,7 @@ And the quartz watch is far more accurate and never needs winding.
    [1985](https://archive.org/details/1985-sears-christmas-wishbook-catalog) and
    [1986](https://archive.org/details/1986-sears-christmas-wishbook-catalog),
    quartz with hands.
-6. ["Consumer Price Index,"](https://www.bls.gov/cpi/) U.S. Bureau of Labor
+5. ["Consumer Price Index,"](https://www.bls.gov/cpi/) U.S. Bureau of Labor
    Statistics: the prices in 2026 dollars (CPI-U), at ¥360 to the dollar and
    $1.92 to the pound.
 
@@ -5272,7 +5371,7 @@ And the quartz watch is far more accurate and never needs winding.
 [visual: The price lines dim, and two bars show the number of Swiss watch
 companies: 1,600 in 1970 and 600 in the mid-1980s.]
 
-Two-thirds of Swiss watch companies close or merge.
+Two-thirds of Swiss watch companies closed or merged.
 
 1. ["The Quartz Crisis and Recovery of Swiss Watches,"](https://museum.seiko.co.jp/en/knowledge/relation_11/)
    The Seiko Museum Ginza: over 1,600 Swiss watch companies in 1970, fewer than
@@ -5283,9 +5382,8 @@ Two-thirds of Swiss watch companies close or merge.
 [visual: The bars change to the number of Swiss watch jobs: 90,000 in 1970 and
 33,000 in the mid-1980s.]
 
-Almost two-thirds of Swiss watch jobs are lost.
-
-We'll talk about what saved the Swiss watch industry in the next section.
+Two-thirds of Swiss watch jobs were lost. This became known as the _quartz
+crisis_.
 
 1. ["The Quartz Crisis and Recovery of Swiss Watches,"](https://museum.seiko.co.jp/en/knowledge/relation_11/)
    The Seiko Museum Ginza: 90,000 Swiss watch jobs in 1970, 33,000 in 1984.
@@ -5438,8 +5536,8 @@ For six decades, women mostly wore dainty dress watches.<sup>1,2</sup>
 > [!credit]
 > Gold Montrose watch. Source unknown.
 
-Then, in the mid-1980s, something interesting happened. Swatch, the Swiss answer
-to the quartz crisis,<sup>1</sup> sold cheap quartz watches to teenage girls and
+Then, in the mid-1980s, Swatch, the Swiss answer to the quartz
+crisis,<sup>1</sup> started selling cheap quartz watches to teenage girls and
 young women.<sup>2</sup> The market split into a low end of fun, cheap fashion
 accessories and a high end of status symbols.<sup>3</sup>
 
@@ -5482,8 +5580,8 @@ women.<sup>1,2</sup>
 > [Cartier Panthère, 1985.](https://www.chrono24.com/cartier/panthere--id49867425.htm)
 > Chrono24.
 
-At the lower end, rise of fashion brands like Fossil watches in collectible
-tins<sup>1</sup> and Guess.<sup>2</sup>
+At the lower end, fashion brands took off, including Guess<sup>2</sup> and
+Fossil watches in collectible tins.<sup>1</sup>
 
 1. ["Fossil, Inc. Company History,"](https://company-histories.com/Fossil-Inc-Company-History.html)
    from the International Directory of Company Histories, vol. 17, 1997.
@@ -5499,8 +5597,8 @@ tins<sup>1</sup> and Guess.<sup>2</sup>
 > [!credit]
 > White Chanel J12, 2003. Source unknown.
 
-Ceramic Chanel J12 is an instant luxury hit,<sup>1,2</sup> with cheaper
-lookalikes at the mall by about 2010.<sup>3</sup>
+The white ceramic Chanel J12 was an instant luxury hit,<sup>1,2</sup> with
+cheaper lookalikes at the mall by about 2010.<sup>3</sup>
 
 1. Chanel,
    ["2000s,"](https://www.chanel.com/us/about-chanel/the-house-of-chanel/2000/)
@@ -5521,10 +5619,9 @@ lookalikes at the mall by about 2010.<sup>3</sup>
 > [!credit]
 > White Chanel J12, 2003. Source unknown.
 
-Cell phones meant watches weren't needed to tell time.<sup>1</sup> They became
-accessories more than tools.<sup>2</sup> By mid-2000s, teens and young adults
-abandon watches (The Wall Street Journal, reported by ABC in January
-2006).<sup>3</sup>
+Cell phones meant watches weren't needed to tell time.<sup>1</sup> Watches
+became accessories more than tools.<sup>2</sup> By the mid-2000s, teens and
+young adults were abandoning watches.<sup>3</sup>
 
 1. Pew Research Center,
    ["Mobile Device Ownership Over Time,"](https://www.pewresearch.org/chart/device-ownership-over-time/)
@@ -5545,8 +5642,8 @@ abandon watches (The Wall Street Journal, reported by ABC in January
 > [!credit]
 > White Chanel J12, 2003. Source unknown.
 
-Peak of the fashion watch.<sup>1</sup> Michael Kors' oversized "boyfriend watch"
-goes mainstream.<sup>2,3</sup>
+This was the peak of the fashion watch.<sup>1</sup> Michael Kors' oversized
+"boyfriend watch" went mainstream.<sup>2,3</sup>
 
 1. Fossil Group,
    ["Fossil Group, Inc. Reports Fourth Quarter and Fiscal Year 2014 Results,"](https://sec.gov/Archives/edgar/data/883569/000110465915011261/a15-4716_1ex99d1.htm)
@@ -5563,8 +5660,9 @@ goes mainstream.<sup>2,3</sup>
 > [!credit]
 > First Apple Watch, 2015. Source unknown.
 
-Apple Watch released.<sup>1</sup> People love that they can get notifications on
-their wrist.<sup>2</sup> Fashion watch sales slump from 2016.<sup>3</sup>
+The Apple Watch arrived,<sup>1</sup> and people loved getting notifications on
+their wrist.<sup>2</sup> Fashion watch sales slumped starting
+in 2016.<sup>3</sup>
 
 1. Apple,
    ["Apple Watch Available in Nine Countries on April 24,"](https://www.apple.com/newsroom/2015/03/09Apple-Watch-Available-in-Nine-Countries-on-April-24/)
@@ -5584,8 +5682,7 @@ their wrist.<sup>2</sup> Fashion watch sales slump from 2016.<sup>3</sup>
 > [!credit]
 > Small Cartier Tank, 2023. Source unknown.
 
-Cartier retakes the mindshare at the high end,<sup>1,2</sup> Rolex never
-left.<sup>3</sup>
+Cartier reclaimed the high end,<sup>1,2</sup> Rolex never left.<sup>3</sup>
 
 1. Oliver R. Müller,
    ["Morgan Stanley And LuxeConsult Publish Swiss Watch Industry's Top 50 Companies For 2023,"](https://revolutionwatch.com/morgan-stanley-luxeconsult-2024/)
@@ -5602,8 +5699,8 @@ left.<sup>3</sup>
 > [!credit]
 > Gold Montrose watch. Source unknown.
 
-Tiny "Grandma watches" are cool again among Gen Z women.<sup>1,2</sup> Love that
-it _can't_ get notifications.<sup>3</sup>
+Tiny "Grandma watches" are cool again among Gen Z women.<sup>1,2</sup> They love
+that they _can't_ get notifications.<sup>3</sup>
 
 1. Bloomberg,
    ["Gen Z can't get enough of teensy 'Grandma' watches,"](https://www.bworldonline.com/bloomberg/2026/05/04/747014/gen-z-cant-get-enough-of-teensy-grandma-watches/)
@@ -5622,17 +5719,17 @@ Speaker notes.
 -->
 
 ---
-# A wall of the microbrands' logos (docs/slide-patterns.md, "A wall of
+# A wall of small brands' logos (docs/slide-patterns.md, "A wall of
 # logos"). The logos are private (stem-private/watches/media/); with none, each
 # shows the brand's name.
 layout: full
-class: microbrands
+class: small-brands
 # Not in the article until its article text gives its figure alt text
 # (a [figure: …] marker; docs/article.md, "Which clicks get a figure")
 articleHidden: true
 ---
 
-# Microbrands
+# Small Brands and the Internet
 
 <script setup>
 // In the order that the user gave them. `aspect` is each file's width over
@@ -5661,11 +5758,11 @@ const logos = [
 ];
 </script>
 
-<LogoWall class="microbrand-logos" :logos="logos" :size="{ area: 5200, maxHeight: 72 }" />
+<LogoWall class="small-brand-logos" :logos="logos" :size="{ area: 5200, maxHeight: 72 }" />
 
 <style>
 /* The wall fills the slide under the title, with its rows in the middle. */
-.microbrands .microbrand-logos {
+.small-brands .small-brand-logos {
   position: absolute;
   inset: 110px 50px 30px;
   align-content: center;
@@ -5674,11 +5771,11 @@ const logos = [
 
 <!-- handout
 
-Hundreds of microbrands took off over the last 15 years starting in 2012 thanks
-to crowdfunding, Instagram and factories taking small orders.<sup>1,2</sup> In
-2012 only two watch projects succeeded on Kickstarter, but by 2015 87 projects
-succeeded.<sup>3</sup> Founders used Instagram, forums and watch blogs to reach
-buyers directly.<sup>1,3</sup>
+Online shopping has let smaller brands thrive. Hundreds of microbrands took off
+starting in 2012 thanks to crowdfunding, social media and factories taking small
+orders.<sup>1,2</sup> In 2012 only two watch projects succeeded on Kickstarter,
+but by 2015, 87 did.<sup>3</sup> Founders used Instagram, forums and watch blogs
+to reach buyers directly.<sup>1,3</sup>
 
 Just to be clear, I have no connection to any brands mentioned in this talk.
 

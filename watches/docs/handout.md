@@ -1,14 +1,14 @@
-# The handout: bullet points under each click, as a PDF
+# The handout: a short text under each click, as a PDF
 
 **Covers:** the handout of the talk, or of one part of it, for people who did
-not see it or who want to remember it: a PDF with the slide on top and its
-bullet points so far under it. How this talk writes the handout text, its
-sources, its photos' captions and its descriptions of the drawings, which clicks
-share a page, how to export its text, with what the slides show, and count its
-words, and what this talk's handout shows in its own way. **Read before** you
-change a slide's handout text (only when the user asks), mark a slide
-`handoutHidden`, `handoutReplaces` or `handoutPages`, check or make a handout,
-or export its text. **Tasks:**
+not see it or who want to remember it: a PDF with the slide on top and its text
+so far under it. How this talk writes the handout text, its sources, its photos'
+captions and its descriptions of the drawings, which clicks share a page, how to
+export its text, with what the slides show, and count its words, and what this
+talk's handout shows in its own way. **Read before** you change a slide's
+handout text (only when the user asks), mark a slide `handoutHidden`,
+`handoutReplaces` or `handoutPages`, check or make a handout, or export its
+text. **Tasks:**
 [`tasks/2026-12-10-handout/`](../tasks/2026-12-10-handout/PLAN.md) (the name,
 the layout, the crop, and how the PDF is made),
 [`tasks/2026-12-26-slide-in-handout-text/`](../tasks/2026-12-26-slide-in-handout-text/PLAN.md)
@@ -27,8 +27,8 @@ to change the tool, or move the talk to a newer version:
 ## Why
 
 The talk is in the minimalist (Lessig) style: the slides do not stand on their
-own. The handout gives, with each click, the bullet points that a usual deck
-puts on its slides. The article (`article.md`) is the long form, in prose; the
+own. The handout gives, with each click, a rough guide to what the speaker says
+there. The article (`article.md`) is the long form, written for publication; the
 handout is the short form, under the slides.
 
 ## The handout text
@@ -44,12 +44,13 @@ to the line after `<!--`. Then add the speaker notes after it.
 
 ```md
 <!-- handout
-- The balance swings back and forth.
-- The hands must turn one way only.
+
+The balance swings back and forth, but the hands must turn one way only.
 
 [click]
 
-- The _escape wheel_ turns one way, a tooth at a time.
+The _escape wheel_ turns one way, a tooth at a time.
+
 -->
 
 <!--
@@ -57,17 +58,21 @@ The speaker's cues, as before.
 -->
 ```
 
+- **The handout text is a rough guide to what the speaker says, in full
+  sentences,** not bullet points. It captures the spirit and the nuance of the
+  talk, not its exact words. It is not held to the standard of a published
+  article or blog post: one short sentence can be all that a click needs.
 - **The handout text adds to the slide, and does not repeat it.** The reader
   reads the slide first, above it, and text that says the same again annoys
-  them. It holds all that the speaker says at that click, also what the speaker
+  them. It covers what the speaker says at that click, also what the speaker
   will remember and the notes leave out (`slide-patterns.md`, "Speaker notes").
-  So it is held to the standard of good speaker notes, not of an article's
-  prose: one short sentence can be all that a click needs.
-- **A part is Markdown**, usually a list, rendered as the article text is: `--`
-  is an en dash, and quotes are smart. A link works in the PDF.
+- **A part is Markdown**, rendered as the article text is: `--` is an en dash,
+  and quotes are smart. A link works in the PDF.
 - **Sources are optional.** The user decides if a claim gets one. A source makes
   the handout stronger, and a claim without one is also correct. Do not ask for
-  a source, and do not report a claim because it has none.
+  a source, and do not report a claim because it has none. Before you review the
+  text, read the points that the user has settled
+  ([slide-patterns.md](slide-patterns.md#settled-facts)).
 - **A source goes in the part that it supports.** Put a superscript number after
   the claim (`<sup>1</sup>`, or `<sup>1,2</sup>` for two), and a numbered list
   of the sources under the part's text: the author, the title as a link, the
@@ -77,8 +82,8 @@ The speaker's cues, as before.
   twice, and start from 1 again at a click that clears the text. Women's Fashion
   is the example.
 - **A numbered list is a list of sources,** with marks or without: the text
-  export leaves it out of the prose ("Export the text"). Give any other list
-  bullets.
+  export leaves it out of the prose ("Export the text"). If the text needs
+  another list, use bullets for it.
 - **A mark is a `<sup>` tag, not a superscript character.** Not an oversight:
   the house font's Latin subset has `¹`, `²` and `³` only, so `⁴` would show in
   another font. A `<sup>` raises the font's own digits, so any number looks the
@@ -213,9 +218,9 @@ page where nothing changes has none.
 **Click by click** (`--live`): the live page shows one click at a time, but a
 page of the PDF can join some clicks (`handoutPages`). With `--live`, each click
 that has text or changes the slide has its own block, such as
-`[Click 2. Slide changes: …]`. A drawing's description is written for a page of
-the PDF, so an earlier click of that page says "described at click 4". A review
-in a chat uses this form.
+`[Click 2. Slide changes: …]`. If the drawing changes at a click with no
+description, and a later click of the same PDF page has one, the click says
+"described at click 4". A review in a chat uses this form.
 
 - **The words** come from the slide on the screen, not from `slides.md`: many
   are in components and in `<script setup>`. So this part of the export needs a
@@ -236,11 +241,14 @@ in a chat uses this form.
   no build.
 
 **To describe a drawing,** put a `[visual: …]` marker in the handout text, after
-the `[click]` of the page that it describes. It is the user's to write, as the
-handout text is. The PDF does not show it, and the live page does not either.
-Its words have no `[` or `]`. If a page has a marker, the export does not use
-the article's description: write one where the article's names a control that
-the slide does not have, such as a slider or a button.
+the `[click]` where the drawing changes to what it describes, or at the top if
+the slide opens with it. Not at a later click of the same page that only adds
+words: the PDF's text is the same, but with `--live` the description then comes
+too late. It is the user's to write, as the handout text is. The PDF does not
+show it, and the live page does not either. Its words have no `[` or `]`. If a
+page has a marker, the export does not use the article's description: write one
+where the article's names a control that the slide does not have, such as a
+slider or a button.
 
 ```md
 [click]

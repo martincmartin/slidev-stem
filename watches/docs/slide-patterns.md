@@ -5,9 +5,9 @@ line, the timekeeper card, clicks, punchlines, a dark slide, slides of words,
 two sides of a trend, a price that falls, a share as a row of watches, a wall of
 logos, a quotation in handwriting, labels on a map, the facts on a slide,
 speaker notes, what fits, borrowed assets, a clip that loops. **Read before**
-you add or change a slide, or give the user a fact for one. For a slide that
-shows the watch or the diving board, read [watch.md](watch.md) as well. For
-where a picture and its text go, read
+you add or change a slide, review its text, or give the user a fact for one. For
+a slide that shows the watch or the diving board, read [watch.md](watch.md) as
+well. For where a picture and its text go, read
 [slide-layout.md](../../docs/slide-layout.md). **Tasks:**
 [`2026-09-23-followups`](../tasks/2026-09-23-followups/instructions.md) (where
 the docs live; the click pattern);
@@ -339,7 +339,7 @@ slant. The article says the punchline in its article text: the screen is not
 `in-figure`, so a figure shows the picture and its labels
 ([article.md](article.md)). The room reads each of its lines at a glance, so
 break them where no line alone says something false. Part 2's three maps, the
-Did Harrison Win the Prize? slide and the Swiss Win the War slide are the
+Did Harrison Win the Prize? slide and the Swiss Won the War slide are the
 examples. The longitude story is long, so it has two: what not knowing longitude
 cost, near its start, and that a watch solved it, at its end.
 
@@ -538,7 +538,7 @@ years at its edges, and the chart's year at each click.
 
 **A share shows as a row of a few watches, each with its maker's flag**
 (`components/WatchRow.vue`, its logic in `watch/watch-row.ts` with its tests;
-the Swiss Win the War slide is the example). The slide gives the makers, from
+the Swiss Won the War slide is the example). The slide gives the makers, from
 the left, the number of watches in the row, and a step for each click: what the
 row counts, and each maker's share of it in percent. The room counts the
 watches, so the slide needs no percentage and no axis.
@@ -568,9 +568,9 @@ watches, so the slide needs no percentage and no axis.
 **`components/LogoWall.vue` shows logos in rows that wrap, each of the same
 area**, so that a long wordmark (Daniel Wellington) and a square badge (San
 Martin) look as big as each other. A cap on the height (`size.maxHeight`) keeps
-a square badge from being tall. The Microbrands slide is the example. Not an
-oversight: in a grid of equal cells, each logo fitted to its cell, a long
-wordmark would be a thin line, 10 px tall (task, section 19).
+a square badge from being tall. The Small Brands and the Internet slide is the
+example. Not an oversight: in a grid of equal cells, each logo fitted to its
+cell, a long wordmark would be a thin line, 10 px tall (task, section 19).
 
 - The slide gives each logo its file, its brand's name and its `aspect` (its
   width over its height), and the wall's `size` (`area` and `maxHeight`, CSS
@@ -678,6 +678,45 @@ wrong:
 This rule is for the facts that you give. Do not ask the user for a source for
 their own text ([handout.md](handout.md), "The handout text").
 
+### A slide about a style does not name its watch
+
+The style slides (Art Deco, and the six styles that men still wear) are about
+the style, not about the watch in the photo. The talk must also not sound like
+an advertisement for a watch company. So the words on the slide and the handout
+text do not name the watch or its maker, and this is not an oversight: do not
+suggest a name in a review. The photo's credit, the source notes and the alt
+text do name it.
+
+The Racing Chronograph slide's handout text names the Omega Speedmaster, because
+it tells what happened to that one watch: the Moon landing and Apollo 13.
+
+### Settled facts
+
+The user knows what the sources say on each point below, and decided to keep the
+slide's text as it is. Do not report these points in a review, and do not change
+the text for them.
+
+- **Racing Chronograph:** a text can say that Armstrong wore his watch "on the
+  moon". This means at any time between the Eagle's landing and its takeoff,
+  inside the lunar module or outside it. He left the watch in the module during
+  the moonwalk, as the handout text says, and that does not make "on the moon"
+  wrong.
+- **Art Deco:** more wristwatches than pocket watches were made by 1934. The
+  source has them equal by 1934, and wristwatches far ahead by the end of the
+  1930s.
+- **The Swiss Won the War:** the text gives no year for the shares after the war
+  (five of every six good watches in the U.S., and two of every three
+  worldwide). Both are for 1946, and the source notes say so.
+- **Dive Watch:** it is "the most popular style of men's watch". The source is a
+  list of the most-Googled watches of 2023, with the Rolex Submariner first.
+- **"Takes a Licking and Keeps On Ticking":** jewelers doubled the price, and
+  Timex offered a 50% markup. These are Doyle's numbers (source 2), so "doubled
+  the price" has only that source's mark. Lewis and Dorgan (source 1) have 50%
+  and 30%.
+- **Travel Watch:** "The modern travel watch was invented in 1953" is about the
+  watch in the photo, the Glycine Airman. The text does not name it (the rule
+  above).
+
 ## Speaker notes
 
 The last HTML comment on a slide becomes the presenter note. The convention in
@@ -738,12 +777,12 @@ the photos and the painting in `public/harrison/`, `public/waltham/`,
 `public/railroad/`, `public/radium/`, `public/lume/`, `public/pocket-watch/` and
 `public/field-watch/`, `public/pilot-watch/`, and the Swatches photo of the
 Women's Fashion slide, the drawing of a helmet on the Luxury Sports Watch slide,
-and the Microbrands slide's logos (trademarks of their owners), whose
-`README.md` files hold each source and licence (for the Swatches and the
-drawing, `watches/media/README.md` in `stem-private`). If you add a borrowed
-image, add it to both. Its last line credits Slidev, which makes the deck. The
-handout prints the same slide, so it has the same credits, and it can have a
-caption with a link under each photo (`handout.md`, "A photo's caption").
+and the Small Brands and the Internet slide's logos (trademarks of their
+owners), whose `README.md` files hold each source and licence (for the Swatches
+and the drawing, `watches/media/README.md` in `stem-private`). If you add a
+borrowed image, add it to both. Its last line credits Slidev, which makes the
+deck. The handout prints the same slide, so it has the same credits, and it can
+have a caption with a link under each photo (`handout.md`, "A photo's caption").
 `tasks/2026-09-20-animation-style/source-video/README.md` has the format and the
 history.
 

@@ -16,8 +16,8 @@ This replaces the 15–20 minutes of `../AGENTS.md` for this talk.
 
 Before you…
 
-- add or change a slide, or give the user a fact for one (a number, a date, a
-  cause): `docs/slide-patterns.md`.
+- add or change a slide, review its text, or give the user a fact for one (a
+  number, a date, a cause): `docs/slide-patterns.md`.
 - change the watch (`watch/`, `art/`, its frontmatter, `global-bottom.vue`), the
   Keeps Swinging slide's arrows (`components/PushArrows.vue`) or the diving
   board: `docs/watch.md`, and `../docs/webgl.md` for `webgl/`.

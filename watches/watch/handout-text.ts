@@ -330,7 +330,7 @@ function sectionTexts(
     const pages = seenPages(slide, views, steps);
     const last = pages.at(-1)?.run.last ?? 0;
     return pages.flatMap((page) => {
-      // a description is written for a page of the PDF, at its last click
+      // a later click of the same page of the PDF can have the description
       const pdfPage = pageOf(slide, page.run.last, last);
       const describing = pages.find(
         ({ run, descriptions }) =>

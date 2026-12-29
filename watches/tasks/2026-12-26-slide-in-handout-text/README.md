@@ -16,6 +16,10 @@ click changes.
   find these clicks: it looks for changes in the watch, the globe and SVG, and
   the big words are HTML. The bars of the Thirty Years, Four Tries timeline are
   HTML too.
+- 2026-12-28: a `[visual: …]` marker goes at the click where the drawing changes,
+  not at the last click of its page, so that `--live` describes the drawing on
+  time. Three markers moved one click earlier (Longitude From Time, World War I,
+  and The Swiss Win the War). The PDF's text is the same.
 
 - [PLAN.md](PLAN.md): the options, the data, the recommendation and the steps.
 - [descriptions.md](descriptions.md): step 5's drafts: the 30 missing

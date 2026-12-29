@@ -31,8 +31,10 @@ user publishes it as a blog post, for example on Hacker News.
 - **Text:** the article text, in a comment `<!-- article … -->` in each slide.
   How it works, in the watches talk: `watches/docs/article.md`.
 - **The handout:** a PDF for the same readers, with a page for each click of
-  each slide, and under the slide the bullet points that a usual deck shows on
-  it. **Text:** the handout text, in a comment `<!-- handout … -->` in each
+  each slide, and under the slide a rough guide to what the speaker says there,
+  in full sentences. It captures the spirit and the nuance of the talk, not its
+  exact words, and it is not held to the standard of a published article or blog
+  post. **Text:** the handout text, in a comment `<!-- handout … -->` in each
   slide. How it works, in the watches talk: `watches/docs/handout.md`.
 
 **The words on a slide, the speaker notes, the article text and the handout text

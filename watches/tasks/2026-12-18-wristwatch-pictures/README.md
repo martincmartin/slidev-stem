@@ -35,3 +35,15 @@ The heading is now Six Watch Styles Men Still Wear: 1 Field, 2 Dress, 3 Dive, 4
 Travel, 5 the Royal Oak, 6 Racing. Racing is the last, although the Royal Oak is
 from 1972: Racing's Moon landing, July 1969, leads to the quartz watch of
 Christmas 1969.
+
+2026-12-27: the Men's Fashion heading is back, between the part's slide and The
+Affordable Pocket Watch, the user's choice. Without it, no title said that the
+part starts with men's watches until Six Watch Styles Men Still Wear, four
+slides later. Also considered: a spoken line on the part's slide (the room can
+miss it), and a subtitle there (the other parts' slides have none).
+
+2026-12-28: the Microbrands slide is now Small Brands and the Internet. Some of
+its logos are not microbrands in the strict sense (Doxa is from 1889, Sinn from
+1961, and Movado owns MVMT), and the new title says what they share. Sea-Gull
+stays on the wall: the company is huge, but it mostly sells movements to other
+brands, and its own brand of watches is small. The user's decision.
