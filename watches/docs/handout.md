@@ -181,7 +181,8 @@ pnpm handout                 # writes handout.pdf
 pnpm handout --part 3        # writes handout-part-3.pdf
 pnpm handout --out other.pdf
 pnpm handout:publish         # puts it on the web, at its secret address
-pnpm handout:log LOG.csv "2026-12-29 09:18"  # who opened it there, since a time
+pnpm handout:log "2026-12-29 09:18"  # who opened it there, since a time
+pnpm handout:token           # once on each computer, for handout:log
 ```
 
 - The backup slide after Questions? has `handoutHidden: true`.
@@ -234,20 +235,23 @@ clips, and with the song lines of the Questions slide.
 ### Who opened it
 
 WordPress.com keeps a log of the requests to the site's web server for 30 days.
-Download it from the site's dashboard, Logs, "Web server" (choose the dates,
-then the arrow), and give the file to the script:
+This gets it, from a time until now:
 
 ```bash
-pnpm handout:log LOG.csv "2026-12-29 09:18"
+pnpm handout:log "2026-12-29 09:18"
 ```
 
-It prints each request, at that time or later, for the page and for the files
-under its address, the newest first: the time, the IP address, the path and the
-browser (`wordpress/handout_log.py`). Times are in the computer's time zone.
+It prints each request for the page and for the files under its address, the
+oldest first: the time, the IP address, its country, the path and the browser
+(`wordpress/handout_log.py`). Times are in the computer's time zone. It needs a
+token ("The log's token", below).
 
-- **A download has at most 10,000 entries, the newest of its dates.** If the
-  file has that many, look at the date of its last row: earlier requests are not
-  in it. Then download fewer days at a time.
+- **The log comes from the API of WordPress.com's own dashboard,** which its
+  documentation does not describe, so it can change with no notice. If it does,
+  the dashboard shows the same log: Logs, "Web server".
+- **The script asks for six hours at a time, and asks again after an
+  error 500.** The API often fails, and then works. One answer has at most
+  10,000 entries, and six hours have far fewer.
 - **The log does not have each request.** WordPress.com's cache answers many of
   them, and the log has only those that reach the site's server. The cache keeps
   the page for about three minutes, and a file in `assets/` for much longer,
@@ -275,7 +279,30 @@ browser (`wordpress/handout_log.py`). Times are in the computer's time zone.
   the first time that each is opened.
 - **Never commit a log.** It has the secret address, readers' IP addresses and
   the site's signed tokens, and this repo is public. `.gitignore` has the name
-  that WordPress.com gives the file.
+  of a file that you download from the dashboard.
+
+### The log's token
+
+`handout:log` reads a WordPress.com token from the macOS Keychain. SSH's key
+does not work there. To get a token, on a new computer or if the log answers
+with an error 401 or 403, run `pnpm handout:token` in a terminal
+(`wordpress/log_token.py`). It asks for:
+
+- **The client ID and the client secret:** of the app that the user registered,
+  on its page at
+  [developer.wordpress.com/apps](https://developer.wordpress.com/apps/) (not the
+  page where you edit it).
+- **The username, and an application password:** of the user's WordPress.com
+  account. Make the password at
+  [my.wordpress.com/me/security/two-step-auth](https://my.wordpress.com/me/security/two-step-auth),
+  "Application passwords", with the computer's name. The Application Passwords
+  in the site's own Users, Profile are for the site, and do not work here.
+
+Do not copy the token from another computer: make a new one. It can give access
+to more of the account than the log, so keep it out of files. When you stop
+using a computer, remove its application password on the same page. That may not
+stop its token: to stop it, disconnect the app in the account's security
+settings, Connected Applications.
 
 ## Export the text
 

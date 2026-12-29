@@ -39,9 +39,10 @@ Before you…
 - change a slide's handout text (only when the user asks), mark a slide
   `handoutHidden`, `handoutReplaces` or `handoutPages`, check or make a handout,
   put it on the web or take it off (`wordpress/handout-site.ts`), see who opened
-  it there (`wordpress/handout_log.py`), export its text or count its words,
-  describe a drawing for the export (`[visual: …]`), or add a chart or a scale
-  with numbers: `docs/handout.md`, and `../docs/export.md`.
+  it there (`wordpress/handout_log.py`, `wordpress/log_token.py`), export its
+  text or count its words, describe a drawing for the export (`[visual: …]`), or
+  add a chart or a scale with numbers: `docs/handout.md`, and
+  `../docs/export.md`.
 - change the handout's tool, or move the talk to a newer version of it:
   `../docs/talks.md`, "The shared Slidev tools".
 - change a drawing, or claim that one is legible: `docs/measurements.md`,
