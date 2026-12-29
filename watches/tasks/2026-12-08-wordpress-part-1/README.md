@@ -269,3 +269,14 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   no errors. The decks no post used, `2026-12-08-37c1469470`,
   `2026-12-09-a57c191190` and `2026-12-11-5c1164b3f3`, deleted from the
   server (the user's request): the newest was replaced about 18 hours before.
+- 2026-12-29: posts 800 and 743 updated with `--published` (the user's
+  request), both on the deck frozen at `2026-12-29-5a6d604bcb`: the user's edits
+  to the text since, the line on Hackaday and Hacker News, and the pocket watch
+  in Longitude From Time. The uploaded stills kept (hash-checked); four new
+  ones, for that figure and for Hour Hand's three, whose names changed with the
+  slide's clicks. Each new page was first tried at its live address, given to
+  the test browser with `page.route`. Both live posts in Chromium, Firefox and
+  WebKit: 29 and 5 live figures, a drag turns the watch, "Pause all figures"
+  works, and no errors but the Likes iframe's three, now in Firefox too. No post
+  uses `2026-12-16-2c7a51e16e` or `2026-12-17-d0149dba93` any more: they can go
+  from 2026-12-30.

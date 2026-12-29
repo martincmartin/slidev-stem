@@ -924,11 +924,11 @@ Back up a published post before you replace it, outside the repo.
   never change a published post's status or date: Jetpack's emails and social
   shares run when a post's status changes. A draft does not show on the home
   page; to test the home page, make a brief meta-only change to a published
-  post. In Chromium and WebKit, WordPress.com's Likes iframe (`widgets.wp.com`)
-  can throw three uncaught errors ("[object Object]", "ready",
-  "cookie-auth-missing" is not valid JSON): a race in its
-  `wpcom-proxy-request.js`, not the deck's code; the Likes still work. A check
-  of the live site ignores errors from that iframe.
+  post. In each engine, WordPress.com's Likes iframe (`widgets.wp.com`) can
+  throw three uncaught errors ("[object Object]", "ready", "cookie-auth-missing"
+  is not valid JSON; in Firefox, "JSON.parse: unexpected character"): a race in
+  its `wpcom-proxy-request.js`, not the deck's code; the Likes still work. A
+  check of the live site ignores errors from that iframe.
 - **A live figure** (one that shows the watch, plays or has steps) is a box with
   its still in it; any other figure is an image block of its still. Each still
   is uploaded once: its name has a hash of its bytes, and a still with that name
@@ -1065,7 +1065,9 @@ node wordpress/mock-check.ts http://127.0.0.1:8401/ OUT_DIR
 errors, its boxes and live figures, a drag and "Pause all figures", with
 screenshots. Give it a live post's address to check the post after an update.
 The frozen decks send no CORS header, so a mock on another origin cannot load
-one: check the frozen commit's code on the local embed build instead.
+one: check the frozen commit's code on the local embed build instead. Or open
+the post's live address in Playwright, and give that browser the mock's page
+with `page.route`: the frozen deck then loads as it does on the site.
 
 ## The stills
 

@@ -42,8 +42,8 @@ import { postSettings } from "../addons/article/talk.ts";
  *  by its name: its commit's date and hash. A published post's figures depend
  *  on neither GitHub nor later changes. */
 const FROZEN_DECKS: ReadonlyMap<number, string> = new Map([
-  [1, "2026-12-16-2c7a51e16e"],
-  [2, "2026-12-17-d0149dba93"],
+  [1, "2026-12-29-5a6d604bcb"],
+  [2, "2026-12-29-5a6d604bcb"],
 ]);
 /** Jetpack's SEO fields of a post (its "SEO" panel), as the REST API's
  *  `meta` has them. An empty title means the post's own. */
