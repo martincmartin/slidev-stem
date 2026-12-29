@@ -12,7 +12,14 @@ import {
 } from "./photo-sides.ts";
 
 function photo(name: string, year: string): SidePhoto {
-  return { file: `${name}.jpg`, name, alt: name, year, aspect: 1 };
+  return {
+    file: `${name}.jpg`,
+    name,
+    alt: name,
+    credit: name,
+    year,
+    aspect: 1,
+  };
 }
 
 const old = photo("old", "1920s");

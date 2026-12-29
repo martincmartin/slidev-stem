@@ -24,6 +24,7 @@
   // Correct words that cspell does not know: names, terms, and the article
   // text's markers.
   "words": [
+    "airandspace",
     "Alessia",
     "Anson",
     "Anson's",
@@ -119,6 +120,7 @@
     "Slidev",
     "Sochocky",
     "Sotheby's",
+    "Sotheby’s",
     "Speedmaster",
     "srgpicker",
     "Steese",
@@ -135,6 +137,7 @@
     "Uxbridge",
     "Waltham",
     "Waltham's",
+    "Watchdives",
     "Watchonista",
     "Yomiuri",
     "Zedd"

@@ -141,6 +141,10 @@ The text, as before.
   list clears the captions too, so it does the same.
 - A click can have a caption and no text of its own: the text so far stays in
   ink.
+- **Give each photo on a slide a caption, or none.** On a slide with a caption,
+  the photos do not show their own credits, because the caption gives them. On a
+  slide with none, they do (`components/CornerCredit.vue`; `slide-patterns.md`,
+  "A photo's credit").
 - If a photo's source is not recorded, the caption says so. A caption gives
   credit; it is not permission to publish the photo.
 
@@ -312,17 +316,17 @@ each page) are in
 
 For the PDF, the tool builds the deck with `VITE_HANDOUT_BUILD=1`, and the
 talk's code reads it. In the web build the variable is `web`, and the slides are
-as in the room.
+as in the room, but for the credits on the photos.
 
 - **The handout follows the talk's rules, credits included:** it shows the
-  photos of the Women's Fashion slide, and the Questions slide's credits
-  (`slide-patterns.md`, "Borrowed assets"). `pnpm handout` fails if the private
-  photos' folder is not there (`watch/check-private-media.ts`;
-  `../../docs/talks.md`, "Private files"): without it, each frame would show the
-  photo's name, with no error. `pnpm handout:publish` fails too. A missing
-  photo, or one of the wrong shape, is a component's error, which fails the
-  tool. `pnpm handout:check` needs no private photos: they do not change a
-  slide's clicks.
+  photos of the Women's Fashion slide, each photo's credit (in its caption, or
+  else on the photo), and the Questions slide's credits (`slide-patterns.md`,
+  "Borrowed assets"). `pnpm handout` fails if the private photos' folder is not
+  there (`watch/check-private-media.ts`; `../../docs/talks.md`, "Private
+  files"): without it, each frame would show the photo's name, with no error.
+  `pnpm handout:publish` fails too. A missing photo, or one of the wrong shape,
+  is a component's error, which fails the tool. `pnpm handout:check` needs no
+  private photos: they do not change a slide's clicks.
 - **The PDF's pages do not move**, so the Questions slide shows no song lines
   and no song titles (`slide-patterns.md`, "Words that run on their own"), and a
   clip does not play (`components/LoopingClip.vue`): the tool goes through the

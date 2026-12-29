@@ -1,8 +1,9 @@
 # The Racing Chronograph slide's photo
 
 The photo is in the public domain, so it is not under this repository's licences
-(`README.md` at the repo root, "License"). The slide's watch is a private photo
-(`docs/slide-patterns.md`, "Borrowed assets"). Why each was chosen:
+(`README.md` at the repo root, "License"). It has its credit on it
+(`docs/slide-patterns.md`, "A photo's credit"). The slide's watch is a private
+photo (`docs/slide-patterns.md`, "Borrowed assets"). Why each was chosen:
 `tasks/2026-12-18-wristwatch-pictures/PLAN.md`, section 16.
 
 - `aldrin-apollo-11-1969.webp`: Buzz Aldrin on the Moon, 21 July 1969, with an

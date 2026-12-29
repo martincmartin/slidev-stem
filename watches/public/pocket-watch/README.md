@@ -1,7 +1,7 @@
 # The Affordable Pocket Watch, 1850s–1870s slide's pictures
 
 Each picture keeps its own licence (`README.md` at the repo root, "License").
-The Questions slide in `slides.md` credits them.
+Each has its credit on it (`docs/slide-patterns.md`, "A photo's credit").
 
 - `vest.jpg`: a gold pocket watch held on its chain in front of a pinstriped
   vest, by Sam Mgrdichian, 2018:

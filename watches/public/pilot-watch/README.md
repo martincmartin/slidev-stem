@@ -1,10 +1,11 @@
 # The Pilot Watch slide's photo
 
 The photo keeps its own copyright (`README.md` at the repo root, "License"): it
-is not under this repository's licences. The Questions slide in `slides.md`
-credits it. The slide's two watches are private photos
-(`docs/slide-patterns.md`, "Borrowed assets"). The candidates, and why each was
-chosen: `tasks/2026-12-18-wristwatch-pictures/PLAN.md`.
+is not under this repository's licences. It has its credit on it
+(`docs/slide-patterns.md`, "A photo's credit"). The slide is hidden. Its two
+watches are private photos (`docs/slide-patterns.md`, "Borrowed assets"). The
+candidates, and why each was chosen:
+`tasks/2026-12-18-wristwatch-pictures/PLAN.md`.
 
 - `der-adler-1943.jpg`: a Luftwaffe airman fastening his flying helmet, with a
   B-Uhr of Type A on his wrist. By the war reporter PK Speck (PK:

@@ -92,7 +92,8 @@ and that its `#anchor` names a heading or a figure there
 - **A slide with `articleHidden: true`** is in the talk, but on no page: the
   Questions slide. The article has no list of credits: each photo's credit is
   under its figure ("A photo's credit", below), so each page has the credits of
-  its own photos.
+  its own photos. A figure does not show the credit that is on the photo in the
+  talk (`components/CornerCredit.vue`).
 - **A slide with `articleAppendix: 1`** is at the end of Part 1's page, as an
   appendix, and not where it is in the talk: a backup slide for questions that
   belongs with that part (the How the Hairspring Keeps Swinging slide). Its

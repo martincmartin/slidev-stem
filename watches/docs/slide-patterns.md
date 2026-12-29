@@ -405,7 +405,8 @@ its bar (`dockAt`), and then its bar and words fade in. H1 starts large, H2 and
 H3 come in together, side by side, and H4 comes last. Going back, the words fade
 out first, and then the photo moves ([navigation.md](../../docs/navigation.md),
 "Text timing"). The move is CSS transitions on the photo's place and size, so
-the settled screen depends only on the click.
+the settled screen depends only on the click. The photo's credit is on it while
+it is large, and fades out as it starts to shrink.
 
 ## Two sides of a trend
 
@@ -580,6 +581,8 @@ cell, a long wordmark would be a thin line, 10 px tall (task, section 19).
   each shows the brand's name at its size.
 - An SVG logo needs a `width` and a `height`, not only a `viewBox`: without
   them, a browser gives the picture a size of its own, and the check fails.
+- One credit in the slide's corner says that the logos are trademarks of their
+  owners (`<CornerCredit>`, "A photo's credit").
 - Each logo keeps its own colours. A logo that the brand's site shows in white
   is shown in black, the brand's own black version where there is one (the
   private folder's `README.md` says which).
@@ -687,7 +690,8 @@ the style, not about the watch in the photo. The talk must also not sound like
 an advertisement for a watch company. So the words on the slide and the handout
 text do not name the watch or its maker, and this is not an oversight: do not
 suggest a name in a review. The photo's credit, the source notes and the alt
-text do name it.
+text do name it. The credit describes the picture for the viewer who wants to
+know more. It is not part of the story, or of what the viewer takes home.
 
 The Racing Chronograph slide's handout text names the Omega Speedmaster, because
 it tells what happened to that one watch: the Moon landing and Apollo 13.
@@ -712,8 +716,8 @@ the text for them.
 - **Dive Watch:** it is "the most popular style of men's watch". The source is a
   list of the most-Googled watches of 2023, with the Rolex Submariner first.
 - **"Takes a Licking and Keeps On Ticking":** jewelers doubled the price, and
-  Timex offered a 50% markup. These are Doyle's numbers (source 2), so "doubled
-  the price" has only that source's mark. Lewis and Dorgan (source 1) have 50%
+  Timex offered a 50% markup. These are Doyle's numbers (source 1), so "doubled
+  the price" has only that source's mark. Lewis and Dorgan (source 2) have 50%
   and 30%.
 - **Travel Watch:** "The modern travel watch was invented in 1953" is about the
   watch in the photo, the Glycine Airman. The text does not name it (the rule
@@ -765,45 +769,93 @@ a document.
 
 ## Borrowed assets
 
-**Anything not drawn for this deck needs a credit on a slide**: the title, the
-author and the licence, in plain text at the size for credits
-([legibility.md](../../docs/legibility.md)). Nobody clicks a projected screen,
-so the links are in the article text, for the article. The README beside the
-file says what was changed. A talk is a public performance, and the licences we
-borrow under ask for credit on every copy performed, not just every copy
-distributed. Not an oversight: CC BY 2.0 also asks for the licence's address
-with each copy, so the slide shows that address as text.
+**Anything not drawn for this deck needs a credit on a slide**: who made it, and
+its licence where there is one. Nobody clicks a projected screen, so the links
+are in the article text and the handout text. The README beside the file gives
+its source and its licence, and says what was changed. A talk is a public
+performance, and the licences we borrow under ask for credit on every copy
+performed, not just every copy distributed.
 
-The Questions slide is the deck's last slide, and its Credits section credits
-the photos and the painting in `public/harrison/`, `public/waltham/`,
-`public/railroad/`, `public/radium/`, `public/lume/`, `public/pocket-watch/` and
-`public/field-watch/`, `public/pilot-watch/`, and the Swatches photo of the
-Women's Fashion slide, the drawing of a helmet on the Luxury Sports Watch slide,
-and the Small Brands and the Internet slide's logos (trademarks of their
-owners), whose `README.md` files hold each source and licence (for the Swatches
-and the drawing, `watches/media/README.md` in `stem-private`). If you add a
-borrowed image, add it to both. Its last line credits Slidev, which makes the
-deck. The handout prints the same slide, so it has the same credits, and it can
-have a caption with a link under each photo (`handout.md`, "A photo's caption").
-`tasks/2026-09-20-animation-style/source-video/README.md` has the format and the
-history.
+### A photo's credit
+
+**A photo's credit is on the photo,** small and quiet, over a bottom corner:
+`<CornerCredit>` (`components/CornerCredit.vue`), right after the picture. It is
+for the viewer who looks for it, and it gives something back to the people who
+share their work. So it does not have to reach the back row, and that is not an
+oversight ([legibility.md](../../docs/legibility.md), "Text sizes"). It is over
+the photo, not under it, because a photo bleeds to the slide's bottom edge.
+
+- **Its words** are first the name of the watch or the person in the photo, then
+  who made the photo or has it, the year and the licence. They are as short as
+  they can be: "Royal Oak, c. 1972. Sotheby's", "Thomas R. Lewis, 1870s". CC BY
+  also asks for the photo's title, if it has one. The name of a shop or a museum
+  says where the photo is from; it does not advertise.
+- **It names the company, the museum or the person, never a web address:**
+  "Smithsonian", not "airandspace.si.edu". An address is hard to read on a
+  slide. The link is in the handout's caption.
+- **A photo with no known source** has only the name of what it shows ("Paul
+  Newman, c. 1958", "Timex 100").
+- **"Photo:" is before the photographer's name when the photo shows a person.**
+  Without it, the name can be taken for that person's: "Buzz Aldrin. Photo: Neil
+  Armstrong, NASA, 1969".
+- **It has more than one line (`<br>`)** where one line would cover the watch,
+  or words in the photo.
+- **Its corner (`at`)** is the photo's right one, if nothing is there. The left
+  one is for a photo with something in the right: the studio's code on Cary
+  Grant's, a white cuff on Paul Newman's, the drawing of the helmet. `photo` is
+  the right edge of a photo that is as wide as the slide's `--photo-width`.
+- **`on="light"`** is for a light photo, or the paper beside a cutout.
+- **A photo that does not bleed** has a positioned element around it, and its
+  credit in that element, so the credit is in the photo's corner (Grace
+  Fryer's).
+- **A photo that a click brings** gives its `v-click` to its credit.
+- **A photo that shrinks** has its credit only while it is large (Harrison's
+  clocks).
+- **A private photo's credit has `is-private`**: with no private photos, it does
+  not show.
+- **The Women's Fashion slide** has each photo's `credit` in its data
+  (`components/PhotoSides.vue`). It is at the slide's outer corner, because the
+  year is in the middle.
+- **In the handout, a photo has its credit once.** On a slide whose handout text
+  has captions, the photos show no credit: the caption gives it, with a link. On
+  a slide with no caption, they show it. So give each photo on a slide a
+  caption, or none ([handout.md](handout.md#a-photos-caption)). A figure of the
+  article shows none, because the credit is under the figure.
+
+The Smithsonian's terms for the photo of Armstrong's watch ask for its source,
+and for the museum's permission for a commercial use.
+
+### The Questions slide's credits
+
+The Questions slide, the deck's last slide, has the two credits that no photo
+can hold. They are in its bottom corners, under the song lines. They are larger
+and darker than a photo's credit: 17 px, the floor for words that the back row
+reads ([legibility.md](../../docs/legibility.md), "Text sizes"), in the slide's
+ink.
+
+- **On the left, Slidev,** which makes the deck.
+- **On the right, the address of the CC BY 2.0 licence.** Not an oversight: the
+  licence asks for its address with each copy that is shown, and five photos are
+  under it (Harrison's clocks and the Swatches).
+
+The middle of the slide is free, for example for a QR code.
+
+### Private photos
 
 **A photo that the public repo cannot hold is private**: it goes in
 `watches/media/` in `stem-private`, beside the checkout
 ([talks.md](../../docs/talks.md), "Private files"), and that folder's
 `README.md` gives its source. A slide shows one with
-`<PrivatePicture file="…" fallback="…" />` (`components/PrivatePicture.vue`):
-`file` is its name in that folder, and `fallback` is a picture in `public/` that
-shows when there is no such folder, as on the publish run. The Field Watch slide
-shows the Elgin A-11 this way, with the Waltham A-11 as its fallback. With no
-`fallback`, a panel in the picture's place shows its `alt`
-(`components/PictureStandIn.vue`), as on the Pilot Watch and Dress Watch slides.
-The slide's CSS for the picture places the panel too. A panel has no shape of
-its own, so a picture that bleeds at its file's width needs that width in
-`--photo-width`. The Women's Fashion slide's photos are private too ("Two sides
-of a trend"). Both find the file through `watch/private-media.ts`, which throws
-if the folder is there but the file is not. Before you give the talk, check that
-each such slide shows its private photo.
+`<PrivatePicture file="…" alt="…" />` (`components/PrivatePicture.vue`): `file`
+is its name in that folder. When there is no such folder, as on the publish run,
+a panel in the picture's place shows its `alt`
+(`components/PictureStandIn.vue`). The slide's CSS for the picture places the
+panel too. A panel has no shape of its own, so a picture that bleeds at its
+file's width needs that width in `--photo-width`. The Women's Fashion slide's
+photos are private too ("Two sides of a trend"). Both find the file through
+`watch/private-media.ts`, which throws if the folder is there but the file is
+not. Before you give the talk, check that each such slide shows its private
+photo.
 
 ## A clip that loops
 

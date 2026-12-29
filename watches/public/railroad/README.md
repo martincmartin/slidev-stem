@@ -1,7 +1,7 @@
 # The railroad crash's picture
 
 Each picture keeps its own licence (`README.md` at the repo root, "License").
-The Questions slide in `slides.md` credits it.
+The slide has its credit on it (`docs/slide-patterns.md`, "A photo's credit").
 
 - `valley-falls-1853.jpg`: the head-on collision of two Providence & Worcester
   trains near Valley Falls, Rhode Island, August 12, 1853, a half-plate

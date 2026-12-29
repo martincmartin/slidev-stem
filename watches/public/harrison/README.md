@@ -2,8 +2,9 @@
 
 Each picture keeps its own licence (`README.md` at the repo root, "License").
 Each is scaled down, and its metadata is removed. The Thirty Years, Four Tries
-slide shows each of the four clocks whole, and then crops it square in CSS. The
-Questions slide in `slides.md` credits them.
+slide shows each of the four clocks whole, and then crops it square in CSS. Each
+picture has its credit on it (`docs/slide-patterns.md`, "A photo's credit"), a
+clock's only while it is large.
 
 - `portrait.jpg`:
   [John Harrison](<https://commons.wikimedia.org/wiki/File:John_Harrison_(Gem%C3%A4lde)_01.jpg>),

@@ -2773,6 +2773,7 @@ handoutPages: [1]
 # John Harrison: A Carpenter’s Side Project
 
 <img class="harrison-portrait bleed in-figure" src="/harrison/portrait.jpg" alt="John Harrison, seated, in a brown coat and a white wig, holding a watch, with a large clock in a glass case behind him, in a painting of about 1767.">
+<CornerCredit at="photo">Painting: Thomas King, c. 1767</CornerCredit>
 
 <div class="harrison-words side-text">
   <div class="harrison-paragraph text-dims">Village carpenter<br>Self-taught in clocks</div>
@@ -2782,6 +2783,9 @@ handoutPages: [1]
 <style>
 /* The painting bleeds (the house's `bleed`), at its own shape. The title
    stands on the dark paint, in its outline. */
+.slidev-layout.john-harrison {
+  --photo-width: 443px;
+}
 .slidev-layout.john-harrison .harrison-words {
   left: 482px;
 }
@@ -2826,6 +2830,10 @@ Lincolnshire. Over 300 years later, it still runs without oil.
 -->
 
 <!-- handout
+
+> [!credit]
+> [John Harrison,](<https://commons.wikimedia.org/wiki/File:John_Harrison_(Gem%C3%A4lde)_01.jpg>)
+> Thomas King, c. 1767. Public domain.
 
 Around the time Parliament consulted Newton, John Harrison, a village carpenter
 by trade, was teaching himself to build clocks. Starting in 1713, he built his
@@ -2873,21 +2881,25 @@ Same time, every tick, on a rolling ship
 const clocks = [
   {
     picture: "harrison/h1.jpg", alt: "H1, a large brass machine.", from: 1730, to: 1735,
+    credit: "H1. Mike Prince. CC BY 2.0",
     dockAt: 1, big: { left: 218, top: 124, width: 544, height: 408 },
     words: "Catches the navigator’s 70-mile error.",
   },
   {
     picture: "harrison/h2.jpg", alt: "H2, a tall brass frame.", from: 1737, to: 1739,
+    credit: "H2. Mike Prince. CC BY 2.0",
     bigFrom: 2, dockAt: 3, big: { left: 168, top: 124, width: 306, height: 408 },
     words: "Design flaw.",
   },
   {
     picture: "harrison/h3.jpg", alt: "H3, a brass machine with a large arc.", from: 1740, to: 1759,
+    credit: "H3. Tony Hisgett. CC BY 2.0",
     bigFrom: 2, dockAt: 3, big: { left: 498, top: 124, width: 314, height: 408 },
     words: "Never goes to sea.",
   },
   {
     picture: "harrison/h4.jpg", alt: "H4’s movement, round and engraved, like a large pocket watch.",
+    credit: "H4. Mike Prince. CC BY 2.0",
     from: 1755, to: 1759, bigFrom: 4, dockAt: 5, big: { left: 218, top: 124, width: 544, height: 408 },
     words: "Sea trial.",
   },
@@ -3023,6 +3035,10 @@ end of the third's.]
 
 <!-- handout
 
+> [!credit]
+> [First clock,](<https://commons.wikimedia.org/wiki/File:Clock_at_Royal_Observatory_Greenwich_(32416544837).jpg>)
+> Mike Prince. [CC BY 2.0.](https://creativecommons.org/licenses/by/2.0/)
+
 At 37 years old, Harrison began work on a clock for the prize, taking on
 Newton's obstacles. His first attempt took five years and, like his wooden
 clocks, needed no oil.
@@ -3039,6 +3055,14 @@ build a better one. What started as a side project was now his day job.
 
 [click]
 
+> [!credit]
+> [Second clock,](<https://commons.wikimedia.org/wiki/File:Clock_at_Royal_Observatory_Greenwich_(46635402754).jpg>)
+> Mike Prince. [CC BY 2.0.](https://creativecommons.org/licenses/by/2.0/)
+
+> [!credit]
+> [Third clock,](<https://commons.wikimedia.org/wiki/File:Harrison_H3_Clock_(35491292866).jpg>)
+> Tony Hisgett. [CC BY 2.0.](https://creativecommons.org/licenses/by/2.0/)
+
 [visual: Two large photos, side by side, cover most of the timeline. The first
 clock's bar turns gray.]
 
@@ -3047,6 +3071,14 @@ ship turning, which it did often while zigzagging into the wind (_tacking_). He
 started over and the second clock never sailed.
 
 [click]
+
+> [!credit]
+> [First](<https://commons.wikimedia.org/wiki/File:Clock_at_Royal_Observatory_Greenwich_(32416544837).jpg>)
+> and
+> [second clock,](<https://commons.wikimedia.org/wiki/File:Clock_at_Royal_Observatory_Greenwich_(46635402754).jpg>)
+> Mike Prince.
+> [Third clock,](<https://commons.wikimedia.org/wiki/File:Harrison_H3_Clock_(35491292866).jpg>)
+> Tony Hisgett. [CC BY 2.0.](https://creativecommons.org/licenses/by/2.0/)
 
 [visual: The two photos shrink, and each moves to the start of its own blue bar,
 one row below the other. The second clock's bar is short, from 1737 to 1739. The
@@ -3059,6 +3091,10 @@ friction. Both are still in wide use today. But he couldn't get the clock to
 keep time reliably in all conditions.
 
 [click]
+
+> [!credit]
+> [Fourth timekeeper,](<https://commons.wikimedia.org/wiki/File:Clock_at_Royal_Observatory_Greenwich_(32416554787).jpg>)
+> Mike Prince. [CC BY 2.0.](https://creativecommons.org/licenses/by/2.0/)
 
 [visual: One large photo covers the middle of the timeline. The bars of the
 first three clocks are all gray now.]
@@ -3266,6 +3302,7 @@ handoutReplaces: [3]
 <MapLabel view="new england" :on="[-71.413, 41.824]" :offset="[-136, -16]">Providence</MapLabel>
 
 <img v-click="3" class="crash-photo bleed in-figure" src="/railroad/valley-falls-1853.jpg" alt="A daguerreotype of the wreck in 1853: one locomotive reared up over the other, the cars behind them broken, and a crowd beside the track.">
+<CornerCredit v-click="3" class="crash-credit" at="right">Attr. L. Wright, 1853</CornerCredit>
 
 <div class="crash-words side-text">
   <div v-click="1" class="crash-paragraph text-dims">Conductor’s watch<br>2 min slow</div>
@@ -3320,6 +3357,9 @@ handoutReplaces: [3]
 }
 .slidev-layout.railroad .crash-photo {
   width: 100%;
+  z-index: 1;
+}
+.slidev-layout.railroad .crash-credit {
   z-index: 1;
 }
 </style>
@@ -3399,6 +3439,10 @@ northbound train.
 
 [click]
 
+> [!credit]
+> [Train wreck near Valley Falls,](https://commons.wikimedia.org/wiki/File:L._Wright_-_Train_wreck_on_the_Providence_Worcester_Railroad_near_Pawtucket,_Rhode_Island_-_Google_Art_Project.jpg)
+> attributed to L. Wright, 1853. Public domain.
+
 A photographer arrived ten minutes after the crash and took this daguerreotype.
 It's the first known photograph of a train wreck.
 
@@ -3438,6 +3482,7 @@ handoutPages: [3]
 # Waltham Watch Company, 1850s–1870s
 
 <img class="factory-photo bleed in-figure" src="/waltham/machine-room.jpg" alt="A long factory room with tall windows, in the 1870s: rows of young women at small machines, each driven by a belt from a pulley under the ceiling.">
+<CornerCredit at="photo">Thomas R. Lewis, 1870s</CornerCredit>
 
 <div class="factory-words side-text">
   <div class="factory-paragraph text-dims">Mass produced</div>
@@ -3449,8 +3494,11 @@ handoutPages: [3]
 <style>
 /* The photo bleeds (the house's `bleed`), 60% of the slide's width; its
    sides are cropped to fit. */
+.slidev-layout.watch-factory {
+  --photo-width: 588px;
+}
 .slidev-layout.watch-factory .factory-photo {
-  width: 588px;
+  width: var(--photo-width);
 }
 /* The house's text beside a picture (side-text). Each click adds a
    paragraph, and the ones before it dim (style.css, "TEXT DIMS"). */
@@ -3512,6 +3560,10 @@ became an everyday thing, for railroad workers, soldiers and the general public.
 -->
 
 <!-- handout
+
+> [!credit]
+> [Waltham watch factory,](<https://commons.wikimedia.org/wiki/File:Gezicht_op_een_ruimte_van_de_American_Watch_Company_in_Waltham,_Massachusetts,_waar_tandwielen_worden_gemaakt_Pinion_Finishing_Room,_Watch_Factory_(titel_op_object),_RP-F-2001-7-980-60.jpg>)
+> Thomas R. Lewis, 1870s. Public domain.
 
 A reliable watch, the kind railroads needed, cost $150 ($5,000 in 2026). Each
 was handmade by craftsmen.
@@ -3671,6 +3723,7 @@ handoutReplaces: [2]
 # Lip, Dip, Paint
 
 <img class="painters-photo bleed in-figure" src="/radium/painters.jpg" alt="A young woman in a work coat paints the numbers on an alarm clock’s dial with a fine brush, at a bench with tins of dials and small vials of paint. Two more women work behind her.">
+<CornerCredit at="photo">Photo: Leslie Cardew, 1932. © Mirrorpix/SMG Images</CornerCredit>
 
 <div class="painters-words side-text">
   <div class="painters-paragraph text-dims">People drink radium<br>water for health</div>
@@ -3754,6 +3807,10 @@ too.
 
 <!-- handout
 
+> [!credit]
+> [Dial painter,](https://collection.sciencemuseumgroup.org.uk/objects/co8801010/daily-herald-photograph-clock-making)
+> Leslie Cardew, 1932. © Mirrorpix/SMG Images.
+
 Thousands of young women were hired to paint watch and instrument dials. It was
 an elite factory job because the work was cleaner and better paid.
 
@@ -3770,6 +3827,10 @@ before each stroke, a routine called _lip, dip, paint_. Each time, the women
 swallowed a little more radium.
 
 [click]
+
+> [!credit]
+> [Dial painter,](https://collection.sciencemuseumgroup.org.uk/objects/co8801010/daily-herald-photograph-clock-making)
+> Leslie Cardew, 1932. © Mirrorpix/SMG Images.
 
 After a few years, they started to fall ill. The human body mistakes radium for
 calcium and replaces some of the calcium in the bones with radium. Its radiation
@@ -3825,7 +3886,10 @@ handoutPages: [3]
 
 # The Radium Girls
 
-<img class="fryer-photo in-figure" src="/radium/fryer.jpg" alt="Grace Fryer, a young woman with short dark waved hair and a pearl necklace, in a studio portrait.">
+<div class="fryer-photo">
+  <img class="in-figure" src="/radium/fryer.jpg" alt="Grace Fryer, a young woman with short dark waved hair and a pearl necklace, in a studio portrait.">
+  <CornerCredit at="right">Grace Fryer, 1925</CornerCredit>
+</div>
 
 <div class="fryer-words side-text">
   <div class="fryer-paragraph text-dims">1927: Grace Fryer and<br>four others sue</div>
@@ -3836,10 +3900,13 @@ handoutPages: [3]
 </div>
 
 <style>
+/* As wide as the portrait, so that its credit is in its corner. */
 .slidev-layout.radium-girls .fryer-photo {
   position: absolute;
   top: 100px;
   left: 60px;
+}
+.slidev-layout.radium-girls .fryer-photo img {
   height: 420px;
   border-radius: 4px;
 }
@@ -3892,6 +3959,10 @@ set safe limits for radioactive metals in bone.
 
 <!-- handout
 
+> [!credit]
+> [Grace Fryer, 1925.](https://commons.wikimedia.org/wiki/File:Grace_Fryer.jpg)
+> Unknown photographer. Public domain.
+
 Former dial painter Grace Fryer fought back. Wearing a steel brace because
 radium had weakened her spine, she sued U.S. Radium in 1927 along with four
 co-workers. The press dubbed them the "Radium Girls."
@@ -3939,6 +4010,7 @@ handoutPages: [2]
 # After Radium
 
 <img class="lume-photo bleed in-figure" src="/lume/c3-lume.jpg" alt="A diver’s watch in the dark. Its hour markers, its hands and the numbers on its bezel glow green.">
+<CornerCredit at="photo">Watchdives WD1680Q. Francis Flinch, 2024. CC0</CornerCredit>
 
 <div class="lume-words side-text">
   <div class="lume-paragraph text-dims">1960s: Tritium paint<br>replaces radium</div>
@@ -3972,6 +4044,10 @@ handoutPages: [2]
 </style>
 
 <!-- handout
+
+> [!credit]
+> [C3 lume on a diver's watch,](https://commons.wikimedia.org/wiki/File:C3_lume_on_a_Rolex_Submariner_date_style_Watchdives_WD680Q_homage_watch.jpg)
+> Francis Flinch, 2024. CC0.
 
 Radium paint was still used for 40 years after the Radium Girls sued. In the
 1960s, watchmakers switched to tritium, a radioactive form of hydrogen. It's
@@ -4109,8 +4185,10 @@ articleHidden: true
 # The Affordable Pocket Watch, 1850s–1870s
 
 <img class="vest-photo bleed" src="/pocket-watch/vest.jpg" alt="A gold pocket watch hangs from a hand on its chain, in front of a pinstriped vest. The chain runs to a button of the vest.">
+<CornerCredit at="right">Photo: Sam Mgrdichian, 2018. Unsplash</CornerCredit>
 
 <img v-click="1" class="jeans-photo bleed" src="/pocket-watch/jeans.jpg" alt="The small watch pocket of a pair of blue jeans, with a rivet at each of its top corners.">
+<CornerCredit v-click="1" at="right">rawpixel. CC0</CornerCredit>
 
 <style>
 /* Each photo covers the slide (the house's `bleed`). The vest's file is
@@ -4183,6 +4261,7 @@ articleHidden: true
 ---
 
 <img class="bleed bleed-centred" src="/pocket-to-wrist/waltham-1914.jpg" alt="A 1914 newspaper advertisement headed “HE would like this Wristlet Waltham”. A drawing of a round watch on a strap with a buckle, and text that offers it to a man at the front or on the sea, or to a civilian.">
+<CornerCredit at="right" on="light">Waltham ad, 1914</CornerCredit>
 
 <!-- handout
 
@@ -4229,8 +4308,10 @@ articleHidden: true
 # 1920s–1930s: Art Deco
 
 <PrivatePicture class="bleed" file="cary-grant-crop.jpg" alt="A black-and-white portrait of Cary Grant in a light double-breasted suit, his fist raised, looking down at the rectangular watch on his wrist." />
+<CornerCredit at="left" is-private>Cary Grant, c. 1941. Studio still</CornerCredit>
 
 <PrivatePicture class="tank-front" file="1920-cartier-tank-transparent.webp" alt="A Cartier Tank of about 1920 from the front: a rectangular gold watch with Roman numerals on a cream dial, blue hands, a blue stone in the crown and a black leather strap." />
+<CornerCredit at="right" on="light" is-private>Cartier Tank, c. 1920.<br>Sotheby’s</CornerCredit>
 
 <style>
 /* The photo at its own shape, at the slide's full height: 441 px wide. */
@@ -4252,7 +4333,7 @@ articleHidden: true
 <!-- handout
 
 > [!credit]
-> Cary Grant, undated. Source unknown.
+> Cary Grant, c. 1941. Studio publicity still (archive code CG-60).
 
 > [!credit]
 > [Cartier Tank, c. 1920.](https://www.sothebys.com/buy/d06f6849-d64f-49ce-a2f7-eb17f0715b40/lots/2f327211-2300-413b-b385-53c0d758ce4b)
@@ -4301,8 +4382,8 @@ articleHidden: true
 # the right, the A-11 from the front, at the slide's full height, so its strap
 # runs off the top and bottom edges. Both show from the start. The title is over
 # the clip, which is wide enough for it; the room over the watch is not. The
-# Elgin is a private photo (stem-private/watches/media/README.md); with none, as
-# on the publish run, the Waltham shows instead.
+# watch is a private photo (stem-private/watches/media/README.md); with none, its
+# alt text shows.
 layout: full
 class: field-watch
 # Not in the article until its article text gives its figure alt text
@@ -4313,14 +4394,19 @@ articleHidden: true
 # 1. Field Watch, World War II
 
 <LoopingClip class="bleed soldiers" file="field-watch/san-pietro-1945" alt="A film clip from 1945: the hands of five soldiers in a circle, each setting the watch on his wrist." />
+<CornerCredit at="photo"><em>The Battle of San Pietro</em>, John Huston, U.S. Army, 1945</CornerCredit>
 
-<PrivatePicture class="a11-front" file="1944-elgin-a11-transparent.webp" fallback="field-watch/waltham-a11-1942-transparent.webp" alt="An A-11 of World War II: a round steel watch with a ridged bezel and a black dial, with large numerals 1 to 12 and a minute track, on an olive canvas strap." />
+<PrivatePicture class="a11-front" file="1944-elgin-a11-transparent.webp" alt="An A-11 of World War II: a round steel watch with a ridged bezel and a black dial, with large numerals 1 to 12 and a minute track, on an olive canvas strap." />
+<CornerCredit at="right" on="light" is-private>Elgin A-11.<br>Intl. Military<br>Antiques</CornerCredit>
 
 <style>
 /* The clip is 4:3, so at the slide's height it would be 735 px wide. Its sides
    are cropped to leave room for the watch; all five watches stay in. */
+.field-watch {
+  --photo-width: 640px;
+}
 .field-watch .soldiers {
-  width: 640px;
+  width: var(--photo-width);
   object-position: 42% 50%;
 }
 .field-watch h1 {
@@ -4334,6 +4420,11 @@ articleHidden: true
   left: 526px;
   height: 100%;
   border-radius: 0;
+}
+/* With no private photo, the panel fills the room beside the clip. */
+.field-watch .picture-stand-in {
+  left: var(--photo-width);
+  width: calc(100% - var(--photo-width));
 }
 </style>
 
@@ -4394,10 +4485,13 @@ hide: true
 # Pilot Watch, World War II
 
 <img class="bleed type-a" src="/pilot-watch/der-adler-1943.jpg" alt="A wartime photo of a German airman fastening his flying helmet. On his wrist is a big watch with a black dial and one ring of large numerals: a B-Uhr, Type A." />
+<CornerCredit at="photo">Photo: PK Speck, <em>Der Adler</em>, 1943</CornerCredit>
 
 <PrivatePicture v-click="1" class="watch type-a-front" file="1942-lange-b-uhr-type-a-transparent.webp" alt="A B-Uhr, Type A, made by A. Lange & Söhne in about 1942, from the front: a steel watch with a brown leather strap. Its black dial has the hours, 1 to 11, in one large ring, and a triangle at 12." />
+<CornerCredit v-click="1" class="type-a-credit" at="left" on="light" is-private>Lange Type A, c. 1942. Bonhams</CornerCredit>
 
 <PrivatePicture v-click="2" class="watch type-b-front" file="1941-lange-b-uhr-type-b-transparent.webp" alt="A B-Uhr, Type B, made by A. Lange & Söhne in 1941: a steel watch with a big crown and a brown leather strap. Its black dial has the minutes, 5 to 55, in a large outer ring, and the hours in a small inner ring." />
+<CornerCredit v-click="2" at="right" on="light" is-private>Lange Type B, 1941. Bonhams</CornerCredit>
 
 <style>
 /* The photo keeps its shape, 1658 × 2496, so at the slide's height it is 366
@@ -4420,6 +4514,10 @@ hide: true
   top: 138px;
   left: 692px;
   height: 354px;
+}
+/* Under Type A; Type B's credit is under that watch, in the slide's corner. */
+.slidev-layout.pilot-watch .type-a-credit {
+  left: 420px;
 }
 /* With no private pictures: two panels side by side. */
 .pilot-watch .picture-stand-in {
@@ -4477,8 +4575,10 @@ articleHidden: true
 # 2. Dress Watch
 
 <PrivatePicture class="bleed" file="paul-newman.jpg" alt="A black-and-white portrait of Paul Newman, from about 1958, in a white shirt with rolled sleeves and a dark tie, his arms crossed. On his wrist is a thin, round watch with a light dial and a leather strap." />
+<CornerCredit at="left" is-private>Paul Newman, c. 1958</CornerCredit>
 
 <LoopingClip class="dress-watch-clip" file="1960-bulova-23" is-private alt="A film clip of a Bulova 23 of 1960, a round gold-colored watch with a pale dial and a dark brown strap: from the front, at an angle, and from the back with its case open, its balance wheel swinging." />
+<CornerCredit at="right" is-private>Bulova 23, 1960.<br>BhamWatchCo, Etsy</CornerCredit>
 
 <style>
 /* The photo covers 520 px of the slide's width: a little of its top and more of
@@ -4550,8 +4650,10 @@ articleHidden: true
 # “Takes a Licking and Keeps On Ticking”
 
 <PrivatePicture class="bleed" file="1953-timex-mickey-mantle.jpg" alt="A Timex ad of 1953, headed “Amazing test by Mickey Mantle proves Timex watches are really rugged…”. Mantle swings a bat with a watch taped to it, then looks at the watch, still ticking. Below are two watches, at $9.95 and $11.95." />
+<CornerCredit at="photo" on="light" is-private>Timex, 1953. The Vintage Wristwatch</CornerCredit>
 
 <PrivatePicture class="timex-wrist" file="timex-100-brightened-lower.webp" alt="A round Timex 100 with a pale dial, a gold-colored case and a brown leather strap, on a man’s wrist, beside a striped shirt cuff." />
+<CornerCredit at="right" is-private>Timex 100</CornerCredit>
 
 <style>
 /* The whole ad, not cropped: 2094 × 2860 at the slide's height is 404 px wide.
@@ -4574,19 +4676,19 @@ articleHidden: true
 <!-- handout
 
 Before the 1950s, watches were usually bought from a jeweler, who typically
-doubled the price.<sup>2</sup> Then Timex turned toughness and cheapness into
-selling points through print and TV ads built around torture tests.<sup>2</sup>
-It offered only a 50% markup,<sup>2</sup> and most jewelers refused to carry its
-watches.<sup>1</sup> So Timex sold through drugstores, hardware stores, tobacco
+doubled the price.<sup>1</sup> Then Timex turned toughness and cheapness into
+selling points through print and TV ads built around torture tests.<sup>1</sup>
+It offered only a 50% markup,<sup>1</sup> and most jewelers refused to carry its
+watches.<sup>2</sup> So Timex sold through drugstores, hardware stores, tobacco
 stands and department stores.<sup>1,2</sup> By the end of the 1950s, one in
-three watches sold in the U.S. was a Timex.<sup>2</sup>
+three watches sold in the U.S. was a Timex.<sup>1</sup>
 
-1. Scott Lewis and Charity Anne Dorgan,
-   ["Timex Corporation,"](https://www.encyclopedia.com/books/politics-and-business-magazines/timex-corporation)
-   International Directory of Company Histories, Encyclopedia.com.
-2. Jack Doyle,
+1. Jack Doyle,
    ["Keeps on Ticking, 1950s--1990s,"](https://pophistorydig.com/topics/keeps-on-ticking-1950s-1990s/)
    The Pop History Dig, August 17, 2009.
+2. Scott Lewis and Charity Anne Dorgan,
+   ["Timex Corporation,"](https://www.encyclopedia.com/books/politics-and-business-magazines/timex-corporation)
+   International Directory of Company Histories, Encyclopedia.com.
 
 > [!credit]
 > [Timex advertisement with Mickey Mantle,](https://thevintagewristwatch.com/pages/print-ads-timex) 1953.
@@ -4624,6 +4726,8 @@ articleHidden: true
 <PrivatePicture class="bleed dive-watch-bond" file="1964-goldfinger-bond-brightened.webp" alt="Sean Connery as James Bond in a bar at night, in an ivory dinner jacket with a red carnation, a cigarette in his mouth. He holds a lighter over his wrist to read his watch." />
 
 <PrivatePicture class="bleed dive-watch-rolex" file="1964-goldfinger-submariner-brightened.webp" alt="The watch on his wrist: a Rolex Submariner with a black dial, large pale markers and a black bezel marked in minutes, on a striped fabric strap." />
+<CornerCredit at="photo" is-private><em>Goldfinger</em>, Eon Productions, 1964</CornerCredit>
+<CornerCredit at="right" is-private>Bond’s Rolex Submariner</CornerCredit>
 
 <!-- handout
 
@@ -4640,7 +4744,9 @@ high-contrast, easy-to-read face and large hands and hour markers.
 The ring around the dial (_bezel_) rotates. When you start your dive, you turn
 it so the zero mark points at the minute hand. From then on, the minute hand
 points to how many minutes you've been underwater, so you can tell when you're
-getting low on air.
+getting low on air. The bezel only turns counterclockwise, so bumping it can
+only make it look like you've been underwater longer, so you surface early
+instead of running out of air.
 
 1. Allen Farmelo,
    ["Rolex, Blancpain, and the ascent of dive watches,"](https://fortune.com/longform/dive-watches-luxury-timepieces/)
@@ -4675,8 +4781,11 @@ speaker notes
    196 px, and the diagonal runs across the overlap, from its top left to its
    bottom right. Each frame stops 1.5 px short of it: the line between them is
    the paper. `object-position` puts Bond, and the watch, in their halves. */
+.dive-watch {
+  --photo-width: 588px;
+}
 .dive-watch .bleed {
-  width: 588px;
+  width: var(--photo-width);
 }
 .dive-watch .dive-watch-bond {
   clip-path: polygon(0 0, 390.5px 0, 586.5px 100%, 0 100%);
@@ -4703,6 +4812,7 @@ articleHidden: true
 # 4. Travel Watch
 
 <PrivatePicture class="bleed" file="glycine-airman-map.jpg" alt="A Glycine Airman on a map of South America: a steel watch with a striped fabric strap and two crowns. Its black dial has the hours 1 to 24, and so does the steel ring around it." />
+<CornerCredit at="right" on="light" is-private>Glycine Airman.<br>Analog:Shift</CornerCredit>
 
 <style>
 /* The photo is taller than the slide: cut at its bottom only, it leaves room
@@ -4754,10 +4864,12 @@ articleHidden: true
 <div class="bleed royal-oak-helmet">
   <PrivatePicture file="siebe-gorman-helmet-sg-smith-crop.jpg" alt="A pencil drawing of an old copper diving helmet, turned a little to the right: a round front window, a barred side window, and bolts around the collar that clamps it to the diver’s suit." />
 </div>
+<CornerCredit at="left" on="light" is-private>Stewart G. Smith, 2025. North Art</CornerCredit>
 
 <div class="bleed royal-oak-watch">
   <PrivatePicture file="1972-audemars-piguet-royal-oak-transparent.webp" alt="An Audemars Piguet Royal Oak of about 1972, a steel watch with a dark blue dial. Its eight-sided bezel has eight screws in view, and its steel bracelet runs straight out of the case and narrows away from it." />
 </div>
+<CornerCredit at="right" on="light" is-private>Royal Oak,<br>c. 1972.<br>Sotheby’s</CornerCredit>
 
 <style>
 /* Each part of the slide bleeds (the house's `bleed`) and crops its picture. */
@@ -4859,8 +4971,10 @@ handoutPages: [0, 2]
 # 6. Racing Chronograph
 
 <PrivatePicture class="bleed" file="1969-armstrong-speedmaster.webp" alt="Neil Armstrong’s Omega Speedmaster from the front: a steel watch with three small dials on its black dial, two buttons beside its crown, a black bezel marked “Tachymètre” and a dark Velcro strap." />
+<CornerCredit at="photo" is-private>Armstrong’s Speedmaster. Smithsonian</CornerCredit>
 
 <img v-click="1" class="aldrin" src="/racing-chronograph/aldrin-apollo-11-1969.webp" alt="Buzz Aldrin on the Moon in his white spacesuit, his gold visor reflecting Neil Armstrong and the lunar module. On his right wrist, outside the suit, is a watch on a black strap." />
+<CornerCredit v-click="1" at="right">Buzz Aldrin. Photo: Neil Armstrong, NASA, 1969</CornerCredit>
 
 <div v-click="2" class="watch-ring"></div>
 
@@ -5048,7 +5162,8 @@ with a white Swiss cross.]
 A "good" watch uses jewels in its mechanism, reducing friction, which makes it
 more accurate and last longer than a cheap (_pin-lever_) watch.
 
-Before WWII, 60% of the jeweled watches sold in America were Swiss.
+Before WWII, 60% of the jeweled watches sold in America were
+Swiss.<sup>1,2</sup>
 
 1. U.S. Senate, Committee on Armed Services,
    ["American Horological Industry,"](https://www.govinfo.gov/app/details/CHRG-88shrg37241)
@@ -5068,7 +5183,7 @@ Swiss.]
 Remember that during the war American companies made watches for the military to
 fixed standards, but the Swiss traded with both sides and kept innovating.
 Between that and much cheaper labor in Switzerland, the Swiss made five of every
-six good watches sold in the U.S.
+six good watches sold in the U.S.<sup>1,2</sup>
 
 1. U.S. Senate, Committee on Armed Services,
    ["American Horological Industry,"](https://www.govinfo.gov/app/details/CHRG-88shrg37241)
@@ -5086,7 +5201,7 @@ six good watches sold in the U.S.
 are Swiss, about one and a third are American, and the rest of the second watch,
 in gray, is all other countries.]
 
-And two of every three watches made worldwide.
+And two of every three watches made worldwide.<sup>1</sup>
 
 1. U.S. Tariff Commission,
    ["Watches, Watch Movements and Watch Parts,"](https://www.usitc.gov/publications/337/pub177.pdf#page=108)
@@ -5104,20 +5219,20 @@ And two of every three watches made worldwide.
 [click]
 
 "Gone" means no longer making wristwatches in America. Some, like Hamilton,
-continued as companies but made their watches in Switzerland. Timex and Bulova
-were the two still manufacturing in the U.S.
+continued as companies but made their watches in Switzerland.<sup>1</sup> Timex
+and Bulova were the two still manufacturing in the U.S.<sup>2,3</sup>
 
-1. U.S. Tariff Commission,
+1. Erik Slaven, Monochrome,
+   ["The ABCs of Time: The History of American Watchmaking"](https://monochrome-watches.com/the-history-of-american-watchmaking-abcs-of-time/):
+   Hamilton's U.S. operations ended in 1969.
+2. U.S. Tariff Commission,
    ["Watch Movements,"](https://www.usitc.gov/publications/tea/pub150.pdf#page=22)
    March 1965, p. 18: eight companies were making watches in the U.S. in 1954.
-2. U.S. International Trade Commission,
+3. U.S. International Trade Commission,
    ["The Effectiveness of Escape Clause Relief in Promoting Adjustment to Import Competition,"](https://www.usitc.gov/publications/332/pub1229.pdf#page=72)
    March 1982, p. 62: of the seven that had asked for a higher tariff, only
    Timex was still making wristwatches in the U.S. by 1968. The eighth, Bulova,
    went on making a small number until the late 1970s.
-3. Erik Slaven, Monochrome,
-   ["The ABCs of Time: The History of American Watchmaking"](https://monochrome-watches.com/the-history-of-american-watchmaking-abcs-of-time/):
-   Hamilton's U.S. operations ended in 1969.
 
 -->
 
@@ -5148,9 +5263,10 @@ handoutPages: [3]
 # The First Quartz Watch, Christmas Day 1969
 
 <PrivatePicture class="bleed" file="1969-seiko-quartz-astron.jpg" alt="A gold Seiko Quartz-Astron on a dark brown crocodile strap: a round dial, pale gold with thin black markers, in a wide cushion-shaped case with a textured finish. The dial says SEIKO and Quartz-Astron." />
+<CornerCredit at="photo" is-private>Quartz-Astron, 1969. Seiko, via Teddy Baldassarre</CornerCredit>
 
 <div class="side-text astron-rail">
-  <p v-click="1" class="astron-line text-dims">Ten years research</p>
+  <p v-click="1" class="astron-line text-dims">Ten years’ research</p>
   <p v-click="2" class="astron-line text-dims">±5 sec per <em>month</em></p>
   <p v-click="3" class="astron-line text-dims">$11,400<br>(2026 dollars)<br>almost the price<br>of a car</p>
 </div>
@@ -5176,8 +5292,11 @@ handoutPages: [3]
     #03070b 478px
   );
 }
+.slidev-layout.quartz-astron {
+  --photo-width: 626px;
+}
 .quartz-astron .bleed {
-  width: 626px;
+  width: var(--photo-width);
   object-position: -55px 0;
   mask-image: linear-gradient(to right, #000 476px, transparent);
 }
@@ -5450,46 +5569,57 @@ handoutReplaces: true
 // the middle three Swatches.
 const dress = {
   file: "dainty-dress-watch.jpg", name: "Dainty dress watch", year: "1920s–1970s", aspect: 1,
+  credit: "Montrose",
   covers: true, focus: { x: 825 / 1588, y: 908 / 1588 },
   alt: "A small gold watch with an oval face, on a thin gold mesh bracelet, on a woman’s wrist.",
 };
 const swatches = {
   file: "1985-swatches-collection.jpg", name: "Swatches", year: "1985", aspect: 2048 / 1362,
+  credit: "“All my pretty (working) (S)watches,” srgpicker. CC BY 2.0",
   focus: { x: 1118 / 2048, y: 681 / 1362 },
   alt: "Five plastic Swatches side by side on brown paper, with bright straps: rainbow stripes, cartoon hippos, a starry sky, colored squares and a girl with an ice cream.",
 };
 const panthere = {
   file: "1985-cartier-panthere-pm-two-tone-transparent.webp", name: "Cartier Panthère", year: "1985", aspect: 831 / 1834,
+  credit: "Cartier Panthère, 1985. Chrono24",
   cutout: { height: 0.8 },
   alt: "A small Cartier Panthère in steel and gold, with a square face and a bracelet of three rows of small bricks.",
 };
 const fossil = {
   file: "1992-fossil-watch-and-tin-transparent.webp", name: "Fossil, with its tin", year: "1992", aspect: 980 / 1104,
+  credit: "Fossil watch and tin, 1992",
   cutout: { height: 1 },
   alt: "A flat tin that says FOSSIL BRAND CLASSIC WATCHES, with a 1950s woman and man smiling at each other, above a small gold Fossil watch on a black braided strap.",
 };
 const j12 = {
   file: "2003-white-chanel-j12-transparent.webp", name: "Chanel J12", year: "2003", aspect: 1728 / 2048,
+  credit: "Chanel J12, 2003",
   cutout: { height: 0.8 },
   alt: "A white ceramic Chanel J12 on a white bracelet.",
 };
 const razr = {
   file: "2005-motorola-razr-v3-pink-transparent.webp", name: "Motorola Razr", year: "2005", aspect: 1676 / 2162,
+  credit: "Motorola Razr V3, 2005",
   cutout: { height: 0.8 },
   alt: "A pink Motorola Razr flip phone, closed, with the time on its small outer screen.",
 };
 const kors = {
   file: "2012-michael-kors-bradshaw-transparent.webp", name: "Michael Kors", year: "2012", aspect: 1842 / 2019,
+  credit: "Michael Kors Bradshaw. Jomashop",
   cutout: { height: 0.85 },
   alt: "A large gold Michael Kors chronograph on a gold bracelet.",
 };
+// The photo shows a Series 1 (2016), which looks like the first Apple Watch. The
+// year is the first one's, because the slide is about its arrival.
 const apple = {
   file: "2015-apple-watch-transparent.webp", name: "Apple Watch", year: "2015", aspect: 1276 / 1582,
+  credit: "Apple Watch Series 1. Apple",
   cutout: { height: 0.8 },
-  alt: "The first Apple Watch, in silver, with a white sport band.",
+  alt: "An Apple Watch in silver, with a white sport band.",
 };
 const tank = {
   file: "2023-cartier-tank-transparent.webp", name: "Small Cartier Tank", year: "2023", aspect: 493 / 1615,
+  credit: "Small Cartier Tank, 2023",
   cutout: { height: 0.8 },
   alt: "A small Cartier Tank in gold, on a black leather strap.",
 };
@@ -5580,14 +5710,14 @@ women.<sup>1,2</sup>
 > [Cartier Panthère, 1985.](https://www.chrono24.com/cartier/panthere--id49867425.htm)
 > Chrono24.
 
-At the lower end, fashion brands took off, including Guess<sup>2</sup> and
-Fossil watches in collectible tins.<sup>1</sup>
+At the lower end, fashion brands took off, including Guess<sup>1</sup> and
+Fossil watches in collectible tins.<sup>2</sup>
 
-1. ["Fossil, Inc. Company History,"](https://company-histories.com/Fossil-Inc-Company-History.html)
-   from the International Directory of Company Histories, vol. 17, 1997.
-2. Joyce M. Rosenberg,
+1. Joyce M. Rosenberg,
    ["’80s Culture Has Reset Function of Watches,"](https://www.latimes.com/archives/la-xpm-1995-10-24-fi-60697-story.html)
    Associated Press, in the Los Angeles Times, October 24, 1995.
+2. ["Fossil, Inc. Company History,"](https://company-histories.com/Fossil-Inc-Company-History.html)
+   from the International Directory of Company Histories, vol. 17, 1997.
 
 [click]
 
@@ -5658,7 +5788,7 @@ This was the peak of the fashion watch.<sup>1</sup> Michael Kors' oversized
 [click]
 
 > [!credit]
-> First Apple Watch, 2015. Source unknown.
+> [Apple Watch Series 1, 2016.](https://support.apple.com/en-us/111985) Apple.
 
 The Apple Watch arrived,<sup>1</sup> and people loved getting notifications on
 their wrist.<sup>2</sup> Fashion watch sales slumped starting
@@ -5677,7 +5807,7 @@ in 2016.<sup>3</sup>
 [click]
 
 > [!credit]
-> First Apple Watch, 2015. Source unknown.
+> [Apple Watch Series 1, 2016.](https://support.apple.com/en-us/111985) Apple.
 
 > [!credit]
 > Small Cartier Tank, 2023. Source unknown.
@@ -5759,6 +5889,7 @@ const logos = [
 </script>
 
 <LogoWall class="small-brand-logos" :logos="logos" :size="{ area: 5200, maxHeight: 72 }" />
+<CornerCredit at="right" on="light" is-private>Watch brands’ logos: trademarks of their owners</CornerCredit>
 
 <style>
 /* The wall fills the slide under the title, with its rows in the middle. */
@@ -5925,55 +6056,30 @@ secondsATitle: 4
 # Questions?
 
 <div class="questions-credits">
-  <h2>Credits</h2>
-  <p>John Harrison, Thomas King, c. 1767. Public domain.</p>
-  <p>H1, H2 and H4, Mike Prince. CC BY 2.0.</p>
-  <p>H3, Tony Hisgett. CC BY 2.0.</p>
-  <p>“All my pretty (working) (S)watches,” srgpicker. CC BY 2.0.</p>
-  <p>CC BY 2.0: creativecommons.org/licenses/by/2.0</p>
-  <p>Train wreck near Valley Falls, attr. L. Wright, 1853. Public domain.</p>
-  <p>Waltham watch factory, Thomas R. Lewis, 1870s. Public domain.</p>
-  <p>Dial painter, Leslie Cardew, 1932. © Mirrorpix/SMG Images.</p>
-  <p>Grace Fryer, 1925. Public domain.</p>
-  <p>C3 lume on a diver’s watch, Francis Flinch, 2024. CC0.</p>
-  <p>Pocket watch on a vest, Sam Mgrdichian, 2018. Unsplash License.</p>
-  <p>Watch pocket of blue jeans, rawpixel. CC0.</p>
-  <p>Waltham A-11, Waltham International SA, 2011, background removed. CC BY-SA 3.0.</p>
-  <p>CC BY-SA 3.0: creativecommons.org/licenses/by-sa/3.0</p>
-  <p><em>The Battle of San Pietro</em>, John Huston, U.S. Army, 1945. Public domain.</p>
-  <p>Airman with a B-Uhr, PK Speck, <em>Der Adler</em>, 1943.</p>
-  <p>Cary Grant, undated. Paul Newman, c. 1958.</p>
-  <p><em>Siebe Gorman Diving Helmet</em>, Stewart G. Smith, 2025: north.art</p>
-  <p>Watch brands’ logos: trademarks of their owners.</p>
-  <p>Made with Slidev: sli.dev</p>
+  <div>Made with Slidev</div>
+  <div>CC BY 2.0: creativecommons.org/licenses/by/2.0</div>
 </div>
 
 <SongLines class="questions-songs" :titles="$frontmatter.songTitles" :seconds-a-title="$frontmatter.secondsATitle" />
 
 <style>
-/* The credits grow up from their bottom: a new line moves the first one
-   toward the title, so a long list needs a tighter line height. The song lines
-   under them, two at most, reach 96 px from the slide's bottom. */
+/* In the bottom corners, at the floor size for words that the back row reads
+   (../docs/legibility.md, "Text sizes"). */
 .slidev-layout.questions .questions-credits {
   position: absolute;
-  bottom: 112px;
-  left: 60px;
-  font-size: 14px;
-}
-.slidev-layout.questions .questions-credits h2 {
-  margin: 0 0 4px;
-  font-size: 14px;
-  font-weight: 600;
+  right: 40px;
+  bottom: 20px;
+  left: 40px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 17px;
   line-height: 1.3;
 }
-.slidev-layout.questions .questions-credits p {
-  margin: 0;
-  line-height: 1.25;
-}
+/* Two lines at most, just above the credits. */
 .slidev-layout.questions .questions-songs {
   position: absolute;
   right: 0;
-  bottom: 28px;
+  bottom: 60px;
   left: 0;
 }
 </style>

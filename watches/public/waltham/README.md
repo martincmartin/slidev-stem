@@ -1,7 +1,7 @@
 # The Waltham Watch Factory's picture
 
 Each picture keeps its own licence (`README.md` at the repo root, "License").
-The Questions slide in `slides.md` credits it.
+The slide has its credit on it (`docs/slide-patterns.md`, "A photo's credit").
 
 - `machine-room.jpg`: the Wheel and Pinion Making Room of the American Watch
   Company, Waltham, an albumen print by Thomas R. Lewis, c. 1874–79, on a book

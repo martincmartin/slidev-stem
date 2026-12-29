@@ -8,14 +8,17 @@
 // (--rows-left, --rows-top), the photo's docked size and gap, the row pitch,
 // and the move's length (--clock-move). A docked clock has the accent until
 // `dimAt`, when the focus moves to a later clock; then its bar is grey and its
-// words dim.
+// words dim. The photo has its credit only while it is large.
 import { useSlideContext } from "@slidev/client";
 import { computed } from "vue";
+import CornerCredit from "./CornerCredit.vue";
 
 const props = withDefaults(
   defineProps<{
     picture: string;
     alt: string;
+    /** The photo's credit (CornerCredit.vue). */
+    credit: string;
     from: number;
     to: number;
     /** What happened, under the bar. */
@@ -71,7 +74,10 @@ const dimmed = computed(
       '--big-height': `${big.height}px`,
     }"
   >
-    <img class="clock-photo" :class="{ shown }" :src="source" :alt="alt" />
+    <div class="clock-photo" :class="{ shown }">
+      <img class="clock-picture" :src="source" :alt="alt" />
+      <CornerCredit class="clock-credit" at="right">{{ credit }}</CornerCredit>
+    </div>
     <div class="clock-track">
       <div class="clock-span"></div>
       <div class="clock-words text-dims">{{ words }}</div>
@@ -93,8 +99,9 @@ const dimmed = computed(
   );
 }
 
-/* Large, until it docks: on top of the timeline. object-fit crops it to a
-   square as it shrinks, so the crop moves with the size. Going back, the bar
+/* Large, until it docks: on top of the timeline. The picture fills it, and
+   object-fit crops the picture to a square as it shrinks, so the crop moves
+   with the size. Going back, the bar
    and words fade out first, then the photo moves (docs/navigation.md, "Text
    timing"). */
 .clock-photo {
@@ -103,7 +110,7 @@ const dimmed = computed(
   top: var(--big-top);
   width: var(--big-width);
   height: var(--big-height);
-  object-fit: cover;
+  overflow: hidden;
   border-radius: 4px;
   opacity: 0;
   transition-property: left, top, width, height, opacity;
@@ -116,6 +123,22 @@ const dimmed = computed(
 }
 .clock-photo.shown {
   opacity: 1;
+}
+.clock-picture {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+/* On the photo, so it leaves with it: it fades out as the photo starts to
+   shrink. Going back, it fades in when the photo is large again. */
+.clock-credit {
+  transition: opacity var(--text-fade);
+  transition-delay: calc(var(--text-fade) + var(--clock-move));
+}
+.docked .clock-credit {
+  opacity: 0;
+  transition-delay: 0s;
 }
 .docked .clock-photo {
   left: calc(

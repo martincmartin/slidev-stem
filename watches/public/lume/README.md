@@ -1,7 +1,7 @@
 # The After Radium slide's picture
 
 Each picture keeps its own licence (`README.md` at the repo root, "License").
-The Questions slide in `slides.md` credits it.
+The slide has its credit on it (`docs/slide-patterns.md`, "A photo's credit").
 
 - `c3-lume.jpg`: C3 Super-LumiNova glowing on a Watchdives WD1680Q, a diver's
   watch in the style of a Rolex Submariner Date, by Francis Flinch, 2024:

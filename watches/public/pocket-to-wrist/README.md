@@ -1,7 +1,8 @@
 # Pictures for the shift from pocket watch to wristwatch
 
 Each picture keeps its own licence (`README.md` at the repo root, "License").
-The candidates, and why these were chosen:
+The slide has the credit beside the picture (`docs/slide-patterns.md`, "A
+photo's credit"). The candidates, and why these were chosen:
 `tasks/2026-12-18-pocket-to-wrist/PLAN.md`.
 
 - `waltham-1914.jpg`: the Waltham Watch Company's advertisement "HE would like

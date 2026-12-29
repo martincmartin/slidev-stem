@@ -47,3 +47,10 @@ its logos are not microbrands in the strict sense (Doxa is from 1889, Sinn from
 1961, and Movado owns MVMT), and the new title says what they share. Sea-Gull
 stays on the wall: the company is huge, but it mostly sells movements to other
 brands, and its own brand of watches is small. The user's decision.
+
+2026-12-29: the Waltham A-11 (W1), which showed where there are no private
+photos, is removed. There, the Field Watch slide now shows the watch's
+description, as each other private photo does. `PrivatePicture` has no
+`fallback` now: this was the only one. The Waltham's licence, CC BY-SA 3.0,
+asked for its address on a slide, and the talk never shows that photo. The
+user's decision.

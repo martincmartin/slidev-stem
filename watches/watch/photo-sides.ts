@@ -11,6 +11,8 @@ export interface SidePhoto {
    *  private files. */
   readonly name: string;
   readonly alt: string;
+  /** Its credit (components/CornerCredit.vue). */
+  readonly credit: string;
   /** When it came into fashion: the slide's year from the click where it
    *  arrives. */
   readonly year: string;

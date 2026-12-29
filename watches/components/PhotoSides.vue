@@ -22,6 +22,7 @@ import {
   type SideStep,
 } from "../watch/photo-sides.ts";
 import { privateMediaUrl } from "../watch/private-media.ts";
+import CornerCredit from "./CornerCredit.vue";
 
 const props = defineProps<{ steps: readonly SideStep[] }>();
 
@@ -91,6 +92,13 @@ function checkAspect(photo: SidePhoto, event: Event): void {
       <div v-else class="side-picture side-stand-in">
         {{ pose.photo.name }}
       </div>
+      <!-- At the slide's outer corner: the year is at the inner one. -->
+      <CornerCredit
+        :at="pose.place === 'left' ? 'left' : 'right'"
+        :on="pose.photo.cutout === undefined ? 'dark' : 'light'"
+        is-private
+        >{{ pose.photo.credit }}</CornerCredit
+      >
     </div>
     <div
       v-for="shownYear in years"
@@ -142,7 +150,10 @@ function checkAspect(photo: SidePhoto, event: Event): void {
 .side-photo.right {
   --width: 50%;
 }
-.side-photo.full.covers {
+/* The frame of a cutout alone is the slide too, so its credit is in the slide's
+   corner, clear of the year. The picture is the same size in any frame. */
+.side-photo.full.covers,
+.side-photo.full.cutout {
   --width: 100%;
 }
 .side-photo.left {

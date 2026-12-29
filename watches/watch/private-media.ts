@@ -14,7 +14,7 @@ const MEDIA: Readonly<Record<string, string>> = import.meta.env.ARTICLE_EMBED
     );
 
 /** True if the private photos and clips are here. */
-const HAS_PRIVATE_MEDIA = Object.keys(MEDIA).length > 0;
+export const HAS_PRIVATE_MEDIA = Object.keys(MEDIA).length > 0;
 
 /** The URL of a private photo or clip, by its file name in the folder, or
  *  undefined when there are none. If the folder is here but the file is

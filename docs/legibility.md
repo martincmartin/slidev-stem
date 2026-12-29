@@ -170,6 +170,7 @@ of frame height, which on a 552 px canvas is ≈ 18 px.
 | card problem line             | 20 px | 600 — counts as "large text" for contrast purposes     |
 | card unit, date, body         | 17 px | **the floor.** Below this, contrast gates get stricter |
 | credits and similar reference | 14 px | reference only; never content                          |
+| a photo's credit, on it       | 13 px | for a viewer who looks for it: the back row need not   |
 
 The type of text beside a picture is in [slide-layout.md](slide-layout.md).
 

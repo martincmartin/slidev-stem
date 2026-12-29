@@ -1,7 +1,8 @@
 # The Radium Girls' pictures
 
 Each picture keeps its own licence (`README.md` at the repo root, "License"),
-and its metadata is removed. The Questions slide in `slides.md` credits them.
+and its metadata is removed. Each has its credit on it
+(`docs/slide-patterns.md`, "A photo's credit").
 
 - `painters.jpg`: a dial painter at a British clock factory, painting the dial
   of an Ingersoll Crown alarm clock, by Leslie Cardew for the _Daily Herald_,

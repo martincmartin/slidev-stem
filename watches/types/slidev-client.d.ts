@@ -13,6 +13,8 @@ export interface SlideRoute {
 
 export function useNav(): {
   isPrintMode: Ref<boolean>;
+  /** Whether the page's address says `embedded`, as in the handout's page. */
+  isEmbedded: Ref<boolean>;
   /** The presenter view, under the deck's base. */
   isPresenter: Ref<boolean>;
   currentSlideNo: Ref<number>;
