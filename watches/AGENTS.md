@@ -5,9 +5,9 @@ talk's own docs are in `docs/`.
 
 This talk has two destinations, and the docs explain both: the talk, in the
 room, and the article, on the web (`/article/<part>/`, `docs/article.md`), with
-the handout, a PDF for the same readers (`docs/handout.md`). Who reads each, and
-who writes the speaker notes and the article text: `../AGENTS.md`, "Two
-destinations: the room and the web".
+the handout, a PDF for the same readers, also on the web at a secret address
+(`docs/handout.md`). Who reads each, and who writes the speaker notes and the
+article text: `../AGENTS.md`, "Two destinations: the room and the web".
 
 **Length: 45 minutes, and then 15 minutes of questions,** for Lectures On Tap.
 This replaces the 15–20 minutes of `../AGENTS.md` for this talk.
@@ -38,9 +38,10 @@ Before you…
   how a part prints: `docs/article.md`, and `../docs/export.md`.
 - change a slide's handout text (only when the user asks), mark a slide
   `handoutHidden`, `handoutReplaces` or `handoutPages`, check or make a handout,
-  export its text or count its words, describe a drawing for the export
-  (`[visual: …]`), or add a chart or a scale with numbers: `docs/handout.md`,
-  and `../docs/export.md`.
+  put it on the web or take it off (`wordpress/handout-site.ts`), export its
+  text or count its words, describe a drawing for the export (`[visual: …]`), or
+  add a chart or a scale with numbers: `docs/handout.md`, and
+  `../docs/export.md`.
 - change the handout's tool, or move the talk to a newer version of it:
   `../docs/talks.md`, "The shared Slidev tools".
 - change a drawing, or claim that one is legible: `docs/measurements.md`,

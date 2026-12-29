@@ -11,22 +11,25 @@
 // It builds from `git archive COMMIT`, not from the working tree, so the
 // copy is exactly the commit's, in a temporary directory that it removes at
 // the end. SSH logs in with the user's key
-// (martincmartin.wordpress.com@ssh.wp.com). The server refuses rsync, so the
-// copy goes as a tar stream into `<name>.part`, a new directory beside the
-// address; the script compares every file's SHA-256 there with the build's,
-// then renames it to its address, and fetches index.html over HTTPS. A
-// `<name>.part` that a failed run left stops the next run: remove it by hand.
+// (martincmartin.wordpress.com@ssh.wp.com). The copy goes into `<name>.part`
+// (`uploadPart`, server.ts), which the script then renames to its address, and
+// it fetches index.html over HTTPS.
 import { execFileSync } from "node:child_process";
-import { createHash } from "node:crypto";
-import { mkdtempDisposable, readFile, readdir } from "node:fs/promises";
+import { mkdtempDisposable } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, relative } from "node:path";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { buildEmbed } from "../addons/article/embed.ts";
-import { remote, run, SERVER_ROOT, SSH_OPTIONS, SSH_TARGET } from "./server.ts";
+import {
+  checkServed,
+  remote,
+  run,
+  SERVER_ROOT,
+  SITE,
+  uploadPart,
+} from "./server.ts";
 
-export const SITE = "https://martincmartin.com";
 /** Where the frozen copies are, on the server and on the site. */
 const DECKS_PATH = "/decks/watches/";
 
@@ -45,25 +48,6 @@ export function frozenDeck(name: string): { url: string; commit: string } {
 }
 
 const USAGE = "usage: node wordpress/freeze-deck.ts COMMIT";
-
-/** Each file under `dir`, by its path from `dir`, with its SHA-256. */
-async function checksums(dir: string): Promise<Map<string, string>> {
-  const sums = new Map<string, string>();
-  for (const entry of await readdir(dir, {
-    recursive: true,
-    withFileTypes: true,
-  })) {
-    if (!entry.isFile()) continue;
-    const path = join(entry.parentPath, entry.name);
-    sums.set(
-      relative(dir, path),
-      createHash("sha256")
-        .update(await readFile(path))
-        .digest("hex"),
-    );
-  }
-  return sums;
-}
 
 async function main(): Promise<void> {
   const { positionals } = parseArgs({ allowPositionals: true });
@@ -130,58 +114,13 @@ async function main(): Promise<void> {
   });
   const out = join(work, "embed");
   buildEmbed(talk, base, out);
-  const local = await checksums(out);
 
-  const part = `${serverDir}.part`;
-  console.error(`copying ${String(local.size)} files to ${part}`);
-  // `mkdir` without -p: a `.part` left by a failed run is an error, not
-  // reused
-  execFileSync(
-    "bash",
-    [
-      "-o",
-      "pipefail",
-      "-c",
-      `COPYFILE_DISABLE=1 tar -C "$1" -cf - . | ssh ${SSH_OPTIONS.join(" ")} "$2" "mkdir '$3' && tar -xf - -C '$3'"`,
-      "_",
-      out,
-      SSH_TARGET,
-      part,
-    ],
-    { stdio: "inherit" },
-  );
-
-  // checked before the rename: a bad copy never reaches the address
-  const listed = remote(`cd '${part}' && find . -type f -exec sha256sum {} +`);
-  const onServer = new Map(
-    listed
-      .trim()
-      .split("\n")
-      .map((line) => {
-        const [sum = "", path = ""] = line.split(/\s+/, 2);
-        return [path.replace(/^\.\//, ""), sum] as const;
-      }),
-  );
-  const wrong = [...local]
-    .filter(([path, sum]) => onServer.get(path) !== sum)
-    .map(([path]) => path);
-  const extra = [...onServer.keys()].filter((path) => !local.has(path));
-  if (wrong.length > 0 || extra.length > 0) {
-    throw new Error(
-      `the copy in ${part} differs: ${[...wrong, ...extra].slice(0, 10).join(", ")}`,
-    );
-  }
+  const { part, files } = await uploadPart(out, serverDir);
   remote(`test ! -e '${serverDir}' && mv '${part}' '${serverDir}'`);
 
-  const index = await fetch(`${base}index.html`);
-  const served = Buffer.from(await index.arrayBuffer());
-  if (!index.ok || !served.equals(await readFile(join(out, "index.html")))) {
-    throw new Error(
-      `${base}index.html: HTTP ${String(index.status)}, not the build's`,
-    );
-  }
+  await checkServed(base, out);
   console.error(
-    `${String(local.size)} files, each the build's (SHA-256), and index.html served`,
+    `${String(files)} files, each the build's (SHA-256), and index.html served`,
   );
   console.log(base);
 }

@@ -34,13 +34,14 @@ two lists in step.
   that forward to the posts, the text export and the word count, and how a part
   prints
 - [handout.md](handout.md): the handout, a PDF of the talk or a part with a
-  short text for each click under the slide: how this talk writes the handout
+  short text for each click under the slide, and its copy on the web, at a
+  secret address (`wordpress/handout-site.ts`): how this talk writes the handout
   text, its sources and its photos' captions, which clicks share a page
-  (`handoutPages`) or replace the text (`handoutReplaces`), how to see, check
-  and make it, how to export its text, with what the slides show, and count its
-  words, how to describe a drawing (`[visual: …]`), and what it shows in its own
-  way (the private photos, no song lines). The tool's own doc is in the repo
-  slidev-tools
+  (`handoutPages`) or replace the text (`handoutReplaces`), how to see, check,
+  make and publish it, how to export its text, with what the slides show, and
+  count its words, how to describe a drawing (`[visual: …]`), and what it shows
+  in its own way (the private photos, no song lines in the PDF). The tool's own
+  doc is in the repo slidev-tools
 - [measurements.md](measurements.md): what the timekeepers, the cover watch,
   balance rim motion, and the diving board measure at the back row
 - [rough-slides.md](rough-slides.md): the talk's outline, as working notes.

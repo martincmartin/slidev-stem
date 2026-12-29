@@ -5700,7 +5700,7 @@ Cartier reclaimed the high end,<sup>1,2</sup> Rolex never left.<sup>3</sup>
 > Gold Montrose watch. Source unknown.
 
 Tiny "Grandma watches" are cool again among Gen Z women.<sup>1,2</sup> They love
-that they _can't_ get notifications.<sup>3</sup>
+that the watches _can't_ get notifications.<sup>3</sup>
 
 1. Bloomberg,
    ["Gen Z can't get enough of teensy 'Grandma' watches,"](https://www.bworldonline.com/bloomberg/2026/05/04/747014/gen-z-cant-get-enough-of-teensy-grandma-watches/)

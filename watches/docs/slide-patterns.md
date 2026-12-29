@@ -603,11 +603,13 @@ not about a clock. A song that qualifies can also show lines about the Earth
 turning or the Sun moving, which tie to the Longitude From Time slide. Alone,
 such lines do not qualify a song.
 
-**Song lines must not be in this repo, the article or a published build.** They
-are in `watches/songs.json` of the private repo `stem-private`, beside the
-checkout (`docs/talks.md`, "Private files"). That repo's `README.md` gives the
-format. A local build or export holds the lines, so do not publish it or copy it
-into a task. The handout's build leaves them out (`VITE_HANDOUT_BUILD=1`,
+**Song lines must not be in this repo, the article or a published build.** The
+one exception is the handout on the web, because only the people who have its
+address can open it (`handout.md`, "The handout on the web"). The lines are in
+`watches/songs.json` of the private repo `stem-private`, beside the checkout
+(`docs/talks.md`, "Private files"). That repo's `README.md` gives the format. A
+local build or export holds the lines, so do not publish it or copy it into a
+task. The handout's build for the PDF leaves them out (`VITE_HANDOUT_BUILD=1`,
 `handout.md`), as the embed build does.
 
 **With no such file, as on the publish run, the slide shows song titles,** one

@@ -215,7 +215,8 @@ changes.
 - **A local build or export can hold the private content.** Do not publish it or
   copy it into a task. The publish run has no private repo, so a published deck
   does not hold it. A talk's docs can name an output that holds some of it on
-  purpose: the watches handout holds its photos (`watches/docs/handout.md`).
+  purpose: the watches handout holds its photos, and its copy on the web, at a
+  secret address, holds all of it (`watches/docs/handout.md`).
 - **The public repo does not link to it.** Not an oversight: with a submodule,
   the public repo records the private URL, each worktree needs its own copy, and
   a clone must cope with a URL that it cannot read. See

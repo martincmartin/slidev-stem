@@ -33,8 +33,8 @@ import { deckSlides, shownSlides, TALK } from "../watch/deck.ts";
 import type { DeckSlide } from "../watch/deck.ts";
 import { isRecord } from "../webgl/checked.ts";
 import { figureSvg, talkPalette } from "./featured.ts";
-import { frozenDeck, SITE } from "./freeze-deck.ts";
-import { copyToServer, remote, SERVER_ROOT } from "./server.ts";
+import { frozenDeck } from "./freeze-deck.ts";
+import { copyToServer, remote, SERVER_ROOT, SITE } from "./server.ts";
 import { pngSize, stillsPath } from "./stills.ts";
 import { postSettings } from "../addons/article/talk.ts";
 

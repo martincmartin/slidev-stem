@@ -1,18 +1,21 @@
-# The handout: a short text under each click, as a PDF
+# The handout: a short text under each click, as a PDF and on the web
 
 **Covers:** the handout of the talk, or of one part of it, for people who did
 not see it or who want to remember it: a PDF with the slide on top and its text
 so far under it. How this talk writes the handout text, its sources, its photos'
 captions and its descriptions of the drawings, which clicks share a page, how to
-export its text, with what the slides show, and count its words, and what this
-talk's handout shows in its own way. **Read before** you change a slide's
-handout text (only when the user asks), mark a slide `handoutHidden`,
-`handoutReplaces` or `handoutPages`, check or make a handout, or export its
+put it on the web for the few people who have its address, how to export its
+text, with what the slides show, and count its words, and what this talk's
+handout shows in its own way. **Read before** you change a slide's handout text
+(only when the user asks), mark a slide `handoutHidden`, `handoutReplaces` or
+`handoutPages`, check or make a handout, publish it on the web, or export its
 text. **Tasks:**
 [`tasks/2026-12-10-handout/`](../tasks/2026-12-10-handout/PLAN.md) (the name,
 the layout, the crop, and how the PDF is made),
 [`tasks/2026-12-26-slide-in-handout-text/`](../tasks/2026-12-26-slide-in-handout-text/PLAN.md)
-(what the slides show, in the text export).
+(what the slides show, in the text export),
+[`tasks/2026-12-28-handout-on-the-web/`](../tasks/2026-12-28-handout-on-the-web/PLAN.md)
+(where the web copy is, and why).
 
 **The tool is shared by all the user's Slidev talks**: the addon
 `slidev-addon-handout`, from the repo
@@ -172,6 +175,7 @@ pnpm handout:check           # the whole talk; --part 3 for a part
 pnpm handout                 # writes handout.pdf
 pnpm handout --part 3        # writes handout-part-3.pdf
 pnpm handout --out other.pdf
+pnpm handout:publish         # puts it on the web, at its secret address
 ```
 
 - The backup slide after Questions? has `handoutHidden: true`.
@@ -183,6 +187,40 @@ pnpm handout --out other.pdf
   put a part after the slide's last click.
 - The slides, and so the pages, can change after each edit: make the PDF again
   from the commit that you send.
+
+## The handout on the web
+
+**`pnpm handout:publish` puts the live page on martincmartin.com,** for the few
+people who have its address, such as the organizers of an event. It is the whole
+talk: the live slides, each above its handout text, with the private photos and
+clips, and with the song lines of the Questions slide.
+
+- **The address is a secret.** It is in `watches/handout-address.txt` of the
+  private repo `stem-private` (`../../docs/talks.md`, "Private files"). This
+  repo is public: never write the address here, in a task or in a commit's
+  message. Do not link to it from a public page.
+- **Nothing lists it.** Each page asks search engines not to list it, and asks
+  the browser not to tell its address to the sites that it links to (`unlisted`
+  in `wordpress/handout-site.ts`). The server does not list a directory's files.
+  Do not add the address to the site's `robots.txt`, which anyone can read.
+- **It has no password.** Anyone who has the address can open it and pass it on.
+  The deck itself is in it too, and so are its presenter view and the speaker
+  notes.
+- **It is static files.** The slide and the click are in the address's hash
+  (`#/handout/27?clicks=3`), so the server needs no code and no rule for them.
+  How the tool makes them: its doc, "The live page as static files".
+- **The command publishes the working tree's deck,** also edits that are not
+  committed. It fails without the private files. It takes about 45 seconds.
+- **For about three minutes after that, the address can still show the copy
+  before:** the site keeps a page in its cache. So the scripts of earlier copies
+  stay in `assets/`. They also serve a reader whose page is open.
+- **To take something off the web at once,** such as a photo, first delete the
+  directory on the server: `ssh martincmartin.wordpress.com@ssh.wp.com`, then
+  `rm -rf` its path in `/srv/htdocs/decks/`. Then publish the deck without it.
+- **To change the address,** delete the directory, write another name in the
+  file, and publish. `parseAddress` checks the name's form.
+- **To look at it first,** `node wordpress/handout-site.ts --out DIR` only
+  builds it. Serve `DIR` at the address's path.
 
 ## Export the text
 
@@ -272,22 +310,24 @@ each page) are in
 
 ## This talk's rules
 
-The tool builds the deck with `VITE_HANDOUT_BUILD=1`, and the talk's code reads
-it:
+For the PDF, the tool builds the deck with `VITE_HANDOUT_BUILD=1`, and the
+talk's code reads it. In the web build the variable is `web`, and the slides are
+as in the room.
 
 - **The handout follows the talk's rules, credits included:** it shows the
   photos of the Women's Fashion slide, and the Questions slide's credits
   (`slide-patterns.md`, "Borrowed assets"). `pnpm handout` fails if the private
   photos' folder is not there (`watch/check-private-media.ts`;
   `../../docs/talks.md`, "Private files"): without it, each frame would show the
-  photo's name, with no error. A missing photo, or one of the wrong shape, is a
-  component's error, which fails the tool. `pnpm handout:check` needs no private
-  photos: they do not change a slide's clicks.
-- **Its pages do not move**, so the Questions slide shows no song lines and no
-  song titles (`slide-patterns.md`, "Words that run on their own"), and a clip
-  does not play (`components/LoopingClip.vue`): the tool goes through the slides
-  too fast, and would stop the clip before its first frame, which is a page
-  error.
+  photo's name, with no error. `pnpm handout:publish` fails too. A missing
+  photo, or one of the wrong shape, is a component's error, which fails the
+  tool. `pnpm handout:check` needs no private photos: they do not change a
+  slide's clicks.
+- **The PDF's pages do not move**, so the Questions slide shows no song lines
+  and no song titles (`slide-patterns.md`, "Words that run on their own"), and a
+  clip does not play (`components/LoopingClip.vue`): the tool goes through the
+  slides too fast, and would stop the clip before its first frame, which is a
+  page error.
 
 Unchecked: how the pages look in each PDF viewer's default zoom and in
 continuous scrolling (Chrome's, Firefox's, Safari's or Preview). Check it on the

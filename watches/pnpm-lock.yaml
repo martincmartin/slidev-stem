@@ -195,8 +195,8 @@ importers:
         specifier: ^3.3.0
         version: 3.3.0
       slidev-addon-handout:
-        specifier: github:martincmartin/slidev-tools#809990611f268e4e9ac32c84547b57305b9cfe18&path:/handout
-        version: https://codeload.github.com/martincmartin/slidev-tools/tar.gz/809990611f268e4e9ac32c84547b57305b9cfe18#path:/handout(@slidev/cli@53.5.2(@nuxt/kit@3.21.11)(@oxc-project/types@0.164.0)(@types/node@26.6.12)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(srvx@1.0.11)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.48)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(katex@0.19.2)(lightningcss@1.33.0)(markdown-it@15.2.1)(mermaid@12.4.1)(monaco-editor@0.58.0)(oxc-parser@0.153.0)(playwright-chromium@1.66.1)(postcss@8.5.35)(rolldown@1.6.0)(srvx@1.0.11)(typescript@6.0.3))(playwright-chromium@1.66.1)(vue@3.5.48(typescript@6.0.3))
+        specifier: github:martincmartin/slidev-tools#e4913b9b875d52ff8ef9ae8faff92a0aa6fcd431&path:/handout
+        version: https://codeload.github.com/martincmartin/slidev-tools/tar.gz/e4913b9b875d52ff8ef9ae8faff92a0aa6fcd431#path:/handout(@slidev/cli@53.5.2(@nuxt/kit@3.21.11)(@oxc-project/types@0.164.0)(@types/node@26.6.12)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(srvx@1.0.11)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.48)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(katex@0.19.2)(lightningcss@1.33.0)(markdown-it@15.2.1)(mermaid@12.4.1)(monaco-editor@0.58.0)(oxc-parser@0.153.0)(playwright-chromium@1.66.1)(postcss@8.5.35)(rolldown@1.6.0)(srvx@1.0.11)(typescript@6.0.3))(playwright-chromium@1.66.1)(vue@3.5.48(typescript@6.0.3))
       slidev-addon-palette-after-hours:
         specifier: link:../themes/palettes/after-hours
         version: link:../themes/palettes/after-hours
@@ -3651,8 +3651,8 @@ packages:
   sisteransi@1.0.5:
     resolution: {integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==}
 
-  slidev-addon-handout@https://codeload.github.com/martincmartin/slidev-tools/tar.gz/809990611f268e4e9ac32c84547b57305b9cfe18#path:/handout:
-    resolution: {gitHosted: true, integrity: sha512-qVy95ksaM86xM3qmF8yFU5VuoMkuIVOVhTMlYwYRMLOBtIb3o6iplsSKliL6fih1pBMIv5gLrLCWq0QxMjiE4g==, path: /handout, tarball: https://codeload.github.com/martincmartin/slidev-tools/tar.gz/809990611f268e4e9ac32c84547b57305b9cfe18}
+  slidev-addon-handout@https://codeload.github.com/martincmartin/slidev-tools/tar.gz/e4913b9b875d52ff8ef9ae8faff92a0aa6fcd431#path:/handout:
+    resolution: {gitHosted: true, integrity: sha512-lRL8WMCFXGR1CNux+rrI4uIqRnT4yfWQhls27EvJJYWOe5iO2G0x4gjGBr6XcCunDbqOPWh8xxlvFKOcXmMJkg==, path: /handout, tarball: https://codeload.github.com/martincmartin/slidev-tools/tar.gz/e4913b9b875d52ff8ef9ae8faff92a0aa6fcd431}
     version: 0.1.0
     engines: {node: '>=24', slidev: '>=53.0.0'}
     hasBin: true
@@ -8376,7 +8376,7 @@ snapshots:
 
   sisteransi@1.0.5: {}
 
-  slidev-addon-handout@https://codeload.github.com/martincmartin/slidev-tools/tar.gz/809990611f268e4e9ac32c84547b57305b9cfe18#path:/handout(@slidev/cli@53.5.2(@nuxt/kit@3.21.11)(@oxc-project/types@0.164.0)(@types/node@26.6.12)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(srvx@1.0.11)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.48)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(katex@0.19.2)(lightningcss@1.33.0)(markdown-it@15.2.1)(mermaid@12.4.1)(monaco-editor@0.58.0)(oxc-parser@0.153.0)(playwright-chromium@1.66.1)(postcss@8.5.35)(rolldown@1.6.0)(srvx@1.0.11)(typescript@6.0.3))(playwright-chromium@1.66.1)(vue@3.5.48(typescript@6.0.3)):
+  slidev-addon-handout@https://codeload.github.com/martincmartin/slidev-tools/tar.gz/e4913b9b875d52ff8ef9ae8faff92a0aa6fcd431#path:/handout(@slidev/cli@53.5.2(@nuxt/kit@3.21.11)(@oxc-project/types@0.164.0)(@types/node@26.6.12)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(srvx@1.0.11)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.48)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(katex@0.19.2)(lightningcss@1.33.0)(markdown-it@15.2.1)(mermaid@12.4.1)(monaco-editor@0.58.0)(oxc-parser@0.153.0)(playwright-chromium@1.66.1)(postcss@8.5.35)(rolldown@1.6.0)(srvx@1.0.11)(typescript@6.0.3))(playwright-chromium@1.66.1)(vue@3.5.48(typescript@6.0.3)):
     dependencies:
       '@slidev/cli': 53.5.2(@nuxt/kit@3.21.11)(@oxc-project/types@0.164.0)(@types/node@26.6.12)(@vitejs/devtools-kit@0.7.6(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(srvx@1.0.11)(vite@8.4.6(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))(@vue/compiler-sfc@3.5.48)(cac@7.1.1)(crossws@0.4.17(srvx@1.0.11))(katex@0.19.2)(lightningcss@1.33.0)(markdown-it@15.2.1)(mermaid@12.4.1)(monaco-editor@0.58.0)(oxc-parser@0.153.0)(playwright-chromium@1.66.1)(postcss@8.5.35)(rolldown@1.6.0)(srvx@1.0.11)(typescript@6.0.3)
       '@vueuse/core': 15.1.0(vue@3.5.48(typescript@6.0.3))
