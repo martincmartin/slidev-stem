@@ -52,7 +52,7 @@
     "@fontsource/italianno": "5.3.1",
     "@slidev/cli": "^53.5.2",
     "earcut": "^3.3.0",
-    "slidev-addon-handout": "github:martincmartin/slidev-tools#e4913b9b875d52ff8ef9ae8faff92a0aa6fcd431&path:/handout",
+    "slidev-addon-handout": "github:martincmartin/slidev-tools#38d8d2d85393566fe4a065e3b0f034e2605fa68f&path:/handout",
     "slidev-addon-palette-after-hours": "link:../themes/palettes/after-hours",
     "slidev-addon-palette-beacon": "link:../themes/palettes/beacon",
     "slidev-addon-palette-campfire": "link:../themes/palettes/campfire",
