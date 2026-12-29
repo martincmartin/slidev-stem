@@ -280,3 +280,7 @@ node tasks/2026-12-08-wordpress-part-1/tools/mock-check.ts http://127.0.0.1:8401
   works, and no errors but the Likes iframe's three, now in Firefox too. No post
   uses `2026-12-16-2c7a51e16e` or `2026-12-17-d0149dba93` any more: they can go
   from 2026-12-30.
+- 2026-12-29: `figureDrift` now leaves out the handout's settings, and compares
+  a slide's `article` settings (a figure's view, controls and speed), which it
+  left out before. Against the two decks above, the old rule named 23 and 7
+  figures, and the new one 8 and 2.

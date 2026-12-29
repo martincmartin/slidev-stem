@@ -85,14 +85,18 @@ function slideOf(
   return shownSlides(slides)[figure.slide - 1];
 }
 
+/** A slide's settings that change the article's text or the handout, not a
+ *  figure, such as `articleTitle` and `handoutPages`. `article` is not one of
+ *  them: it sets a figure's view, controls and speed. */
+const NOT_DRAWN = /^(?:article|handout)[A-Z]/;
+
 /** What a figure draws, as a deck sees it: its slide, its steps, whether it
  *  plays, its step captions and its alt text (the live figure's label), and
- *  its slide's frontmatter but the article's keys (which change the text,
- *  not the figure). */
+ *  its slide's frontmatter but the settings that no figure draws. */
 function drawing(figure: FigureBlock, slides: readonly DeckSlide[]): string {
   const frontmatter = Object.entries(
     slideOf(figure, slides)?.frontmatter ?? {},
-  ).filter(([key]) => !key.startsWith("article"));
+  ).filter(([key]) => !NOT_DRAWN.test(key));
   return JSON.stringify({
     slide: figure.slide,
     steps: figure.steps,
@@ -105,7 +109,7 @@ function drawing(figure: FigureBlock, slides: readonly DeckSlide[]): string {
 
 /** The ids of the figures in `now` that the deck of `then` draws otherwise,
  *  or not at all. */
-function figureDrift(
+export function figureDrift(
   now: readonly FigureBlock[],
   nowSlides: readonly DeckSlide[],
   then: readonly FigureBlock[],
