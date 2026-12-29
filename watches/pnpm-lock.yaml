@@ -274,8 +274,8 @@ importers:
         specifier: github:martincmartin/slidev-tools#ad4edb55c3923fcaaf09fa1a7a61c1d5aee188dd&path:/cspell
         version: https://codeload.github.com/martincmartin/slidev-tools/tar.gz/ad4edb55c3923fcaaf09fa1a7a61c1d5aee188dd#path:/cspell(cspell@10.7.0)
       slidev-prettier:
-        specifier: github:martincmartin/slidev-tools#58399f2860212024945efb5036cc1e143c49699b&path:/prettier
-        version: https://codeload.github.com/martincmartin/slidev-tools/tar.gz/58399f2860212024945efb5036cc1e143c49699b#path:/prettier(prettier@3.10.3)
+        specifier: github:martincmartin/slidev-tools#0cab3990a44f30a8d0d90e70d44fd004388b4a8d&path:/prettier
+        version: https://codeload.github.com/martincmartin/slidev-tools/tar.gz/0cab3990a44f30a8d0d90e70d44fd004388b4a8d#path:/prettier(prettier@3.10.3)
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -3668,8 +3668,8 @@ packages:
     peerDependencies:
       cspell: ^10.7.0
 
-  slidev-prettier@https://codeload.github.com/martincmartin/slidev-tools/tar.gz/58399f2860212024945efb5036cc1e143c49699b#path:/prettier:
-    resolution: {gitHosted: true, integrity: sha512-D1xUb8papAbGwgwN0BgKVQPG5E99NCY1AQP89Ysd42+Vf94OIPxVRa6Qq5/U0XJveo9RxpWfRPYvu60H74BFzA==, path: /prettier, tarball: https://codeload.github.com/martincmartin/slidev-tools/tar.gz/58399f2860212024945efb5036cc1e143c49699b}
+  slidev-prettier@https://codeload.github.com/martincmartin/slidev-tools/tar.gz/0cab3990a44f30a8d0d90e70d44fd004388b4a8d#path:/prettier:
+    resolution: {gitHosted: true, integrity: sha512-vfpfN9zMANN1eMHdJPzcvKnijmxGI8IEnL5clX189H13poVn3T9rKbXYgjOeK86axn3RvOINwPPXzXd76DyHiA==, path: /prettier, tarball: https://codeload.github.com/martincmartin/slidev-tools/tar.gz/0cab3990a44f30a8d0d90e70d44fd004388b4a8d}
     version: 0.1.0
     engines: {node: '>=22'}
     peerDependencies:
@@ -8390,7 +8390,7 @@ snapshots:
     dependencies:
       cspell: 10.7.0
 
-  slidev-prettier@https://codeload.github.com/martincmartin/slidev-tools/tar.gz/58399f2860212024945efb5036cc1e143c49699b#path:/prettier(prettier@3.10.3):
+  slidev-prettier@https://codeload.github.com/martincmartin/slidev-tools/tar.gz/0cab3990a44f30a8d0d90e70d44fd004388b4a8d#path:/prettier(prettier@3.10.3):
     dependencies:
       jiti: 2.7.0
       prettier: 3.10.3

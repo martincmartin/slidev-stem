@@ -38,7 +38,7 @@
     "playwright-firefox": "1.66.1",
     "playwright-webkit": "1.66.1",
     "prettier": "^3.10.3",
-    "slidev-prettier": "github:martincmartin/slidev-tools#58399f2860212024945efb5036cc1e143c49699b&path:/prettier",
+    "slidev-prettier": "github:martincmartin/slidev-tools#0cab3990a44f30a8d0d90e70d44fd004388b4a8d&path:/prettier",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0"
   }

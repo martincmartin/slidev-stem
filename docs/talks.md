@@ -78,11 +78,15 @@ Prettier corrupts it. `tools/talkcheck.py` fails if a Markdown file of a talk
 that starts with frontmatter (other than the docs, the tasks and the READMEs)
 does not get the Slidev parser.
 
-The plugin refuses a file with `*` in its math: write `\ast`. It wraps the prose
-of a slide's speaker notes, its article text (`<!-- article … -->`) and its
-handout text (`<!-- handout … -->`) at the print width. A line can run one word
-past it, where a wrap would turn a word into Markdown syntax. If a reader would
-still see the text otherwise, the format fails: rewrite the text.
+The plugin refuses a file with `*` in its math: write `\ast`. In a file that is
+not a deck, it also refuses a code fence that is indented too far: in a list
+item, indent it 2 spaces more than the `-`.
+
+The plugin wraps the prose of a slide's speaker notes, its article text
+(`<!-- article … -->`) and its handout text (`<!-- handout … -->`) at the print
+width. A line can run one word past it, where a wrap would turn a word into
+Markdown syntax. If a reader would still see the text otherwise, the format
+fails: rewrite the text.
 
 Other comments are not wrapped: they are notes for whoever edits the deck, and
 some hold lists or sketches that a wrap would join. The decision and its check
