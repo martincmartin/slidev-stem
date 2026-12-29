@@ -27,9 +27,9 @@ ticks.
       once. It holds private content, so do not publish it.
 - [ ] Build and serve the deck, at the root (`stem/`). Leave this terminal open:
 
-      ```bash
-      uv run tools/pages_preview.py watches
-      ```
+  ```bash
+  uv run tools/pages_preview.py watches
+  ```
 
 - [ ] Turn off the Wi-Fi, open the URL that it prints, and go through every
       click to the end. Check that:
