@@ -58,6 +58,62 @@ export function unlisted(html: string): string {
   return marked;
 }
 
+/** A file in the `assets/` of the copy on the server. */
+interface Asset {
+  /** Its path from `assets/`. */
+  readonly path: string;
+  /** Its date there: when the last copy that had it was made, in seconds since
+   *  1970. All files of a copy have the same one. */
+  readonly copiedAt: number;
+}
+
+const DAY = 24 * 60 * 60;
+
+/** The `assets` that a page can still load at `now`: those of each copy that
+ *  the address had in the last day. The site's cache, or a reader's browser,
+ *  can have an earlier index.html, which loads them. */
+export function stillNeeded(assets: readonly Asset[], now: number): Asset[] {
+  // The copy that the address had a day ago is the newest one that is so old
+  const oldest = Math.max(
+    ...assets
+      .map(({ copiedAt }) => copiedAt)
+      .filter((copiedAt) => copiedAt <= now - DAY),
+  );
+  return assets.filter(({ copiedAt }) => copiedAt >= oldest);
+}
+
+/** The files in the `assets/` of the copy at `serverDir`, if there is one. */
+function assetsAt(serverDir: string): Asset[] {
+  return remote(
+    `if test -e '${serverDir}'; then cd '${serverDir}/assets' && find . -type f -printf '%T@ %p\\n'; fi`,
+  )
+    .split("\n")
+    .filter((line) => line !== "")
+    .map((line) => {
+      const [date = "", path = ""] = line.split(/ (.*)/, 2);
+      return { path, copiedAt: Number(date) };
+    });
+}
+
+/** Puts the copy `part` at `serverDir`, in the place of the one that is there,
+ *  with the files of earlier copies that a page can still load. */
+function replaceCopy(part: string, serverDir: string): void {
+  const now = Math.floor(Date.now() / 1000);
+  const kept = stillNeeded(assetsAt(serverDir), now);
+  // `cp`: -p keeps a file's date, and -u the new copy's own file. A name in
+  // assets/ has its content's hash, so the same name is the same file.
+  remote(
+    [
+      `rm -rf '${serverDir}.old'`,
+      `find '${part}/assets' -type f -exec touch -d '@${String(now)}' {} +`,
+      `if test -e '${serverDir}'; then (cd '${serverDir}/assets' && xargs -r -d '\\n' cp -pu --parents -t '${part}/assets') && mv '${serverDir}' '${serverDir}.old'; fi`,
+      `mv '${part}' '${serverDir}'`,
+      `rm -rf '${serverDir}.old'`,
+    ].join(" && "),
+    kept.map(({ path }) => path).join("\n"),
+  );
+}
+
 /** Builds the site of the handout, at `base`, into `out`. */
 async function build(out: string, base: string): Promise<void> {
   // Node does not run TypeScript that is in node_modules: jiti does
@@ -95,13 +151,7 @@ async function main(): Promise<void> {
   await build(out.path, path);
   const serverDir = `${SERVER_ROOT}${path.slice(0, -1)}`;
   const { part, files } = await uploadPart(out.path, serverDir);
-  // The new copy takes the address, with the assets/ of the copies before it
-  // too: the site's cache, or a reader's browser, can still have an earlier
-  // index.html, which loads them. A name there has its content's hash, so the
-  // same name is the same file.
-  remote(
-    `rm -rf '${serverDir}.old' && if test -e '${serverDir}'; then cp -R '${serverDir}/assets/.' '${part}/assets/' && mv '${serverDir}' '${serverDir}.old'; fi && mv '${part}' '${serverDir}' && rm -rf '${serverDir}.old'`,
-  );
+  replaceCopy(part, serverDir);
   await checkServed(`${SITE}${path}`, out.path);
   console.error(`${String(files)} files, each the build's (SHA-256)`);
   console.log(`${SITE}${path}`);

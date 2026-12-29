@@ -216,8 +216,11 @@ clips, and with the song lines of the Questions slide.
 - **The command publishes the working tree's deck,** also edits that are not
   committed. It fails without the private files. It takes about 45 seconds.
 - **For about three minutes after that, the address can still show the copy
-  before:** the site keeps a page in its cache. So the scripts of earlier copies
-  stay in `assets/`. They also serve a reader whose page is open.
+  before:** the site keeps a page in its cache. A reader can also have an
+  earlier page open. So the command keeps in `assets/` the files of each copy
+  that the address had in the last day (`stillNeeded` in
+  `wordpress/handout-site.ts`), and no older ones. A file's date on the server
+  is that of the last copy that had it: do not change it by hand.
 - **To take something off the web at once,** such as a photo, first delete the
   directory on the server: `ssh martincmartin.wordpress.com@ssh.wp.com`, then
   `rm -rf` its path in `/srv/htdocs/decks/`. Then publish the deck without it.
