@@ -11,6 +11,10 @@ slides-export.pdf
 # (docs/handout.md).
 handout*.pdf
 
+# Downloads of the site's log (docs/handout.md, "Who opened it"). They have the
+# handout's secret address, readers' IP addresses and Jetpack's signed tokens.
+*server-logs*.csv
+
 # --- Editor backups and autosaves ---
 # Emacs: `foo~` backups, `#foo#` autosaves, `.#foo` lock symlinks.
 # The first `#` must be escaped or git reads the line as a comment.

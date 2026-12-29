@@ -8,7 +8,8 @@
 // It builds the working tree's deck, copies it to the blog's server, and puts
 // it in the place of the copy that is there. The address is a secret, because
 // this repo is public: it is in stem-private, never here (`ADDRESS_FILE`).
-// Each page tells search engines not to list it.
+// Each page tells search engines not to list it, and tells the site's log which
+// slides its reader stops at.
 
 import {
   mkdtempDisposable,
@@ -55,6 +56,43 @@ export function unlisted(html: string): string {
     '<meta name="robots" content="noindex, nofollow, noarchive, noimageindex"><meta name="referrer" content="no-referrer">';
   const marked = html.replace(/<head>/i, (head) => `${head}${tags}`);
   if (marked === html) throw new Error("a page with no <head>");
+  return marked;
+}
+
+/** An empty file of the site, which `reportSlides` asks for. */
+const REPORT_FILE = "slide.txt";
+
+/** Runs in the reader's browser, from its source in the page, so it can use
+ *  only what is in it. It asks for `file` at each slide that the reader stops
+ *  at, so that the site's log has the slide, with the name in the reader's
+ *  address (`?for=alice`), and what can tell one reader's device from
+ *  another's (docs/handout.md, "Who opened it"). */
+function reportSlides(file: string): void {
+  let reported: string | undefined;
+  setInterval(() => {
+    const slide = /^#\/handout\/(\d+)/.exec(location.hash)?.[1];
+    if (slide === undefined || slide === reported) return;
+    reported = slide;
+    const query = new URLSearchParams({
+      slide,
+      for: new URLSearchParams(location.search).get("for") ?? "",
+      screen: `${String(screen.width)}x${String(screen.height)}`,
+      zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      language: navigator.language,
+      // a new address each time, so that no cache answers
+      time: String(Date.now()),
+    });
+    // offline, the handout still works
+    fetch(`${file}?${query.toString()}`).catch(() => undefined);
+  }, 1000);
+}
+
+/** `html` with `reportSlides`. It is at the end of the head: a browser looks for
+ *  the page's `<meta charset>` only in its first 1024 bytes. */
+export function reporting(html: string): string {
+  const script = `<script>(${reportSlides.toString()})("${REPORT_FILE}");</script>`;
+  const marked = html.replace(/<\/head>/i, (end) => `${script}${end}`);
+  if (marked === html) throw new Error("a page with no </head>");
   return marked;
 }
 
@@ -126,9 +164,10 @@ async function build(out: string, base: string): Promise<void> {
   await Promise.all(
     pages.map(async (file) => {
       const path = join(out, file);
-      await writeFile(path, unlisted(await readFile(path, "utf8")));
+      await writeFile(path, reporting(unlisted(await readFile(path, "utf8"))));
     }),
   );
+  await writeFile(join(out, REPORT_FILE), "");
 }
 
 async function main(): Promise<void> {

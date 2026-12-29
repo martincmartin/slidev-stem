@@ -4,11 +4,12 @@
 not see it or who want to remember it: a PDF with the slide on top and its text
 so far under it. How this talk writes the handout text, its sources, its photos'
 captions and its descriptions of the drawings, which clicks share a page, how to
-put it on the web for the few people who have its address, how to export its
-text, with what the slides show, and count its words, and what this talk's
-handout shows in its own way. **Read before** you change a slide's handout text
-(only when the user asks), mark a slide `handoutHidden`, `handoutReplaces` or
-`handoutPages`, check or make a handout, publish it on the web, or export its
+put it on the web for the few people who have its address, how to see who opened
+it there, how to export its text, with what the slides show, and count its
+words, and what this talk's handout shows in its own way. **Read before** you
+change a slide's handout text (only when the user asks), mark a slide
+`handoutHidden`, `handoutReplaces` or `handoutPages`, check or make a handout,
+publish it on the web, look for its readers in the site's log, or export its
 text. **Tasks:**
 [`tasks/2026-12-10-handout/`](../tasks/2026-12-10-handout/PLAN.md) (the name,
 the layout, the crop, and how the PDF is made),
@@ -180,6 +181,7 @@ pnpm handout                 # writes handout.pdf
 pnpm handout --part 3        # writes handout-part-3.pdf
 pnpm handout --out other.pdf
 pnpm handout:publish         # puts it on the web, at its secret address
+pnpm handout:log LOG.csv "2026-12-29 09:18"  # who opened it there, since a time
 ```
 
 - The backup slide after Questions? has `handoutHidden: true`.
@@ -228,6 +230,52 @@ clips, and with the song lines of the Questions slide.
   file, and publish. `parseAddress` checks the name's form.
 - **To look at it first,** `node wordpress/handout-site.ts --out DIR` only
   builds it. Serve `DIR` at the address's path.
+
+### Who opened it
+
+WordPress.com keeps a log of the requests to the site's web server for 30 days.
+Download it from the site's dashboard, Logs, "Web server" (choose the dates,
+then the arrow), and give the file to the script:
+
+```bash
+pnpm handout:log LOG.csv "2026-12-29 09:18"
+```
+
+It prints each request, at that time or later, for the page and for the files
+under its address, the newest first: the time, the IP address, the path and the
+browser (`wordpress/handout_log.py`). Times are in the computer's time zone.
+
+- **A download has at most 10,000 entries, the newest of its dates.** If the
+  file has that many, look at the date of its last row: earlier requests are not
+  in it. Then download fewer days at a time.
+- **The log does not have each request.** WordPress.com's cache answers many of
+  them, and the log has only those that reach the site's server. The cache keeps
+  the page for about three minutes, and a file in `assets/` for much longer,
+  once it has been asked for several times. Nor does the log have what a
+  reader's own browser kept.
+- **A visit with scripts and no pictures was probably short.** Slidev loads the
+  slide on the screen and its neighbors, and all the other slides 3 seconds
+  later (`SlidesShow.vue` in `@slidev/client`). Their pictures load after their
+  scripts, so a reader who leaves in the first seconds asks for none, and one
+  who stays asks for nearly all of them, also without a move to another slide.
+- **The page reports each slide that a reader stops at,** with a request for the
+  empty file `slide.txt` (`reportSlides` in `wordpress/handout-site.ts`; only
+  the published copy has it). It looks once a second, so it leaves out most
+  slides that a reader only goes past. `pnpm handout:log … | grep slide.txt`
+  shows only these requests. The time between two of them is how long a slide
+  was open, but nothing shows when a reader left the last one. Without these
+  requests, the log would not say how much a reader read: a few seconds after it
+  opens, the whole handout is in the browser.
+- **A report can show that an address was passed on.** It has the name in the
+  address (`for`), the screen's size, the time zone and the language. The same
+  name with another screen or time zone is another device: another person, or
+  the same person's phone. A phone that turns can swap its screen's two numbers.
+- **To know who a reader is,** give each one their own address, with a name
+  after it: `?for=alice`. The cache keeps each such page apart, so the log has
+  the first time that each is opened.
+- **Never commit a log.** It has the secret address, readers' IP addresses and
+  the site's signed tokens, and this repo is public. `.gitignore` has the name
+  that WordPress.com gives the file.
 
 ## Export the text
 

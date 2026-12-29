@@ -1,4 +1,4 @@
-# This talk's Python: art/ and the scripts in tasks/. It is not a package, and
+# This talk's Python: art/, wordpress/ and the scripts in tasks/. It is not a package, and
 # it is separate from stem/pyproject.toml (the house tools), so that this
 # talk keeps its own versions. See "Given talks and versions" in
 # ../AGENTS.md.
@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-# The style and type checkers that ../tools/check_python.py runs on art/.
+# The style and type checkers that ../tools/check_python.py runs on art/ and wordpress/.
 dev = [
   "mypy>=2.4.0",
   "pyright>=1.1.414",
@@ -50,11 +50,11 @@ extend-select = ["I", "UP", "B", "SIM", "C4", "PTH", "N", "PERF", "PGH", "RUF"]
 [tool.mypy]
 python_version = "3.15"
 strict = true
-files = ["art"]
+files = ["art", "wordpress"]
 
 [tool.pyright]
 pythonVersion = "3.15"
-include = ["art"]
+include = ["art", "wordpress"]
 venvPath = "."
 venv = ".venv"
 

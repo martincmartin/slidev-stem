@@ -3,7 +3,12 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseAddress, stillNeeded, unlisted } from "./handout-site.ts";
+import {
+  parseAddress,
+  reporting,
+  stillNeeded,
+  unlisted,
+} from "./handout-site.ts";
 
 test("the address is one directory in /decks/, with an end that is hard to guess", () => {
   assert.equal(
@@ -28,6 +33,14 @@ test("each page asks search engines not to list it", () => {
     /<head><meta name="robots" content="noindex, .*<title>A talk/,
   );
   assert.throws(() => unlisted("<p>A page</p>"), /no <head>/);
+});
+
+test("each page reports its slides, from the end of its head", () => {
+  assert.match(
+    reporting('<head><meta charset="utf-8"></head><body></body>'),
+    /^<head><meta charset="utf-8"><script>\(function reportSlides\([^]*\)\("slide\.txt"\);<\/script><\/head><body>/,
+  );
+  assert.throws(() => reporting("<p>A page</p>"), /no <\/head>/);
 });
 
 test("the files of each copy that the address had in the last day stay", () => {

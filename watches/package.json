@@ -31,6 +31,7 @@
     "handout:check": "slidev-handout --check",
     "handout:text": "node watch/reader-text.ts handout",
     "handout:publish": "node watch/check-private-media.ts && node wordpress/handout-site.ts",
+    "handout:log": "uv run wordpress/handout_log.py",
     "handout:prose": "node watch/reader-text.ts handout --authored --copy",
     "handout:review": "node ../../../tools/main/review-editor/src/prompt.ts handout",
     "format": "prettier --write .",

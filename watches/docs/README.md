@@ -38,10 +38,11 @@ two lists in step.
   secret address (`wordpress/handout-site.ts`): how this talk writes the handout
   text, its sources and its photos' captions, which clicks share a page
   (`handoutPages`) or replace the text (`handoutReplaces`), how to see, check,
-  make and publish it, how to export its text, with what the slides show, and
-  count its words, how to describe a drawing (`[visual: …]`), and what it shows
-  in its own way (the private photos, no song lines in the PDF). The tool's own
-  doc is in the repo slidev-tools
+  make and publish it, how to see who opened it on the web
+  (`wordpress/handout_log.py`), how to export its text, with what the slides
+  show, and count its words, how to describe a drawing (`[visual: …]`), and what
+  it shows in its own way (the private photos, no song lines in the PDF). The
+  tool's own doc is in the repo slidev-tools
 - [measurements.md](measurements.md): what the timekeepers, the cover watch,
   balance rim motion, and the diving board measure at the back row
 - [rough-slides.md](rough-slides.md): the talk's outline, as working notes.
