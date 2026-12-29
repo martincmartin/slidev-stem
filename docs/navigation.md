@@ -107,7 +107,10 @@ final position. It rejects navigation stalls and walks that exceed their limit.
 First it draws a stroke with Slidev's pen, which must not go to the next click,
 and checks that each icon of Slidev's controls has a picture
 ([talks.md](talks.md#browser-support), "Slidev's icons"). It does not wait for
-animations or compare their settled states.
+animations or compare their settled states. It cannot show text that comes in
+too late: its presses are so fast that most are jumps, which have no wait. To
+check when something shows, press at a speaker's pace: before each press, wait
+until `window.slideState().busy` is false.
 
 The house theme supplies `window.slideNavigation()` from
 `themes/house/setup/root.ts`. Its type is in `themes/house/navigation.ts`, which

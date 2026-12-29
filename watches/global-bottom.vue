@@ -193,17 +193,11 @@ function showWatch(
   const old = shownPicture;
   shownWatch = JSON.stringify(now ?? null);
   shownPicture = picture;
-  if (picture === old && move !== "jump" && !flash) {
-    showEndDelay();
-    return;
-  }
+  if (picture === old && move !== "jump" && !flash) return;
   if (!now || !stage) {
-    // nothing on the screen moves, so nothing is to wait for
-    document.documentElement.style.setProperty("--watch-end-delay", "0s");
     run();
     return;
   }
-  const at = performance.now();
   // a watch that is fading out or hidden first reaches its last target at
   // once: it comes back from its slide's state, not from a move cut short
   if (hideTimer !== undefined || hidden.value) goOutOfSight();
@@ -218,39 +212,33 @@ function showWatch(
     move === "jump" || old === "null",
   );
   stageTarget = now;
-  document.documentElement.style.setProperty(
-    "--watch-text-delay",
-    `${String((stage.viewEndAt(at) - at) / 1000)}s`,
-  );
-  showRestDelay();
-  showEndDelay();
   run();
 }
 
-/** Set `--watch-end-delay`: how long until the watch's change ends, with
- *  its flash and a story map's voyage, or 0 if it has. */
-function showEndDelay(): void {
+/** Set the delays that the click's text can wait for, from now: until the
+ *  camera's move ends, until the balance is at rest, and until the watch's
+ *  change ends, with its flash and a story map's voyage. A delay is 0 if that
+ *  has come, or if the slide has no watch. Each step sets them all: one that
+ *  stayed from a step before would hold back text with nothing to wait for. */
+function showDelays(): void {
   const at = performance.now();
-  const milliseconds = Math.max(0, changeEndAt(at) - at);
-  document.documentElement.style.setProperty(
-    "--watch-end-delay",
-    `${String(milliseconds / 1000)}s`,
-  );
+  const ends = {
+    "--watch-text-delay": stage?.viewEndAt(at) ?? at,
+    "--watch-rest-delay": at + (model.value?.untilRest(at) ?? 0),
+    "--watch-end-delay": changeEndAt(at),
+  };
+  for (const [name, end] of Object.entries(ends)) {
+    const milliseconds = state.value ? Math.max(0, end - at) : 0;
+    document.documentElement.style.setProperty(
+      name,
+      `${String(milliseconds / 1000)}s`,
+    );
+  }
 }
 
 /** The end of the stage's change and the story map's voyage, in ms. */
 function changeEndAt(at: number): number {
   return Math.max(stage?.endAt(at) ?? at, voyageEndAt(voyage.value));
-}
-
-/** Set `--watch-rest-delay`: how long until the balance is at rest, or 0 if
- *  it is not going to rest. */
-function showRestDelay(): void {
-  const milliseconds = model.value?.untilRest(performance.now()) ?? 0;
-  document.documentElement.style.setProperty(
-    "--watch-rest-delay",
-    `${String(milliseconds / 1000)}s`,
-  );
 }
 
 /** ms: after the canvas's fade, before the watch goes out of sight: the
@@ -282,7 +270,6 @@ function goOutOfSight(): void {
   hideTimer = undefined;
   if (stageTarget && stage) {
     stage.show(stageState(art, stageTarget), modelState(stageTarget), true);
-    showRestDelay();
   }
   stage?.stop();
 }
@@ -318,7 +305,6 @@ function showVoyage(clicks: number, move: Move): void {
       forward: move === "forward",
     },
   );
-  showEndDelay();
 }
 
 function showBoard(clicks: number, move: Move): void {
@@ -372,6 +358,7 @@ onMounted(() => {
       showWatch(state.value, move, moveWith, from);
       showVoyage(to.clicks, move);
       showBoard(to.clicks, move);
+      showDelays();
     },
     { immediate: true },
   );

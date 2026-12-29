@@ -1944,13 +1944,17 @@ load with the key's name.
   and camera move. Back to Mechanical Marvels, it waits for the fade, tilt, and
   camera move.
 - **A click's text can wait for the balance to rest.** `global-bottom.vue` sets
-  `--watch-rest-delay` from the model (`untilRest` in `watch/model.ts`) at each
-  change of state: the time until the balance is at rest, or 0 if it is not
-  going to rest.
+  `--watch-rest-delay` from the model (`untilRest` in `watch/model.ts`): the
+  time until the balance is at rest, or 0 if it is not going to rest.
 - **A click's text can wait for the watch's change to end.** `global-bottom.vue`
-  sets `--watch-end-delay` from the stage (`endAt` in `webgl/stage.ts`) at each
-  change of state: the time until its last fade, camera move, flash or story
-  move ends, or 0 if nothing is still to come.
+  sets `--watch-end-delay` from the stage (`endAt` in `webgl/stage.ts`): the
+  time until its last fade, camera move, flash or story move ends, or 0 if
+  nothing is still to come.
+- **Each step sets the three delays, on every slide** (`showDelays` in
+  `global-bottom.vue`), and on a slide with no watch each is 0. A delay that
+  stays from a step before holds back the text of the slides after it. The smoke
+  check cannot show that
+  ([`navigation.md`](../../docs/navigation.md#validation-fast-smoke-navigation)).
 - **The first block of `slides.md` is hidden and has no content.** It keeps deck
   metadata separate from the visible cover. Its `transition` sets the default
   for all slides. Mechanical Marvels overrides that default.
