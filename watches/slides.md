@@ -54,6 +54,10 @@ Martin C. Martin
 
 <!-- article
 
+_Featured on
+[Hackaday](https://hackaday.com/2026/11/24/watch-this-virtual-mechanical-watch-do-its-thing/)
+and [Hacker News](https://news.ycombinator.com/item?id=50599458)!_
+
 Mechanical watches have kept time for 500 years. Many of their core parts were
 invented even earlier for giant clock towers before being shrunk into portable
 timepieces. This page explains how a modern watch works. I think it's
@@ -5907,8 +5911,6 @@ starting in 2012 thanks to crowdfunding, social media and factories taking small
 orders.<sup>1,2</sup> In 2012 only two watch projects succeeded on Kickstarter,
 but by 2015, 87 did.<sup>3</sup> Founders used Instagram, forums and watch blogs
 to reach buyers directly.<sup>1,3</sup>
-
-Just to be clear, I have no connection to any brands mentioned in this talk.
 
 1. Kristin Pryor,
    ["The Internet and the Rise of Microbrand Watches,"](https://tech.co/news/technology-birth-micro-brands-2016-05)
