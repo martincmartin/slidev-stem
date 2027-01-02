@@ -1,0 +1,1 @@
+{"version":3,"file":"typescript-CiJxCZv3.js","names":[],"sources":["../../watches/node_modules/.pnpm/shiki@4.8.2/node_modules/shiki/dist/langs/typescript.mjs"],"sourcesContent":["export { default } from '@shikijs/langs/typescript'\n"],"ignoreList":[0],"mappings":""}

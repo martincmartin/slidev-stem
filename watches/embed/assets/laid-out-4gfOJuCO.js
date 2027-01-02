@@ -1,0 +1,2 @@
+import{n}from"./rolldown-runtime-CGguqr29.js";import{F as i,N as e,j as r,t}from"./modules/vue-DLWKTwI1.js";function a(n,t){let a,o=!1;i(()=>{a=new ResizeObserver(t),n.value&&a.observe(n.value),r(()=>document.fonts.ready.then(()=>{o||t()}))}),e(()=>{o=!0,a?.disconnect()})}function o(){return(o=n((()=>{t()})))()}export{a as n,o as t};
+//# sourceMappingURL=laid-out-4gfOJuCO.js.map

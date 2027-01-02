@@ -1,0 +1,2 @@
+import{n}from"./rolldown-runtime-CGguqr29.js";function t(n){if(n===void 0)return`side-center`;if(!e.includes(n))throw Error(`side: ${String(n)} is not a side; use ${e.join(` or `)}`);return`side-${String(n)}`}var e;function r(){return(r=n((()=>{e=[`center`,`left`]})))()}export{t as n,r as t};
+//# sourceMappingURL=side-BG3GgmBD.js.map
