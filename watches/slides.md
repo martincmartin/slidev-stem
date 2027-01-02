@@ -4863,7 +4863,7 @@ class: royal-oak
 articleHidden: true
 ---
 
-# 5. Luxury Sports Watch
+# 5. Integrated-Bracelet Sports Watch
 
 <div class="bleed royal-oak-helmet">
   <PrivatePicture file="siebe-gorman-helmet-sg-smith-crop.jpg" alt="A pencil drawing of an old copper diving helmet, turned a little to the right: a round front window, a barred side window, and bolts around the collar that clamps it to the diver’s suit." />
@@ -4920,12 +4920,13 @@ articleHidden: true
 
 <!-- handout
 
-Luxury sports watches arrived in the 1970s<sup>1</sup> and were designed to go
-from sport to evening wear.<sup>2</sup> This first one, inspired by the bolts
-and seal of a diving helmet,<sup>2</sup> was a stainless steel watch that cost
-more than a gold one.<sup>2</sup> Exposed screws, angular geometry, alternating
-brushed and polished surfaces<sup>3,4</sup> and the bracelet flowing out of the
-case<sup>4</sup> turned industrial design into men's jewelry.<sup>2,4</sup>
+Integrated-Bracelet sports watches arrived in the 1970s<sup>1</sup> and were
+designed to go from sport to evening wear.<sup>2</sup> This first one, inspired
+by the bolts and seal of a diving helmet,<sup>2</sup> was a stainless steel
+watch that cost more than a gold one.<sup>2</sup> Exposed screws, angular
+geometry, alternating brushed and polished surfaces<sup>3,4</sup> and the
+bracelet flowing out of the case<sup>4</sup> turned industrial design into men's
+jewelry.<sup>2,4</sup>
 
 1. Ross Povey,
    ["We're All One: The Integrated Bracelet Sports Watch Story,"](https://revolutionwatch.com/were-all-one-the-integrated-bracelet-sports-watch-story/)
